@@ -14,7 +14,8 @@ export const ArcadeTicker: React.FC = () => {
           <div className="animate-marquee text-cyan-200/90 font-semibold whitespace-nowrap">
             <span className="mx-6">🔥 <strong className="text-white">1,820+</strong> ACTIVE PLAYERS IN LOBBIES</span>
             <span className="mx-6">👑 <strong className="text-amber-300">BARONVONRENT</strong> ACCUMULATED $4.2B IN RENT&apos;S DUE</span>
-            <span className="mx-6">⚡ NEW DROP: <strong className="text-fuchsia-300">RENT&apos;S DUE: IDLE BILLIONAIRE</strong> (ONLINE NOW)</span>
+            <span className="mx-6">⚡ NEW DROP: <strong className="text-fuchsia-300">FLAPPY BIRD HTML5</strong> (ONLINE NOW)</span>
+            <span className="mx-6">👑 <strong className="text-amber-300">PIPEMASTER99</strong> REACHED SCORE 184 IN FLAPPY BIRD</span>
             <span className="mx-6">🏆 <strong className="text-emerald-300">IRONIDLER</strong> MAXED LEVEL 99 SKILLS IN DEGENERATE COAST IDLE</span>
             <span className="mx-6">✨ RUNNING WITH DEDICATED FULLSCREEN GAME CONTAINERS</span>
           </div>

@@ -102,6 +102,7 @@ export default function ArcadePortalPage() {
     { id: 'all', label: 'ALL GAMES' },
     { id: 'canvas', label: 'HTML5 CANVAS' },
     { id: 'Idle / RPG', label: 'IDLE / RPG' },
+    { id: 'Arcade', label: 'ARCADE' },
   ];
 
   return (
