@@ -12,12 +12,11 @@ export const ArcadeTicker: React.FC = () => {
         </div>
         <div className="overflow-hidden flex-1 py-1.5">
           <div className="animate-marquee text-cyan-200/90 font-semibold whitespace-nowrap">
-            <span className="mx-6">🔥 <strong className="text-white">1,420+</strong> PLAYERS IN WEBGL &amp; CANVAS LOBBIES</span>
-            <span className="mx-6">🏆 <strong className="text-amber-300">IRONIDLER</strong> MAXED LEVEL 99 IN DEGENERATE COAST IDLE</span>
-            <span className="mx-6">⚡ NEW DROP: <strong className="text-fuchsia-300">NEON DRIFT 3D</strong> (60 FPS THREE.JS)</span>
-            <span className="mx-6">🛡️ <strong className="text-emerald-300">CMDRNOVA</strong> REACHED WAVE 42 IN ORBITAL DEFENSE</span>
-            <span className="mx-6">👑 <strong className="text-amber-300">VOXELKING</strong> SCORED 2,450 PTS IN NOOB&apos;S SAND ART 3D</span>
-            <span className="mx-6">✨ REAL-TIME CLOUDFLARE EDGE HOSTING ACTIVATED</span>
+            <span className="mx-6">🔥 <strong className="text-white">1,820+</strong> ACTIVE PLAYERS IN LOBBIES</span>
+            <span className="mx-6">👑 <strong className="text-amber-300">BARONVONRENT</strong> ACCUMULATED $4.2B IN RENT&apos;S DUE</span>
+            <span className="mx-6">⚡ NEW DROP: <strong className="text-fuchsia-300">RENT&apos;S DUE: IDLE BILLIONAIRE</strong> (ONLINE NOW)</span>
+            <span className="mx-6">🏆 <strong className="text-emerald-300">IRONIDLER</strong> MAXED LEVEL 99 SKILLS IN DEGENERATE COAST IDLE</span>
+            <span className="mx-6">✨ RUNNING WITH DEDICATED FULLSCREEN GAME CONTAINERS</span>
           </div>
         </div>
       </div>

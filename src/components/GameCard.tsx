@@ -2,6 +2,7 @@
 
 import React, { useRef, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { Heart, Play } from 'lucide-react';
 import { GameItem } from '@/types/game';
 
@@ -9,7 +10,6 @@ interface GameCardProps {
   game: GameItem;
   isFavorite: boolean;
   onToggleFavorite: (id: string) => void;
-  onLaunch: (game: GameItem) => void;
   onBlip: (freq?: number) => void;
 }
 
@@ -17,7 +17,6 @@ export const GameCard: React.FC<GameCardProps> = ({
   game,
   isFavorite,
   onToggleFavorite,
-  onLaunch,
   onBlip,
 }) => {
   const cardRef = useRef<HTMLDivElement | null>(null);
@@ -31,7 +30,6 @@ export const GameCard: React.FC<GameCardProps> = ({
     const y = (e.clientY - rect.top) / rect.height;
     const rx = (0.5 - y) * 8;
     const ry = (x - 0.5) * 8;
-
     setTransformStyle(`perspective(600px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale3d(1.02, 1.02, 1.02)`);
     setSheenPos({ x: Math.round(x * 100), y: Math.round(y * 100) });
   };
@@ -64,13 +62,11 @@ export const GameCard: React.FC<GameCardProps> = ({
         />
       )}
 
-      {/* Thumbnail Banner */}
-      <div
-        className="relative aspect-[4/3] overflow-hidden bg-slate-950 cursor-pointer"
-        onClick={() => {
-          onBlip(640);
-          onLaunch(game);
-        }}
+      {/* Thumbnail */}
+      <Link
+        href={`/game/${game.id}/`}
+        onClick={() => onBlip(640)}
+        className="relative aspect-[4/3] overflow-hidden bg-slate-950 cursor-pointer block"
       >
         <Image
           src={game.thumb}
@@ -81,7 +77,7 @@ export const GameCard: React.FC<GameCardProps> = ({
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0b0e1d] via-transparent to-transparent opacity-90" />
 
-        {/* Engine & New Badges */}
+        {/* Engine & NEW badges */}
         <div className="absolute top-3 left-3 flex items-center gap-1.5 z-20">
           <span
             className={`px-2.5 py-0.5 rounded-md bg-black/80 backdrop-blur-md border ${
@@ -101,6 +97,7 @@ export const GameCard: React.FC<GameCardProps> = ({
         <button
           type="button"
           onClick={(e) => {
+            e.preventDefault();
             e.stopPropagation();
             onBlip(isFavorite ? 480 : 700);
             onToggleFavorite(game.id);
@@ -108,33 +105,29 @@ export const GameCard: React.FC<GameCardProps> = ({
           aria-label={isFavorite ? 'Remove from saved' : 'Save game'}
           className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-black/75 backdrop-blur-md border border-white/15 flex items-center justify-center hover:scale-110 transition-transform cursor-pointer"
         >
-          <Heart
-            className={`w-4 h-4 ${isFavorite ? 'text-rose-400 fill-rose-400' : 'text-slate-400'}`}
-          />
+          <Heart className={`w-4 h-4 ${isFavorite ? 'text-rose-400 fill-rose-400' : 'text-slate-400'}`} />
         </button>
 
-        {/* Play Overlay */}
+        {/* Play Now Overlay */}
         <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-20">
           <span className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-fuchsia-500 text-slate-950 font-display font-bold text-xs tracking-wider shadow-2xl flex items-center gap-1.5">
             <Play className="w-4 h-4 fill-current" />
             PLAY NOW
           </span>
         </div>
-      </div>
+      </Link>
 
-      {/* Card Content */}
+      {/* Card Info */}
       <div className="p-4 flex-1 flex flex-col justify-between gap-3 relative z-20">
         <div>
           <div className="flex items-start justify-between gap-2">
-            <h3
-              onClick={() => {
-                onBlip(640);
-                onLaunch(game);
-              }}
-              className="font-display font-bold text-lg text-white group-hover:text-cyan-300 transition-colors cursor-pointer"
+            <Link
+              href={`/game/${game.id}/`}
+              onClick={() => onBlip(640)}
+              className="font-display font-bold text-lg text-white group-hover:text-cyan-300 transition-colors cursor-pointer hover:text-cyan-300"
             >
               {game.title}
-            </h3>
+            </Link>
             <span className="text-xs font-tech font-bold text-amber-300 shrink-0">
               ★ {game.rating.toFixed(1)}
             </span>
@@ -142,20 +135,20 @@ export const GameCard: React.FC<GameCardProps> = ({
           <p className="text-xs text-slate-400 mt-0.5">
             {game.category} • by {game.creator}
           </p>
+          <p className="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">
+            {game.desc}
+          </p>
         </div>
 
         <div className="flex items-center justify-between pt-2.5 border-t border-white/10 text-xs text-slate-400">
           <span className="font-tech">{game.plays.toLocaleString()} plays</span>
-          <button
-            type="button"
-            onClick={() => {
-              onBlip(640);
-              onLaunch(game);
-            }}
-            className="font-display font-bold text-cyan-400 hover:text-fuchsia-300 tracking-wide cursor-pointer flex items-center gap-1"
+          <Link
+            href={`/game/${game.id}/`}
+            onClick={() => onBlip(640)}
+            className="font-display font-bold text-cyan-400 hover:text-fuchsia-300 tracking-wide cursor-pointer flex items-center gap-1 transition-colors"
           >
-            LAUNCH →
-          </button>
+            PLAY NOW →
+          </Link>
         </div>
       </div>
     </article>
