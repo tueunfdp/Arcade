@@ -32,7 +32,7 @@ export const INITIAL_GAMES: GameItem[] = [
     isNew: true,
     has3DPreview: false,
     controls: 'Click & Tap • Inventory, Skills, Woodcutting, Fishing & Combat',
-    thumb: '/games/pixel-dungeon-forge.jpg',
+    thumb: '/games/degenerate-coast-idle.jpg',
     playableUrl: '/playable-games/degenerate-coast-idle/index.html',
     desc: 'Retro Windows 98 aesthetic idle RPG. Level woodcutting, fishing, cooking, and combat skills along the coast while hoarding rare loot in your bank vault.',
     scores: [
