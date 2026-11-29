@@ -1,0 +1,163 @@
+'use client';
+
+import React, { useRef, useState } from 'react';
+import Image from 'next/image';
+import { Heart, Play } from 'lucide-react';
+import { GameItem } from '@/types/game';
+
+interface GameCardProps {
+  game: GameItem;
+  isFavorite: boolean;
+  onToggleFavorite: (id: string) => void;
+  onLaunch: (game: GameItem) => void;
+  onBlip: (freq?: number) => void;
+}
+
+export const GameCard: React.FC<GameCardProps> = ({
+  game,
+  isFavorite,
+  onToggleFavorite,
+  onLaunch,
+  onBlip,
+}) => {
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const [transformStyle, setTransformStyle] = useState<string>('');
+  const [sheenPos, setSheenPos] = useState<{ x: number; y: number } | null>(null);
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+    const rx = (0.5 - y) * 8;
+    const ry = (x - 0.5) * 8;
+
+    setTransformStyle(`perspective(600px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale3d(1.02, 1.02, 1.02)`);
+    setSheenPos({ x: Math.round(x * 100), y: Math.round(y * 100) });
+  };
+
+  const handlePointerLeave = () => {
+    setTransformStyle('perspective(600px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)');
+    setSheenPos(null);
+  };
+
+  const isThree = game.engine === 'Three.js';
+
+  return (
+    <article
+      ref={cardRef}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      style={{
+        transform: transformStyle,
+        transition: transformStyle ? 'transform 0.12s ease-out' : 'transform 0.3s ease',
+      }}
+      className="group relative bg-[#0b0e1d]/90 backdrop-blur-md border border-white/10 hover:border-cyan-400/50 rounded-2xl overflow-hidden flex flex-col shadow-lg hover:shadow-cyan-500/20"
+    >
+      {/* Holo Sheen */}
+      {sheenPos && (
+        <div
+          className="absolute inset-0 pointer-events-none z-10 transition-opacity duration-200"
+          style={{
+            background: `radial-gradient(circle at ${sheenPos.x}% ${sheenPos.y}%, rgba(255, 255, 255, 0.18), transparent 55%)`,
+          }}
+        />
+      )}
+
+      {/* Thumbnail Banner */}
+      <div
+        className="relative aspect-[4/3] overflow-hidden bg-slate-950 cursor-pointer"
+        onClick={() => {
+          onBlip(640);
+          onLaunch(game);
+        }}
+      >
+        <Image
+          src={game.thumb}
+          alt={game.title}
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          className="object-cover group-hover:scale-110 transition-transform duration-500"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0b0e1d] via-transparent to-transparent opacity-90" />
+
+        {/* Engine & New Badges */}
+        <div className="absolute top-3 left-3 flex items-center gap-1.5 z-20">
+          <span
+            className={`px-2.5 py-0.5 rounded-md bg-black/80 backdrop-blur-md border ${
+              isThree ? 'border-cyan-400/50 text-cyan-300' : 'border-amber-400/50 text-amber-300'
+            } text-[11px] font-tech font-bold`}
+          >
+            {game.engine}
+          </span>
+          {game.isNew && (
+            <span className="px-2 py-0.5 rounded-md bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 text-[11px] font-display font-bold">
+              NEW
+            </span>
+          )}
+        </div>
+
+        {/* Favorite Button */}
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onBlip(isFavorite ? 480 : 700);
+            onToggleFavorite(game.id);
+          }}
+          aria-label={isFavorite ? 'Remove from saved' : 'Save game'}
+          className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-black/75 backdrop-blur-md border border-white/15 flex items-center justify-center hover:scale-110 transition-transform cursor-pointer"
+        >
+          <Heart
+            className={`w-4 h-4 ${isFavorite ? 'text-rose-400 fill-rose-400' : 'text-slate-400'}`}
+          />
+        </button>
+
+        {/* Play Overlay */}
+        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-20">
+          <span className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-fuchsia-500 text-slate-950 font-display font-bold text-xs tracking-wider shadow-2xl flex items-center gap-1.5">
+            <Play className="w-4 h-4 fill-current" />
+            PLAY NOW
+          </span>
+        </div>
+      </div>
+
+      {/* Card Content */}
+      <div className="p-4 flex-1 flex flex-col justify-between gap-3 relative z-20">
+        <div>
+          <div className="flex items-start justify-between gap-2">
+            <h3
+              onClick={() => {
+                onBlip(640);
+                onLaunch(game);
+              }}
+              className="font-display font-bold text-lg text-white group-hover:text-cyan-300 transition-colors cursor-pointer"
+            >
+              {game.title}
+            </h3>
+            <span className="text-xs font-tech font-bold text-amber-300 shrink-0">
+              ★ {game.rating.toFixed(1)}
+            </span>
+          </div>
+          <p className="text-xs text-slate-400 mt-0.5">
+            {game.category} • by {game.creator}
+          </p>
+        </div>
+
+        <div className="flex items-center justify-between pt-2.5 border-t border-white/10 text-xs text-slate-400">
+          <span className="font-tech">{game.plays.toLocaleString()} plays</span>
+          <button
+            type="button"
+            onClick={() => {
+              onBlip(640);
+              onLaunch(game);
+            }}
+            className="font-display font-bold text-cyan-400 hover:text-fuchsia-300 tracking-wide cursor-pointer flex items-center gap-1"
+          >
+            LAUNCH →
+          </button>
+        </div>
+      </div>
+    </article>
+  );
+};
