@@ -130,7 +130,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/8-ball-pool.jpg",
     "playableUrl": "/playable-games/8-ball-pool/index.html",
-    "desc": "Jouez gratuitement \u00e0 Neon 8 Ball Pool en ligne ! Affrontez l",
+    "desc": "Jouez gratuitement à Neon 8 Ball Pool en ligne ! Affrontez l",
     "scores": [
       {
         "player": "CyberAce",
@@ -148,7 +148,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "architecte-stellaire-empire-spatial",
-    "title": "ARCHITECTE STELLAIRE",
+    "title": "Architecte Stellaire: Empire Spatial",
     "creator": "PlayForge Studios",
     "engine": "Three.js",
     "category": "Idle / RPG",
@@ -159,7 +159,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/architecte-stellaire-empire-spatial.jpg",
     "playableUrl": "/playable-games/architecte-stellaire-empire-spatial/index.html",
-    "desc": "Jeu spatial 3D Idle Clicker en WebGL : b\u00e2tissez votre flotte orbitale, \u00e9rigez une Sph\u00e8re de Dyson autour de l",
+    "desc": "Jeu spatial 3D Idle Clicker en WebGL : construisez votre flotte orbitale, érigez une Sphère de Dyson et débloquez la Matière Noire.",
     "scores": [
       {
         "player": "CyberAce",
@@ -177,7 +177,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "arene-duo",
-    "title": "Arene Duo",
+    "title": "Arène Duo (2 Joueurs)",
     "creator": "PlayForge Studios",
     "engine": "HTML5 Canvas",
     "category": "Arcade Sports",
@@ -188,7 +188,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/arene-duo.jpg",
     "playableUrl": "/playable-games/arene-duo/index.html",
-    "desc": "High-performance HTML5 browser arcade game.",
+    "desc": "Duel arcade 2 joueurs sur un seul écran : Air Hockey 2D, Sumo dans l'arène, Combat de chars et Puissance 4.",
     "scores": [
       {
         "player": "CyberAce",
@@ -264,7 +264,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "bella-napoli",
-    "title": "bella",
+    "title": "Bella Napoli: Pizzeria Simulator",
     "creator": "PlayForge Studios",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
@@ -275,7 +275,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/bella-napoli.jpg",
     "playableUrl": "/playable-games/bella-napoli/index.html",
-    "desc": "High-performance HTML5 browser arcade game.",
+    "desc": "Simulateur de pizzeria artisanale : gestion des commandes, préparation des pizzas en temps réel et satisfaction client.",
     "scores": [
       {
         "player": "CyberAce",
@@ -293,7 +293,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "cafe-evolutif",
-    "title": "Caf\u00e9 \u00c9volutif",
+    "title": "Café Évolutif: De la Charrette à la Galaxie",
     "creator": "PlayForge Studios",
     "engine": "HTML5 Canvas",
     "category": "Idle / RPG",
@@ -304,7 +304,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/cafe-evolutif.jpg",
     "playableUrl": "/playable-games/cafe-evolutif/index.html",
-    "desc": "Jeu Idle Clicker HTML5 Canvas 2D complet en fran\u00e7ais : d\u00e9veloppez votre charrette \u00e0 caf\u00e9 en salon cosy, empire urbain et station galactique.",
+    "desc": "Idle clicker de gestion : commencez avec un simple chariot de café de rue et développez un empire intergalactique.",
     "scores": [
       {
         "player": "CyberAce",
@@ -322,7 +322,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "deep-mine-idle",
-    "title": "Deep Mine Idle",
+    "title": "Deep Mine Idle: Mine Profonde & Forge",
     "creator": "PlayForge Studios",
     "engine": "HTML5 Canvas",
     "category": "Idle / RPG",
@@ -333,7 +333,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/deep-mine-idle.jpg",
     "playableUrl": "/playable-games/deep-mine-idle/index.html",
-    "desc": "Jeu Idle Clicker HTML5 Canvas 2D complet : creusez des strates souterraines, automatisez avec des machines, forgez des alliages rares et colonisez de nouveaux ast\u00e9ro\u00efdes.",
+    "desc": "Simulation minière incrémentale 3D : creusez dans les profondeurs de la terre, extrayez des minerais précieux et forgez des reliques légendaires.",
     "scores": [
       {
         "player": "CyberAce",
@@ -351,7 +351,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "flow-libre",
-    "title": "flow",
+    "title": "Flow Libre (Relier les points)",
     "creator": "PlayForge Studios",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
@@ -362,7 +362,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/flow-libre.jpg",
     "playableUrl": "/playable-games/flow-libre/index.html",
-    "desc": "High-performance HTML5 browser arcade game.",
+    "desc": "Puzzle de connexion de flux : reliez les paires de couleurs assorties sans croiser les lignes sur la grille.",
     "scores": [
       {
         "player": "CyberAce",
@@ -380,7 +380,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "fusee-des-maths",
-    "title": "La Fus\u00e9e des Maths",
+    "title": "La Fusée des Maths",
     "creator": "PlayForge Studios",
     "engine": "HTML5 Canvas",
     "category": "Educational",
@@ -409,7 +409,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "ignis-aqua-neon",
-    "title": "Ignis &amp; Aqua",
+    "title": "Ignis & Aqua: Néon",
     "creator": "PlayForge Studios",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
@@ -420,7 +420,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/ignis-aqua-neon.jpg",
     "playableUrl": "/playable-games/ignis-aqua-neon/index.html",
-    "desc": "Jeu de plateforme coop\u00e9ratif n\u00e9on : tremplins, lasers, scies et pics, 50 niveaux.",
+    "desc": "Jeu de plateforme coopératif style Fireboy & Watergirl dans un univers néon avec portes élémentaires, énigmes et gemmes.",
     "scores": [
       {
         "player": "CyberAce",
@@ -438,7 +438,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "ignis-aqua-temples-lumineux",
-    "title": "Ignis &amp; Aqua",
+    "title": "Ignis & Aqua: Les Temples Lumineux",
     "creator": "PlayForge Studios",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
@@ -449,7 +449,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/ignis-aqua-temples-lumineux.jpg",
     "playableUrl": "/playable-games/ignis-aqua-temples-lumineux/index.html",
-    "desc": "Jeu de plateforme-\u00e9nigme coop\u00e9ratif 2D HTML5 Canvas inspir\u00e9 des classiques feu et eau, avec \u00e9clairage dynamique, courte-\u00e9chelle, pouvoirs \u00e9l\u00e9mentaires et 24 niveaux.",
+    "desc": "Aventure puzzle-plateforme : contrôlez les esprits du feu et de l'eau pour résoudre les énigmes de temples anciens.",
     "scores": [
       {
         "player": "CyberAce",
@@ -467,7 +467,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "jeu-7-differences",
-    "title": "Le Jeu des 7 Diff\u00e9rences",
+    "title": "Le Jeu des 7 Différences",
     "creator": "PlayForge Studios",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
@@ -496,7 +496,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "kingdom-fall-stick-defense",
-    "title": "Kingdom Fall",
+    "title": "Kingdom Fall: Stick Defense",
     "creator": "PlayForge Studios",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
@@ -507,7 +507,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/kingdom-fall-stick-defense.jpg",
     "playableUrl": "/playable-games/kingdom-fall-stick-defense/index.html",
-    "desc": "Jeu de d\u00e9fense de ch\u00e2teau en HTML5 Canvas 2D inspir\u00e9 de Defend Your Castle.",
+    "desc": "Tower defense stratégique avec armées de stickmen : placez vos archers, mages et chevaliers pour défendre le royaume.",
     "scores": [
       {
         "player": "CyberAce",
@@ -554,7 +554,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "le-potager-malicieux",
-    "title": "le",
+    "title": "Le Potager Malicieux",
     "creator": "PlayForge Studios",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
@@ -565,7 +565,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/le-potager-malicieux.jpg",
     "playableUrl": "/playable-games/le-potager-malicieux/index.html",
-    "desc": "High-performance HTML5 browser arcade game.",
+    "desc": "Jeu ludo-éducatif coloré : découvrez, récoltez et associez les légumes du potager à travers des mini-défis.",
     "scores": [
       {
         "player": "CyberAce",
@@ -612,7 +612,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "lhorloge-rigolote",
-    "title": "Neon Clock",
+    "title": "Neon Clock: Apprendre l'Heure",
     "creator": "PlayForge Studios",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
@@ -623,7 +623,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/lhorloge-rigolote.jpg",
     "playableUrl": "/playable-games/lhorloge-rigolote/index.html",
-    "desc": "Apprends \u00e0 lire et r\u00e9gler l",
+    "desc": "Jeu d'horloge néon interactif et ludique pour apprendre à lire l'heure avec aiguilles et affichage digital.",
     "scores": [
       {
         "player": "CyberAce",
@@ -641,7 +641,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "lumi-chemins",
-    "title": "Chemins Lumineux",
+    "title": "Chemins Lumineux: Relie les Couleurs",
     "creator": "PlayForge Studios",
     "engine": "HTML5 Canvas",
     "category": "Idle / RPG",
@@ -652,7 +652,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/lumi-chemins.jpg",
     "playableUrl": "/playable-games/lumi-chemins/index.html",
-    "desc": "High-performance HTML5 browser arcade game.",
+    "desc": "Puzzle logique de tracé : reliez les sources d'énergie lumineuses de même couleur pour illuminer toute la carte.",
     "scores": [
       {
         "player": "CyberAce",
@@ -670,7 +670,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "memo-coloriage",
-    "title": "M\u00e9mo Coloriage",
+    "title": "Mémo Coloriage",
     "creator": "PlayForge Studios",
     "engine": "HTML5 Canvas",
     "category": "Educational",
@@ -699,7 +699,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "memory-magique",
-    "title": "TURBO CLASH",
+    "title": "Turbo Clash: F1 Combat Racing 3D",
     "creator": "PlayForge Studios",
     "engine": "HTML5 Canvas",
     "category": "3D Action",
@@ -710,7 +710,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/memory-magique.jpg",
     "playableUrl": "/playable-games/memory-magique/index.html",
-    "desc": "High-performance HTML5 browser arcade game.",
+    "desc": "Jeu de course de Formule 1 survitaminé avec armes embarquées, boucliers et vitesse supersonique.",
     "scores": [
       {
         "player": "CyberAce",
@@ -728,7 +728,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "mots-coupes",
-    "title": "Mots Coup\u00e9s",
+    "title": "Mots Coupés",
     "creator": "PlayForge Studios",
     "engine": "HTML5 Canvas",
     "category": "Educational",
@@ -757,7 +757,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "mots-meles-tactiles",
-    "title": "Mots M\u00eal\u00e9s Tactiles",
+    "title": "Mots Mêlés Tactiles",
     "creator": "PlayForge Studios",
     "engine": "HTML5 Canvas",
     "category": "Educational",
@@ -786,7 +786,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "neon-citadel-overdrive",
-    "title": "neon",
+    "title": "Neon Citadel: Overdrive",
     "creator": "PlayForge Studios",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
@@ -797,7 +797,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/neon-citadel-overdrive.jpg",
     "playableUrl": "/playable-games/neon-citadel-overdrive/index.html",
-    "desc": "High-performance HTML5 browser arcade game.",
+    "desc": "Jeu de tir / action cyberpunk dans une citadelle néon avec vagues d'ennemis, armes laser et améliorations.",
     "scores": [
       {
         "player": "CyberAce",
@@ -873,7 +873,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "neon-mots-coupes",
-    "title": "Neon Mots Coup\u00e9s",
+    "title": "Neon Mots Coupés",
     "creator": "PlayForge Studios",
     "engine": "HTML5 Canvas",
     "category": "Educational",
@@ -884,7 +884,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/neon-mots-coupes.jpg",
     "playableUrl": "/playable-games/neon-mots-coupes/index.html",
-    "desc": "Jouez gratuitement \u00e0 Neon Mots Coup\u00e9s en ligne ! Reconstituez des mots coup\u00e9s en deux moiti\u00e9s, testez votre vocabulaire par th\u00e8mes ou en mode Chrono.",
+    "desc": "Jouez gratuitement à Neon Mots Coupés en ligne ! Reconstituez des mots coupés en deux moitiés, testez votre vocabulaire par thèmes ou en mode Chrono.",
     "scores": [
       {
         "player": "CyberAce",
@@ -902,7 +902,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "neon-prism-3d-cyber-match",
-    "title": "NEON PRISM 3D",
+    "title": "Neon Prism 3D: Cyber Match",
     "creator": "PlayForge Studios",
     "engine": "Three.js",
     "category": "3D Action",
@@ -913,7 +913,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/neon-prism-3d-cyber-match.jpg",
     "playableUrl": "/playable-games/neon-prism-3d-cyber-match/index.html",
-    "desc": "Jeu de puzzle Match-3 en 3D WebGL cyber-synthwave avec 6 cristaux n\u00e9on, pi\u00e8ces sp\u00e9ciales, campagne de 50 niveaux et audio synth\u00e9tique.",
+    "desc": "Puzzle Match-3 spatial en 3D avec prismes lumineux, combos en chaîne et physique dynamique en apesanteur.",
     "scores": [
       {
         "player": "CyberAce",
@@ -971,7 +971,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/neon-slope-3d.jpg",
     "playableUrl": "/playable-games/neon-slope-3d/index.html",
-    "desc": "Jouez gratuitement \u00e0 Neon Slope 3D en ligne sans t\u00e9l\u00e9chargement. Contr\u00f4lez la balle n\u00e9on, sautez par-dessus les pi\u00e8ges, \u00e9vitez les blocs rouges et battez le record de vitesse !",
+    "desc": "Jouez gratuitement à Neon Slope 3D en ligne sans téléchargement. Contrôlez la balle néon, sautez par-dessus les pièges, évitez les blocs rouges et battez le record de vitesse !",
     "scores": [
       {
         "player": "CyberAce",
@@ -1047,7 +1047,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "orbit-strike-billard",
-    "title": "ORBIT STRIKE",
+    "title": "Orbit Strike: Billard Circulaire",
     "creator": "PlayForge Studios",
     "engine": "HTML5 Canvas",
     "category": "Arcade Sports",
@@ -1058,7 +1058,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/orbit-strike-billard.jpg",
     "playableUrl": "/playable-games/orbit-strike-billard/index.html",
-    "desc": "Jeu de billard circulaire sur table ronde \u00e0 physique 2D de pr\u00e9cision, 6 poches, IA tactique, 12 villes et boutique de personnalisation.",
+    "desc": "Jeu de billard spatial circulaire en arène 3D avec rebonds gravitationnels et tirs de précision.",
     "scores": [
       {
         "player": "CyberAce",
@@ -1076,7 +1076,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "potions-lumineuses-rassembler-les-couleurs",
-    "title": "Potions Lumineuses",
+    "title": "Potions Lumineuses (Tri des Couleurs)",
     "creator": "PlayForge Studios",
     "engine": "HTML5 Canvas",
     "category": "Idle / RPG",
@@ -1087,7 +1087,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/potions-lumineuses-rassembler-les-couleurs.jpg",
     "playableUrl": "/playable-games/potions-lumineuses-rassembler-les-couleurs/index.html",
-    "desc": "High-performance HTML5 browser arcade game.",
+    "desc": "Puzzle de tri de liquides colorés : transvasez les potions magiques pour réunir chaque couleur dans son flacon.",
     "scores": [
       {
         "player": "CyberAce",
@@ -1116,7 +1116,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/puzzle-2048.jpg",
     "playableUrl": "/playable-games/puzzle-2048/index.html",
-    "desc": "Jouez gratuitement \u00e0 Neon 2048 en ligne ! Fusionnez les tuiles n\u00e9on, d\u00e9bloquez le bloc 2048 et battez votre record en mode 3x3, 4x4 ou 5x5.",
+    "desc": "Jouez gratuitement à Neon 2048 en ligne ! Fusionnez les tuiles néon, débloquez le bloc 2048 et battez votre record en mode 3x3, 4x4 ou 5x5.",
     "scores": [
       {
         "player": "CyberAce",
@@ -1134,7 +1134,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "robot-factory-idle",
-    "title": "ROBOT FACTORY IDLE",
+    "title": "Robot Factory Idle: De l'Atelier à l'IA",
     "creator": "PlayForge Studios",
     "engine": "Three.js",
     "category": "Idle / RPG",
@@ -1145,7 +1145,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/robot-factory-idle.jpg",
     "playableUrl": "/playable-games/robot-factory-idle/index.html",
-    "desc": "Jeu Idle Clicker 3D WebGL avec Three.js : \u00e9voluez du garage en bois au r\u00e9seau plan\u00e9taire IA, d\u00e9bloquez des algorithmes, interceptez des drones dor\u00e9s et lancez la Singularit\u00e9 V2.0.",
+    "desc": "Idle tycoon industriel : assemblez vos premiers robots basiques et construisez une mégapole automatisée par l'IA.",
     "scores": [
       {
         "player": "CyberAce",
@@ -1221,7 +1221,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "skyline-rush",
-    "title": "skyline",
+    "title": "Skyline Rush: Infinity Obby",
     "creator": "PlayForge Studios",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
@@ -1232,7 +1232,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/skyline-rush.jpg",
     "playableUrl": "/playable-games/skyline-rush/index.html",
-    "desc": "High-performance HTML5 browser arcade game.",
+    "desc": "Course d'obstacles parkour 3D / Obby sur les toits de la ville avec sauts millimétrés et plateformes mouvantes.",
     "scores": [
       {
         "player": "CyberAce",
@@ -1290,7 +1290,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/snake-io.jpg",
     "playableUrl": "/playable-games/snake-io/index.html",
-    "desc": "Jouez gratuitement \u00e0 Neon Snake.io en ligne ! Absorbez l",
+    "desc": "Jouez gratuitement à Neon Snake.io en ligne ! Absorbez l",
     "scores": [
       {
         "player": "CyberAce",
@@ -1337,7 +1337,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "sudoku-etoile",
-    "title": "Sudoku \u00c9toil\u00e9",
+    "title": "Sudoku Étoilé",
     "creator": "PlayForge Studios",
     "engine": "HTML5 Canvas",
     "category": "Puzzle / Logic",
@@ -1366,7 +1366,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "sugar-gems-3d",
-    "title": "SUGAR GEMS 3D",
+    "title": "Sugar Gems 3D: Puzzle Sucré",
     "creator": "PlayForge Studios",
     "engine": "Three.js",
     "category": "3D Action",
@@ -1377,7 +1377,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/sugar-gems-3d.jpg",
     "playableUrl": "/playable-games/sugar-gems-3d/index.html",
-    "desc": "Jeu de Match-3 en 3D WebGL avec Three.js : 6 gemmes sucr\u00e9es composites, pi\u00e8ces sp\u00e9ciales laser et bombe, 50 niveaux progressifs sur carte sinueuse, boosters et audio proc\u00e9dural.",
+    "desc": "Match-3 3D éclatant avec bonbons gélifiés, gemmes sucrées, explosions colorées et objectifs de score.",
     "scores": [
       {
         "player": "CyberAce",
@@ -1395,7 +1395,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "tactical-castle-grand-siege",
-    "title": "TACTICAL CASTLE",
+    "title": "Tactical Castle: Grand Siege",
     "creator": "PlayForge Studios",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
@@ -1406,7 +1406,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/tactical-castle-grand-siege.jpg",
     "playableUrl": "/playable-games/tactical-castle-grand-siege/index.html",
-    "desc": "Jeu de Tower Defense tactique complet avec 5 cartes de campagne, Mode Infini, 5 tours \u00e9volutives, 4 pi\u00e8ges routiers et un grand arbre technologique permanent.",
+    "desc": "Jeu de tactique et de siège de châteaux en 3D : déployez catapultes, troupes et défenses de remparts.",
     "scores": [
       {
         "player": "CyberAce",
@@ -1453,7 +1453,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "trace-labyrinthe",
-    "title": "Trace",
+    "title": "Trace-Labyrinthe",
     "creator": "PlayForge Studios",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
@@ -1464,7 +1464,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/trace-labyrinthe.jpg",
     "playableUrl": "/playable-games/trace-labyrinthe/index.html",
-    "desc": "High-performance HTML5 browser arcade game.",
+    "desc": "Jeu de tracé et de dextérité : guidez la ligne lumineuse à travers des labyrinthes complexes sans toucher les parois.",
     "scores": [
       {
         "player": "CyberAce",
@@ -1482,7 +1482,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "trouve-lintrus-suites-logiques",
-    "title": "La For\u00eat Enchant\u00e9e",
+    "title": "La Forêt Enchantée: Suites Logiques",
     "creator": "PlayForge Studios",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
@@ -1493,7 +1493,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/trouve-lintrus-suites-logiques.jpg",
     "playableUrl": "/playable-games/trouve-lintrus-suites-logiques/index.html",
-    "desc": "High-performance HTML5 browser arcade game.",
+    "desc": "Jeu d'observation et de logique enfantine : trouvez l'intrus parmi les animaux et complétez les suites magiques.",
     "scores": [
       {
         "player": "CyberAce",
@@ -1511,7 +1511,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "turbo-clash",
-    "title": "KART CLASH 3D",
+    "title": "Kart Clash 3D",
     "creator": "PlayForge Studios",
     "engine": "Three.js",
     "category": "3D Action",
@@ -1522,7 +1522,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/turbo-clash.jpg",
     "playableUrl": "/playable-games/turbo-clash/index.html",
-    "desc": "High-performance HTML5 browser arcade game.",
+    "desc": "Course de karts 3D arcade avec power-ups, dérapages turbo et combats en arène multijoueur.",
     "scores": [
       {
         "player": "CyberAce",
@@ -1540,7 +1540,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "turbo-parkour-3d",
-    "title": "TURBO PARKOUR 3D",
+    "title": "Turbo Parkour 3D: Ultimate Race",
     "creator": "PlayForge Studios",
     "engine": "Three.js",
     "category": "3D Action",
@@ -1551,7 +1551,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/turbo-parkour-3d.jpg",
     "playableUrl": "/playable-games/turbo-parkour-3d/index.html",
-    "desc": "Jeu de course d",
+    "desc": "Course de parkour 3D effrénée avec sauts périlleux, wall-runs, tremplins de vitesse et chronos records.",
     "scores": [
       {
         "player": "CyberAce",
@@ -1569,7 +1569,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "voie-libre-parking-jam",
-    "title": "voie",
+    "title": "Voie Libre (Parking Jam)",
     "creator": "PlayForge Studios",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
@@ -1580,7 +1580,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/voie-libre-parking-jam.jpg",
     "playableUrl": "/playable-games/voie-libre-parking-jam/index.html",
-    "desc": "High-performance HTML5 browser arcade game.",
+    "desc": "Casse-tête logique de désengorgement de parking : déplacez les voitures bloquées pour libérer la voie de sortie.",
     "scores": [
       {
         "player": "CyberAce",
@@ -1627,7 +1627,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "x-stunt-3d-extreme-trials",
-    "title": "X",
+    "title": "X-Stunt 3D: Extreme Trials",
     "creator": "PlayForge Studios",
     "engine": "Three.js",
     "category": "3D Action",
@@ -1638,7 +1638,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/x-stunt-3d-extreme-trials.jpg",
     "playableUrl": "/playable-games/x-stunt-3d-extreme-trials/index.html",
-    "desc": "Jeu de moto cascadeur 2.5D nerveux en Three.js et Matter.js avec 15 niveaux, 3 biomes, 4 motos d\u00e9blocables, garage et figures extr\u00eames.",
+    "desc": "Trial moto 3D tout-terrain extrême : franchissez les obstacles suspendus, loopings et rampes de cascades.",
     "scores": [
       {
         "player": "CyberAce",
