@@ -118,6 +118,93 @@ export const INITIAL_GAMES: GameItem[] = [
     ]
   },
   {
+    "id": "jezzball-flash-arcade",
+    "title": "JezzBall Flash Arcade",
+    "creator": "Neo Studio",
+    "engine": "HTML5 Canvas",
+    "category": "Arcade",
+    "rating": 4.86,
+    "plays": 31450,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Spacebar to Flip Axis",
+    "thumb": "/games/jezzball-flash-arcade.jpg",
+    "playableUrl": "/playable-games/jezzball-flash-arcade/index.html",
+    "desc": "The iconic retro containment game faithfully remade. Deploy horizontal and vertical barrier walls, trap the bouncing energy orbs, and clear 75% or more of the grid to advance.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "840 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "612 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "450 pts"
+      }
+    ]
+  },
+  {
+    "id": "gorillas-skyline-artillery",
+    "title": "Gorillas Skyline Artillery",
+    "creator": "Neo Studio",
+    "engine": "HTML5 Canvas",
+    "category": "Arcade",
+    "rating": 4.88,
+    "plays": 28910,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Angle & Velocity Input",
+    "thumb": "/games/gorillas-skyline-artillery.jpg",
+    "playableUrl": "/playable-games/gorillas-skyline-artillery/index.html",
+    "desc": "Classic QBasic artillery duel reimagined in neon skyline aesthetics. Calculate wind speed, trajectory angle, and explosive throwing force to blast rival gorillas across city skyscrapers.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "520 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "410 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "330 pts"
+      }
+    ]
+  },
+  {
+    "id": "pipe-mania-hydro-plant",
+    "title": "Pipe Mania Hydro-Plant",
+    "creator": "Neo Studio",
+    "engine": "HTML5 Canvas",
+    "category": "Puzzle / Logic",
+    "rating": 4.91,
+    "plays": 35240,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Pipe Placement",
+    "thumb": "/games/pipe-mania-hydro-plant.jpg",
+    "playableUrl": "/playable-games/pipe-mania-hydro-plant/index.html",
+    "desc": "Frenetic plumbing puzzle action! Route pressurized green slime through an intricate grid of valves, cross-pipes, and loops before the fluid spills and triggers a plant-wide meltdown.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "960 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "780 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "540 pts"
+      }
+    ]
+  },
+  {
     "id": "8-ball-pool",
     "title": "Neon 8 Ball Pool",
     "creator": "RDB Production",
