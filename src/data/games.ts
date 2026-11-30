@@ -4,7 +4,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "rents-due-idle-billionaire",
     "title": "Rent's Due: Idle Billionaire",
-    "creator": "Degenerate Studio",
+    "creator": "Neo Studio",
     "engine": "HTML5 Canvas",
     "category": "Idle / RPG",
     "rating": 4.92,
@@ -33,7 +33,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "degenerate-coast-idle",
     "title": "Degenerate Coast Idle",
-    "creator": "Degenerate Labs",
+    "creator": "Neo Studio",
     "engine": "HTML5 Canvas",
     "category": "Idle / RPG",
     "rating": 4.8,
@@ -62,7 +62,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "flappy-bird-html5",
     "title": "Flappy Bird HTML5",
-    "creator": "Arcade Classics",
+    "creator": "Neo Studio",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
     "rating": 4.89,
@@ -91,7 +91,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "brick-breaker-html5",
     "title": "Neon Brick Breaker",
-    "creator": "RetroForge",
+    "creator": "Neo Studio",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
     "rating": 4.75,
@@ -120,7 +120,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "8-ball-pool",
     "title": "Neon 8 Ball Pool",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade Sports",
     "rating": 4.78,
@@ -149,7 +149,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "architecte-stellaire-empire-spatial",
     "title": "Architecte Stellaire: Empire Spatial",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "Three.js",
     "category": "Idle / RPG",
     "rating": 4.92,
@@ -178,7 +178,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "arene-duo",
     "title": "Arène Duo (2 Joueurs)",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade Sports",
     "rating": 4.78,
@@ -207,7 +207,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "astroroll",
     "title": "Sky Ball Trip",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
     "rating": 4.79,
@@ -236,7 +236,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "balance-logique-jeu-dequilibre-et-calcul",
     "title": "NEON BALANCE",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
     "rating": 4.89,
@@ -265,7 +265,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "bella-napoli",
     "title": "Bella Napoli: Pizzeria Simulator",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
     "rating": 4.78,
@@ -294,7 +294,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "cafe-evolutif",
     "title": "Café Évolutif: De la Charrette à la Galaxie",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Idle / RPG",
     "rating": 4.81,
@@ -323,7 +323,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "deep-mine-idle",
     "title": "Deep Mine Idle: Mine Profonde & Forge",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Idle / RPG",
     "rating": 4.88,
@@ -352,7 +352,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "flow-libre",
     "title": "Flow Libre (Relier les points)",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
     "rating": 4.96,
@@ -381,7 +381,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "fusee-des-maths",
     "title": "La Fusée des Maths",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Educational",
     "rating": 4.77,
@@ -410,7 +410,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "ignis-aqua-neon",
     "title": "Ignis & Aqua: Néon",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
     "rating": 4.81,
@@ -439,7 +439,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "ignis-aqua-temples-lumineux",
     "title": "Ignis & Aqua: Les Temples Lumineux",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
     "rating": 4.84,
@@ -468,7 +468,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "jeu-7-differences",
     "title": "Le Jeu des 7 Différences",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
     "rating": 4.75,
@@ -497,7 +497,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "kingdom-fall-stick-defense",
     "title": "Kingdom Fall: Stick Defense",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
     "rating": 4.9,
@@ -526,7 +526,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "la-fuite-du-temple",
     "title": "La Fuite du Temple",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
     "rating": 4.85,
@@ -555,7 +555,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "le-potager-malicieux",
     "title": "Le Potager Malicieux",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
     "rating": 4.76,
@@ -584,7 +584,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "les-tuyaux-magiques",
     "title": "Les Tuyaux Magiques",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Puzzle / Logic",
     "rating": 4.81,
@@ -613,7 +613,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "lhorloge-rigolote",
     "title": "Neon Clock: Apprendre l'Heure",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
     "rating": 4.86,
@@ -642,7 +642,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "lumi-chemins",
     "title": "Chemins Lumineux: Relie les Couleurs",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Idle / RPG",
     "rating": 4.82,
@@ -671,7 +671,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "memo-coloriage",
     "title": "Mémo Coloriage",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Educational",
     "rating": 4.96,
@@ -700,7 +700,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "memory-magique",
     "title": "Turbo Clash: F1 Combat Racing 3D",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "3D Action",
     "rating": 4.77,
@@ -729,7 +729,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "mots-coupes",
     "title": "Mots Coupés",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Educational",
     "rating": 4.83,
@@ -758,7 +758,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "mots-meles-tactiles",
     "title": "Mots Mêlés Tactiles",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Educational",
     "rating": 4.76,
@@ -787,7 +787,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "neon-citadel-overdrive",
     "title": "Neon Citadel: Overdrive",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
     "rating": 4.88,
@@ -816,7 +816,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "neon-climb",
     "title": "Neon Climb",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
     "rating": 4.96,
@@ -845,7 +845,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "neon-head-foot",
     "title": "Neon Head Foot",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade Sports",
     "rating": 4.98,
@@ -874,7 +874,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "neon-mots-coupes",
     "title": "Neon Mots Coupés",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Educational",
     "rating": 4.94,
@@ -903,7 +903,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "neon-prism-3d-cyber-match",
     "title": "Neon Prism 3D: Cyber Match",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "Three.js",
     "category": "3D Action",
     "rating": 4.8,
@@ -932,7 +932,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "neon-rush",
     "title": "Neon Rush",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "3D Action",
     "rating": 4.81,
@@ -961,7 +961,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "neon-slope-3d",
     "title": "Neon Slope 3D",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "Three.js",
     "category": "3D Action",
     "rating": 4.85,
@@ -990,7 +990,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "neon-zigzag",
     "title": "PRISM DRIFT",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "3D Action",
     "rating": 4.76,
@@ -1019,7 +1019,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "nitro-moto",
     "title": "APEX MOTO 3D",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "Three.js",
     "category": "3D Action",
     "rating": 4.79,
@@ -1048,7 +1048,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "orbit-strike-billard",
     "title": "Orbit Strike: Billard Circulaire",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade Sports",
     "rating": 4.78,
@@ -1077,7 +1077,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "potions-lumineuses-rassembler-les-couleurs",
     "title": "Potions Lumineuses (Tri des Couleurs)",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Idle / RPG",
     "rating": 4.86,
@@ -1106,7 +1106,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "puzzle-2048",
     "title": "Neon 2048",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Puzzle / Logic",
     "rating": 4.93,
@@ -1135,7 +1135,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "robot-factory-idle",
     "title": "Robot Factory Idle: De l'Atelier à l'IA",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "Three.js",
     "category": "Idle / RPG",
     "rating": 4.8,
@@ -1164,7 +1164,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "simon-des-couleurs",
     "title": "Simon des Couleurs",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Educational",
     "rating": 4.89,
@@ -1193,7 +1193,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "skyline-dash",
     "title": "Skyline Dash",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
     "rating": 4.81,
@@ -1222,7 +1222,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "skyline-rush",
     "title": "Skyline Rush: Infinity Obby",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
     "rating": 4.92,
@@ -1251,7 +1251,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "slope_neon_endless_runner",
     "title": "SLOPE // Neon Endless Runner",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "3D Action",
     "rating": 4.96,
@@ -1280,7 +1280,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "snake-io",
     "title": "Neon Snake.io",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
     "rating": 4.97,
@@ -1309,7 +1309,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "stickman-fight",
     "title": "Stickman Fight",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade Sports",
     "rating": 4.98,
@@ -1338,7 +1338,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "sudoku-etoile",
     "title": "Sudoku Étoilé",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Puzzle / Logic",
     "rating": 4.8,
@@ -1367,7 +1367,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "sugar-gems-3d",
     "title": "Sugar Gems 3D: Puzzle Sucré",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "Three.js",
     "category": "3D Action",
     "rating": 4.98,
@@ -1396,7 +1396,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "tactical-castle-grand-siege",
     "title": "Tactical Castle: Grand Siege",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
     "rating": 4.83,
@@ -1425,7 +1425,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "tangram-magique",
     "title": "Tangram Magique",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Puzzle / Logic",
     "rating": 4.83,
@@ -1454,7 +1454,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "trace-labyrinthe",
     "title": "Trace-Labyrinthe",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
     "rating": 4.83,
@@ -1483,7 +1483,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "trouve-lintrus-suites-logiques",
     "title": "La Forêt Enchantée: Suites Logiques",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
     "rating": 4.82,
@@ -1512,7 +1512,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "turbo-clash",
     "title": "Kart Clash 3D",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "Three.js",
     "category": "3D Action",
     "rating": 4.86,
@@ -1541,7 +1541,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "turbo-parkour-3d",
     "title": "Turbo Parkour 3D: Ultimate Race",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "Three.js",
     "category": "3D Action",
     "rating": 4.91,
@@ -1570,7 +1570,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "voie-libre-parking-jam",
     "title": "Voie Libre (Parking Jam)",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
     "rating": 4.96,
@@ -1599,7 +1599,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "vol-de-luciole",
     "title": "Vol de Luciole",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
     "rating": 4.77,
@@ -1628,7 +1628,7 @@ export const INITIAL_GAMES: GameItem[] = [
   {
     "id": "x-stunt-3d-extreme-trials",
     "title": "X-Stunt 3D: Extreme Trials",
-    "creator": "PlayForge Studios",
+    "creator": "RDB Production",
     "engine": "Three.js",
     "category": "3D Action",
     "rating": 4.89,

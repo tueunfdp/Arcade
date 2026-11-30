@@ -26,6 +26,7 @@ export default function ArcadePortalPage() {
 
   const [games] = useState<GameItem[]>(INITIAL_GAMES);
   const [selectedFilter, setSelectedFilter] = useState<string>('all');
+  const [selectedStudio, setSelectedStudio] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [sortBy, setSortBy] = useState<'popular' | 'rating' | 'newest' | 'title'>('popular');
   const [favoritesOnly, setFavoritesOnly] = useState<boolean>(false);
@@ -69,6 +70,7 @@ export default function ArcadePortalPage() {
 
   const filteredGames = useMemo(() => {
     let list = games.filter((g) => {
+      if (selectedStudio !== 'all' && g.creator !== selectedStudio) return false;
       if (selectedFilter === 'three' && g.engine !== 'Three.js') return false;
       if (selectedFilter === 'canvas' && g.engine !== 'HTML5 Canvas') return false;
       if (selectedFilter !== 'all' && selectedFilter !== 'three' && selectedFilter !== 'canvas') {
@@ -94,7 +96,7 @@ export default function ArcadePortalPage() {
       if (sortBy === 'title') return a.title.localeCompare(b.title);
       return b.plays - a.plays;
     });
-  }, [games, selectedFilter, favoritesOnly, favorites, searchQuery, sortBy]);
+  }, [games, selectedFilter, selectedStudio, favoritesOnly, favorites, searchQuery, sortBy]);
 
   const heroGame = games[0];
 
@@ -106,6 +108,12 @@ export default function ArcadePortalPage() {
     { id: 'Arcade Sports', label: 'SPORTS' },
     { id: 'Puzzle / Logic', label: 'PUZZLE' },
     { id: 'Educational', label: 'LEARN & KIDS' },
+  ];
+
+  const studioTabs = [
+    { id: 'all', label: '🎮 ALL STUDIOS' },
+    { id: 'Neo Studio', label: '⭐ NEO STUDIO' },
+    { id: 'RDB Production', label: '🕹️ RDB PRODUCTION' },
   ];
 
   return (
@@ -241,6 +249,34 @@ export default function ArcadePortalPage() {
 
         {/* Filters */}
         <section className="flex flex-col gap-4">
+          {/* Studio Tabs */}
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+            <span className="shrink-0 text-xs font-tech text-slate-500 uppercase tracking-widest mr-1">Studio:</span>
+            {studioTabs.map((tab) => {
+              const isActive = selectedStudio === tab.id;
+              const activeStyle =
+                tab.id === 'Neo Studio'
+                  ? 'bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 shadow-lg shadow-amber-400/25'
+                  : tab.id === 'RDB Production'
+                  ? 'bg-gradient-to-r from-fuchsia-500 to-purple-500 text-white shadow-lg shadow-fuchsia-500/25'
+                  : 'bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 shadow-lg shadow-cyan-400/20';
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => { playBlip(600); setSelectedStudio(tab.id); }}
+                  className={`shrink-0 px-4 py-1.5 rounded-xl text-xs font-display font-bold tracking-wide transition-all cursor-pointer ${
+                    isActive
+                      ? activeStyle
+                      : 'bg-white/5 border border-white/10 text-slate-400 hover:border-white/30 hover:text-white'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
           <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
             <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
               {filterTabs.map((tab) => {
