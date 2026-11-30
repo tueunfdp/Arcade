@@ -1,0 +1,6 @@
+{
+  "name": "Café Évolutif : De la Charrette à la Galaxie",
+  "description": "Jeu Idle Clicker HTML5 Canvas 2D complet en français : développez votre charrette à café en salon cosy, empire urbain et station galactique.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

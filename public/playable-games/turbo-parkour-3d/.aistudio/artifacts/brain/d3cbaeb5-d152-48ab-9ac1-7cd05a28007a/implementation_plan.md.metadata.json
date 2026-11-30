@@ -1,0 +1,6 @@
+{
+  "summary":  "Implementation plan for full articulated 3D character rigging (pelvis, shoulders, elbows, hips, knees, ankles), biomechanically logical movement behaviors (running knee/elbow flexion, lean-back braking, cushioned landing absorption), and damped continuous posture blending across all game states.",
+  "updatedAt":  "2026-11-29T19:24:55.365723213Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}

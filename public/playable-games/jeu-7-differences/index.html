@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Le Jeu des 7 Différences — Observation pour Enfants</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Comic Sans MS', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(135deg, #fef9c3 0%, #dbeafe 50%, #fce7f3 100%);
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow-x: hidden;
+    }
+
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 1040px;
+      background: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(12px);
+      border: 4px solid #ffffff;
+      border-radius: 30px;
+      padding: 18px 22px;
+      box-shadow: 0 22px 55px rgba(59, 130, 246, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* En-tête */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      box-shadow: 0 5px 0 #047857;
+    }
+
+    h1 {
+      font-size: clamp(20px, 3.6vw, 29px);
+      font-weight: 900;
+      background: linear-gradient(90deg, #0284c7, #10b981, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      font-size: 12.5px;
+      color: #64748b;
+      font-weight: 700;
+    }
+
+    .top-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .star-pill {
+      background: #fef3c7;
+      border: 2px solid #fbbf24;
+      color: #b45309;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 14px;
+      box-shadow: 0 3px 0 #f59e0b;
+    }
+
+    .sound-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 18px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 0 #cbd5e1;
+    }
+
+    /* Barre de scènes & outils */
+    .controls-bar {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .chip {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #334155;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .chip.active {
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
+      border-color: #0284c7;
+      color: #ffffff;
+      box-shadow: 0 3px 0 #047857;
+    }
+
+    .chip.done-mark::after { content: ' ✓'; color: #10b981; }
+    .chip.active.done-mark::after { color: #fef08a; }
+
+    .tool-btn {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #334155;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 3px 0 #cbd5e1;
+    }
+    .tool-btn.hint {
+      background: #fef3c7;
+      border-color: #fbbf24;
+      color: #b45309;
+      box-shadow: 0 3px 0 #f59e0b;
+    }
+    .tool-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* Statut */
+    .status-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .diff-dots {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      border: 2px solid #cbd5e1;
+      transition: all 0.25s;
+    }
+    .dot.found {
+      background: #10b981;
+      border-color: #059669;
+      transform: scale(1.15);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+    }
+
+    /* Deux images côte à côte */
+    .scenes-pair {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .scenes-pair { grid-template-columns: 1fr; }
+    }
+
+    .scene-frame {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 4px solid #cbd5e1;
+      background: #ffffff;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+      cursor: crosshair;
+      aspect-ratio: 500 / 380;
+    }
+
+    .scene-tag {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      color: #475569;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .scene-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Marqueurs cercle trouvé / radar indice / erreur */
+    .found-ring {
+      fill: none;
+      stroke: #10b981;
+      stroke-width: 5;
+      filter: drop-shadow(0 0 4px #ffffff);
+      animation: ringPop 0.35s ease;
+    }
+
+    @keyframes ringPop {
+      0% { transform: scale(1.6); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .hint-ring {
+      fill: none;
+      stroke: #f59e0b;
+      stroke-width: 5;
+      stroke-dasharray: 8 6;
+      animation: pulseHint 1s ease-in-out infinite;
+    }
+
+    @keyframes pulseHint {
+      0%, 100% { opacity: 1; stroke-width: 5; }
+      50% { opacity: 0.45; stroke-width: 8; }
+    }
+
+    .wrong-mark {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      color: #ef4444;
+      font-size: 24px;
+      font-weight: 900;
+      pointer-events: none;
+      text-shadow: 0 0 4px #fff;
+      animation: fadeWrong 0.6s ease forwards;
+      z-index: 6;
+    }
+
+    @keyframes fadeWrong {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.8); }
+      100% { opacity: 0; transform: translate(-50%, -75%) scale(1.2); }
+    }
+
+    /* Modal Victoire */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 40;
+      transition: opacity 0.2s;
+    }
+    .modal-bg.hidden { opacity: 0; pointer-events: none; }
+
+    .modal-card {
+      background: #ffffff;
+      border: 4px solid #fbbf24;
+      border-radius: 28px;
+      padding: 28px 30px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+    }
+
+    .btn-next {
+      width: 100%;
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
+      color: #ffffff;
+      border: none;
+      padding: 14px 20px;
+      border-radius: 16px;
+      font-size: 17px;
+      font-weight: 900;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 5px 0 #047857;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="fxCanvas"></canvas>
+
+  <div class="shell">
+    <div class="header">
+      <div class="brand">
+        <div class="brand-icon">👀</div>
+        <div>
+          <h1>Le Jeu des 7 Différences</h1>
+          <div class="subtitle">Observe bien les deux images et clique sur les 7 détails qui ont changé !</div>
+        </div>
+      </div>
+
+      <div class="top-pills">
+        <div class="star-pill">⭐ <span id="totalStars">0</span></div>
+        <button class="sound-btn" id="btnSound" title="Son">🔊</button>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <div class="btn-wrap" id="sceneBtns"></div>
+      <div class="btn-wrap">
+        <button class="tool-btn hint" id="btnHint">💡 Indice (2)</button>
+        <button class="tool-btn" id="btnReset">↻ Recommencer</button>
+      </div>
+    </div>
+
+    <div class="status-strip">
+      <div class="diff-dots">
+        <span>🔍 Trouvées :</span>
+        <span id="dotsWrap" style="display:flex;gap:6px;"></span>
+        <span id="countTxt" style="margin-left:4px;color:#059669;">0 / 7</span>
+      </div>
+      <div style="font-size:13px;font-weight:800;color:#475569;" id="msgTxt">Clique sur une différence sur l'image A ou B !</div>
+    </div>
+
+    <div class="scenes-pair">
+      <div class="scene-frame" id="frameLeft">
+        <div class="scene-tag">Image A</div>
+        <svg class="scene-svg" id="svgLeft" viewBox="0 0 500 380"></svg>
+      </div>
+      <div class="scene-frame" id="frameRight">
+        <div class="scene-tag">Image B</div>
+        <svg class="scene-svg" id="svgRight" viewBox="0 0 500 380"></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Victoire -->
+  <div class="modal-bg hidden" id="winModal">
+    <div class="modal-card">
+      <div style="font-size:48px;" id="winStars">⭐⭐⭐</div>
+      <h2 style="font-size:28px;font-weight:900;color:#059669;">Œil de Lynx ! 🎉</h2>
+      <p style="font-size:15px;color:#475569;font-weight:700;" id="winMsg">Tu as repéré les 7 différences !</p>
+      <button class="btn-next" id="btnNext">▶ Scène Suivante</button>
+    </div>
+  </div>
+
+<script>
+(() => {
+  // =========================================================
+  // 4 SCÈNES ILLUSTRÉES SVG AVEC 7 DIFFÉRENCES CHACUNE
+  // =========================================================
+  const SCENES = [
+    {
+      id: 'garden',
+      name: '🌳 Jardin',
+      diffs: [
+        { x: 72,  y: 65,  r: 44 }, // 1. Soleil lunettes
+        { x: 235, y: 62,  r: 46 }, // 2. Arc-en-ciel derrière nuage
+        { x: 298, y: 122, r: 42 }, // 3. Fumée cheminée
+        { x: 245, y: 256, r: 40 }, // 4. Porte rouge vs bleue
+        { x: 108, y: 175, r: 48 }, // 5. Pommes vs oiseau/poires
+        { x: 415, y: 108, r: 42 }, // 6. Papillon rose vs vert
+        { x: 405, y: 315, r: 44 }  // 7. Champignon vs tulipe
+      ],
+      render(isB) {
+        return `
+          <defs>
+            <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7dd3fc"/>
+              <stop offset="100%" stop-color="#e0f2fe"/>
+            </linearGradient>
+          </defs>
+          <rect width="500" height="380" fill="url(#skyG)"/>
+          <!-- Collines & pelouse -->
+          <ellipse cx="140" cy="360" rx="220" ry="90" fill="#86efac"/>
+          <ellipse cx="380" cy="365" rx="220" ry="85" fill="#4ade80"/>
+          <rect y="285" width="500" height="95" fill="#22c55e"/>
+
+          <!-- 2. Arc-en-ciel caché derrière le nuage (Diff 2) -->
+          ${isB ? `
+            <path d="M185 88 A55 55 0 0 1 285 88" fill="none" stroke="#ef4444" stroke-width="6"/>
+            <path d="M191 88 A49 49 0 0 1 279 88" fill="none" stroke="#f59e0b" stroke-width="6"/>
+            <path d="M197 88 A43 43 0 0 1 273 88" fill="none" stroke="#3b82f6" stroke-width="6"/>
+          ` : ''}
+          <!-- Nuage -->
+          <g fill="#ffffff">
+            <circle cx="215" cy="70" r="22"/><circle cx="242" cy="60" r="26"/><circle cx="268" cy="72" r="20"/>
+            <rect x="210" y="70" width="60" height="22" rx="10"/>
+          </g>
+          <g fill="#ffffff" opacity="0.9">
+            <circle cx="385" cy="52" r="16"/><circle cx="406" cy="46" r="20"/><circle cx="426" cy="54" r="15"/>
+          </g>
+
+          <!-- 1. Soleil (Diff 1 : lunettes de soleil sur B) -->
+          <circle cx="72" cy="65" r="30" fill="#fde047" stroke="#f59e0b" stroke-width="3"/>
+          ${isB ? `
+            <rect x="52" y="54" width="16" height="10" rx="3" fill="#0f172a"/>
+            <rect x="74" y="54" width="16" height="10" rx="3" fill="#0f172a"/>
+            <line x1="68" y1="58" x2="74" y2="58" stroke="#0f172a" stroke-width="3"/>
+          ` : `
+            <circle cx="63" cy="59" r="3" fill="#1e293b"/>
+            <circle cx="81" cy="59" r="3" fill="#1e293b"/>
+          `}
+          <path d="M62 72 Q72 80 82 72" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+
+          <!-- 3. Cheminée + Fumée (Diff 3 : fumée absente sur B) -->
+          <rect x="288" y="135" width="22" height="36" fill="#9a3412" stroke="#431407" stroke-width="2"/>
+          ${!isB ? `
+            <circle cx="299" cy="122" r="7" fill="#f1f5f9" opacity="0.85"/>
+            <circle cx="307" cy="108" r="10" fill="#f1f5f9" opacity="0.7"/>
+          ` : ''}
+
+          <!-- Maison -->
+          <rect x="195" y="195" width="120" height="95" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+          <polygon points="182,198 255,138 328,198" fill="#ef4444" stroke="#991b1b" stroke-width="3"/>
+          <circle cx="215" cy="235" r="12" fill="#7dd3fc" stroke="#b45309" stroke-width="3"/>
+          <circle cx="290" cy="235" r="12" fill="#7dd3fc" stroke="#b45309" stroke-width="3"/>
+
+          <!-- 4. Porte de la maison (Diff 4 : rouge vs bleue) -->
+          <rect x="232" y="232" width="32" height="58" rx="4" fill="${isB ? '#2563eb' : '#dc2626'}" stroke="#1e293b" stroke-width="2.5"/>
+          <circle cx="257" cy="262" r="3.5" fill="#fde047"/>
+
+          <!-- Arbre -->
+          <rect x="96" y="210" width="24" height="82" fill="#78350f"/>
+          <circle cx="108" cy="175" r="46" fill="#16a34a" stroke="#14532d" stroke-width="3"/>
+          <circle cx="80" cy="192" r="28" fill="#15803d"/>
+          <circle cx="136" cy="192" r="28" fill="#15803d"/>
+
+          <!-- 5. Pommes rouges vs Oranges / Jaunes (Diff 5) -->
+          <circle cx="92" cy="162" r="8" fill="${isB ? '#facc15' : '#ef4444'}" stroke="#1e293b" stroke-width="1.5"/>
+          <circle cx="124" cy="166" r="8" fill="${isB ? '#facc15' : '#ef4444'}" stroke="#1e293b" stroke-width="1.5"/>
+          <circle cx="106" cy="192" r="8" fill="${isB ? '#facc15' : '#ef4444'}" stroke="#1e293b" stroke-width="1.5"/>
+
+          <!-- 6. Papillon (Diff 6 : rose vs absent / libellule verte) -->
+          <g transform="translate(415,108)">
+            <ellipse cx="-10" cy="-6" rx="11" ry="8" fill="${isB ? '#10b981' : '#ec4899'}" stroke="#1e293b" stroke-width="2"/>
+            <ellipse cx="10" cy="-6" rx="11" ry="8" fill="${isB ? '#10b981' : '#ec4899'}" stroke="#1e293b" stroke-width="2"/>
+            <ellipse cx="-8" cy="7" rx="8" ry="6" fill="${isB ? '#34d399' : '#f472b6'}" stroke="#1e293b" stroke-width="2"/>
+            <ellipse cx="8" cy="7" rx="8" ry="6" fill="${isB ? '#34d399' : '#f472b6'}" stroke="#1e293b" stroke-width="2"/>
+            <rect x="-3" y="-12" width="6" height="24" rx="3" fill="#1e293b"/>
+          </g>
+
+          <!-- Barrière -->
+          <rect x="340" y="260" width="130" height="8" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+          <rect x="355" y="246" width="12" height="44" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+          <rect x="395" y="246" width="12" height="44" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+          <rect x="435" y="246" width="12" height="44" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+
+          <!-- 7. Champignon rouge vs Tulipe jaune (Diff 7) -->
+          ${isB ? `
+            <line x1="405" y1="336" x2="405" y2="306" stroke="#15803d" stroke-width="4"/>
+            <path d="M393 306 Q405 322 417 306 L414 294 L405 301 L396 294 Z" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+          ` : `
+            <rect x="399" y="315" width="12" height="22" rx="3" fill="#fef3c7" stroke="#94a3b8" stroke-width="2"/>
+            <path d="M385 316 Q405 288 425 316 Z" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+            <circle cx="397" cy="308" r="3" fill="#fff"/>
+            <circle cx="412" cy="307" r="3" fill="#fff"/>
+          `}
+        `;
+      }
+    },
+
+    {
+      id: 'ocean',
+      name: '🌊 Océan',
+      diffs: [
+        { x: 145, y: 105, r: 44 }, // 1. Drapeau sur périscope
+        { x: 375, y: 130, r: 46 }, // 2. Couronne sur le poulpe
+        { x: 255, y: 310, r: 48 }, // 3. Coffre ouvert diamant vs fermé
+        { x: 105, y: 235, r: 44 }, // 4. Poisson orange vs violet
+        { x: 85,  y: 332, r: 40 }, // 5. Étoile de mer présente vs absente
+        { x: 435, y: 232, r: 42 }, // 6. Méduse bleue vs rose
+        { x: 318, y: 222, r: 42 }  // 7. Hippocampe présent sur B
+      ],
+      render(isB) {
+        return `
+          <defs>
+            <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0ea5e9"/>
+              <stop offset="100%" stop-color="#1e3a8a"/>
+            </linearGradient>
+          </defs>
+          <rect width="500" height="380" fill="url(#seaG)"/>
+          <!-- Sable & Algues -->
+          <path d="M0 320 Q150 300 300 325 T500 315 L500 380 L0 380 Z" fill="#fde68a"/>
+          <path d="M35 335 Q20 290 40 250 Q55 290 45 335" fill="#10b981"/>
+          <path d="M465 335 Q450 285 470 240 Q485 285 475 335" fill="#10b981"/>
+
+          <!-- Sous-marin jaune + 1. Périscope avec drapeau sur B -->
+          <path d="M135 125 L135 95 L150 95" fill="none" stroke="#eab308" stroke-width="7" stroke-linecap="round"/>
+          ${isB ? `<polygon points="150,88 175,95 150,102" fill="#ef4444"/>` : ''}
+          <ellipse cx="135" cy="148" rx="52" ry="26" fill="#facc15" stroke="#a16207" stroke-width="3"/>
+          <circle cx="120" cy="148" r="9" fill="#bae6fd" stroke="#a16207" stroke-width="2.5"/>
+          <circle cx="148" cy="148" r="9" fill="#bae6fd" stroke="#a16207" stroke-width="2.5"/>
+
+          <!-- 2. Poulpe + Couronne sur B -->
+          <g transform="translate(375,142)">
+            <circle cx="0" cy="0" r="28" fill="#f472b6" stroke="#be185d" stroke-width="3"/>
+            <path d="M-22 20 Q-28 40 -14 42 M-8 24 Q-10 44 0 44 M10 24 Q14 44 22 42" fill="none" stroke="#f472b6" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="-9" cy="-4" r="4" fill="#1e293b"/><circle cx="9" cy="-4" r="4" fill="#1e293b"/>
+            <path d="M-7 8 Q0 14 7 8" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+            ${isB ? `<polygon points="-16,-24 -12,-42 0,-30 12,-42 16,-24" fill="#fde047" stroke="#b45309" stroke-width="2"/>` : ''}
+          </g>
+
+          <!-- 3. Coffre au trésor -->
+          <g transform="translate(255,315)">
+            <rect x="-32" y="-12" width="64" height="32" rx="4" fill="#92400e" stroke="#451a03" stroke-width="3"/>
+            ${isB ? `
+              <path d="M-32 -12 L-24 -34 L36 -26 L32 -12 Z" fill="#b45309" stroke="#451a03" stroke-width="3"/>
+              <polygon points="0,-28 12,-14 0,-4 -12,-14" fill="#38bdf8" stroke="#ffffff" stroke-width="2"/>
+            ` : `
+              <path d="M-32 -12 Q0 -34 32 -12 Z" fill="#b45309" stroke="#451a03" stroke-width="3"/>
+              <rect x="-6" y="-14" width="12" height="10" fill="#fde047"/>
+            `}
+          </g>
+
+          <!-- 4. Poisson orange vs violet -->
+          <g transform="translate(105,235)">
+            <ellipse cx="0" cy="0" rx="26" ry="16" fill="${isB ? '#a855f7' : '#f97316'}" stroke="#1e293b" stroke-width="2.5"/>
+            <polygon points="-24,0 -40,-12 -40,12" fill="${isB ? '#c084fc' : '#fb923c'}" stroke="#1e293b" stroke-width="2"/>
+            <circle cx="12" cy="-4" r="3.5" fill="#fff"/><circle cx="13" cy="-4" r="1.8" fill="#000"/>
+          </g>
+
+          <!-- 5. Étoile de mer sur le sable (absente sur B) -->
+          ${!isB ? `
+            <polygon points="85,314 91,326 104,327 94,335 97,348 85,341 73,348 76,335 66,327 79,326" fill="#fb923c" stroke="#c2410c" stroke-width="2"/>
+          ` : ''}
+
+          <!-- 6. Méduse (cyan vs rose) -->
+          <g transform="translate(435,230)">
+            <path d="M-20 0 A20 20 0 0 1 20 0 Z" fill="${isB ? '#f472b6' : '#38bdf8'}" stroke="#ffffff" stroke-width="2"/>
+            <line x1="-10" y1="2" x2="-12" y2="24" stroke="${isB ? '#fbcfe8' : '#bae6fd'}" stroke-width="3" stroke-linecap="round"/>
+            <line x1="0" y1="2" x2="0" y2="28" stroke="${isB ? '#fbcfe8' : '#bae6fd'}" stroke-width="3" stroke-linecap="round"/>
+            <line x1="10" y1="2" x2="12" y2="24" stroke="${isB ? '#fbcfe8' : '#bae6fd'}" stroke-width="3" stroke-linecap="round"/>
+          </g>
+
+          <!-- 7. Petit Poisson vert supplémentaire sur B -->
+          ${isB ? `
+            <g transform="translate(318,222)">
+              <ellipse cx="0" cy="0" rx="18" ry="12" fill="#4ade80" stroke="#14532d" stroke-width="2"/>
+              <polygon points="16,0 28,-9 28,9" fill="#22c55e" stroke="#14532d" stroke-width="2"/>
+              <circle cx="-8" cy="-2" r="2.5" fill="#000"/>
+            </g>
+          ` : ''}
+        `;
+      }
+    },
+
+    {
+      id: 'space',
+      name: '🚀 Espace',
+      diffs: [
+        { x: 110, y: 175, r: 50 }, // 1. Couleur ailerons fusée
+        { x: 385, y: 92,  r: 48 }, // 2. Petite lune à côté de Saturne
+        { x: 245, y: 82,  r: 48 }, // 3. Faisceau OVNI vert
+        { x: 438, y: 185, r: 42 }, // 4. Étoile filante
+        { x: 260, y: 250, r: 46 }, // 5. Visière astronaute bleue vs or
+        { x: 365, y: 262, r: 42 }, // 6. Drapeau rouge vs jaune
+        { x: 165, y: 325, r: 44 }  // 7. Petit robot sur B
+      ],
+      render(isB) {
+        return `
+          <rect width="500" height="380" fill="#0f172a"/>
+          <circle cx="45" cy="48" r="2.5" fill="#fff"/><circle cx="170" cy="36" r="2" fill="#fff"/>
+          <circle cx="310" cy="40" r="2.5" fill="#fde047"/><circle cx="465" cy="45" r="2" fill="#fff"/>
+          <!-- Sol lunaire -->
+          <path d="M0 300 Q250 265 500 300 L500 380 L0 380 Z" fill="#94a3b8"/>
+          <ellipse cx="165" cy="335" rx="34" ry="10" fill="#64748b"/>
+          <ellipse cx="390" cy="340" rx="28" ry="8" fill="#64748b"/>
+
+          <!-- 1. Fusée (ailerons rouges vs verts + hublot) -->
+          <g transform="translate(110,175)">
+            <polygon points="-24,18 -42,46 -18,40" fill="${isB ? '#10b981' : '#ef4444'}"/>
+            <polygon points="24,18 42,46 18,40" fill="${isB ? '#10b981' : '#ef4444'}"/>
+            <ellipse cx="0" cy="0" rx="24" ry="52" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3"/>
+            <path d="M-21 -22 Q0 -62 21 -22 Z" fill="${isB ? '#10b981' : '#ef4444'}"/>
+            <circle cx="0" cy="-6" r="11" fill="#38bdf8" stroke="#1e293b" stroke-width="3"/>
+            <polygon points="-10,50 10,50 0,72" fill="#f59e0b"/>
+          </g>
+
+          <!-- 2. Planète Saturne + petite lune sur B -->
+          <g transform="translate(385,92)">
+            <circle cx="0" cy="0" r="26" fill="#c084fc" stroke="#7e22ce" stroke-width="2.5"/>
+            <ellipse cx="0" cy="4" rx="44" ry="11" fill="none" stroke="#fde047" stroke-width="5" transform="rotate(-18)"/>
+            ${isB ? `<circle cx="44" cy="-22" r="10" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>` : ''}
+          </g>
+
+          <!-- 3. Soucoupe OVNI + Faisceau vert sur B -->
+          <g transform="translate(245,76)">
+            ${isB ? `<polygon points="-14,14 14,14 36,92 -36,92" fill="rgba(74, 222, 128, 0.35)"/>` : ''}
+            <path d="M-18 0 A18 16 0 0 1 18 0 Z" fill="#38bdf8"/>
+            <ellipse cx="0" cy="4" rx="34" ry="11" fill="#64748b" stroke="#cbd5e1" stroke-width="2"/>
+          </g>
+
+          <!-- 4. Étoile filante (présente sur A, absente sur B) -->
+          ${!isB ? `
+            <line x1="408" y1="205" x2="444" y2="175" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+            <text x="434" y="182" font-size="22">⭐</text>
+          ` : ''}
+
+          <!-- 5. Astronaute (visière bleue vs dorée) -->
+          <g transform="translate(260,252)">
+            <rect x="-18" y="0" width="36" height="40" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5"/>
+            <circle cx="0" cy="-16" r="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5"/>
+            <rect x="-12" y="-23" width="24" height="14" rx="6" fill="${isB ? '#f59e0b' : '#0ea5e9'}"/>
+          </g>
+
+          <!-- 6. Drapeau (rouge vs jaune) -->
+          <line x1="350" y1="292" x2="350" y2="232" stroke="#ffffff" stroke-width="4"/>
+          <rect x="350" y="234" width="32" height="20" fill="${isB ? '#facc15' : '#ef4444'}" stroke="#1e293b" stroke-width="1.5"/>
+
+          <!-- 7. Petit Robot sur le cratère (sur B) -->
+          ${isB ? `
+            <g transform="translate(165,314)">
+              <rect x="-14" y="-12" width="28" height="24" rx="5" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>
+              <circle cx="-6" cy="-2" r="3.5" fill="#fde047"/><circle cx="6" cy="-2" r="3.5" fill="#fde047"/>
+              <line x1="0" y1="-12" x2="0" y2="-22" stroke="#fde047" stroke-width="3"/>
+              <circle cx="0" cy="-24" r="4" fill="#ef4444"/>
+            </g>
+          ` : ''}
+        `;
+      }
+    },
+
+    {
+      id: 'camping',
+      name: '🏕️ Camping',
+      diffs: [
+        { x: 250, y: 92,  r: 46 }, // 1. Drapeau sommet montagne
+        { x: 82,  y: 65,  r: 42 }, // 2. Croissant de lune vs lune pleine
+        { x: 412, y: 162, r: 44 }, // 3. Hibou dans le sapin
+        { x: 135, y: 255, r: 50 }, // 4. Tente orange vs bleue
+        { x: 275, y: 300, r: 44 }, // 5. Bâton chamallow sur feu
+        { x: 395, y: 305, r: 42 }, // 6. Petit lapin sur B
+        { x: 212, y: 288, r: 40 }  // 7. Sac rouge vs guitare
+      ],
+      render(isB) {
+        return `
+          <rect width="500" height="380" fill="#1e293b"/>
+          <circle cx="180" cy="38" r="2" fill="#fff"/><circle cx="340" cy="48" r="2.5" fill="#fde047"/>
+          <circle cx="430" cy="36" r="2" fill="#fff"/>
+
+          <!-- Montagnes -->
+          <polygon points="10,280 120,115 230,280" fill="#475569"/>
+          <polygon points="145,280 250,88 360,280" fill="#64748b"/>
+          <polygon points="222,135 250,88 278,135" fill="#f8fafc"/>
+          <!-- 1. Drapeau au sommet sur B -->
+          ${isB ? `
+            <line x1="250" y1="88" x2="250" y2="56" stroke="#fff" stroke-width="3"/>
+            <polygon points="250,56 276,65 250,74" fill="#ef4444"/>
+          ` : ''}
+
+          <!-- Sol forêt -->
+          <rect y="275" width="500" height="105" fill="#15803d"/>
+
+          <!-- 2. Lune (croissant vs pleine lune) -->
+          ${isB ? `
+            <circle cx="82" cy="65" r="24" fill="#fde047"/>
+          ` : `
+            <circle cx="82" cy="65" r="24" fill="#fde047"/>
+            <circle cx="92" cy="59" r="20" fill="#1e293b"/>
+          `}
+
+          <!-- Sapin + 3. Hibou -->
+          <rect x="404" y="245" width="16" height="35" fill="#78350f"/>
+          <polygon points="365,248 412,175 459,248" fill="#14532d"/>
+          <polygon points="374,205 412,135 450,205" fill="#166534"/>
+          ${!isB ? `
+            <g transform="translate(412,165)">
+              <ellipse cx="0" cy="0" rx="14" ry="17" fill="#a16207" stroke="#451a03" stroke-width="2"/>
+              <circle cx="-5" cy="-5" r="4.5" fill="#fef08a"/><circle cx="5" cy="-5" r="4.5" fill="#fef08a"/>
+              <circle cx="-5" cy="-5" r="2" fill="#000"/><circle cx="5" cy="-5" r="2" fill="#000"/>
+              <polygon points="-3,0 3,0 0,6" fill="#f59e0b"/>
+            </g>
+          ` : ''}
+
+          <!-- 4. Tente (orange vs bleue) -->
+          <polygon points="65,290 135,195 205,290" fill="${isB ? '#0284c7' : '#f97316'}" stroke="#1e293b" stroke-width="3"/>
+          <polygon points="118,290 135,235 152,290" fill="#1e293b"/>
+
+          <!-- 5. Feu de camp + Chamallow sur B -->
+          <g transform="translate(275,315)">
+            <rect x="-22" y="6" width="44" height="9" rx="4" fill="#78350f" transform="rotate(12)"/>
+            <rect x="-22" y="6" width="44" height="9" rx="4" fill="#92400e" transform="rotate(-12)"/>
+            <path d="M-16 8 Q0 -34 16 8 Z" fill="#ef4444"/>
+            <path d="M-9 8 Q0 -20 9 8 Z" fill="#fde047"/>
+            ${isB ? `
+              <line x1="8" y1="-16" x2="38" y2="-34" stroke="#cbd5e1" stroke-width="3"/>
+              <rect x="2" y="-22" width="10" height="10" rx="2" fill="#ffffff"/>
+            ` : ''}
+          </g>
+
+          <!-- 6. Buisson + Lapin sur B -->
+          <g transform="translate(395,315)">
+            ${isB ? `
+              <ellipse cx="0" cy="-16" rx="13" ry="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+              <ellipse cx="-6" cy="-34" rx="4" ry="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+              <ellipse cx="6" cy="-34" rx="4" ry="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+              <circle cx="-4" cy="-18" r="2" fill="#000"/><circle cx="4" cy="-18" r="2" fill="#000"/>
+            ` : ''}
+            <circle cx="-18" cy="4" r="18" fill="#166534"/><circle cx="0" cy="-2" r="22" fill="#15803d"/><circle cx="18" cy="4" r="18" fill="#166534"/>
+          </g>
+
+          <!-- 7. Sac à dos rouge vs Ballon de foot -->
+          ${isB ? `
+            <circle cx="212" cy="288" r="14" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+            <polygon points="212,280 219,286 216,294 208,294 205,286" fill="#1e293b"/>
+          ` : `
+            <rect x="198" y="274" width="26" height="30" rx="7" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+            <rect x="203" y="286" width="16" height="12" rx="3" fill="#fca5a5"/>
+          `}
+        `;
+      }
+    }
+  ];
+
+  // Sauvegarde
+  const SAVE_KEY = 'sept_differences_v1';
+  let save = { stars: 0, sceneIdx: 0, completed: [], muted: false };
+  try {
+    const r = localStorage.getItem(SAVE_KEY);
+    if (r) save = { ...save, ...JSON.parse(r) };
+  } catch (e) {}
+  function writeSave() {
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {}
+  }
+
+  // Audio doux
+  let audioCtx = null;
+  function initAudio() {
+    if (save.muted) return;
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  }
+  function tone(f, d, t = 'sine', v = 0.08, delay = 0) {
+    if (save.muted || !audioCtx) return;
+    const now = audioCtx.currentTime + delay;
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = t; o.frequency.setValueAtTime(f, now);
+    g.gain.setValueAtTime(v, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + d);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(now); o.stop(now + d);
+  }
+  function sfxFound() { tone(587, 0.1, 'triangle', 0.1, 0); tone(880, 0.18, 'sine', 0.1, 0.06); }
+  function sfxWrong() { tone(210, 0.12, 'sine', 0.07); }
+  function sfxWin() { [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, 0.22, 'triangle', 0.11, i * 0.09)); }
+
+  // Confettis
+  const fxCanvas = document.getElementById('fxCanvas');
+  const fxCtx = fxCanvas.getContext('2d');
+  let confetti = [];
+  function resizeFx() { fxCanvas.width = window.innerWidth; fxCanvas.height = window.innerHeight; }
+  resizeFx();
+  window.addEventListener('resize', resizeFx);
+  function launchConfetti() {
+    const cols = ['#0ea5e9', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6'];
+    confetti = [];
+    for (let i = 0; i < 95; i++) {
+      confetti.push({
+        x: Math.random() * fxCanvas.width, y: -20 - Math.random() * 180,
+        vx: (Math.random() - 0.5) * 4, vy: 2.5 + Math.random() * 4.5,
+        s: 6 + Math.random() * 7, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.15,
+        c: cols[i % cols.length], life: 2.4
+      });
+    }
+  }
+  function animFx() {
+    requestAnimationFrame(animFx);
+    if (!confetti.length) { fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height); return; }
+    fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+    for (let i = confetti.length - 1; i >= 0; i--) {
+      const p = confetti[i];
+      p.x += p.vx; p.y += p.vy; p.vy += 0.08; p.rot += p.vr; p.life -= 0.016;
+      fxCtx.save();
+      fxCtx.globalAlpha = Math.max(0, Math.min(1, p.life));
+      fxCtx.translate(p.x, p.y); fxCtx.rotate(p.rot);
+      fxCtx.fillStyle = p.c; fxCtx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+      fxCtx.restore();
+      if (p.life <= 0 || p.y > fxCanvas.height + 40) confetti.splice(i, 1);
+    }
+  }
+  animFx();
+
+  // =========================================================
+  // LOGIQUE DES 7 DIFFÉRENCES
+  // =========================================================
+  let curScene = SCENES[0];
+  let foundSet = new Set();
+  let hintedIdx = null;
+  let hintsLeft = 2;
+  let won = false;
+
+  function loadScene() {
+    confetti = [];
+    won = false;
+    foundSet = new Set();
+    hintedIdx = null;
+    hintsLeft = 2;
+    document.getElementById('winModal').classList.add('hidden');
+    document.getElementById('msgTxt').textContent = "Clique sur une différence sur l'image A ou B !";
+
+    curScene = SCENES[save.sceneIdx] || SCENES[0];
+    document.getElementById('svgLeft').innerHTML = curScene.render(false) + '<g id="marksL"></g>';
+    document.getElementById('svgRight').innerHTML = curScene.render(true) + '<g id="marksR"></g>';
+
+    renderStatus();
+  }
+
+  function renderStatus() {
+    const dots = document.getElementById('dotsWrap');
+    dots.innerHTML = '';
+    for (let i = 0; i < 7; i++) {
+      const d = document.createElement('div');
+      d.className = 'dot' + (foundSet.has(i) ? ' found' : '');
+      dots.appendChild(d);
+    }
+    document.getElementById('countTxt').textContent = `${foundSet.size} / 7`;
+
+    const hBtn = document.getElementById('btnHint');
+    hBtn.disabled = hintsLeft <= 0 || won;
+    hBtn.textContent = `💡 Indice (${hintsLeft})`;
+
+    // Dessiner les cercles verts et le radar d'indice sur les DEUX images
+    ['marksL', 'marksR'].forEach(gid => {
+      const g = document.getElementById(gid);
+      if (!g) return;
+      let html = '';
+      foundSet.forEach(idx => {
+        const d = curScene.diffs[idx];
+        html += `<circle class="found-ring" cx="${d.x}" cy="${d.y}" r="${Math.min(34, d.r * 0.78)}"/>`;
+      });
+      if (hintedIdx !== null && !foundSet.has(hintedIdx)) {
+        const hd = curScene.diffs[hintedIdx];
+        html += `<circle class="hint-ring" cx="${hd.x}" cy="${hd.y}" r="36"/>`;
+      }
+      g.innerHTML = html;
+    });
+  }
+
+  function handleSvgClick(e, svgEl, frameEl) {
+    initAudio();
+    if (won) return;
+
+    const rect = svgEl.getBoundingClientRect();
+    const vx = ((e.clientX - rect.left) / rect.width) * 500;
+    const vy = ((e.clientY - rect.top) / rect.height) * 380;
+
+    let hitIdx = -1;
+    let bestD = 999;
+    curScene.diffs.forEach((d, idx) => {
+      if (foundSet.has(idx)) return;
+      const dist = Math.hypot(vx - d.x, vy - d.y);
+      if (dist <= d.r && dist < bestD) {
+        bestD = dist;
+        hitIdx = idx;
+      }
+    });
+
+    if (hitIdx !== -1) {
+      foundSet.add(hitIdx);
+      if (hintedIdx === hitIdx) hintedIdx = null;
+      sfxFound();
+      document.getElementById('msgTxt').textContent = `Bravo ! Encore ${7 - foundSet.size} à trouver ! 🎯`;
+      renderStatus();
+
+      if (foundSet.size === 7) handleWin();
+    } else {
+      sfxWrong();
+      const mark = document.createElement('div');
+      mark.className = 'wrong-mark';
+      mark.textContent = '✕';
+      mark.style.left = `${e.clientX - rect.left}px`;
+      mark.style.top = `${e.clientY - rect.top}px`;
+      frameEl.appendChild(mark);
+      setTimeout(() => mark.remove(), 600);
+    }
+  }
+
+  function handleWin() {
+    won = true;
+    sfxWin();
+    launchConfetti();
+    const earned = hintsLeft === 2 ? 3 : (hintsLeft === 1 ? 2 : 1);
+    save.stars += earned;
+    if (!save.completed.includes(curScene.id)) save.completed.push(curScene.id);
+    writeSave();
+    renderControls();
+
+    document.getElementById('winStars').textContent = '⭐'.repeat(earned);
+    document.getElementById('winMsg').textContent = `Tu as trouvé les 7 différences de "${curScene.name}" ! (+${earned} ⭐)`;
+    setTimeout(() => document.getElementById('winModal').classList.remove('hidden'), 360);
+  }
+
+  document.getElementById('frameLeft').addEventListener('click', e =>
+    handleSvgClick(e, document.getElementById('svgLeft'), document.getElementById('frameLeft'))
+  );
+  document.getElementById('frameRight').addEventListener('click', e =>
+    handleSvgClick(e, document.getElementById('svgRight'), document.getElementById('frameRight'))
+  );
+
+  document.getElementById('btnHint').onclick = () => {
+    initAudio();
+    if (hintsLeft <= 0 || won) return;
+    for (let i = 0; i < 7; i++) {
+      if (!foundSet.has(i)) {
+        hintedIdx = i;
+        hintsLeft--;
+        tone(720, 0.14, 'sine', 0.09);
+        renderStatus();
+        return;
+      }
+    }
+  };
+
+  function renderControls() {
+    document.getElementById('totalStars').textContent = save.stars;
+    document.getElementById('btnSound').textContent = save.muted ? '🔇' : '🔊';
+
+    const w = document.getElementById('sceneBtns');
+    w.innerHTML = '';
+    SCENES.forEach((s, idx) => {
+      const b = document.createElement('button');
+      const done = save.completed.includes(s.id);
+      b.className = 'chip' + (save.sceneIdx === idx ? ' active' : '') + (done ? ' done-mark' : '');
+      b.textContent = s.name;
+      b.onclick = () => {
+        save.sceneIdx = idx;
+        writeSave();
+        renderControls();
+        loadScene();
+      };
+      w.appendChild(b);
+    });
+  }
+
+  document.getElementById('btnReset').onclick = loadScene;
+  document.getElementById('btnNext').onclick = () => {
+    save.sceneIdx = (save.sceneIdx + 1) % SCENES.length;
+    writeSave();
+    renderControls();
+    loadScene();
+  };
+  document.getElementById('btnSound').onclick = () => {
+    save.muted = !save.muted;
+    writeSave();
+    if (!save.muted) initAudio();
+    renderControls();
+  };
+
+  renderControls();
+  loadScene();
+})();
+</script>
+</body>
+</html>

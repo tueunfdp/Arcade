@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mots Coupés</title>
+<style>
+:root{--bg1:#2a1b5e;--bg2:#0f0a2e;--card:#ffffff14;--fg:#fff;--mut:#bdb4ea;--ac:#ffd34e;--ok:#3ddc97;--bad:#ff5a7a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg1:#efe9ff;--bg2:#d9cffc;--card:#ffffffcc;--fg:#241a4d;--mut:#6a5fa0;color-scheme:light}}
+html{scroll-padding-top:env(safe-area-inset-top,0px);min-height:100%}
+body{margin:0;min-height:100vh;background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--fg);font-family:ui-rounded,"Nunito","Segoe UI",system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#app{max-width:520px;margin:0 auto;padding:12px}
+h1{margin:6px 0 2px;text-align:center;font-size:30px;letter-spacing:1px}
+h1 span{color:var(--ac)}
+.sub{text-align:center;color:var(--mut);margin-bottom:14px}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.st{background:var(--card);border-radius:14px;padding:10px 4px;text-align:center;border:2px solid transparent}
+.st b{font-size:22px;display:block}.st small{display:block;font-size:10px;color:var(--mut);height:12px;overflow:hidden}
+.st .s{color:var(--ac);font-size:13px;letter-spacing:1px}
+.st.lk{opacity:.35}.st.nx{border-color:var(--ac)}
+.hd{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.hd .t{flex:1;text-align:center;font-weight:800}.hd .t small{display:block;color:var(--mut);font-weight:600}
+.ib{background:var(--card);border-radius:12px;padding:8px 12px;font-weight:700}
+.words{display:grid;gap:6px;margin-bottom:12px;background:var(--card);padding:10px;border-radius:14px}
+.w{display:flex;gap:4px;justify-content:center}
+.l{width:26px;height:30px;border-radius:7px;background:#00000030;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
+.w.f .l{background:var(--ok);color:#06241a;animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.25)}}
+.tray{min-height:58px;border-radius:14px;border:2px dashed #ffffff40;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;padding:6px;margin-bottom:10px}
+.tray.bad{border-color:var(--bad);animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.tray em{color:var(--mut);font-style:normal;font-size:13px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
+.tile{padding:12px 16px;border-radius:12px;font-weight:800;font-size:20px;color:#fff;box-shadow:0 4px 0 #0005;position:relative;text-shadow:0 1px 2px #0006}
+.tile:active{transform:translateY(3px);box-shadow:0 1px 0 #0005}
+.tile.u{visibility:hidden}.tile.in{opacity:.25}
+.tile.hl{outline:3px solid #fff;animation:pu .6s infinite alternate}
+@keyframes pu{to{transform:scale(1.1)}}
+.tile i{position:absolute;top:-8px;right:-6px;background:#fff;color:#222;border-radius:50%;width:18px;height:18px;font-size:11px;font-style:normal;display:flex;align-items:center;justify-content:center}
+.c0{background:#ff6b8b}.c1{background:#ffa24d}.c2{background:#3ec1a0}.c3{background:#4d9bff}.c4{background:#a56bff}.c5{background:#ec5fd0}
+.bar{display:flex;gap:8px}
+.bar button{flex:1;padding:12px;border-radius:12px;background:var(--card);font-weight:700}
+#ov{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:20px}
+#ov>div{background:linear-gradient(160deg,#4a2fa0,#2a1b5e);color:#fff;border-radius:20px;padding:24px;text-align:center;max-width:320px;width:100%;animation:pop .4s}
+#ov .big{font-size:44px;color:var(--ac);letter-spacing:6px;margin:8px 0}
+#ov button{display:block;width:100%;margin-top:10px;padding:12px;border-radius:12px;background:var(--ac);color:#2a1b00;font-weight:800}
+#ov button.g{background:#ffffff22;color:#fff}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#000c;color:#fff;padding:10px 16px;border-radius:12px;display:none;max-width:90%;text-align:center;font-size:14px}
+</style></head><body>
+<div id="app"><div id="menu"></div><div id="play" style="display:none"></div></div>
+<div id="ov"><div id="ovc"></div></div><div id="toast"></div>
+<script>
+const ST=[
+['Animaux','CHAT LAPIN CHEVAL POISSON'],['Fruits','POMME BANANE CERISE ABRICOT'],['Couleurs','ROUGE VIOLET MARRON JAUNE'],
+['Maison','FENETRE CUISINE SALON GARAGE'],['Métiers','BOULANGER POMPIER MEDECIN PILOTE'],['Sports','FOOTBALL TENNIS NATATION BASKET'],
+['Pays','FRANCE MAROC ESPAGNE ALLEMAGNE ITALIE'],['Nature','MONTAGNE RIVIERE FORET OCEAN DESERT'],['Corps','POITRINE EPAULE GENOU CHEVILLE POIGNET'],
+['Transports','TRAMWAY CAMION BICYCLETTE HELICOPTERE'],['Espace','PLANETE GALAXIE COMETE FUSEE ASTEROIDE'],['Musique','GUITARE PIANO VIOLON TROMPETTE BATTERIE'],
+['École','CARTABLE CAHIER STYLO CALCULATRICE TABLEAU'],['Météo','TEMPETE NUAGE ORAGE BROUILLARD SOLEIL'],['Desserts','CHOCOLAT GATEAU CREPE BEIGNET MACARON'],
+['Jeux vidéo','MANETTE CONSOLE NIVEAU PERSONNAGE ORDINATEUR'],['Cinéma','REALISATEUR ACTEUR SCENARIO CAMERA COMEDIE'],['Océan','DAUPHIN CORAIL BALEINE REQUIN PIEUVRE CREVETTE'],
+['Science','ATOME LABORATOIRE MOLECULE GRAVITE ELECTRON'],['Défi final','CHAMPION LABYRINTHE TRESOR AVENTURE LEGENDE DRAGON']];
+const $=i=>document.getElementById(i);
+let sv={st:[],h:3};try{const s=JSON.parse(localStorage.getItem('motscoupes'));if(s&&s.st)sv=s}catch(e){}
+const save=()=>{try{localStorage.setItem('motscoupes',JSON.stringify(sv))}catch(e){}};
+let cur=0,words=[],frags=[],order=[],tray=[],mis=0,hu=0,hl=-1,hlT=0,bad=false;
+function toast(s){const t=$('toast');t.textContent=s;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2500)}
+function split(w,k,seed){let s=seed;const R=()=>(s=(s*9301+49297)%233280)/233280;
+ for(let t=0;t<80;t++){const cuts=new Set();while(cuts.size<k-1)cuts.add(2+Math.floor(R()*(w.length-3)));
+  const c=[0,...[...cuts].sort((a,b)=>a-b),w.length];let ok=1;for(let i=1;i<c.length;i++)if(c[i]-c[i-1]<2)ok=0;
+  if(ok)return c.slice(1).map((e,i)=>w.slice(c[i],e))}
+ return [w.slice(0,2),w.slice(2)]}
+function kFor(w,i){const n=w.length;let k=n<=5?2:n<=8?3:4;if(i<5)k=Math.min(k,n>=7?3:2);return Math.min(k,Math.floor(n/2))}
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function menu(){$('play').style.display='none';$('menu').style.display='';let h='<h1>MOTS <span>COUPÉS</span></h1><div class="sub">Reforme les mots à partir des morceaux · 💡 '+sv.h+'</div><div class="grid">';
+ let nx=sv.st.length;ST.forEach((s,i)=>{const stars=sv.st[i]||0,open=i===0||(sv.st[i-1]||0)>0;
+  h+=`<button class="st${open?'':' lk'}${i===nx?' nx':''}" ${open?`onclick="start(${i})"`:'disabled'}><b>${open?i+1:'🔒'}</b><small>${open?s[0]:''}</small><div class="s">${'★'.repeat(stars)+'☆'.repeat(3-stars)}</div></button>`});
+ $('menu').innerHTML=h+'</div>'}
+function start(i){cur=i;words=ST[i][1].split(' ').map(s=>({s,f:false}));frags=[];
+ words.forEach((w,wi)=>split(w.s,kFor(w.s,i),w.s.charCodeAt(0)*31+w.s.length*7+i).forEach((p,idx)=>frags.push({s:p,wid:wi,idx,u:false})));
+ frags.forEach((f,k)=>f.id=k);order=shuf(frags.map(f=>f.id));tray=[];mis=0;hu=0;hl=-1;bad=false;$('ov').style.display='none';$('menu').style.display='none';$('play').style.display='';render()}
+function render(){
+ const hlw=hl>=0?hl:-1;
+ let h=`<div class="hd"><button class="ib" onclick="menu()">☰</button><div class="t">Stage ${cur+1}<small>${ST[cur][0]}</small></div><button class="ib" onclick="hint()">💡 ${sv.h}</button></div><div class="words">`;
+ words.forEach(w=>{h+=`<div class="w${w.f?' f':''}">`+[...w.s].map(c=>`<div class="l">${w.f?c:''}</div>`).join('')+'</div>'});
+ h+=`</div><div class="tray${bad?' bad':''}">`+(tray.length?tray.map(i=>`<button class="tile c${frags[i].idx%6}" onclick="back(${i})">${frags[i].s}</button>`).join(''):'<em>Touche les morceaux dans l’ordre</em>')+'</div><div class="bank">';
+ order.forEach(i=>{const f=frags[i],h2=hlw===f.wid&&!f.u&&hlT>0;h+=`<button class="tile c${(f.s.length+i)%6}${f.u?' u':''}${tray.includes(i)?' in':''}${h2?' hl':''}" onclick="tap(${i})">${f.s}${h2?`<i>${f.idx+1}</i>`:''}</button>`});
+ h+='</div><div class="bar"><button onclick="undo()">⌫ Annuler</button><button onclick="reshuffle()">🔀 Mélanger</button><button onclick="start(cur)">↻ Recommencer</button></div>';
+ $('play').innerHTML=h}
+function tap(i){if(frags[i].u||tray.includes(i))return;tray.push(i);check()}
+function back(i){tray=tray.filter(x=>x!==i);render()}
+function undo(){tray.pop();render()}
+function reshuffle(){shuf(order);render()}
+function solvable(){const ws=words.filter(w=>!w.f).map(w=>w.s),pool=frags.filter(f=>!f.u).map(f=>f.s);
+ const build=(w,p,cb)=>{if(!w)return cb(p);for(let i=0;i<p.length;i++)if(w.startsWith(p[i])){const q=p.slice();q.splice(i,1);if(build(w.slice(p[i].length),q,cb))return true}return false};
+ const solve=(a,p)=>!a.length||build(a[0],p,r=>solve(a.slice(1),r));return solve(ws,pool)}
+function check(){const b=tray.map(i=>frags[i].s).join(''),rem=words.filter(w=>!w.f),hit=rem.find(w=>w.s===b);
+ if(hit){hit.f=true;tray.forEach(i=>frags[i].u=true);tray=[];hl=-1;if(words.every(w=>w.f)){render();return win()}render();if(!solvable())toast('Les morceaux restants ne forment plus tous les mots : appuie sur ↻');return}
+ if(!rem.some(w=>w.s.startsWith(b))){mis++;tray=[];bad=true;render();setTimeout(()=>{bad=false;render()},400);return}
+ render()}
+function hint(){if(sv.h<=0){toast('Plus d’indices ! Termine des stages pour en gagner.');return}const w=words.findIndex(x=>!x.f);if(w<0)return;sv.h--;hu++;save();tray=[];hl=w;hlT=5;render();setTimeout(()=>{hlT=0;render()},5000)}
+function win(){const sc=mis+2*hu,stars=sc<=2?3:sc<=6?2:1,first=!(sv.st[cur]>0);sv.st[cur]=Math.max(sv.st[cur]||0,stars);if(first)sv.h++;save();
+ $('ovc').innerHTML=`<div style="font-size:22px;font-weight:800">Stage ${cur+1} réussi !</div><div class="big">${'★'.repeat(stars)+'☆'.repeat(3-stars)}</div><div>${mis} erreur(s) · ${hu} indice(s)${first?'<br>+1 💡 gagné':''}</div>`+
+ (cur<ST.length-1?'<button onclick="start(cur+1)">Stage suivant ▶</button>':'<div style="margin-top:10px">🏆 Tu as terminé tous les stages !</div>')+'<button class="g" onclick="$(\'ov\').style.display=\'none\';menu()">Menu</button>';
+ $('ov').style.display='flex'}
+menu();
+</script></body></html>

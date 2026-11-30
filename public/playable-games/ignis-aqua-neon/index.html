@@ -1,0 +1,4766 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <script src="ads.js"></script>
+  <title>Ignis &amp; Aqua : Néon</title>
+  <meta name="description" content="Jeu de plateforme coopératif néon : tremplins, lasers, scies et pics, 50 niveaux." />
+  <meta property="og:title" content="Ignis & Aqua : Néon" />
+  <meta property="og:description" content="Jeu de plateforme coopératif néon : tremplins, lasers, scies et pics, 50 niveaux." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --bg-deep: #05010f;
+      --surface: #12082a;
+      --surface-elevated: #1d0d40;
+      --border-hairline: rgba(255, 255, 255, 0.1);
+      --text-main: #f3f5fa;
+      --text-muted: #9aa5be;
+      --ignis: #ff2bd6;
+      --ignis-glow: rgba(255, 43, 214, 0.32);
+      --aqua: #00f0ff;
+      --aqua-glow: rgba(0, 240, 255, 0.3);
+      --gold: #faff00;
+      --emerald: #34d399;
+      --danger: #f87171;
+      --font-display: 'Orbitron', 'Segoe UI', system-ui, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    #game-root {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 40%, #24084a 0%, #05010f 100%);
+      overflow: hidden;
+    }
+
+    #canvas-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+    }
+
+    #game-canvas {
+      display: block;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
+      border-radius: 6px;
+      background: #080a10;
+    }
+
+    /* HUD OVERLAY */
+    .overlay-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 10;
+    }
+
+    .hud-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      background: linear-gradient(180deg, rgba(8, 10, 18, 0.88) 0%, rgba(8, 10, 18, 0.45) 75%, rgba(8, 10, 18, 0) 100%);
+      pointer-events: none;
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      pointer-events: auto;
+    }
+
+    .hud-level-title {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    .hud-chapter-kicker {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .hud-sep {
+      color: rgba(255, 255, 255, 0.25);
+    }
+
+    .hud-metrics {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 14px;
+      font-weight: 600;
+      background: rgba(15, 20, 32, 0.82);
+      border: 1px solid var(--border-hairline);
+      padding: 6px 14px;
+      border-radius: 8px;
+    }
+
+    .metric-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .gem-dot {
+      width: 10px;
+      height: 10px;
+      transform: rotate(45deg);
+      display: inline-block;
+      border-radius: 2px;
+    }
+    .gem-dot.ignis { background: var(--ignis); box-shadow: 0 0 8px var(--ignis); }
+    .gem-dot.aqua { background: var(--aqua); box-shadow: 0 0 8px var(--aqua); }
+
+    .btn-hud {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      background: rgba(17, 23, 36, 0.88);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.14s, border-color 0.14s;
+    }
+
+    .btn-hud:hover {
+      background: rgba(30, 40, 62, 0.95);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-hud:active {
+      transform: scale(0.96);
+    }
+
+    .btn-hud.active-shield {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(246, 196, 83, 0.14);
+    }
+
+    .btn-hud.warn-skip {
+      border-color: rgba(246, 196, 83, 0.55);
+      color: #fde68a;
+      background: rgba(120, 75, 16, 0.45);
+    }
+
+    /* MODAL / SCREEN PANELS */
+    .screen-modal {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 30;
+      pointer-events: auto;
+      opacity: 1;
+      transition: opacity 0.2s ease;
+    }
+
+    .screen-modal.hidden {
+      display: none;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .screen-scrim {
+      background: radial-gradient(circle at 50% 45%, rgba(10, 14, 24, 0.62) 0%, rgba(5, 7, 13, 0.88) 100%);
+    }
+
+    /* TITLE SCREEN */
+    .title-container {
+      width: min(880px, 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 22px;
+      padding: 32px 24px;
+    }
+
+    .title-svg {
+      width: min(640px, 94vw);
+      height: auto;
+      filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.85));
+    }
+
+    .title-subtitle {
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      max-width: 560px;
+    }
+
+    .mode-switcher {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 10px;
+      background: rgba(16, 21, 33, 0.9);
+      border: 1px solid var(--border-hairline);
+      gap: 4px;
+    }
+
+    .mode-btn {
+      padding: 9px 18px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .mode-btn.selected {
+      background: #232d45;
+      color: var(--text-main);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 28px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 196, 120, 0.45);
+      background: linear-gradient(135deg, #d100b0 0%, #7a00e6 100%);
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 8px 26px rgba(209, 0, 176, 0.38);
+      transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), filter 0.15s;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(18, 24, 38, 0.9);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s, transform 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(30, 39, 60, 0.95);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.97);
+    }
+
+    .control-hint-line {
+      font-size: 13px;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
+      line-height: 1.5;
+    }
+
+    /* DIALOG CARD (PAUSE / VICTORY / LEVEL SELECT / DEATH HELP) */
+    .dialog-card {
+      width: min(520px, 95vw);
+      background: #121724;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .dialog-card.wide {
+      width: min(960px, 96vw);
+      max-height: 90dvh;
+      overflow-y: auto;
+    }
+
+    .dialog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 14px;
+    }
+
+    .dialog-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .dialog-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* LEVEL SELECT */
+    .chapter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chapter-tab {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      background: #182032;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .chapter-tab.active {
+      background: #232e47;
+      color: var(--text-main);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .level-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 12px;
+    }
+
+    .level-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+      background: #171e2e;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.15s, background-color 0.15s;
+    }
+
+    .level-card:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: #1e273c;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .level-card:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .level-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .level-card-name {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .level-card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+    }
+
+    .stars-row {
+      color: #3f4a63;
+      letter-spacing: 2px;
+      font-size: 14px;
+    }
+    .stars-row .lit {
+      color: var(--gold);
+    }
+
+    .rank-label {
+      font-weight: 700;
+      font-family: var(--font-mono);
+    }
+    .rank-S { color: var(--gold); }
+    .rank-A { color: var(--emerald); }
+    .rank-B { color: var(--aqua); }
+    .rank-C { color: var(--text-muted); }
+
+    /* VICTORY STATS */
+    .victory-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-radius: 10px;
+      background: #171f30;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .victory-rank-big {
+      font-family: var(--font-display);
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .victory-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      padding: 12px;
+      border-radius: 8px;
+      background: #171f30;
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    /* TOUCH CONTROLS */
+    #touch-controls {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      display: none;
+      padding: 12px 16px 16px;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    #touch-controls.visible {
+      display: flex;
+    }
+
+    .touch-cluster {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .touch-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(14, 19, 31, 0.72);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: none;
+      transition: transform 0.08s, background-color 0.08s;
+    }
+
+    .touch-btn.pressed {
+      transform: scale(0.92);
+      background: rgba(45, 58, 86, 0.9);
+    }
+
+    .touch-btn.ignis-accent {
+      border-color: rgba(255, 43, 214, 0.55);
+      color: #ffb17a;
+    }
+
+    .touch-btn.aqua-accent {
+      border-color: rgba(0, 240, 255, 0.55);
+      color: #8beaff;
+    }
+
+    .touch-btn.switch-center {
+      width: auto;
+      min-width: 132px;
+      height: 48px;
+      padding: 0 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      border-color: rgba(246, 196, 83, 0.5);
+      background: rgba(22, 28, 45, 0.85);
+    }
+
+    /* TOAST HINT */
+    #level-toast {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(11, 15, 25, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-main);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      z-index: 15;
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    #level-toast.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 760px) {
+      .hud-top { padding: 8px 10px; gap: 6px; }
+      .hud-level-title { font-size: 12px; }
+      .hud-chapter-kicker { display: none; }
+      .hud-metrics { padding: 5px 10px; gap: 10px; font-size: 12px; }
+      .btn-hud { height: 32px; padding: 0 9px; font-size: 12px; }
+      .touch-btn { width: 48px; height: 48px; font-size: 13px; }
+      .touch-btn.switch-center { min-width: 108px; height: 42px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="game-root">
+    <div id="canvas-wrap">
+      <canvas id="game-canvas" width="1280" height="720"></canvas>
+    </div>
+
+    <!-- IN-GAME HUD -->
+    <div id="hud-overlay" class="overlay-layer" style="display: none;">
+      <div class="hud-top">
+        <div class="hud-group">
+          <button id="btn-pause" class="btn-hud" title="Menu Pause (Échap)">Pause</button>
+          <div class="hud-level-title">
+            <span id="hud-chapter" class="hud-chapter-kicker">Chapitre 1</span>
+            <span class="hud-sep">·</span>
+            <strong id="hud-level-name">1. L'Éveil des Éléments</strong>
+          </div>
+        </div>
+
+        <div class="hud-group">
+          <div class="hud-metrics">
+            <span class="metric-item" title="Gemmes d'Ignis">
+              <span class="gem-dot ignis"></span>
+              <span id="hud-gems-ignis">0/0</span>
+            </span>
+            <span class="metric-item" title="Gemmes d'Aqua">
+              <span class="gem-dot aqua"></span>
+              <span id="hud-gems-aqua">0/0</span>
+            </span>
+            <span class="metric-item" title="Temps écoulé">
+              <span id="hud-timer">00:00</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="hud-group">
+          <button id="btn-mode-toggle" class="btn-hud" title="Basculer entre 1 Joueur et 2 Joueurs">1J Solo</button>
+          <button id="btn-shield" class="btn-hud" title="Activer un bouclier élémentaire (survie à 1 piège)">Bouclier [Pub]</button>
+          <button id="btn-skip-hud" class="btn-hud warn-skip" style="display: none;" title="Passer ce niveau après 3 échecs">Passer [Pub]</button>
+          <button id="btn-touch-toggle" class="btn-hud" title="Afficher/masquer les boutons tactiles">Tactile</button>
+          <button id="btn-restart" class="btn-hud" title="Recommencer (R)">Recommencer</button>
+          <button id="btn-mute" class="btn-hud" title="Couper/Activer le son (M)">Son : On</button>
+        </div>
+      </div>
+
+      <div id="level-toast"></div>
+    </div>
+
+    <!-- TOUCH CONTROLS -->
+    <div id="touch-controls"></div>
+
+    <!-- TITLE SCREEN -->
+    <div id="screen-title" class="screen-modal screen-scrim">
+      <div class="title-container">
+        <svg class="title-svg" viewBox="0 0 680 185" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ignis et Aqua : Néon">
+          <defs>
+            <linearGradient id="gradIgnis" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffc2f2"/>
+              <stop offset="50%" stop-color="#ff2bd6"/>
+              <stop offset="100%" stop-color="#a100ff"/>
+            </linearGradient>
+            <linearGradient id="gradAqua" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#c2f7ff"/>
+              <stop offset="50%" stop-color="#00f0ff"/>
+              <stop offset="100%" stop-color="#2b59ff"/>
+            </linearGradient>
+            <linearGradient id="gradGold" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fdffd0"/>
+              <stop offset="100%" stop-color="#c8ff00"/>
+            </linearGradient>
+          </defs>
+          <!-- Decorative Temple Emblem -->
+          <path d="M340 12 L358 32 L340 52 L322 32 Z" fill="url(#gradGold)" opacity="0.9"/>
+          <path d="M292 32 L316 32 M364 32 L388 32" stroke="#c8ff00" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+          <circle cx="272" cy="32" r="5" fill="#ff2bd6"/>
+          <circle cx="408" cy="32" r="5" fill="#00f0ff"/>
+          <!-- Main Title -->
+          <text x="195" y="108" text-anchor="middle" font-family="Orbitron, Segoe UI, sans-serif" font-size="58" font-weight="700" letter-spacing="4" fill="url(#gradIgnis)">IGNIS</text>
+          <text x="340" y="106" text-anchor="middle" font-family="Orbitron, Segoe UI, sans-serif" font-size="40" font-weight="700" fill="url(#gradGold)">&amp;</text>
+          <text x="485" y="108" text-anchor="middle" font-family="Orbitron, Segoe UI, sans-serif" font-size="58" font-weight="700" letter-spacing="4" fill="url(#gradAqua)">AQUA</text>
+          <!-- Subtitle Rule -->
+          <line x1="125" y1="128" x2="555" y2="128" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+          <text x="340" y="156" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="18" font-weight="600" letter-spacing="6" fill="#d7dfef">ÉDITION  NÉON</text>
+        </svg>
+
+        <p class="title-subtitle">
+          Deux esprits, 50 niveaux répartis en 5 secteurs néon. Évitez lasers, scies et pics, et rebondissez sur les tremplins.
+        </p>
+
+        <div class="mode-switcher" role="group" aria-label="Mode de jeu">
+          <button id="title-mode-1p" class="mode-btn selected">1 Joueur (Solo Switch)</button>
+          <button id="title-mode-2p" class="mode-btn">2 Joueurs (Coop Clavier)</button>
+        </div>
+
+        <div class="cta-row">
+          <button id="btn-start-play" class="btn-primary">Jouer</button>
+          <button id="btn-open-map" class="btn-secondary">Niveaux (50)</button>
+          <button id="btn-title-mute" class="btn-secondary">Son : Activé</button>
+        </div>
+
+        <p class="control-hint-line">
+          J1 Ignis : ZQSD / WASD · Pouvoir E &nbsp;|&nbsp; J2 Aqua : Flèches · Pouvoir Entrée / Shift &nbsp;|&nbsp; Solo : Espace basculer · R recommencer
+        </p>
+      </div>
+    </div>
+
+    <!-- LEVEL SELECT MODAL -->
+    <div id="screen-map" class="screen-modal screen-scrim hidden">
+      <div class="dialog-card wide">
+        <div class="dialog-header">
+          <div>
+            <h2 class="dialog-title">Carte des Secteurs</h2>
+            <p id="map-progress-summary" class="dialog-sub">Progression : 0 / 72 étoiles · 0 / 50 niveaux terminés</p>
+          </div>
+          <button id="btn-close-map" class="btn-hud">Retour</button>
+        </div>
+
+        <div class="chapter-tabs">
+          <button class="chapter-tab active" data-chapter="0">Secteur 1 : Néon (1–10)</button>
+          <button class="chapter-tab" data-chapter="1">Secteur 2 : Matrice (11–20)</button>
+          <button class="chapter-tab" data-chapter="2">Secteur 3 : Surchauffe (21–30)</button>
+          <button class="chapter-tab" data-chapter="3">Secteur 4 : Abysses (31–40)</button>
+          <button class="chapter-tab" data-chapter="4">Secteur 5 : Cosmos (41–50)</button>
+        </div>
+
+        <div id="level-grid" class="level-grid"></div>
+      </div>
+    </div>
+
+    <!-- PAUSE MODAL -->
+    <div id="screen-pause" class="screen-modal screen-scrim hidden">
+      <div class="dialog-card">
+        <div class="dialog-header">
+          <div>
+            <h2 class="dialog-title">Jeu en Pause</h2>
+            <p id="pause-level-info" class="dialog-sub">Niveau 1</p>
+          </div>
+        </div>
+        <div class="action-stack">
+          <button id="btn-resume" class="btn-primary" style="width:100%;">Reprendre</button>
+          <button id="btn-pause-restart" class="btn-secondary" style="width:100%;">Recommencer le niveau</button>
+          <button id="btn-pause-shield" class="btn-secondary" style="width:100%;">Bouclier Élémentaire (survie à 1 piège) [Pub]</button>
+          <button id="btn-pause-skip" class="btn-secondary" style="width:100%; display:none;">Passer le niveau [Pub]</button>
+          <button id="btn-pause-map" class="btn-secondary" style="width:100%;">Niveaux</button>
+          <button id="btn-pause-title" class="btn-secondary" style="width:100%;">Écran Titre</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- VICTORY MODAL -->
+    <div id="screen-victory" class="screen-modal screen-scrim hidden">
+      <div class="dialog-card">
+        <div class="dialog-header">
+          <div>
+            <h2 class="dialog-title">Secteur Terminé !</h2>
+            <p id="victory-level-name" class="dialog-sub">Niveau 1</p>
+          </div>
+          <div id="victory-stars" class="stars-row" style="font-size:22px;">★★★</div>
+        </div>
+
+        <div class="victory-hero">
+          <div>
+            <div class="stat-label">Évaluation du Secteur</div>
+            <div id="victory-note" style="font-size:14px; color:var(--text-muted); margin-top:4px;">Maîtrise parfaite</div>
+          </div>
+          <div id="victory-rank" class="victory-rank-big rank-S">S</div>
+        </div>
+
+        <div class="victory-stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">Chrono</span>
+            <span id="victory-time" class="stat-value">00:28</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Gemmes Ignis</span>
+            <span id="victory-ignis" class="stat-value" style="color:var(--ignis);">2 / 2</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Gemmes Aqua</span>
+            <span id="victory-aqua" class="stat-value" style="color:var(--aqua);">2 / 2</span>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="btn-victory-map" class="btn-secondary">Carte</button>
+          <button id="btn-victory-replay" class="btn-secondary">Rejouer</button>
+          <button id="btn-victory-next" class="btn-primary">Niveau Suivant</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* =========================================================================
+       1. CONSTANTES PHYSIQUES & CONFIGURATION GRILLE (32 x 18)
+       ========================================================================= */
+    const COLS = 32;
+    const ROWS = 18;
+    const TILE = 40;
+    const WORLD_W = COLS * TILE; // 1280
+    const WORLD_H = ROWS * TILE; // 720
+
+    const FIXED_DT = 1 / 60;
+    const GRAVITY = 1680;
+    const JUMP_VELOCITY = -660;    // Apex ~ 3.1 tuiles (~124 px a 60 Hz) : les marches de 3 tuiles passent
+    const MOVE_SPEED = 270;
+    const AIR_ACCEL = 2600;
+    const GROUND_ACCEL = 3000;
+    const GROUND_FRICTION = 2800;
+    const COYOTE_TIME = 0.12;      // 120ms Coyote Time
+    const JUMP_BUFFER = 0.13;      // 130ms Jump Buffering
+
+    const PLAYER_W = 24;
+    const PLAYER_H = 32;
+    const CRATE_SIZE = 34;
+    const PAD_VELOCITY = -940; // tremplin : ~6 tuiles de haut
+    const SAW_R = 14;
+
+    const STORAGE_KEY = 'ignis_aqua_neon_save_v1';
+
+    /* =========================================================================
+       2. HOOKS GOOGLE ADSENSE H5 GAMES ADS (PRÊTS À INTÉGRER)
+       ========================================================================= */
+    // Publicités : voir ads.js (identifiant et mode test) et GUIDE-PUBS.txt
+    function onLevelComplete() {}
+    function onPlayerDeath() {} // pas de pub pendant l'action
+
+    let stateBeforeAd = null, mutedBeforeAd = false;
+    const adHooks = {
+      pause() {
+        stateBeforeAd = gameState;
+        mutedBeforeAd = sound.muted;
+        sound.setMuted(true);
+        if (gameState === 'PLAYING') setGameState('PAUSED');
+        keysDown.clear();
+        keysJustPressed.clear();
+      },
+      resume() {
+        sound.setMuted(mutedBeforeAd);
+        if (stateBeforeAd === 'PLAYING') setGameState('PLAYING');
+        keysDown.clear();
+        lastTimestamp = performance.now();
+      },
+      unavailable() { showToast('Aucune publicité disponible pour le moment.', 2500); }
+    };
+
+    function showRewardedAdForShield(grant) {
+      if (!window.GameAds) return grant();
+      GameAds.reward('bouclier', 'Regarder une publicité pour obtenir le bouclier ?', adHooks, grant);
+    }
+
+    function showRewardedAdForSkip(grant) {
+      if (!window.GameAds) return grant();
+      GameAds.reward('passer_niveau', 'Regarder une publicité pour passer ce niveau ?', adHooks, grant);
+    }
+
+    function goToNextLevel() {
+      if (currentLevelIdx + 1 >= LEVELS.length) return;
+      if (window.GameAds && GameAds.busy) return;
+      const next = currentLevelIdx + 1;
+      if (!window.GameAds) return startLevel(next);
+      GameAds.between(adHooks, () => startLevel(next));
+    }
+
+    /* =========================================================================
+       3. MOTEUR AUDIO PROCÉDURAL (WEB AUDIO API)
+       ========================================================================= */
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
+        this.lastStepTime = 0;
+      }
+
+      ensure() {
+        if (this.muted) return null;
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+        return this.ctx;
+      }
+
+      setMuted(m) {
+        this.muted = m;
+      }
+
+      playJump(isAqua) {
+        const ctx = this.ensure();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = isAqua ? 'sine' : 'triangle';
+        const f0 = isAqua ? 340 : 280;
+        const f1 = isAqua ? 680 : 540;
+        osc.frequency.setValueAtTime(f0, t);
+        osc.frequency.exponentialRampToValueAtTime(f1, t + 0.14);
+        gain.gain.setValueAtTime(0.09, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.17);
+      }
+
+      playStep(inLiquid) {
+        const ctx = this.ensure();
+        if (!ctx) return;
+        const now = performance.now();
+        if (now - this.lastStepTime < 170) return;
+        this.lastStepTime = now;
+        const t = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(inLiquid ? 240 : 120, t);
+        osc.frequency.exponentialRampToValueAtTime(inLiquid ? 420 : 65, t + 0.05);
+        gain.gain.setValueAtTime(0.032, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.055);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.06);
+      }
+
+      playLand() {
+        const ctx = this.ensure();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(110, t);
+        osc.frequency.exponentialRampToValueAtTime(48, t + 0.07);
+        gain.gain.setValueAtTime(0.07, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.09);
+      }
+
+      playGem(isAqua) {
+        const ctx = this.ensure();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        const freqs = isAqua ? [659.25, 987.77] : [587.33, 880.0];
+        freqs.forEach((f, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, t + i * 0.045);
+          gain.gain.setValueAtTime(0.09, t + i * 0.045);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + i * 0.045 + 0.18);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(t + i * 0.045);
+          osc.stop(t + i * 0.045 + 0.19);
+        });
+      }
+
+      playMechanism() {
+        const ctx = this.ensure();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(95, t);
+        osc.frequency.linearRampToValueAtTime(62, t + 0.22);
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(280, t);
+        gain.gain.setValueAtTime(0.11, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+        osc.connect(filter).connect(gain).connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.25);
+      }
+
+      playPower(isIgnis) {
+        const ctx = this.ensure();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = isIgnis ? 'sawtooth' : 'sine';
+        const filter = ctx.createBiquadFilter();
+        filter.type = isIgnis ? 'bandpass' : 'lowpass';
+        filter.frequency.setValueAtTime(isIgnis ? 520 : 900, t);
+        osc.frequency.setValueAtTime(isIgnis ? 180 : 480, t);
+        osc.frequency.exponentialRampToValueAtTime(isIgnis ? 420 : 260, t + 0.22);
+        gain.gain.setValueAtTime(0.1, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+        osc.connect(filter).connect(gain).connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.25);
+      }
+
+      playPortal() {
+        const ctx = this.ensure();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        [320, 480].forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, t);
+          osc.frequency.exponentialRampToValueAtTime(f * 1.8, t + 0.22);
+          gain.gain.setValueAtTime(0.07, t + idx * 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(t + idx * 0.02);
+          osc.stop(t + 0.26);
+        });
+      }
+
+      playCheckpoint() {
+        const ctx = this.ensure();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        [440, 554.37, 659.25].forEach((f, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, t + i * 0.06);
+          gain.gain.setValueAtTime(0.08, t + i * 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + i * 0.06 + 0.26);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(t + i * 0.06);
+          osc.stop(t + i * 0.06 + 0.28);
+        });
+      }
+
+      playSwitch() {
+        const ctx = this.ensure();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, t);
+        osc.frequency.exponentialRampToValueAtTime(760, t + 0.07);
+        gain.gain.setValueAtTime(0.055, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.09);
+      }
+
+      playShieldBreak() {
+        const ctx = this.ensure();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        [720, 480].forEach((f, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, t + i * 0.05);
+          osc.frequency.exponentialRampToValueAtTime(f * 0.5, t + 0.24);
+          gain.gain.setValueAtTime(0.11, t + i * 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(t + i * 0.05);
+          osc.stop(t + 0.26);
+        });
+      }
+
+      playDeath() {
+        const ctx = this.ensure();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(260, t);
+        osc.frequency.exponentialRampToValueAtTime(58, t + 0.34);
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(750, t);
+        filter.frequency.exponentialRampToValueAtTime(140, t + 0.34);
+        gain.gain.setValueAtTime(0.14, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
+        osc.connect(filter).connect(gain).connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.37);
+      }
+
+      playVictory() {
+        const ctx = this.ensure();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((f, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          const start = t + i * 0.1;
+          osc.frequency.setValueAtTime(f, start);
+          gain.gain.setValueAtTime(0.11, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + (i === 3 ? 0.55 : 0.26));
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + (i === 3 ? 0.56 : 0.27));
+        });
+      }
+    }
+
+    const sound = new SoundEngine();
+
+    /* =========================================================================
+       4. DÉFINITION DES 24 NIVEAUX (GRILLE 32 x 18, VÉRIFIÉS GÉOMÉTRIQUEMENT)
+       Légende :
+         # Mur/Sol        . Air            ~ Lave (Ignis OK)   = Eau (Aqua OK)
+         % Poison (Mort)  I Spawn Ignis    A Spawn Aqua        F Sortie Ignis
+         W Sortie Aqua    r Gemme Ignis    b Gemme Aqua        C Caisse
+         X Glace (E Ignis)M Flamme (Entree Aqua)
+         B Brasero (Ch4)  K Cristal Eau (Ch5)
+         P Checkpoint     O/Q Portails A/B
+         1/2/3 Boutons    l/m/n Leviers (Ch1/2/3)
+         D/E/G Portes (Ch1/2/3)            H/J/L Ponts (Ch1/2/3)
+         R Porte Runique (Ch4)             T Pont Runique (Ch4)
+         Y Porte Cristal (Ch5)             U Plateforme Eau (Ch5)
+       ========================================================================= */
+    const CHAPTERS = [
+      {
+        id: 0,
+        name: 'Secteur 1 : Néon',
+        bgTop: '#05010f',
+        bgBot: '#1a0638',
+        pillarColor: '#12082e',
+        stoneBase: '#0d0a24',
+        stoneLight: '#00f0ff',
+        stoneTrim: '#ff2bd6',
+        ambientColor: 'rgba(255, 43, 214, 0.7)'
+      },
+      {
+        id: 1,
+        name: 'Secteur 2 : Matrice',
+        bgTop: '#010a06',
+        bgBot: '#05281a',
+        pillarColor: '#06201a',
+        stoneBase: '#06170f',
+        stoneLight: '#39ff14',
+        stoneTrim: '#faff00',
+        ambientColor: 'rgba(57, 255, 20, 0.7)'
+      },
+      {
+        id: 2,
+        name: 'Secteur 3 : Surchauffe',
+        bgTop: '#0f0210',
+        bgBot: '#32081f',
+        pillarColor: '#26081f',
+        stoneBase: '#1c0716',
+        stoneLight: '#ff9f1c',
+        stoneTrim: '#b14bff',
+        ambientColor: 'rgba(255, 159, 28, 0.7)'
+      },
+      {
+        id: 3,
+        name: 'Secteur 4 : Abysses',
+        bgTop: '#01040f',
+        bgBot: '#06183a',
+        pillarColor: '#08122e',
+        stoneBase: '#060d24',
+        stoneLight: '#4d7cff',
+        stoneTrim: '#00ffc8',
+        ambientColor: 'rgba(77, 124, 255, 0.7)'
+      },
+      {
+        id: 4,
+        name: 'Secteur 5 : Cosmos',
+        bgTop: '#07030a',
+        bgBot: '#2a0a2e',
+        pillarColor: '#1c0820',
+        stoneBase: '#140618',
+        stoneLight: '#ffffff',
+        stoneTrim: '#ff3b7f',
+        ambientColor: 'rgba(255, 255, 255, 0.7)'
+      }
+    ];
+
+    const LEVELS = [
+      {
+        name: "Premier Rebond",
+        chapter: 0,
+        parTime: 45,
+        hint: "Les tremplins jaunes vous propulsent très haut. Attention aux pics !",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#......................F..W....#",
+          "#.................###########..#",
+          "#..........r.b.................#",
+          "#.........#####................#",
+          "#.................r.b..........#",
+          "#................#####.........#",
+          "#........r...b.................#",
+          "#.......#######................#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#.I.A......T....^^...~~...==...#",
+          "################################"
+        ]
+      },
+      {
+        name: "Rideaux Laser",
+        chapter: 0,
+        parTime: 60,
+        hint: "Les lasers s'allument et s'éteignent : passez quand ils sont éteints.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#...........Z..................#",
+          "#..F..W.....Z..................#",
+          "#.######....Z..................#",
+          "#........######................#",
+          "#.................r..b.........#",
+          "#................######........#",
+          "#...................Z..........#",
+          "#...................Z....#####.#",
+          "#.................r.Z.b........#",
+          "#................#######.......#",
+          "#.........r.b..................#",
+          "#.......#######.Z..............#",
+          "#...............Z..............#",
+          "#.I.A...........Z..............#",
+          "################################"
+        ]
+      },
+      {
+        name: "Les Scies",
+        chapter: 0,
+        parTime: 70,
+        hint: "Sautez par-dessus les scies, ou attendez qu'elles s'éloignent.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#.......................F..W...#",
+          "#..............S......########.#",
+          "#..........#########...........#",
+          "#...r.b........................#",
+          "#.#######......................#",
+          "#.............S................#",
+          "#..........########............#",
+          "#......................r..b....#",
+          "#....................########..#",
+          "#.......r....S...b.............#",
+          "#......############............#",
+          "#..............................#",
+          "#.I.A.................%%%......#",
+          "################################"
+        ]
+      },
+      {
+        name: "Champ de Pics",
+        chapter: 0,
+        parTime: 75,
+        hint: "Chaque pic est mortel pour les deux. Visez bien vos sauts.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#.........................F.W..#",
+          "#.........r...^^...b.....#####.#",
+          "#.......###############........#",
+          "#..............................#",
+          "#.####.........................#",
+          "#.........r...^^....^^.b.......#",
+          "#.......##################.....#",
+          "#..............................#",
+          "#..........................###.#",
+          "#.......r..^^.....^^..b........#",
+          "#.....####################.....#",
+          "#..............................#",
+          "#.I.A.......^^.....^^..........#",
+          "################################"
+        ]
+      },
+      {
+        name: "Double Saut Néon",
+        chapter: 0,
+        parTime: 55,
+        hint: "Enchaînez les tremplins, entre scies et lasers.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#...........r.F..W.b...........#",
+          "#...........########...........#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#........r............b........#",
+          "#...r..Z..T..........T..Z..b...#",
+          "#..########..........########..#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#.I.A...T......S.......T.......#",
+          "################################"
+        ]
+      },
+      {
+        name: "Surcharge",
+        chapter: 0,
+        parTime: 90,
+        hint: "Tremplins, lasers, scies et pics réunis. Bonne chance !",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#.............F.b.W............#",
+          "#...........#########..........#",
+          "#......................Z..b....#",
+          "#......................Z######.#",
+          "#..........Z.....r.S...Z.......#",
+          "#..........Z....#######........#",
+          "#......r...Zb..................#",
+          "#.....########.................#",
+          "#..............................#",
+          "#.........................S.r..#",
+          "#.......................######.#",
+          "#..............................#",
+          "#.I.A....T.....^^..~~..==......#",
+          "################################"
+        ]
+      },
+      {
+        name: "Circuit Ouvert",
+        chapter: 0,
+        parTime: 45,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#..F...W.......................#",
+          "##########.....................#",
+          "#..............................#",
+          "#..........#######..r....b.....#",
+          "#..................########....#",
+          "#........r.....b...............#",
+          "#.......#########..............#",
+          "#...........Z..................#",
+          "#...........Z....########......#",
+          "#..........rZ.b................#",
+          "#.........######...............#",
+          "#..............................#",
+          "#.I.A...==......~~.......==....#",
+          "################################"
+        ]
+      },
+      {
+        name: "Ligne Brisée",
+        chapter: 0,
+        parTime: 47,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#...............F...W.....Z....#",
+          "#.............#########...Z....#",
+          "#......................r..Z..b.#",
+          "#.....................##########",
+          "#...............r..b...........#",
+          "#..............######..........#",
+          "#.......r.S..b.................#",
+          "#......########................#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#.I.A.....T......==....^^......#",
+          "################################"
+        ]
+      },
+      {
+        name: "Pulsation",
+        chapter: 0,
+        parTime: 50,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#...............F...W..........#",
+          "#............###########.......#",
+          "#...r.....b....................#",
+          "#..#########..r..b......Z......#",
+          "#............######.....Z......#",
+          "#.....................r.Z..b...#",
+          "#....................########..#",
+          "#..............................#",
+          "#.............######...........#",
+          "#........^.....................#",
+          "#......######..................#",
+          "#..............................#",
+          "#.I.A......~~.....~~.....==....#",
+          "################################"
+        ]
+      },
+      {
+        name: "Double Faisceau",
+        chapter: 0,
+        parTime: 53,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#...F...W......................#",
+          "############...................#",
+          "#............r^.b..............#",
+          "#...........######.............#",
+          "#..................r.....b.....#",
+          "#.................#########....#",
+          "#........r....b................#",
+          "#.......########...............#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#.I.A......T...^^....==........#",
+          "################################"
+        ]
+      },
+      {
+        name: "Engrenages",
+        chapter: 1,
+        parTime: 56,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#..............F...W...........#",
+          "#...........###########........#",
+          "#...................Z....r^^b..#",
+          "#...................Z...######.#",
+          "#................r..Z..b.......#",
+          "#...............#########......#",
+          "#.......r..S..b................#",
+          "#......#########...............#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#.I.A...==.T...~~......==......#",
+          "################################"
+        ]
+      },
+      {
+        name: "Voltage",
+        chapter: 1,
+        parTime: 59,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#................F...W.........#",
+          "#..............#########.......#",
+          "#.......r..b.......Z...........#",
+          "#......######......Z...........#",
+          "#..............#########.......#",
+          "#.......................r...b..#",
+          "#......................#######.#",
+          "#...............r..S..b........#",
+          "#..............#########.......#",
+          "#..........^...................#",
+          "#........######................#",
+          "#..............................#",
+          "#.I.A......~~....^^.....~~.....#",
+          "################################"
+        ]
+      },
+      {
+        name: "Zigzag Fluo",
+        chapter: 1,
+        parTime: 62,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#.................F...W........#",
+          "#..............###########.....#",
+          "#......r....b.....Z............#",
+          "#.....########....Z............#",
+          "#..............########........#",
+          "#........................r.S.b.#",
+          "#.......................########",
+          "#..............................#",
+          "#...............########.......#",
+          "#.......r.....b................#",
+          "#......#########...............#",
+          "#..............................#",
+          "#.I.A.....%%%.......^^.........#",
+          "################################"
+        ]
+      },
+      {
+        name: "Court-Circuit",
+        chapter: 1,
+        parTime: 65,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#..............F...W...........#",
+          "#...........###########........#",
+          "#..................Z....r.^^.b.#",
+          "#..................Z...#########",
+          "#.................rZ.b.........#",
+          "#................######........#",
+          "#........r..S..b...............#",
+          "#.......#########..............#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#.I.A...~~..T....^^....~~~.....#",
+          "################################"
+        ]
+      },
+      {
+        name: "Haute Tension",
+        chapter: 1,
+        parTime: 68,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#.....F...W....................#",
+          "#..###########.................#",
+          "#.............rS.b.............#",
+          "#............######............#",
+          "#............Z......r.^.b......#",
+          "#............Z.....#######.....#",
+          "#..........r.Z.b...............#",
+          "#.........#######..............#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#.I.A........T.....^^^.........#",
+          "################################"
+        ]
+      },
+      {
+        name: "Spirale Électrique",
+        chapter: 1,
+        parTime: 71,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#..................F...W.......#",
+          "#...............###########....#",
+          "#.........^....................#",
+          "#.r..b#########................#",
+          "#######........................#",
+          "#........r....b................#",
+          "#.......########...............#",
+          "#...........Z.......S..........#",
+          "#...........Z....#######.......#",
+          "#.........r.Z..b...............#",
+          "#........########..............#",
+          "#..............................#",
+          "#.I.A...==.....%%......~~~.....#",
+          "################################"
+        ]
+      },
+      {
+        name: "Nuit Magnétique",
+        chapter: 1,
+        parTime: 74,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#..................F...W.......#",
+          "#...............###########....#",
+          "#.......r.^..b.................#",
+          "#..S...########................#",
+          "#######.....Z..................#",
+          "#........r..Z..b...............#",
+          "#.......#########..............#",
+          "#...................^^.........#",
+          "#.................######.......#",
+          "#..........r..S..b.............#",
+          "#.........#########............#",
+          "#..............................#",
+          "#.I.A....%%.......%%....~~.....#",
+          "################################"
+        ]
+      },
+      {
+        name: "Les Lames",
+        chapter: 1,
+        parTime: 77,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#......................F...W...#",
+          "#....................###########",
+          "#..............................#",
+          "#....r.S..b..######............#",
+          "#...########...................#",
+          "#............r.^.b...Z.........#",
+          "#...........#######..Z.........#",
+          "#....................Z.........#",
+          "#.................#######......#",
+          "#..........r.....b.............#",
+          "#.........#########............#",
+          "#..............................#",
+          "#.I.A.....%%.....===....^^^....#",
+          "################################"
+        ]
+      },
+      {
+        name: "Surtension",
+        chapter: 1,
+        parTime: 80,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#...............F...W......Z...#",
+          "#.............#########....Z...#",
+          "#..........................Z...#",
+          "#.......................########",
+          "#................#######.......#",
+          "#......r..^^.b.................#",
+          "#.....#########................#",
+          "#...........Z...r..S..b........#",
+          "#...........Z..#########.......#",
+          "#.........r.Z.b................#",
+          "#........#######...............#",
+          "#..............................#",
+          "#.I.A...~~.......%%.......~~~..#",
+          "################################"
+        ]
+      },
+      {
+        name: "Miroir Laser",
+        chapter: 1,
+        parTime: 83,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#............F...W.............#",
+          "#.........###########..........#",
+          "#......................r.^^b...#",
+          "#.....................#######..#",
+          "#...............r.S.b..........#",
+          "#..............#######.........#",
+          "#........r...b.................#",
+          "#.......#######................#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#.I.A......T.......%%......==..#",
+          "################################"
+        ]
+      },
+      {
+        name: "Chaos Chromatique",
+        chapter: 2,
+        parTime: 86,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#...........Z.......F...W......#",
+          "#...........Z....###########...#",
+          "#........r..Z..b...............#",
+          "#.......#########..............#",
+          "#.................r....b.......#",
+          "#................########......#",
+          "#........r.S..b................#",
+          "#.......########...............#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#.I.A......T.....==....^^......#",
+          "################################"
+        ]
+      },
+      {
+        name: "Dernier Rempart",
+        chapter: 2,
+        parTime: 89,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#...............F...W..........#",
+          "#.............##########.......#",
+          "#......r.S..b....Z.............#",
+          "#.....########...Z.............#",
+          "#.............########.........#",
+          "#......................r^^b....#",
+          "#.....................######...#",
+          "#.............r.S.b............#",
+          "#............#######...........#",
+          "#..............................#",
+          "#......######..................#",
+          "#..............................#",
+          "#.I.A......~~~.......%%........#",
+          "################################"
+        ]
+      },
+      {
+        name: "Hyperespace",
+        chapter: 2,
+        parTime: 92,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#..F...W.......................#",
+          "##########.....................#",
+          "#...........r^^b.....Z.........#",
+          "#..........######....Z.........#",
+          "#.................r..Z..b......#",
+          "#................#########.....#",
+          "#..........r.S..b..............#",
+          "#.........########.............#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#.I.A.....^^.T....^^....%%%....#",
+          "################################"
+        ]
+      },
+      {
+        name: "Cœur du Réseau",
+        chapter: 2,
+        parTime: 95,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#................F...W.........#",
+          "#.............###########......#",
+          "#.....r.S..b......Z............#",
+          "#....########.....Z............#",
+          "#.............#########........#",
+          "#........................r^^b..#",
+          "#.......................######.#",
+          "#...........Z......S...........#",
+          "#...........Z...########.......#",
+          "#.........r.Z..b...............#",
+          "#........########..............#",
+          "#..............................#",
+          "#.I.A....==....===....%%.......#",
+          "################################"
+        ]
+      },
+      {
+        name: "Onde de Choc",
+        chapter: 2,
+        parTime: 80,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#...............F...W..........#",
+          "#.............##########.......#",
+          "#........................rS.b..#",
+          "#.......................######.#",
+          "#...............r....b.........#",
+          "#..............########........#",
+          "#.......r^^b...................#",
+          "#......######..................#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#.I.A....T.......%%%.......==..#",
+          "################################"
+        ]
+      },
+      {
+        name: "Néon Inversé",
+        chapter: 2,
+        parTime: 83,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#..W...F.......................#",
+          "##########.....................#",
+          "#...........b....r.............#",
+          "#..........########....S.......#",
+          "#...................#######....#",
+          "#........Z....b^^r.............#",
+          "#........Z...######............#",
+          "#......b.Zr....................#",
+          "#.....######...................#",
+          "#.................S............#",
+          "#.............########.........#",
+          "#..............................#",
+          "#.....~~....~~~......^^^...A.I.#",
+          "################################"
+        ]
+      },
+      {
+        name: "Flux Continu",
+        chapter: 2,
+        parTime: 86,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#...............F...W..........#",
+          "#.............#########........#",
+          "#......r...b.......Z...........#",
+          "#.....#######...r..Z..b........#",
+          "#..............#########.......#",
+          "#........................r...b.#",
+          "#.......................########",
+          "#.................^^...........#",
+          "#...............######.........#",
+          "#..........S...................#",
+          "#.......########...............#",
+          "#..............................#",
+          "#.I.A....%%%....^^^.......%%%..#",
+          "################################"
+        ]
+      },
+      {
+        name: "Grille Active",
+        chapter: 2,
+        parTime: 89,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#......Z.......W...F...........#",
+          "#......Z....###########........#",
+          "#...b..Z.r.....................#",
+          "#..########....................#",
+          "#.............b^^r.............#",
+          "#............######............#",
+          "#...................b.Sr.......#",
+          "#..................######......#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#....~~~....~~~.......T....A.I.#",
+          "################################"
+        ]
+      },
+      {
+        name: "Éclair Rose",
+        chapter: 2,
+        parTime: 92,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#............F...W.............#",
+          "#.........###########..........#",
+          "#.......................r.S..b.#",
+          "#.........Z.......^^...#########",
+          "#.........Z...#########........#",
+          "#.......r.Z..b.................#",
+          "#......########................#",
+          "#..................S...........#",
+          "#..............#########.......#",
+          "#.......r.^^b..................#",
+          "#......#######.................#",
+          "#..............................#",
+          "#.I.A.....%%%.....==....^^.....#",
+          "################################"
+        ]
+      },
+      {
+        name: "Tour Cyan",
+        chapter: 2,
+        parTime: 95,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#........W...F.....Z...........#",
+          "#.....##########...Z...........#",
+          "#..................Z...........#",
+          "#........b^^.r..#######........#",
+          "#.......#######................#",
+          "#..b.Sr......Z.................#",
+          "#.######.....Z.................#",
+          "#............Z.................#",
+          "#........#########.............#",
+          "#..................b^^.r.......#",
+          "#.................#######......#",
+          "#..............................#",
+          "#.....~~~......^^^....^^...A.I.#",
+          "################################"
+        ]
+      },
+      {
+        name: "Impulsion",
+        chapter: 3,
+        parTime: 80,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#...F...W...Z..................#",
+          "#.#########.Z..................#",
+          "#..........rZ.b................#",
+          "#.........######r..S..b........#",
+          "#..............#########.......#",
+          "#...................Z.....r^^b.#",
+          "#...................Z....#######",
+          "#...................Z..........#",
+          "#...............#########......#",
+          "#...........S..................#",
+          "#.........######...............#",
+          "#..............................#",
+          "#.I.A....%%.....%%.....%%%.....#",
+          "################################"
+        ]
+      },
+      {
+        name: "Ricochet",
+        chapter: 3,
+        parTime: 83,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#........W...F.................#",
+          "#......#########...............#",
+          "#...............b....r.........#",
+          "#.....Z......S.########........#",
+          "#.....Z...######...............#",
+          "#..b..Z.r......................#",
+          "#.########.....................#",
+          "#.........b^^.r................#",
+          "#........#######...............#",
+          "#...................S..........#",
+          "#...............#########......#",
+          "#..............................#",
+          "#.%%%......===.......~~~...A.I.#",
+          "################################"
+        ]
+      },
+      {
+        name: "Orbite",
+        chapter: 3,
+        parTime: 86,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#.....................F...W....#",
+          "#..................###########.#",
+          "#..........r.^^.b....Z.........#",
+          "#.........########...Z.........#",
+          "#.................r..Z..b......#",
+          "#................#########.....#",
+          "#..........rS.b................#",
+          "#.........######...............#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#.I.A...^^^.T...===......^^....#",
+          "################################"
+        ]
+      },
+      {
+        name: "Photon",
+        chapter: 3,
+        parTime: 89,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#.......W...F..................#",
+          "#....###########...............#",
+          "#....................^^........#",
+          "#...Z.....b....r..#########....#",
+          "#...Z....########..............#",
+          "#...Z..........................#",
+          "########.......................#",
+          "#.........b..S.r...............#",
+          "#........########..............#",
+          "#.................b.^.r........#",
+          "#................#######.......#",
+          "#..............................#",
+          "#..........===.......===...A.I.#",
+          "################################"
+        ]
+      },
+      {
+        name: "Prisme",
+        chapter: 3,
+        parTime: 92,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#............F...W.............#",
+          "#.........###########..........#",
+          "#.....................r..^^.b..#",
+          "#....................#########.#",
+          "#.............r.....b..........#",
+          "#............#########.........#",
+          "#........rS.b..................#",
+          "#.......######.................#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#.I.A.....T.....^^^.......^^^..#",
+          "################################"
+        ]
+      },
+      {
+        name: "Écho Laser",
+        chapter: 3,
+        parTime: 95,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#...W...F......................#",
+          "#.#########....................#",
+          "#...........b.....r............#",
+          "#..........#########.....S.....#",
+          "#................Z...########..#",
+          "#..............b.Z.r...........#",
+          "#.............#######..........#",
+          "#......b^^.r...................#",
+          "#.....#######..................#",
+          "#..................S...........#",
+          "#..............########........#",
+          "#..............................#",
+          "#......%%.....===.....^^...A.I.#",
+          "################################"
+        ]
+      },
+      {
+        name: "Turbine",
+        chapter: 3,
+        parTime: 80,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#.............F...W............#",
+          "#...........#########..........#",
+          "#.................Z......^.....#",
+          "#..............r..Z..b#######..#",
+          "#.............#########........#",
+          "#..............................#",
+          "#.....#########................#",
+          "#.................r.S..b.......#",
+          "#................########......#",
+          "#.........r.^^.b...............#",
+          "#........########..............#",
+          "#..............................#",
+          "#.I.A.....^^.....==......~~~...#",
+          "################################"
+        ]
+      },
+      {
+        name: "Fréquence",
+        chapter: 3,
+        parTime: 83,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#.....................W...F....#",
+          "#...........Z......##########..#",
+          "#...........Z...^^.............#",
+          "#.........b.Zr######...........#",
+          "#........######................#",
+          "#......S.......................#",
+          "#...######.....................#",
+          "#..........b.^^..r....Z........#",
+          "#.........#########...Z........#",
+          "#...................b.Zr.......#",
+          "#..................######......#",
+          "#..............................#",
+          "#.....%%.......^^....~~....A.I.#",
+          "################################"
+        ]
+      },
+      {
+        name: "Plasma",
+        chapter: 3,
+        parTime: 86,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#................F...W.........#",
+          "#.............###########......#",
+          "#.......S......................#",
+          "#...#########..r.^..b..........#",
+          "#.............########.........#",
+          "#..................Z...........#",
+          "#..................Z...######..#",
+          "#................r.Z.b.........#",
+          "#...............#######........#",
+          "#.........r.S..b...............#",
+          "#........########..............#",
+          "#..............................#",
+          "#.I.A...^^^....~~.......~~.....#",
+          "################################"
+        ]
+      },
+      {
+        name: "Satellite",
+        chapter: 3,
+        parTime: 89,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#................Z....W...F....#",
+          "#................Z..#########..#",
+          "#..............b.Zr............#",
+          "#.............######...........#",
+          "#.....b..S..r..................#",
+          "#....#########.................#",
+          "#..............b.^^..r.........#",
+          "#.............#########........#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#......%%%....%%..T.^^^....A.I.#",
+          "################################"
+        ]
+      },
+      {
+        name: "Quasar",
+        chapter: 4,
+        parTime: 92,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#............Z......F...W......#",
+          "#............Z....#########....#",
+          "#...........rZ.b...............#",
+          "#...rS.b...######..............#",
+          "#..######......................#",
+          "#..........r..^^.b....Z........#",
+          "#.........#########...Z........#",
+          "#.....................Z........#",
+          "#.................#########....#",
+          "#...........S..................#",
+          "#.........######...............#",
+          "#..............................#",
+          "#.I.A......===.......%%%.......#",
+          "################################"
+        ]
+      },
+      {
+        name: "Vortex",
+        chapter: 4,
+        parTime: 95,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#.........W...F................#",
+          "#.......#########..............#",
+          "#..b^^.r.......................#",
+          "#.#######......................#",
+          "#..........b..S..r....Z........#",
+          "#.........#########...Z........#",
+          "#...................b.Zr.......#",
+          "#..................######......#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#.....^^.....~~.......T....A.I.#",
+          "################################"
+        ]
+      },
+      {
+        name: "Supernova",
+        chapter: 4,
+        parTime: 80,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#...........Z.....F...W........#",
+          "#...........Z...##########.....#",
+          "#.........r.Z.b................#",
+          "#....^^..#######...............#",
+          "#..######......................#",
+          "#..........r.S..b...Z..........#",
+          "#.........########..Z..........#",
+          "#...................Z..........#",
+          "#................########......#",
+          "#.........r...b................#",
+          "#........#######...............#",
+          "#..............................#",
+          "#.I.A...===.....%%%.......~~~..#",
+          "################################"
+        ]
+      },
+      {
+        name: "Pulsar",
+        chapter: 4,
+        parTime: 83,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#..........W...F...............#",
+          "#.......##########.............#",
+          "#..............Z....b.^^.r.....#",
+          "#............b.Zr..########....#",
+          "#...........######.............#",
+          "#....S.........................#",
+          "##########.....................#",
+          "#............^^......Z.........#",
+          "#.........#########..Z.........#",
+          "#..................b.Zr........#",
+          "#.................######.......#",
+          "#..............................#",
+          "#.........%%.......~~~.....A.I.#",
+          "################################"
+        ]
+      },
+      {
+        name: "Nébuleuse",
+        chapter: 4,
+        parTime: 86,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#.............F...W............#",
+          "#..........###########.........#",
+          "#.......................rS.b...#",
+          "#......................######..#",
+          "#................r....b........#",
+          "#...............########.......#",
+          "#........r....b................#",
+          "#.......########...............#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#.I.A......T.......^^^....^^^..#",
+          "################################"
+        ]
+      },
+      {
+        name: "Comète",
+        chapter: 4,
+        parTime: 89,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#......W...F......Z............#",
+          "#...##########....Z............#",
+          "#...............b.Zr...........#",
+          "#..............######..b.Sr....#",
+          "#.....................######...#",
+          "#........Z.....^^..............#",
+          "#........Z..########...........#",
+          "#........Z.....................#",
+          "#....########..................#",
+          "#..............b..S.r..........#",
+          "#.............########.........#",
+          "#..............................#",
+          "#...%%%.......^^......~~...A.I.#",
+          "################################"
+        ]
+      },
+      {
+        name: "Éclipse",
+        chapter: 4,
+        parTime: 92,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#...................F...W......#",
+          "#.................##########...#",
+          "#.............^^...............#",
+          "#.....r.S.b.######.............#",
+          "#....#######..Z................#",
+          "#...........r.Z..b.............#",
+          "#..........########............#",
+          "#..................r.^^.b......#",
+          "#.................########.....#",
+          "#.............S................#",
+          "#.........#########............#",
+          "#..............................#",
+          "#.I.A.....==.....~~.......~~~..#",
+          "################################"
+        ]
+      },
+      {
+        name: "Horizon",
+        chapter: 4,
+        parTime: 95,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#.............W...F.....Z......#",
+          "#...........#########...Z......#",
+          "#.....................b.Zr.....#",
+          "#..............b..r..######....#",
+          "#.............######...........#",
+          "#..............................#",
+          "#....#######...................#",
+          "#.............^^...............#",
+          "#...........######.............#",
+          "#.................b.S.r........#",
+          "#................#######.......#",
+          "#..............................#",
+          "#..^^.......~~....===......A.I.#",
+          "################################"
+        ]
+      },
+      {
+        name: "Singularité",
+        chapter: 4,
+        parTime: 80,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#...............F...W..........#",
+          "#............###########.......#",
+          "#.........................rS.b.#",
+          "#........................#######",
+          "#...........Z.....r.^^b........#",
+          "#...........Z....#######.......#",
+          "#........r..Z..b...............#",
+          "#.......#########..............#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#.I.A.......T....^^.......===..#",
+          "################################"
+        ]
+      },
+      {
+        name: "Apothéose",
+        chapter: 4,
+        parTime: 83,
+        hint: "Observez les obstacles avant de sauter, puis rejoignez vos portes.",
+        elevators: [],
+        map: [
+          "################################",
+          "#..............................#",
+          "#..............................#",
+          "#..............................#",
+          "#.......W...F......Z...........#",
+          "#....###########...Z...........#",
+          "#..................Z...........#",
+          "#......b..S..r..#######........#",
+          "#.....#########................#",
+          "#...............b.....r........#",
+          "#..............#########.......#",
+          "#..........^^......Z...........#",
+          "#........######....Z...........#",
+          "#...............b..Z..r........#",
+          "#..............#########.......#",
+          "#..............................#",
+          "#....~~~.......^^....~~~...A.I.#",
+          "################################"
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       5. SAUVEGARDE LOCALSTORAGE & PROGRESSION
+       ========================================================================= */
+    const defaultSave = () => ({
+      unlocked: 1, // nombre de niveaux débloqués (1..24)
+      muted: false,
+      mode2P: false,
+      records: {} // { [levelIdx]: { stars, rank, bestTime, bestGems } }
+    });
+
+    function loadSave() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultSave();
+        const parsed = JSON.parse(raw);
+        return { ...defaultSave(), ...parsed, records: parsed.records || {} };
+      } catch {
+        return defaultSave();
+      }
+    }
+
+    function persistSave(save) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(save));
+      } catch {
+        // Ignore quota errors
+      }
+    }
+
+    let saveData = loadSave();
+    sound.setMuted(Boolean(saveData.muted));
+
+    /* =========================================================================
+       6. GESTION DES ENTRÉES CLAVIER & TACTILES
+       ========================================================================= */
+    const keysDown = new Set();
+    const keysJustPressed = new Set();
+
+    const touchState = {
+      enabled: ('ontouchstart' in window) || (navigator.maxTouchPoints > 0 && window.innerWidth < 1024),
+      p1: { left: false, right: false, jump: false, power: false },
+      p2: { left: false, right: false, jump: false, power: false },
+      solo: { left: false, right: false, jump: false, power: false },
+      justJumpP1: false,
+      justJumpP2: false,
+      justJumpSolo: false,
+      justPowerP1: false,
+      justPowerP2: false,
+      justPowerSolo: false
+    };
+
+    window.addEventListener('keydown', (e) => {
+      const code = e.code;
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'Tab'].includes(code)) {
+        if (gameState === 'PLAYING' || gameState === 'TITLE_MENU') {
+          e.preventDefault();
+        }
+      }
+      if (!keysDown.has(code)) {
+        keysJustPressed.add(code);
+        handleGlobalShortcut(code);
+      }
+      keysDown.add(code);
+    });
+
+    window.addEventListener('keyup', (e) => {
+      keysDown.delete(e.code);
+    });
+
+    window.addEventListener('blur', () => {
+      keysDown.clear();
+      keysJustPressed.clear();
+    });
+
+    function anyCodeDown(codes) {
+      for (const c of codes) if (keysDown.has(c)) return true;
+      return false;
+    }
+
+    function anyCodeJustPressed(codes) {
+      for (const c of codes) if (keysJustPressed.has(c)) return true;
+      return false;
+    }
+
+    /* =========================================================================
+       7. PARTICULES & TRAÎNÉES FLUIDES
+       ========================================================================= */
+    class ParticlePool {
+      constructor(max = 360) {
+        this.items = [];
+        this.max = max;
+      }
+
+      spawn(x, y, vx, vy, color, size, life, gravity = 0, glow = true) {
+        if (this.items.length >= this.max) this.items.shift();
+        this.items.push({ x, y, vx, vy, color, size, life, maxLife: life, gravity, glow });
+      }
+
+      burst(x, y, count, color, speed = 130, size = 3.5, life = 0.45, gravity = 280) {
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+          const spd = speed * (0.4 + Math.random() * 0.8);
+          this.spawn(x, y, Math.cos(ang) * spd, Math.sin(ang) * spd - 30, color, size * (0.7 + Math.random() * 0.6), life * (0.7 + Math.random() * 0.5), gravity, true);
+        }
+      }
+
+      update(dt) {
+        for (let i = this.items.length - 1; i >= 0; i--) {
+          const p = this.items[i];
+          p.life -= dt;
+          if (p.life <= 0) {
+            this.items.splice(i, 1);
+            continue;
+          }
+          p.vy += p.gravity * dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+        }
+      }
+
+      draw(ctx) {
+        for (const p of this.items) {
+          const alpha = Math.max(0, p.life / p.maxLife);
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          if (p.glow) ctx.globalCompositeOperation = 'lighter';
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size * (0.4 + 0.6 * alpha), 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+    }
+
+    const particles = new ParticlePool();
+
+    /* =========================================================================
+       8. ÉTAT DU JEU, NIVEAU ACTIF & PHYSIQUE
+       ========================================================================= */
+    let gameState = 'TITLE_MENU'; // TITLE_MENU | LEVEL_SELECT | PLAYING | PAUSED | VICTORY
+    let currentLevelIdx = Math.min(saveData.unlocked - 1, LEVELS.length - 1);
+    let activeSoloSpirit = 'ignis'; // 'ignis' | 'aqua'
+    let mode2P = Boolean(saveData.mode2P);
+
+    let levelData = null;
+    let worldTime = 0;
+    let levelElapsed = 0;
+    let deathsOnLevel = 0;
+    let screenShake = 0;
+    let hitstopTimer = 0;
+    let victoryHoldTimer = 0;
+    let respawnTimer = 0;
+    let toastTimer = 0;
+
+    // Ambiance flottante par chapitre
+    const ambientMotes = Array.from({ length: 48 }, () => ({
+      x: Math.random() * WORLD_W,
+      y: Math.random() * WORLD_H,
+      r: 1 + Math.random() * 2.2,
+      vx: (Math.random() - 0.5) * 14,
+      vy: -8 - Math.random() * 14,
+      phase: Math.random() * Math.PI * 2
+    }));
+
+    function createPlayer(kind, x, y) {
+      const nodes = Array.from({ length: 7 }, () => ({ x: x + PLAYER_W / 2, y: y + 10 }));
+      return {
+        kind, // 'ignis' | 'aqua'
+        x, y,
+        vx: 0, vy: 0,
+        w: PLAYER_W,
+        h: PLAYER_H,
+        facing: 1,
+        onGround: false,
+        wasOnGround: false,
+        coyoteTimer: 0,
+        jumpBuffer: 0,
+        scaleX: 1,
+        scaleY: 1,
+        powerCooldown: 0,
+        powerFlash: 0,
+        portalCooldown: 0,
+        leverCooldown: 0,
+        shield: false,
+        invulnTimer: 0,
+        dead: false,
+        inLiquid: null,
+        atExit: false,
+        ridingOnPartner: false,
+        trail: nodes
+      };
+    }
+
+    function parseLevel(idx) {
+      const def = LEVELS[idx];
+      const grid = [];
+      let ignisSpawn = { x: 2 * TILE, y: 15 * TILE };
+      let aquaSpawn = { x: 4 * TILE, y: 15 * TILE };
+      const gems = [];
+      const crates = [];
+      const plates = [];
+      const levers = [];
+      const braziers = [];
+      const crystals = [];
+      const iceBlocks = [];
+      const flameWalls = [];
+      const portalsA = [];
+      const portalsB = [];
+      const checkpoints = [];
+      const spikes = [];
+      const pads = [];
+      const lasers = [];
+      const saws = [];
+      const doors = [];
+      const bridges = [];
+      let exitIgnis = null;
+      let exitAqua = null;
+
+      for (let r = 0; r < ROWS; r++) {
+        const rawRow = def.map[r] || '';
+        const padded = rawRow.padEnd(COLS, '#').slice(0, COLS);
+        const rowArr = [];
+        for (let c = 0; c < COLS; c++) {
+          const ch = padded[c];
+          const px = c * TILE;
+          const py = r * TILE;
+          if (ch === '#' || ch === '~' || ch === '=' || ch === '%') {
+            rowArr.push(ch);
+          } else {
+            rowArr.push('.');
+            if (ch === 'I') ignisSpawn = { x: px + (TILE - PLAYER_W) / 2, y: py + TILE - PLAYER_H };
+            else if (ch === 'A') aquaSpawn = { x: px + (TILE - PLAYER_W) / 2, y: py + TILE - PLAYER_H };
+            else if (ch === 'F') exitIgnis = { c, r, x: px, y: py };
+            else if (ch === 'W') exitAqua = { c, r, x: px, y: py };
+            else if (ch === 'r') gems.push({ kind: 'ignis', x: px + TILE / 2, y: py + TILE / 2, collected: false, phase: c * 0.7 + r });
+            else if (ch === 'b') gems.push({ kind: 'aqua', x: px + TILE / 2, y: py + TILE / 2, collected: false, phase: c * 0.5 + r });
+            else if (ch === 'C') crates.push({ x: px + (TILE - CRATE_SIZE) / 2, y: py + TILE - CRATE_SIZE, vx: 0, vy: 0, w: CRATE_SIZE, h: CRATE_SIZE, onGround: false, portalCooldown: 0 });
+            else if (ch === '1' || ch === '2' || ch === '3') plates.push({ c, r, x: px, y: py, channel: Number(ch), pressed: false });
+            else if (ch === 'l' || ch === 'm' || ch === 'n') {
+              const chMap = { l: 1, m: 2, n: 3 };
+              levers.push({ c, r, x: px, y: py, channel: chMap[ch], active: false, anim: 0 });
+            }
+            else if (ch === 'B') braziers.push({ c, r, x: px, y: py, lit: false });
+            else if (ch === 'K') crystals.push({ c, r, x: px, y: py, active: false });
+            else if (ch === 'X') iceBlocks.push({ c, r, x: px, y: py, melted: false, meltAnim: 0 });
+            else if (ch === 'M') flameWalls.push({ c, r, x: px, y: py, extinguished: false });
+            else if (ch === 'O') portalsA.push({ c, r, x: px + TILE / 2, y: py + TILE / 2 });
+            else if (ch === 'Q') portalsB.push({ c, r, x: px + TILE / 2, y: py + TILE / 2 });
+            else if (ch === '^') spikes.push({ x: px, y: py });
+            else if (ch === 'T') pads.push({ x: px, y: py, anim: 0 });
+            else if (ch === 'Z') lasers.push({ x: px, y: py, phase: (c % 5) * 0.5 });
+            else if (ch === 'S') saws.push({ x0: px + TILE / 2, x: px + TILE / 2, y: py + 24, phase: r });
+            else if (ch === 'P') checkpoints.push({ c, r, x: px, y: py, active: false });
+            else if ('DEGRY'.includes(ch)) {
+              const chMap = { D: 1, E: 2, G: 3, R: 4, Y: 5 };
+              doors.push({ c, r, x: px, y: py, channel: chMap[ch], openProgress: 0 });
+            }
+            else if ('HJLTU'.includes(ch)) {
+              const chMap = { H: 1, J: 2, L: 3, T: 4, U: 5 };
+              bridges.push({ c, r, x: px, y: py, channel: chMap[ch], active: false });
+            }
+          }
+        }
+        grid.push(rowArr);
+      }
+
+      const elevators = (def.elevators || []).map((el) => ({
+        x0: el.x * TILE,
+        y0: el.y * TILE,
+        x: el.x * TILE,
+        y: el.y * TILE,
+        prevX: el.x * TILE,
+        prevY: el.y * TILE,
+        w: el.w * TILE,
+        h: 16,
+        dx: el.dx * TILE,
+        dy: el.dy * TILE,
+        speed: el.speed || 1.4,
+        channel: el.channel || 0, // 0 = oscillates continuously
+        t: 0,
+        dir: 1
+      }));
+
+      return {
+        idx,
+        def,
+        grid,
+        ignisSpawn,
+        aquaSpawn,
+        lastCheckpoint: null,
+        ignis: createPlayer('ignis', ignisSpawn.x, ignisSpawn.y),
+        aqua: createPlayer('aqua', aquaSpawn.x, aquaSpawn.y),
+        gems,
+        crates,
+        plates,
+        levers,
+        braziers,
+        crystals,
+        iceBlocks,
+        flameWalls,
+        portalsA,
+        portalsB,
+        checkpoints,
+        spikes,
+        pads,
+        lasers,
+        saws,
+        doors,
+        bridges,
+        elevators,
+        exitIgnis,
+        exitAqua,
+        channels: { 1: false, 2: false, 3: false, 4: false, 5: false },
+        prevChannels: { 1: false, 2: false, 3: false, 4: false, 5: false }
+      };
+    }
+
+    function startLevel(idx, keepDeaths = false) {
+      currentLevelIdx = idx;
+      levelData = parseLevel(idx);
+      levelElapsed = 0;
+      if (!keepDeaths) deathsOnLevel = 0;
+      victoryHoldTimer = 0;
+      respawnTimer = 0;
+      hitstopTimer = 0;
+      screenShake = 0;
+      activeSoloSpirit = 'ignis';
+      particles.items.length = 0;
+
+      setGameState('PLAYING');
+      updateHUD();
+      showToast(levelData.def.hint, 5200);
+    }
+
+    function showToast(msg, duration = 3500) {
+      const el = document.getElementById('level-toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      toastTimer = duration / 1000;
+    }
+
+    /* =========================================================================
+       9. PHYSIQUE, COLLISIONS & MÉCANISMES
+       ========================================================================= */
+    function aabbOverlap(a, b) {
+      return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+    }
+
+    // Plateforme d'une tuile d'épaisseur (vide au-dessus et en dessous) :
+    // on la traverse par le bas et on atterrit dessus. Murs et sol restent pleins.
+    function isOneWayTile(c, r) {
+      if (r <= 0 || r >= ROWS - 1 || c <= 0 || c >= COLS - 1) return false;
+      const g = levelData.grid;
+      return g[r - 1][c] !== '#' && g[r + 1][c] !== '#';
+    }
+
+    function collectSolidRects(excludeCrate = null) {
+      const rects = [];
+      const g = levelData.grid;
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          if (g[r][c] === '#') {
+            rects.push({ x: c * TILE, y: r * TILE, w: TILE, h: TILE, oneWay: isOneWayTile(c, r) });
+          }
+        }
+      }
+      for (const d of levelData.doors) {
+        if (d.openProgress < 0.85) {
+          const closedH = TILE * (1 - d.openProgress);
+          if (closedH > 2) rects.push({ x: d.x + 8, y: d.y, w: TILE - 16, h: closedH });
+        }
+      }
+      for (const br of levelData.bridges) {
+        if (br.active) {
+          rects.push({ x: br.x, y: br.y, w: TILE, h: 14, oneWay: true });
+        }
+      }
+      for (const ice of levelData.iceBlocks) {
+        if (!ice.melted) {
+          rects.push({ x: ice.x, y: ice.y, w: TILE, h: TILE });
+        }
+      }
+      for (const fw of levelData.flameWalls) {
+        if (!fw.extinguished) {
+          rects.push({ x: fw.x + 4, y: fw.y, w: TILE - 8, h: TILE, isFlameWall: true });
+        }
+      }
+      for (const el of levelData.elevators) {
+        rects.push({ x: el.x, y: el.y, w: el.w, h: el.h, elevator: el, oneWay: true });
+      }
+      for (const cr of levelData.crates) {
+        if (cr !== excludeCrate) {
+          rects.push({ x: cr.x, y: cr.y, w: cr.w, h: cr.h, crate: cr });
+        }
+      }
+      return rects;
+    }
+
+    function updateMechanisms(dt) {
+      // 1. Plates
+      for (const pl of levelData.plates) {
+        const zone = { x: pl.x + 4, y: pl.y + TILE - 12, w: TILE - 8, h: 14 };
+        let pressed = false;
+        if (!levelData.ignis.dead && aabbOverlap(levelData.ignis, zone)) pressed = true;
+        if (!levelData.aqua.dead && aabbOverlap(levelData.aqua, zone)) pressed = true;
+        for (const cr of levelData.crates) {
+          if (aabbOverlap(cr, zone)) pressed = true;
+        }
+        pl.pressed = pressed;
+      }
+
+      // 2. Levers (walk over or interact)
+      for (const lv of levelData.levers) {
+        const zone = { x: lv.x + 4, y: lv.y + 8, w: TILE - 8, h: TILE - 8 };
+        for (const p of [levelData.ignis, levelData.aqua]) {
+          if (!p.dead && p.leverCooldown <= 0 && aabbOverlap(p, zone)) {
+            lv.active = !lv.active;
+            p.leverCooldown = 0.6;
+            sound.playMechanism();
+            particles.burst(lv.x + TILE / 2, lv.y + TILE - 10, 8, '#faff00', 80, 3, 0.35, 160);
+          }
+        }
+        const target = lv.active ? 1 : 0;
+        lv.anim += (target - lv.anim) * Math.min(1, dt * 12);
+      }
+
+      // 3. Compute channel states
+      const ch = { 1: false, 2: false, 3: false, 4: false, 5: false };
+      for (const pl of levelData.plates) if (pl.pressed) ch[pl.channel] = true;
+      for (const lv of levelData.levers) if (lv.active) ch[lv.channel] = true;
+      if (levelData.braziers.length > 0 && levelData.braziers.every((b) => b.lit)) ch[4] = true;
+      if (levelData.crystals.length > 0 && levelData.crystals.every((k) => k.active)) ch[5] = true;
+
+      for (const k of [1, 2, 3, 4, 5]) {
+        if (ch[k] !== levelData.prevChannels[k]) {
+          sound.playMechanism();
+        }
+        levelData.prevChannels[k] = ch[k];
+      }
+      levelData.channels = ch;
+
+      // 4. Doors & Bridges
+      for (const d of levelData.doors) {
+        const target = ch[d.channel] ? 1 : 0;
+        d.openProgress += (target - d.openProgress) * Math.min(1, dt * 9);
+      }
+      for (const br of levelData.bridges) {
+        br.active = Boolean(ch[br.channel]);
+      }
+
+      // 5. Elevators
+      for (const el of levelData.elevators) {
+        el.prevX = el.x;
+        el.prevY = el.y;
+        if (el.channel === 0) {
+          el.t += dt * el.speed * el.dir * 0.5;
+          if (el.t >= 1) { el.t = 1; el.dir = -1; }
+          if (el.t <= 0) { el.t = 0; el.dir = 1; }
+        } else {
+          const target = ch[el.channel] ? 1 : 0;
+          const step = dt * el.speed * 0.7;
+          if (el.t < target) el.t = Math.min(target, el.t + step);
+          else if (el.t > target) el.t = Math.max(target, el.t - step);
+        }
+        // Smooth ease in-out for continuous, linear-smooth for controlled
+        const ease = el.channel === 0 ? (0.5 - 0.5 * Math.cos(el.t * Math.PI)) : el.t;
+        el.x = el.x0 + el.dx * ease;
+        el.y = el.y0 + el.dy * ease;
+
+        const moveX = el.x - el.prevX;
+        const moveY = el.y - el.prevY;
+        // Carry players & crates standing on top
+        for (const ent of [levelData.ignis, levelData.aqua, ...levelData.crates]) {
+          if (ent.dead) continue;
+          const onTop =
+            Math.abs((ent.y + ent.h) - el.prevY) <= 5 &&
+            ent.x + ent.w > el.prevX + 2 &&
+            ent.x < el.prevX + el.w - 2;
+          if (onTop) {
+            ent.x += moveX;
+            ent.y += moveY;
+            if ('onGround' in ent) ent.onGround = true;
+          }
+        }
+      }
+    }
+
+    function laserOn(o) {
+      return (levelElapsed + o.phase) % 2.6 < 1.2;
+    }
+
+    function updateObstacles(dt) {
+      for (const o of levelData.saws) o.x = o.x0 + Math.sin(levelElapsed * 1.5 + o.phase) * TILE * 2;
+      for (const o of levelData.pads) o.anim = Math.max(0, o.anim - dt * 4);
+    }
+
+    function updateCrates(dt) {
+      const solidsBase = [];
+      const g = levelData.grid;
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          if (g[r][c] === '#') solidsBase.push({ x: c * TILE, y: r * TILE, w: TILE, h: TILE });
+        }
+      }
+      for (const d of levelData.doors) {
+        if (d.openProgress < 0.85) solidsBase.push({ x: d.x + 8, y: d.y, w: TILE - 16, h: TILE * (1 - d.openProgress) });
+      }
+      for (const br of levelData.bridges) if (br.active) solidsBase.push({ x: br.x, y: br.y, w: TILE, h: 14 });
+      for (const ice of levelData.iceBlocks) if (!ice.melted) solidsBase.push({ x: ice.x, y: ice.y, w: TILE, h: TILE });
+      for (const fw of levelData.flameWalls) if (!fw.extinguished) solidsBase.push({ x: fw.x + 4, y: fw.y, w: TILE - 8, h: TILE });
+      for (const el of levelData.elevators) solidsBase.push({ x: el.x, y: el.y, w: el.w, h: el.h });
+
+      for (const cr of levelData.crates) {
+        if (cr.portalCooldown > 0) cr.portalCooldown -= dt;
+        cr.vy = Math.min(720, cr.vy + GRAVITY * dt);
+        cr.vx *= Math.pow(0.001, dt);
+        if (Math.abs(cr.vx) < 2) cr.vx = 0;
+
+        // Horizontal
+        cr.x += cr.vx * dt;
+        for (const s of solidsBase) {
+          if (aabbOverlap(cr, s)) {
+            if (cr.vx > 0) cr.x = s.x - cr.w;
+            else if (cr.vx < 0) cr.x = s.x + s.w;
+            cr.vx = 0;
+          }
+        }
+        // Vertical
+        cr.y += cr.vy * dt;
+        cr.onGround = false;
+        for (const s of solidsBase) {
+          if (aabbOverlap(cr, s)) {
+            if (cr.vy > 0) {
+              cr.y = s.y - cr.h;
+              cr.vy = 0;
+              cr.onGround = true;
+            } else if (cr.vy < 0) {
+              cr.y = s.y + s.h;
+              cr.vy = 0;
+            }
+          }
+        }
+
+        // Crate teleportation through portals!
+        checkPortalTeleport(cr);
+      }
+    }
+
+    function getPlayerControls(kind) {
+      if (!mode2P) {
+        if (activeSoloSpirit !== kind) {
+          return { left: false, right: false, jumpHeld: false, jumpPressed: false, powerPressed: false };
+        }
+        const left = anyCodeDown(['KeyA', 'KeyQ', 'ArrowLeft']) || touchState.solo.left;
+        const right = anyCodeDown(['KeyD', 'ArrowRight']) || touchState.solo.right;
+        const jumpHeld = anyCodeDown(['KeyW', 'KeyZ', 'ArrowUp']) || touchState.solo.jump;
+        const jumpPressed = anyCodeJustPressed(['KeyW', 'KeyZ', 'ArrowUp']) || touchState.justJumpSolo;
+        const powerPressed = anyCodeJustPressed(['KeyE', 'Enter', 'ShiftLeft', 'ShiftRight']) || touchState.justPowerSolo;
+        return { left, right, jumpHeld, jumpPressed, powerPressed };
+      } else {
+        if (kind === 'ignis') {
+          const left = anyCodeDown(['KeyA', 'KeyQ']) || touchState.p1.left;
+          const right = anyCodeDown(['KeyD']) || touchState.p1.right;
+          const jumpHeld = anyCodeDown(['KeyW', 'KeyZ']) || touchState.p1.jump;
+          const jumpPressed = anyCodeJustPressed(['KeyW', 'KeyZ']) || touchState.justJumpP1;
+          const powerPressed = anyCodeJustPressed(['KeyE']) || touchState.justPowerP1;
+          return { left, right, jumpHeld, jumpPressed, powerPressed };
+        } else {
+          const left = anyCodeDown(['ArrowLeft']) || touchState.p2.left;
+          const right = anyCodeDown(['ArrowRight']) || touchState.p2.right;
+          const jumpHeld = anyCodeDown(['ArrowUp']) || touchState.p2.jump;
+          const jumpPressed = anyCodeJustPressed(['ArrowUp']) || touchState.justJumpP2;
+          const powerPressed = anyCodeJustPressed(['Enter', 'ShiftLeft', 'ShiftRight']) || touchState.justPowerP2;
+          return { left, right, jumpHeld, jumpPressed, powerPressed };
+        }
+      }
+    }
+
+    function triggerElementalPower(player) {
+      if (player.powerCooldown > 0 || player.dead) return;
+      player.powerCooldown = 0.35;
+      player.powerFlash = 0.32;
+      const cx = player.x + player.w / 2;
+      const cy = player.y + player.h / 2;
+      const range = 76;
+
+      if (player.kind === 'ignis') {
+        sound.playPower(true);
+        particles.burst(cx, cy, 22, '#ff2bd6', 190, 4.5, 0.48, -40);
+        // Melt Ice Blocks
+        for (const ice of levelData.iceBlocks) {
+          if (!ice.melted) {
+            const ix = ice.x + TILE / 2;
+            const iy = ice.y + TILE / 2;
+            if (Math.hypot(ix - cx, iy - cy) <= range) {
+              ice.melted = true;
+              particles.burst(ix, iy, 18, '#9ae6ff', 140, 4, 0.55, 220);
+              sound.playMechanism();
+            }
+          }
+        }
+        // Light Braziers
+        for (const br of levelData.braziers) {
+          if (!br.lit) {
+            const bx = br.x + TILE / 2;
+            const by = br.y + TILE / 2;
+            if (Math.hypot(bx - cx, by - cy) <= range) {
+              br.lit = true;
+              particles.burst(bx, by - 6, 20, '#ffd166', 140, 4, 0.6, -90);
+              sound.playCheckpoint();
+            }
+          }
+        }
+      } else {
+        sound.playPower(false);
+        particles.burst(cx, cy, 22, '#00f0ff', 190, 4.5, 0.48, 80);
+        // Extinguish Flame Walls
+        for (const fw of levelData.flameWalls) {
+          if (!fw.extinguished) {
+            const fx = fw.x + TILE / 2;
+            const fy = fw.y + TILE / 2;
+            if (Math.hypot(fx - cx, fy - cy) <= range) {
+              fw.extinguished = true;
+              particles.burst(fx, fy, 18, '#cbd5e1', 120, 4.5, 0.6, -70);
+              sound.playMechanism();
+            }
+          }
+        }
+        // Activate Water Crystals
+        for (const k of levelData.crystals) {
+          if (!k.active) {
+            const kx = k.x + TILE / 2;
+            const ky = k.y + TILE / 2;
+            if (Math.hypot(kx - cx, ky - cy) <= range) {
+              k.active = true;
+              particles.burst(kx, ky - 4, 20, '#5eead4', 150, 4, 0.6, -40);
+              sound.playCheckpoint();
+            }
+          }
+        }
+      }
+
+      // Also toggle any lever right next to the player if standing in front of it
+      for (const lv of levelData.levers) {
+        const lx = lv.x + TILE / 2;
+        const ly = lv.y + TILE / 2;
+        if (Math.hypot(lx - cx, ly - cy) <= 44 && player.leverCooldown <= 0) {
+          lv.active = !lv.active;
+          player.leverCooldown = 0.45;
+          sound.playMechanism();
+        }
+      }
+    }
+
+    function checkPortalTeleport(entity) {
+      if (entity.portalCooldown > 0) return;
+      const cx = entity.x + entity.w / 2;
+      const cy = entity.y + entity.h / 2;
+      for (const pair of [levelData.portalsA, levelData.portalsB]) {
+        if (pair.length < 2) continue;
+        for (let i = 0; i < pair.length; i++) {
+          const p = pair[i];
+          if (Math.hypot(cx - p.x, cy - p.y) < 22) {
+            const dest = pair[(i + 1) % pair.length];
+            particles.burst(cx, cy, 16, '#d8b4fe', 130, 3.5, 0.4, 0);
+            entity.x = dest.x - entity.w / 2;
+            entity.y = dest.y - entity.h / 2;
+            entity.portalCooldown = 0.7;
+            particles.burst(dest.x, dest.y, 18, '#e9d5ff', 150, 4, 0.45, 0);
+            sound.playPortal();
+            return;
+          }
+        }
+      }
+    }
+
+    function updatePlayer(player, partner, dt) {
+      if (player.dead) return;
+      if (player.powerCooldown > 0) player.powerCooldown -= dt;
+      if (player.powerFlash > 0) player.powerFlash -= dt;
+      if (player.portalCooldown > 0) player.portalCooldown -= dt;
+      if (player.leverCooldown > 0) player.leverCooldown -= dt;
+      if (player.invulnTimer > 0) player.invulnTimer -= dt;
+
+      const ctrl = getPlayerControls(player.kind);
+      if (ctrl.powerPressed) triggerElementalPower(player);
+
+      // Horizontal input & acceleration
+      let dir = 0;
+      if (ctrl.left) dir -= 1;
+      if (ctrl.right) dir += 1;
+      if (dir !== 0) player.facing = dir;
+
+      const targetVx = dir * MOVE_SPEED;
+      const accel = player.onGround ? GROUND_ACCEL : AIR_ACCEL;
+      if (dir !== 0) {
+        if (player.vx < targetVx) player.vx = Math.min(targetVx, player.vx + accel * dt);
+        else if (player.vx > targetVx) player.vx = Math.max(targetVx, player.vx - accel * dt);
+      } else {
+        const decel = player.onGround ? GROUND_FRICTION : AIR_ACCEL * 0.45;
+        if (player.vx > 0) player.vx = Math.max(0, player.vx - decel * dt);
+        else if (player.vx < 0) player.vx = Math.min(0, player.vx + decel * dt);
+      }
+
+      // Coyote & Jump Buffer
+      if (player.onGround) player.coyoteTimer = COYOTE_TIME;
+      else player.coyoteTimer = Math.max(0, player.coyoteTimer - dt);
+
+      if (ctrl.jumpPressed) player.jumpBuffer = JUMP_BUFFER;
+      else player.jumpBuffer = Math.max(0, player.jumpBuffer - dt);
+
+      if (player.jumpBuffer > 0 && player.coyoteTimer > 0) {
+        player.vy = JUMP_VELOCITY;
+        player.onGround = false;
+        player.coyoteTimer = 0;
+        player.jumpBuffer = 0;
+        player.scaleX = 0.78;
+        player.scaleY = 1.26;
+        sound.playJump(player.kind === 'aqua');
+        particles.burst(
+          player.x + player.w / 2,
+          player.y + player.h,
+          7,
+          player.kind === 'ignis' ? '#ff6be3' : '#5ce1ff',
+          80, 3, 0.32, 160
+        );
+      }
+
+      // Variable jump height for snappy hops without killing 2-tile jumps on quick taps
+      if (player.vy >= 0) player.bouncing = false;
+      if (!ctrl.jumpHeld && !player.bouncing && player.vy < -340) {
+        player.vy += GRAVITY * 0.55 * dt;
+      }
+
+      player.vy = Math.min(760, player.vy + GRAVITY * dt);
+
+      // Carry horizontally if standing on partner's head (Courte-échelle)
+      if (player.ridingOnPartner && !partner.dead) {
+        player.x += partner.vx * dt;
+      }
+
+      const solids = collectSolidRects();
+      const prevY = player.y;
+
+      // Move X & handle crate pushing + subtle step-up forgiveness (<= 5px)
+      player.x += player.vx * dt;
+      for (const s of solids) {
+        if (s.oneWay) continue; // aucune collision latérale
+        if (aabbOverlap(player, s)) {
+          // Gentle ledge step-up forgiveness when barely clipping top of a ledge near apex
+          const overlapTop = (player.y + player.h) - s.y;
+          if (!s.crate && overlapTop > 0 && overlapTop <= 6 && player.vy >= -40) {
+            const testBox = { x: player.x, y: s.y - player.h, w: player.w, h: player.h };
+            let blockedAbove = false;
+            for (const other of solids) {
+              if (other !== s && !other.oneWay && aabbOverlap(testBox, other)) { blockedAbove = true; break; }
+            }
+            if (!blockedAbove) {
+              player.y = s.y - player.h;
+              player.vy = 0;
+              player.onGround = true;
+              continue;
+            }
+          }
+          if (s.crate) {
+            const pushDir = player.vx > 0 ? 1 : -1;
+            const cr = s.crate;
+            const prevCrX = cr.x;
+            cr.x += pushDir * 130 * dt;
+            const crateSolids = collectSolidRects(cr);
+            let blocked = false;
+            for (const cs of crateSolids) {
+              if (aabbOverlap(cr, cs)) {
+                blocked = true;
+                break;
+              }
+            }
+            if (blocked) cr.x = prevCrX;
+          }
+          if (player.vx > 0) player.x = s.x - player.w;
+          else if (player.vx < 0) player.x = s.x + s.w;
+          player.vx = 0;
+        }
+      }
+
+      // Move Y & ceiling corner nudge (<= 8px)
+      player.y += player.vy * dt;
+      player.wasOnGround = player.onGround;
+      player.onGround = false;
+      player.ridingOnPartner = false;
+
+      for (const s of solids) {
+        // Plateforme traversable : ne bloque que si l'on tombe dessus
+        if (s.oneWay && (player.vy <= 0 || prevY + player.h > s.y + (s.elevator ? 6 : 1))) continue;
+        if (aabbOverlap(player, s)) {
+          if (s.isFlameWall && player.kind === 'aqua') {
+            handleHazardHit(player, 'flamewall');
+          }
+          if (player.vy > 0) {
+            player.y = s.y - player.h;
+            if (player.vy > 190) {
+              player.scaleX = 1.24;
+              player.scaleY = 0.78;
+              sound.playLand();
+            }
+            player.vy = 0;
+            player.onGround = true;
+          } else if (player.vy < 0) {
+            // Corner correction when grazing a ceiling edge by <= 8px while jumping up
+            const leftGraze = (s.x + s.w) - player.x;
+            const rightGraze = (player.x + player.w) - s.x;
+            let nudged = false;
+            if (leftGraze > 0 && leftGraze <= 8) {
+              const test = { x: s.x + s.w, y: player.y, w: player.w, h: player.h };
+              if (!solids.some((o) => o !== s && !o.oneWay && aabbOverlap(test, o))) {
+                player.x = s.x + s.w;
+                nudged = true;
+              }
+            } else if (rightGraze > 0 && rightGraze <= 8) {
+              const test = { x: s.x - player.w, y: player.y, w: player.w, h: player.h };
+              if (!solids.some((o) => o !== s && !o.oneWay && aabbOverlap(test, o))) {
+                player.x = s.x - player.w;
+                nudged = true;
+              }
+            }
+            if (!nudged) {
+              player.y = s.y + s.h;
+              player.vy = 0;
+            }
+          }
+        }
+      }
+
+      // Courte-échelle : standing on partner's head!
+      if (!partner.dead && player.vy >= 0) {
+        const horizOverlap = player.x + player.w > partner.x + 2 && player.x < partner.x + partner.w - 2;
+        const wasAbove = (prevY + player.h) <= partner.y + 8;
+        const nowInsideTop = (player.y + player.h) >= partner.y && (player.y + player.h) <= partner.y + 18;
+        if (horizOverlap && wasAbove && nowInsideTop) {
+          player.y = partner.y - player.h;
+          if (player.vy > 180) {
+            player.scaleX = 1.22;
+            player.scaleY = 0.8;
+            particles.burst(player.x + player.w / 2, player.y + player.h, 6, '#faff00', 75, 2.5, 0.3, 120);
+          }
+          player.vy = 0;
+          player.onGround = true;
+          player.ridingOnPartner = true;
+        }
+      }
+
+      // Footsteps
+      if (player.onGround && Math.abs(player.vx) > 65) {
+        sound.playStep(Boolean(player.inLiquid));
+        if (Math.random() < 0.25) {
+          particles.spawn(
+            player.x + player.w / 2 - player.facing * 6,
+            player.y + player.h - 2,
+            -player.facing * 24,
+            -18 - Math.random() * 20,
+            player.kind === 'ignis' ? '#ff2bd6' : '#00f0ff',
+            2.2, 0.28, 120, true
+          );
+        }
+      }
+
+      // Squash & stretch recovery
+      player.scaleX += (1 - player.scaleX) * Math.min(1, dt * 14);
+      player.scaleY += (1 - player.scaleY) * Math.min(1, dt * 14);
+
+      // Update flowing cape / water ribbon trail
+      const headX = player.x + player.w / 2 - player.facing * 4;
+      const headY = player.y + 10;
+      player.trail[0].x = headX;
+      player.trail[0].y = headY;
+      for (let i = 1; i < player.trail.length; i++) {
+        const prev = player.trail[i - 1];
+        const cur = player.trail[i];
+        const wave = Math.sin(worldTime * 11 + i * 0.9) * (player.kind === 'ignis' ? 2.4 : 1.8);
+        const targetX = prev.x - player.facing * 4.2;
+        const targetY = prev.y + (player.kind === 'ignis' ? -1.4 : 0.8) + wave * 0.35;
+        cur.x += (targetX - cur.x) * Math.min(1, dt * 18);
+        cur.y += (targetY - cur.y) * Math.min(1, dt * 18);
+      }
+
+      // Check liquids (lower 26px of liquid tile)
+      player.inLiquid = null;
+      const cStart = Math.max(0, Math.floor(player.x / TILE));
+      const cEnd = Math.min(COLS - 1, Math.floor((player.x + player.w - 1) / TILE));
+      const rStart = Math.max(0, Math.floor(player.y / TILE));
+      const rEnd = Math.min(ROWS - 1, Math.floor((player.y + player.h - 1) / TILE));
+
+      for (let r = rStart; r <= rEnd; r++) {
+        for (let c = cStart; c <= cEnd; c++) {
+          const cell = levelData.grid[r][c];
+          if (cell === '~' || cell === '=' || cell === '%') {
+            const liqBox = { x: c * TILE + 2, y: r * TILE + 15, w: TILE - 4, h: TILE - 15 };
+            if (aabbOverlap(player, liqBox)) {
+              player.inLiquid = cell;
+              if (cell === '%' || (cell === '~' && player.kind === 'aqua') || (cell === '=' && player.kind === 'ignis')) {
+                handleHazardHit(player, cell);
+                return;
+              }
+            }
+          }
+        }
+      }
+
+      // Obstacles néon : pics, lasers, scies, tremplins
+      const touches = (x, y, w, h) => aabbOverlap(player, { x, y, w, h });
+      const hit =
+        levelData.spikes.some((o) => touches(o.x + 6, o.y + 26, TILE - 12, 14)) ||
+        levelData.lasers.some((o) => laserOn(o) && touches(o.x + 17, o.y, 6, TILE)) ||
+        levelData.saws.some((o) => {
+          const nx = Math.max(player.x, Math.min(o.x, player.x + player.w));
+          const ny = Math.max(player.y, Math.min(o.y, player.y + player.h));
+          return Math.hypot(o.x - nx, o.y - ny) < SAW_R - 2;
+        });
+      if (hit) {
+        handleHazardHit(player, 'neon');
+        if (player.dead) return;
+      }
+      for (const pad of levelData.pads) {
+        if (player.vy >= 0 && touches(pad.x + 4, pad.y + 28, TILE - 8, 12)) {
+          player.vy = PAD_VELOCITY;
+          player.bouncing = true;
+          player.onGround = false;
+          player.coyoteTimer = 0;
+          player.scaleX = 0.7;
+          player.scaleY = 1.35;
+          pad.anim = 1;
+          sound.playJump(true);
+        }
+      }
+
+      // Collect Gems
+      const pcx = player.x + player.w / 2;
+      const pcy = player.y + player.h / 2;
+      for (const g of levelData.gems) {
+        if (!g.collected && g.kind === player.kind) {
+          if (Math.hypot(g.x - pcx, g.y - pcy) < 24) {
+            g.collected = true;
+            sound.playGem(player.kind === 'aqua');
+            particles.burst(g.x, g.y, 14, g.kind === 'ignis' ? '#ff7ae6' : '#5ef2ff', 130, 3.5, 0.42, 60);
+            updateHUD();
+          }
+        }
+      }
+
+      // Activate Checkpoints
+      for (const cp of levelData.checkpoints) {
+        if (!cp.active && Math.hypot(cp.x + TILE / 2 - pcx, cp.y + TILE / 2 - pcy) < 32) {
+          cp.active = true;
+          levelData.lastCheckpoint = { x: cp.x + (TILE - PLAYER_W) / 2, y: cp.y + TILE - PLAYER_H };
+          sound.playCheckpoint();
+          particles.burst(cp.x + TILE / 2, cp.y + 16, 20, '#faff00', 130, 3.5, 0.55, -50);
+          showToast('Checkpoint activé !', 2200);
+        }
+      }
+
+      // Portals
+      checkPortalTeleport(player);
+
+      // Exit Door check
+      const exitObj = player.kind === 'ignis' ? levelData.exitIgnis : levelData.exitAqua;
+      player.atExit = Boolean(exitObj && Math.hypot(exitObj.x + TILE / 2 - pcx, exitObj.y + TILE / 2 - pcy) < 26);
+    }
+
+    function handleHazardHit(player, hazardType) {
+      if (player.dead || player.invulnTimer > 0) return;
+
+      // Bouclier Élémentaire absorbe 1 piège!
+      if (player.shield) {
+        player.shield = false;
+        player.invulnTimer = 1.3;
+        player.vy = -440;
+        screenShake = 8;
+        sound.playShieldBreak();
+        particles.burst(player.x + player.w / 2, player.y + player.h / 2, 24, '#faff00', 180, 4, 0.55, 160);
+        showToast('Bouclier Élémentaire déclenché !', 2400);
+        updateHUD();
+        return;
+      }
+
+      player.dead = true;
+      deathsOnLevel++;
+      screenShake = 11;
+      hitstopTimer = 0.055;
+      sound.playDeath();
+      particles.burst(
+        player.x + player.w / 2,
+        player.y + player.h / 2,
+        28,
+        hazardType === '%' ? '#4ade80' : (player.kind === 'ignis' ? '#ff00c8' : '#00f0ff'),
+        200, 4.5, 0.65, 220
+      );
+      onPlayerDeath(currentLevelIdx, deathsOnLevel);
+      respawnTimer = 0.58; // Respawn rapide 0.6s
+      updateHUD();
+    }
+
+    function executeRespawn() {
+      if (!levelData) return;
+      if (levelData.lastCheckpoint) {
+        // Respawn au checkpoint en gardant les portes/glaces déjà débloquées
+        const cp = levelData.lastCheckpoint;
+        const hadShieldI = levelData.ignis.shield;
+        const hadShieldA = levelData.aqua.shield;
+        levelData.ignis = createPlayer('ignis', cp.x - 10, cp.y);
+        levelData.aqua = createPlayer('aqua', cp.x + 12, cp.y);
+        levelData.ignis.shield = hadShieldI;
+        levelData.aqua.shield = hadShieldA;
+        particles.burst(cp.x + 12, cp.y + 16, 16, '#faff00', 110, 3, 0.4, -30);
+      } else {
+        // Respawn complet au début du niveau
+        const fresh = parseLevel(currentLevelIdx);
+        fresh.ignis.shield = levelData.ignis.shield;
+        fresh.aqua.shield = levelData.aqua.shield;
+        levelData = fresh;
+        levelElapsed = 0;
+      }
+      updateHUD();
+    }
+
+    function completeCurrentLevel() {
+      sound.playVictory();
+      const totalI = levelData.gems.filter((g) => g.kind === 'ignis').length;
+      const gotI = levelData.gems.filter((g) => g.kind === 'ignis' && g.collected).length;
+      const totalA = levelData.gems.filter((g) => g.kind === 'aqua').length;
+      const gotA = levelData.gems.filter((g) => g.kind === 'aqua' && g.collected).length;
+      const allGems = (gotI + gotA) === (totalI + totalA);
+      const underPar = levelElapsed <= levelData.def.parTime;
+
+      let stars = 1;
+      if (allGems) stars++;
+      if (underPar) stars++;
+
+      let rank = 'C';
+      if (allGems && levelElapsed <= levelData.def.parTime * 0.85) rank = 'S';
+      else if (allGems && underPar) rank = 'A';
+      else if (allGems || underPar) rank = 'B';
+
+      // Save best record
+      const prev = saveData.records[currentLevelIdx];
+      const rankOrder = { S: 4, A: 3, B: 2, C: 1 };
+      saveData.records[currentLevelIdx] = {
+        stars: Math.max(stars, prev ? prev.stars : 0),
+        rank: (!prev || rankOrder[rank] > rankOrder[prev.rank]) ? rank : prev.rank,
+        bestTime: prev ? Math.min(levelElapsed, prev.bestTime) : levelElapsed,
+        gemsGot: Math.max(gotI + gotA, prev ? prev.gemsGot : 0),
+        gemsTotal: totalI + totalA
+      };
+
+      if (currentLevelIdx + 1 >= saveData.unlocked && currentLevelIdx + 1 < LEVELS.length) {
+        saveData.unlocked = currentLevelIdx + 2;
+      }
+      persistSave(saveData);
+
+      onLevelComplete(currentLevelIdx, rank, { time: levelElapsed, gotI, totalI, gotA, totalA, stars });
+
+      // Populate Victory Modal
+      document.getElementById('victory-level-name').textContent = `${currentLevelIdx + 1}. ${levelData.def.name}`;
+      const rankEl = document.getElementById('victory-rank');
+      rankEl.textContent = rank;
+      rankEl.className = `victory-rank-big rank-${rank}`;
+
+      const notes = {
+        S: 'Maîtrise légendaire !',
+        A: 'Harmonie parfaite et rapide',
+        B: 'Bon équilibre élémentaire',
+        C: 'Secteur franchi'
+      };
+      document.getElementById('victory-note').textContent = notes[rank];
+      document.getElementById('victory-time').textContent = formatTime(levelElapsed);
+      document.getElementById('victory-ignis').textContent = `${gotI} / ${totalI}`;
+      document.getElementById('victory-aqua').textContent = `${gotA} / ${totalA}`;
+
+      const starsHtml = [1, 2, 3].map((n) => `<span class="${n <= stars ? 'lit' : ''}">★</span>`).join('');
+      document.getElementById('victory-stars').innerHTML = starsHtml;
+
+      const nextBtn = document.getElementById('btn-victory-next');
+      nextBtn.style.display = currentLevelIdx + 1 < LEVELS.length ? 'inline-flex' : 'none';
+
+      setGameState('VICTORY');
+    }
+
+    /* =========================================================================
+       10. RENDU CANVAS 2D HD + ÉCLAIRAGE DYNAMIQUE + TEXTURES PROCÉDURALES
+       ========================================================================= */
+    const canvas = document.getElementById('game-canvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const scale = Math.min(vw / WORLD_W, vh / WORLD_H);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.style.width = `${Math.floor(WORLD_W * scale)}px`;
+      canvas.style.height = `${Math.floor(WORLD_H * scale)}px`;
+      canvas.width = Math.floor(WORLD_W * dpr);
+      canvas.height = Math.floor(WORLD_H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function drawBackground(ch, t) {
+      const grad = ctx.createLinearGradient(0, 0, 0, WORLD_H);
+      grad.addColorStop(0, ch.bgTop);
+      grad.addColorStop(1, ch.bgBot);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+
+      // Parallaxe 1 : Arches & colonnes lointaines
+      const px1 = Math.sin(t * 0.25) * 8;
+      ctx.fillStyle = ch.pillarColor;
+      ctx.globalAlpha = 0.45;
+      for (let i = 0; i < 6; i++) {
+        const cx = i * 240 + 70 + px1;
+        ctx.fillRect(cx, 0, 44, WORLD_H);
+        ctx.fillRect(cx - 10, 40, 64, 24);
+        ctx.fillRect(cx - 10, WORLD_H - 90, 64, 24);
+      }
+      ctx.globalAlpha = 1;
+
+      // Grille néon défilante
+      ctx.strokeStyle = 'rgba(0, 240, 255, 0.11)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let x = 0; x <= WORLD_W; x += 80) { ctx.moveTo(x, 0); ctx.lineTo(x, WORLD_H); }
+      for (let y = (t * 18) % 80; y <= WORLD_H; y += 80) { ctx.moveTo(0, y); ctx.lineTo(WORLD_W, y); }
+      ctx.stroke();
+
+      // Poussières lumineuses flottantes
+      for (const m of ambientMotes) {
+        const alpha = 0.25 + 0.35 * Math.sin(t * 2 + m.phase);
+        ctx.fillStyle = ch.ambientColor;
+        ctx.globalAlpha = Math.max(0.05, alpha);
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function drawStoneGrid(grid, ch) {
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          if (grid[r][c] !== '#') continue;
+          const x = c * TILE;
+          const y = r * TILE;
+          const upEmpty = r > 0 && grid[r - 1][c] !== '#';
+          const downEmpty = r < ROWS - 1 && grid[r + 1][c] !== '#';
+          const leftEmpty = c > 0 && grid[r][c - 1] !== '#';
+          const rightEmpty = c < COLS - 1 && grid[r][c + 1] !== '#';
+
+          ctx.fillStyle = ch.stoneBase;
+          ctx.fillRect(x, y, TILE, TILE);
+          ctx.save();
+          ctx.shadowBlur = 10;
+          if (upEmpty) { ctx.shadowColor = ctx.fillStyle = ch.stoneLight; ctx.fillRect(x, y, TILE, 3); }
+          if (downEmpty) { ctx.shadowColor = ctx.fillStyle = ch.stoneTrim; ctx.fillRect(x, y + TILE - 3, TILE, 3); }
+          ctx.fillStyle = ctx.shadowColor = ch.stoneTrim;
+          if (leftEmpty) ctx.fillRect(x, y, 2, TILE);
+          if (rightEmpty) ctx.fillRect(x + TILE - 2, y, 2, TILE);
+          ctx.restore();
+        }
+      }
+    }
+
+    function drawNeonObstacles(ld, t) {
+      ctx.save();
+      ctx.shadowBlur = 14;
+      ctx.lineJoin = 'round';
+      for (const o of ld.spikes) {
+        ctx.shadowColor = ctx.strokeStyle = '#ff2d55';
+        ctx.fillStyle = 'rgba(255,45,85,0.3)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(o.x + 2, o.y + TILE);
+        for (let i = 0; i < 3; i++) {
+          ctx.lineTo(o.x + 8 + i * 12, o.y + 24);
+          ctx.lineTo(o.x + 14 + i * 12, o.y + TILE);
+        }
+        ctx.fill();
+        ctx.stroke();
+      }
+      for (const o of ld.pads) {
+        const lift = o.anim * 8;
+        ctx.shadowColor = ctx.fillStyle = '#faff00';
+        ctx.fillRect(o.x + 4, o.y + 30 - lift, TILE - 8, 4);
+        ctx.fillRect(o.x + 10, o.y + 34 - lift, 4, 6 + lift);
+        ctx.fillRect(o.x + 26, o.y + 34 - lift, 4, 6 + lift);
+      }
+      for (const o of ld.lasers) {
+        const on = laserOn(o);
+        ctx.shadowColor = ctx.fillStyle = '#ff3b3b';
+        ctx.globalAlpha = on ? 1 : 0.15;
+        ctx.fillRect(o.x + 17, o.y, 6, TILE);
+        if (on) {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(o.x + 19, o.y, 2, TILE);
+        }
+        ctx.globalAlpha = 1;
+      }
+      for (const o of ld.saws) {
+        ctx.save();
+        ctx.translate(o.x, o.y);
+        ctx.rotate(t * 9);
+        ctx.shadowColor = ctx.strokeStyle = '#ff9f1c';
+        ctx.fillStyle = '#2a1400';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let i = 0; i < 20; i++) {
+          const a = (i * Math.PI) / 10;
+          const rad = i % 2 ? SAW_R - 4 : SAW_R + 2;
+          ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    function drawLiquids(grid, t) {
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const cell = grid[r][c];
+          if (cell !== '~' && cell !== '=' && cell !== '%') continue;
+          const x = c * TILE;
+          const y = r * TILE + 12;
+          const h = TILE - 12;
+
+          let bodyColor, crestColor, glowColor;
+          if (cell === '~') {
+            bodyColor = 'rgba(214, 0, 170, 0.88)';
+            crestColor = '#ff8ae9';
+            glowColor = 'rgba(255, 43, 214, 0.35)';
+          } else if (cell === '=') {
+            bodyColor = 'rgba(12, 130, 210, 0.82)';
+            crestColor = '#8ef3ff';
+            glowColor = 'rgba(0, 240, 255, 0.32)';
+          } else {
+            bodyColor = 'rgba(22, 148, 68, 0.86)';
+            crestColor = '#7cf79b';
+            glowColor = 'rgba(60, 235, 110, 0.3)';
+          }
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(x, y + h);
+          for (let sx = 0; sx <= TILE; sx += 4) {
+            const wy = y + Math.sin((x + sx) * 0.11 + t * 4.2) * 2.5 + Math.cos((x + sx) * 0.21 - t * 2.6) * 1.4;
+            ctx.lineTo(x + sx, wy);
+          }
+          ctx.lineTo(x + TILE, y + h);
+          ctx.closePath();
+          ctx.fillStyle = bodyColor;
+          ctx.fill();
+
+          // Crête lumineuse
+          ctx.beginPath();
+          for (let sx = 0; sx <= TILE; sx += 4) {
+            const wy = y + Math.sin((x + sx) * 0.11 + t * 4.2) * 2.5 + Math.cos((x + sx) * 0.21 - t * 2.6) * 1.4;
+            if (sx === 0) ctx.moveTo(x + sx, wy);
+            else ctx.lineTo(x + sx, wy);
+          }
+          ctx.strokeStyle = crestColor;
+          ctx.lineWidth = 2.2;
+          ctx.stroke();
+
+          // Bulles/étincelles animées
+          const bubbleX = x + 8 + ((Math.sin(t * 2.3 + c * 3.1) * 0.5 + 0.5) * (TILE - 16));
+          const bubbleY = y + h - ((t * 16 + c * 11) % (h - 4));
+          ctx.fillStyle = crestColor;
+          ctx.globalAlpha = 0.65;
+          ctx.beginPath();
+          ctx.arc(bubbleX, bubbleY, 2, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Halo au-dessus du bassin
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.fillStyle = glowColor;
+          ctx.fillRect(x, y - 8, TILE, 14);
+          ctx.restore();
+        }
+      }
+    }
+
+    function drawMechanismsAndItems(ld, t) {
+      const chColors = {
+        1: '#f59e0b',
+        2: '#38bdf8',
+        3: '#a855f7',
+        4: '#fb923c',
+        5: '#2dd4bf'
+      };
+
+      // Bridges
+      for (const br of ld.bridges) {
+        const col = chColors[br.channel];
+        if (br.active) {
+          ctx.fillStyle = '#2b364d';
+          ctx.fillRect(br.x, br.y, TILE, 14);
+          ctx.fillStyle = col;
+          ctx.fillRect(br.x + 2, br.y + 2, TILE - 4, 4);
+        } else {
+          ctx.strokeStyle = col;
+          ctx.globalAlpha = 0.28;
+          ctx.setLineDash([4, 4]);
+          ctx.strokeRect(br.x + 1, br.y + 1, TILE - 2, 12);
+          ctx.setLineDash([]);
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      // Doors
+      for (const d of ld.doors) {
+        const col = chColors[d.channel];
+        const closedH = TILE * (1 - d.openProgress);
+        if (closedH > 2) {
+          ctx.fillStyle = '#1b2234';
+          ctx.fillRect(d.x + 8, d.y, TILE - 16, closedH);
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 2;
+          ctx.strokeRect(d.x + 9, d.y + 1, TILE - 18, Math.max(2, closedH - 2));
+        }
+      }
+
+      // Elevators
+      for (const el of ld.elevators) {
+        ctx.fillStyle = '#2d3952';
+        ctx.fillRect(el.x, el.y, el.w, el.h);
+        ctx.strokeStyle = el.channel === 0 ? '#94a3b8' : chColors[el.channel];
+        ctx.lineWidth = 2;
+        ctx.strokeRect(el.x + 1, el.y + 1, el.w - 2, el.h - 2);
+        // Glowing rune nodes
+        ctx.fillStyle = el.channel === 0 ? '#e2e8f0' : chColors[el.channel];
+        ctx.fillRect(el.x + 8, el.y + 6, el.w - 16, 4);
+      }
+
+      // Pressure Plates
+      for (const pl of ld.plates) {
+        const col = chColors[pl.channel];
+        const pressOffset = pl.pressed ? 4 : 0;
+        ctx.fillStyle = '#252f44';
+        ctx.fillRect(pl.x + 4, pl.y + TILE - 6, TILE - 8, 6);
+        ctx.fillStyle = col;
+        ctx.fillRect(pl.x + 7, pl.y + TILE - 11 + pressOffset, TILE - 14, 6 - pressOffset * 0.5);
+      }
+
+      // Levers
+      for (const lv of ld.levers) {
+        const col = chColors[lv.channel];
+        const bx = lv.x + TILE / 2;
+        const by = lv.y + TILE - 4;
+        ctx.fillStyle = '#2a344b';
+        ctx.fillRect(bx - 11, by - 6, 22, 6);
+        const angle = -0.55 + lv.anim * 1.1;
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(bx, by - 5);
+        ctx.lineTo(bx + Math.sin(angle) * 20, by - 5 - Math.cos(angle) * 20);
+        ctx.stroke();
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.arc(bx + Math.sin(angle) * 20, by - 5 - Math.cos(angle) * 20, 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Ice Blocks (X)
+      for (const ice of ld.iceBlocks) {
+        if (ice.melted) continue;
+        ctx.fillStyle = 'rgba(130, 220, 255, 0.78)';
+        ctx.fillRect(ice.x + 1, ice.y + 1, TILE - 2, TILE - 2);
+        ctx.strokeStyle = '#e0f7ff';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(ice.x + 2, ice.y + 2, TILE - 4, TILE - 4);
+        // Facets
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+        ctx.beginPath();
+        ctx.moveTo(ice.x + 6, ice.y + 6);
+        ctx.lineTo(ice.x + 22, ice.y + 6);
+        ctx.lineTo(ice.x + 6, ice.y + 22);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // Flame Walls (M)
+      for (const fw of ld.flameWalls) {
+        if (fw.extinguished) continue;
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        for (let k = 0; k < 4; k++) {
+          const fx = fw.x + 8 + k * 8;
+          const fh = 26 + Math.sin(t * 14 + k * 2.1 + fw.c) * 8;
+          const grad = ctx.createLinearGradient(fx, fw.y + TILE, fx, fw.y + TILE - fh);
+          grad.addColorStop(0, '#dc2626');
+          grad.addColorStop(0.6, '#f97316');
+          grad.addColorStop(1, 'rgba(253, 224, 71, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.ellipse(fx, fw.y + TILE - fh * 0.45, 7, fh * 0.55, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // Braziers (B)
+      for (const br of ld.braziers) {
+        const bx = br.x + TILE / 2;
+        const by = br.y + TILE;
+        ctx.fillStyle = '#3d3330';
+        ctx.beginPath();
+        ctx.moveTo(bx - 12, by - 14);
+        ctx.lineTo(bx + 12, by - 14);
+        ctx.lineTo(bx + 7, by);
+        ctx.lineTo(bx - 7, by);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#785a40';
+        ctx.fillRect(bx - 14, by - 17, 28, 4);
+        if (br.lit) {
+          const fh = 16 + Math.sin(t * 15 + br.c) * 4;
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.fillStyle = '#ff2bd6';
+          ctx.beginPath();
+          ctx.ellipse(bx, by - 22, 9, fh * 0.65, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#fde047';
+          ctx.beginPath();
+          ctx.ellipse(bx, by - 20, 4.5, fh * 0.35, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      // Water Crystals (K)
+      for (const k of ld.crystals) {
+        const kx = k.x + TILE / 2;
+        const ky = k.y + TILE / 2 + Math.sin(t * 3 + k.c) * 3;
+        ctx.save();
+        ctx.translate(kx, ky);
+        ctx.fillStyle = k.active ? '#2dd4bf' : 'rgba(56, 189, 248, 0.35)';
+        ctx.strokeStyle = k.active ? '#ccfbf1' : '#38bdf8';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, -14);
+        ctx.lineTo(10, 0);
+        ctx.lineTo(0, 14);
+        ctx.lineTo(-10, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Checkpoints (P)
+      for (const cp of ld.checkpoints) {
+        const cx = cp.x + TILE / 2;
+        const cy = cp.y + TILE;
+        ctx.fillStyle = '#2d374c';
+        ctx.fillRect(cx - 7, cy - 30, 14, 30);
+        ctx.fillStyle = cp.active ? '#faff00' : '#475569';
+        ctx.beginPath();
+        ctx.arc(cx, cy - 26, 6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Portals (O & Q)
+      for (const [pair, col] of [[ld.portalsA, '#c084fc'], [ld.portalsB, '#f472b6']]) {
+        for (const p of pair) {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(t * 2.8);
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 14, 17, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.fillStyle = col;
+          ctx.globalAlpha = 0.25;
+          ctx.beginPath();
+          ctx.arc(0, 0, 12, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      // Exit Doors (F & W)
+      for (const [door, col, inner] of [
+        [ld.exitIgnis, '#ff2bd6', '#ffd166'],
+        [ld.exitAqua, '#00f0ff', '#bdf5ff']
+      ]) {
+        if (!door) continue;
+        const dx = door.x + 4;
+        const dy = door.y - 12;
+        const dw = TILE - 8;
+        const dh = TILE + 12;
+        ctx.fillStyle = '#141a29';
+        ctx.beginPath();
+        ctx.roundRect(dx, dy, dw, dh, [14, 14, 2, 2]);
+        ctx.fill();
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        // Inner portal shimmer
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.fillStyle = col;
+        ctx.globalAlpha = 0.24 + 0.12 * Math.sin(t * 4);
+        ctx.beginPath();
+        ctx.roundRect(dx + 4, dy + 4, dw - 8, dh - 6, [10, 10, 0, 0]);
+        ctx.fill();
+        ctx.fillStyle = inner;
+        ctx.globalAlpha = 0.7;
+        ctx.beginPath();
+        ctx.arc(dx + dw / 2, dy + 16, 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Crates (C)
+      for (const cr of ld.crates) {
+        ctx.fillStyle = '#6c4f35';
+        ctx.fillRect(cr.x, cr.y, cr.w, cr.h);
+        ctx.strokeStyle = '#a47e55';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(cr.x + 1, cr.y + 1, cr.w - 2, cr.h - 2);
+        ctx.beginPath();
+        ctx.moveTo(cr.x + 5, cr.y + 5);
+        ctx.lineTo(cr.x + cr.w - 5, cr.y + cr.h - 5);
+        ctx.moveTo(cr.x + cr.w - 5, cr.y + 5);
+        ctx.lineTo(cr.x + 5, cr.y + cr.h - 5);
+        ctx.stroke();
+      }
+
+      // Gems
+      for (const g of ld.gems) {
+        if (g.collected) continue;
+        const gy = g.y + Math.sin(t * 3.8 + g.phase) * 3.5;
+        const col = g.kind === 'ignis' ? '#ff2bd6' : '#00f0ff';
+        const hi = g.kind === 'ignis' ? '#ffe099' : '#d6f9ff';
+        ctx.save();
+        ctx.translate(g.x, gy);
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.moveTo(0, -10);
+        ctx.lineTo(8, 0);
+        ctx.lineTo(0, 10);
+        ctx.lineTo(-8, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = hi;
+        ctx.beginPath();
+        ctx.moveTo(0, -6);
+        ctx.lineTo(4, -1);
+        ctx.lineTo(0, 2);
+        ctx.lineTo(-4, -1);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function drawSpirit(p, isActiveIn1P, t) {
+      if (p.dead) return;
+      if (p.invulnTimer > 0 && Math.floor(t * 16) % 2 === 0) return;
+
+      const isIgnis = p.kind === 'ignis';
+      const primary = isIgnis ? '#ff2bd6' : '#00f0ff';
+      const core = isIgnis ? '#ffe48f' : '#d4faff';
+
+      // Fluid trailing flame-cape / water-ribbon
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = p.trail.length - 1; i >= 1; i--) {
+        const n = p.trail[i];
+        const frac = 1 - i / p.trail.length;
+        ctx.fillStyle = primary;
+        ctx.globalAlpha = frac * 0.52;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, 8 * frac + 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      const cx = p.x + p.w / 2;
+      const bottomY = p.y + p.h;
+
+      ctx.save();
+      ctx.translate(cx, bottomY);
+      ctx.scale(p.scaleX, p.scaleY);
+
+      // Silhouette du personnage (100% original)
+      if (isIgnis) {
+        // Corps d'esprit du feu avec crête flamboyante
+        ctx.fillStyle = '#e54d12';
+        ctx.beginPath();
+        ctx.moveTo(-11, -4);
+        ctx.quadraticCurveTo(-13, -24, 0, -34 - Math.sin(t * 14) * 2.5);
+        ctx.quadraticCurveTo(13, -24, 11, -4);
+        ctx.quadraticCurveTo(0, 1, -11, -4);
+        ctx.fill();
+
+        ctx.fillStyle = primary;
+        ctx.beginPath();
+        ctx.ellipse(0, -14, 9.5, 12, 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // Corps d'esprit de l'eau (goutte lumineuse fluide)
+        ctx.fillStyle = '#0891b2';
+        ctx.beginPath();
+        ctx.moveTo(-11, -5);
+        ctx.quadraticCurveTo(-12, -23, 0, -33 - Math.cos(t * 10) * 1.5);
+        ctx.quadraticCurveTo(12, -23, 11, -5);
+        ctx.quadraticCurveTo(0, 1, -11, -5);
+        ctx.fill();
+
+        ctx.fillStyle = primary;
+        ctx.beginPath();
+        ctx.ellipse(0, -13, 9.5, 11.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Yeux lumineux expressifs orientés
+      const eyeOffset = p.facing * 2.5;
+      ctx.fillStyle = core;
+      ctx.beginPath();
+      ctx.ellipse(-3.5 + eyeOffset, -17, 2.3, 3.2, 0, 0, Math.PI * 2);
+      ctx.ellipse(3.5 + eyeOffset, -17, 2.3, 3.2, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Bouclier élémentaire
+      if (p.shield) {
+        ctx.strokeStyle = '#faff00';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, -16, 20, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Flash de pouvoir élémentaire
+      if (p.powerFlash > 0) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.strokeStyle = core;
+        ctx.globalAlpha = p.powerFlash * 2.5;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(0, -16, 22 + (0.32 - p.powerFlash) * 165, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      ctx.restore();
+
+      // Halo indicateur du personnage actif en mode Solo 1J
+      if (isActiveIn1P) {
+        ctx.save();
+        ctx.translate(cx, p.y - 12 + Math.sin(t * 6) * 2.5);
+        ctx.fillStyle = primary;
+        ctx.beginPath();
+        ctx.moveTo(0, 6);
+        ctx.lineTo(-5, -2);
+        ctx.lineTo(5, -2);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function drawDynamicLighting(ld, t) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+
+      const emitLight = (x, y, radius, r, g, b, alpha) => {
+        const grad = ctx.createRadialGradient(x, y, 2, x, y, radius);
+        grad.addColorStop(0, `rgba(${r},${g},${b},${alpha})`);
+        grad.addColorStop(0.5, `rgba(${r},${g},${b},${alpha * 0.35})`);
+        grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.fill();
+      };
+
+      // Aura d'Ignis
+      if (!ld.ignis.dead) {
+        const ix = ld.ignis.x + ld.ignis.w / 2;
+        const iy = ld.ignis.y + ld.ignis.h / 2;
+        const flicker = 155 + Math.sin(t * 12) * 8;
+        emitLight(ix, iy, flicker, 255, 43, 214, 0.36);
+      }
+
+      // Aura d'Aqua
+      if (!ld.aqua.dead) {
+        const ax = ld.aqua.x + ld.aqua.w / 2;
+        const ay = ld.aqua.y + ld.aqua.h / 2;
+        const pulse = 155 + Math.cos(t * 8) * 6;
+        emitLight(ax, ay, pulse, 40, 215, 255, 0.34);
+      }
+
+      // Lumières des braseros, cristaux, gemmes et portails
+      for (const br of ld.braziers) {
+        if (br.lit) emitLight(br.x + TILE / 2, br.y + 16, 125, 255, 140, 45, 0.28);
+      }
+      for (const k of ld.crystals) {
+        if (k.active) emitLight(k.x + TILE / 2, k.y + TILE / 2, 110, 45, 220, 200, 0.24);
+      }
+      for (const g of ld.gems) {
+        if (!g.collected) {
+          if (g.kind === 'ignis') emitLight(g.x, g.y, 44, 255, 43, 214, 0.22);
+          else emitLight(g.x, g.y, 44, 40, 220, 255, 0.22);
+        }
+      }
+      for (const p of [...ld.portalsA, ...ld.portalsB]) {
+        emitLight(p.x, p.y, 65, 192, 132, 252, 0.2);
+      }
+
+      ctx.restore();
+    }
+
+    function renderWorld() {
+      const ld = levelData || parseLevel(currentLevelIdx);
+      const ch = CHAPTERS[ld.def.chapter];
+
+      ctx.save();
+      if (screenShake > 0.2) {
+        ctx.translate((Math.random() - 0.5) * screenShake, (Math.random() - 0.5) * screenShake);
+      }
+
+      drawBackground(ch, worldTime);
+      drawStoneGrid(ld.grid, ch);
+      drawMechanismsAndItems(ld, worldTime);
+      drawLiquids(ld.grid, worldTime);
+      drawNeonObstacles(ld, worldTime);
+
+      if (gameState === 'PLAYING' || gameState === 'PAUSED' || gameState === 'VICTORY') {
+        drawSpirit(ld.ignis, !mode2P && activeSoloSpirit === 'ignis', worldTime);
+        drawSpirit(ld.aqua, !mode2P && activeSoloSpirit === 'aqua', worldTime);
+        particles.draw(ctx);
+        drawDynamicLighting(ld, worldTime);
+      } else {
+        // Animation vivante sur l'écran titre
+        const demoI = createPlayer('ignis', 4 * TILE, 15 * TILE);
+        const demoA = createPlayer('aqua', 27 * TILE, 15 * TILE);
+        demoA.facing = -1;
+        drawSpirit(demoI, false, worldTime);
+        drawSpirit(demoA, false, worldTime);
+        drawDynamicLighting({ ...ld, ignis: demoI, aqua: demoA }, worldTime);
+      }
+
+      ctx.restore();
+    }
+
+    /* =========================================================================
+       11. BOUCLE DE SIMULATION 60FPS & INTERACTION UI
+       ========================================================================= */
+    let accumulator = 0;
+    let lastTimestamp = performance.now();
+
+    function stepSimulation(dt) {
+      worldTime += dt;
+
+      // Ambient motes drift even on title screen
+      for (const m of ambientMotes) {
+        m.x += m.vx * dt;
+        m.y += m.vy * dt;
+        if (m.y < -10) m.y = WORLD_H + 10;
+        if (m.x < -10) m.x = WORLD_W + 10;
+        if (m.x > WORLD_W + 10) m.x = -10;
+      }
+
+      if (toastTimer > 0) {
+        toastTimer -= dt;
+        if (toastTimer <= 0) document.getElementById('level-toast').classList.remove('show');
+      }
+
+      if (screenShake > 0) {
+        screenShake *= Math.pow(0.002, dt);
+        if (screenShake < 0.1) screenShake = 0;
+      }
+
+      if (gameState !== 'PLAYING' || !levelData) return;
+
+      if (hitstopTimer > 0) {
+        hitstopTimer -= dt;
+        particles.update(dt * 0.3);
+        return;
+      }
+
+      levelElapsed += dt;
+      particles.update(dt);
+
+      if (respawnTimer > 0) {
+        respawnTimer -= dt;
+        if (respawnTimer <= 0) executeRespawn();
+        return;
+      }
+
+      updateMechanisms(dt);
+      updateCrates(dt);
+      updateObstacles(dt);
+      updatePlayer(levelData.ignis, levelData.aqua, dt);
+      updatePlayer(levelData.aqua, levelData.ignis, dt);
+
+      // Update timer HUD cleanly
+      document.getElementById('hud-timer').textContent = formatTime(levelElapsed);
+
+      // Check Victory (both at respective exit doors simultaneously)
+      if (!levelData.ignis.dead && !levelData.aqua.dead && levelData.ignis.atExit && levelData.aqua.atExit) {
+        victoryHoldTimer += dt;
+        if (victoryHoldTimer >= 0.22) {
+          completeCurrentLevel();
+        }
+      } else {
+        victoryHoldTimer = 0;
+      }
+    }
+
+    function mainLoop(now) {
+      const rawDt = Math.min((now - lastTimestamp) / 1000, 0.05);
+      lastTimestamp = now;
+
+      accumulator += rawDt;
+      while (accumulator >= FIXED_DT) {
+        stepSimulation(FIXED_DT);
+        keysJustPressed.clear();
+        touchState.justJumpP1 = false;
+        touchState.justJumpP2 = false;
+        touchState.justJumpSolo = false;
+        touchState.justPowerP1 = false;
+        touchState.justPowerP2 = false;
+        touchState.justPowerSolo = false;
+        accumulator -= FIXED_DT;
+      }
+
+      renderWorld();
+      requestAnimationFrame(mainLoop);
+    }
+
+    /* =========================================================================
+       12. GESTION DES ÉCRANS, HUD, CONTRÔLES TACTILES & RACCOURCIS
+       ========================================================================= */
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function setGameState(next) {
+      gameState = next;
+      document.getElementById('screen-title').classList.toggle('hidden', next !== 'TITLE_MENU');
+      document.getElementById('screen-map').classList.toggle('hidden', next !== 'LEVEL_SELECT');
+      document.getElementById('screen-pause').classList.toggle('hidden', next !== 'PAUSED');
+      document.getElementById('screen-victory').classList.toggle('hidden', next !== 'VICTORY');
+      document.getElementById('hud-overlay').style.display = (next === 'PLAYING' || next === 'PAUSED') ? 'flex' : 'none';
+      renderTouchControls();
+      if (next === 'LEVEL_SELECT') renderLevelSelect();
+    }
+
+    function updateHUD() {
+      if (!levelData) return;
+      const ch = CHAPTERS[levelData.def.chapter];
+      document.getElementById('hud-chapter').textContent = ch.name.split(':')[0].trim();
+      document.getElementById('hud-level-name').textContent = `${currentLevelIdx + 1}. ${levelData.def.name}`;
+
+      const totalI = levelData.gems.filter((g) => g.kind === 'ignis').length;
+      const gotI = levelData.gems.filter((g) => g.kind === 'ignis' && g.collected).length;
+      const totalA = levelData.gems.filter((g) => g.kind === 'aqua').length;
+      const gotA = levelData.gems.filter((g) => g.kind === 'aqua' && g.collected).length;
+
+      document.getElementById('hud-gems-ignis').textContent = `${gotI}/${totalI}`;
+      document.getElementById('hud-gems-aqua').textContent = `${gotA}/${totalA}`;
+      document.getElementById('hud-timer').textContent = formatTime(levelElapsed);
+
+      document.getElementById('btn-mode-toggle').textContent = mode2P ? '2J Coop' : `1J · ${activeSoloSpirit === 'ignis' ? 'Ignis' : 'Aqua'}`;
+      document.getElementById('btn-mute').textContent = sound.muted ? 'Son : Off' : 'Son : On';
+
+      const shielded = levelData.ignis.shield || levelData.aqua.shield;
+      const shieldBtn = document.getElementById('btn-shield');
+      shieldBtn.classList.toggle('active-shield', shielded);
+      shieldBtn.textContent = shielded ? 'Bouclier Actif' : 'Bouclier [Pub]';
+
+      const canSkip = deathsOnLevel >= 3 && currentLevelIdx + 1 < LEVELS.length;
+      document.getElementById('btn-skip-hud').style.display = canSkip ? 'inline-flex' : 'none';
+      document.getElementById('btn-pause-skip').style.display = canSkip ? 'block' : 'none';
+      document.getElementById('pause-level-info').textContent = `Niveau ${currentLevelIdx + 1} · ${levelData.def.name}`;
+    }
+
+    function handleGlobalShortcut(code) {
+      if (window.GameAds && GameAds.busy) return;
+      if (gameState === 'TITLE_MENU') {
+        if (code === 'Enter' || code === 'Space') startLevel(Math.min(saveData.unlocked - 1, LEVELS.length - 1));
+        return;
+      }
+      if (gameState === 'PLAYING') {
+        if (code === 'Escape') {
+          setGameState('PAUSED');
+          updateHUD();
+        } else if (code === 'KeyR') {
+          startLevel(currentLevelIdx, true);
+        } else if (code === 'KeyM') {
+          toggleMute();
+        } else if ((code === 'Tab' || code === 'Space') && !mode2P) {
+          activeSoloSpirit = activeSoloSpirit === 'ignis' ? 'aqua' : 'ignis';
+          sound.playSwitch();
+          updateHUD();
+          renderTouchControls();
+        }
+        return;
+      }
+      if (gameState === 'PAUSED' && code === 'Escape') {
+        setGameState('PLAYING');
+      }
+      if (gameState === 'VICTORY' && (code === 'Enter' || code === 'Space')) {
+        if (currentLevelIdx + 1 < LEVELS.length) goToNextLevel();
+        else setGameState('LEVEL_SELECT');
+      }
+    }
+
+    function toggleMute() {
+      sound.setMuted(!sound.muted);
+      saveData.muted = sound.muted;
+      persistSave(saveData);
+      document.getElementById('btn-title-mute').textContent = sound.muted ? 'Son : Coupé' : 'Son : Activé';
+      updateHUD();
+    }
+
+    function activateShieldBoost() {
+      if (!levelData) return;
+      showRewardedAdForShield(() => {
+        levelData.ignis.shield = true;
+        levelData.aqua.shield = true;
+        sound.playCheckpoint();
+        updateHUD();
+        showToast('Bouclier Élémentaire activé pour Ignis & Aqua (survie à 1 piège) !', 3000);
+        if (gameState === 'PAUSED') setGameState('PLAYING');
+      });
+    }
+
+    function skipCurrentLevel() {
+      if (currentLevelIdx + 1 >= LEVELS.length) return;
+      showRewardedAdForSkip(() => {
+        if (currentLevelIdx + 1 >= saveData.unlocked) {
+          saveData.unlocked = currentLevelIdx + 2;
+          persistSave(saveData);
+        }
+        startLevel(currentLevelIdx + 1);
+      });
+    }
+
+    /* =========================================================================
+       13. CARTE DES 24 NIVEAUX (3 CHAPITRES)
+       ========================================================================= */
+    let selectedMapChapter = 0;
+
+    function renderLevelSelect() {
+      let totalStars = 0;
+      let cleared = 0;
+      for (let i = 0; i < LEVELS.length; i++) {
+        const rec = saveData.records[i];
+        if (rec) {
+          totalStars += rec.stars;
+          cleared++;
+        }
+      }
+      document.getElementById('map-progress-summary').textContent =
+        `Progression : ${totalStars} / ${LEVELS.length * 3} étoiles · ${cleared} / ${LEVELS.length} niveaux terminés`;
+
+      document.querySelectorAll('.chapter-tab').forEach((tab) => {
+        tab.classList.toggle('active', Number(tab.dataset.chapter) === selectedMapChapter);
+      });
+
+      const grid = document.getElementById('level-grid');
+      grid.innerHTML = '';
+
+      const start = selectedMapChapter * 10;
+      for (let i = start; i < Math.min(start + 10, LEVELS.length); i++) {
+        const def = LEVELS[i];
+        const unlocked = i < saveData.unlocked;
+        const rec = saveData.records[i];
+
+        const btn = document.createElement('button');
+        btn.className = 'level-card';
+        btn.disabled = !unlocked;
+
+        const starsHtml = [1, 2, 3]
+          .map((n) => `<span class="${rec && n <= rec.stars ? 'lit' : ''}">★</span>`)
+          .join('');
+
+        btn.innerHTML = `
+          <div class="level-card-top">
+            <span>Niveau ${i + 1}</span>
+            <span class="stars-row">${starsHtml}</span>
+          </div>
+          <div class="level-card-name">${def.name}</div>
+          <div class="level-card-meta">
+            <span>${unlocked ? (rec ? formatTime(rec.bestTime) : 'Prêt') : 'Verrouillé'}</span>
+            ${rec ? `<span class="rank-label rank-${rec.rank}">Rang ${rec.rank}</span>` : ''}
+          </div>
+        `;
+        if (unlocked) {
+          btn.addEventListener('click', () => startLevel(i));
+        }
+        grid.appendChild(btn);
+      }
+    }
+
+    /* =========================================================================
+       14. CONTRÔLES TACTILES MOBILES / TABLETTE (MULTI-TOUCH)
+       ========================================================================= */
+    function bindTouchHoldButton(el, onDown, onUp) {
+      const activePointers = new Set();
+      el.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        el.setPointerCapture(e.pointerId);
+        activePointers.add(e.pointerId);
+        el.classList.add('pressed');
+        onDown();
+      });
+      const release = (e) => {
+        activePointers.delete(e.pointerId);
+        if (activePointers.size === 0) {
+          el.classList.remove('pressed');
+          onUp();
+        }
+      };
+      el.addEventListener('pointerup', release);
+      el.addEventListener('pointercancel', release);
+    }
+
+    function renderTouchControls() {
+      const wrap = document.getElementById('touch-controls');
+      const shouldShow = touchState.enabled && gameState === 'PLAYING';
+      wrap.classList.toggle('visible', shouldShow);
+      wrap.innerHTML = '';
+      if (!shouldShow) return;
+
+      if (!mode2P) {
+        // Mode Solo Tactile : Gauche/Droite à gauche · Gros bouton Switch au centre · Saut + Pouvoir à droite
+        const leftCluster = document.createElement('div');
+        leftCluster.className = 'touch-cluster';
+        const btnL = document.createElement('button');
+        btnL.className = 'touch-btn';
+        btnL.textContent = '◀';
+        const btnR = document.createElement('button');
+        btnR.className = 'touch-btn';
+        btnR.textContent = '▶';
+        bindTouchHoldButton(btnL, () => { touchState.solo.left = true; }, () => { touchState.solo.left = false; });
+        bindTouchHoldButton(btnR, () => { touchState.solo.right = true; }, () => { touchState.solo.right = false; });
+        leftCluster.append(btnL, btnR);
+
+        const midCluster = document.createElement('div');
+        midCluster.className = 'touch-cluster';
+        const btnSwitch = document.createElement('button');
+        btnSwitch.className = `touch-btn switch-center ${activeSoloSpirit === 'ignis' ? 'ignis-accent' : 'aqua-accent'}`;
+        btnSwitch.textContent = `Changer (${activeSoloSpirit === 'ignis' ? 'Ignis' : 'Aqua'})`;
+        btnSwitch.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          activeSoloSpirit = activeSoloSpirit === 'ignis' ? 'aqua' : 'ignis';
+          sound.playSwitch();
+          updateHUD();
+          renderTouchControls();
+        });
+        midCluster.append(btnSwitch);
+
+        const rightCluster = document.createElement('div');
+        rightCluster.className = 'touch-cluster';
+        const btnP = document.createElement('button');
+        btnP.className = `touch-btn ${activeSoloSpirit === 'ignis' ? 'ignis-accent' : 'aqua-accent'}`;
+        btnP.textContent = 'Pouvoir';
+        btnP.style.fontSize = '11px';
+        const btnJ = document.createElement('button');
+        btnJ.className = 'touch-btn';
+        btnJ.textContent = '▲';
+        bindTouchHoldButton(btnP, () => { touchState.solo.power = true; touchState.justPowerSolo = true; }, () => { touchState.solo.power = false; });
+        bindTouchHoldButton(btnJ, () => { touchState.solo.jump = true; touchState.justJumpSolo = true; }, () => { touchState.solo.jump = false; });
+        rightCluster.append(btnP, btnJ);
+
+        wrap.append(leftCluster, midCluster, rightCluster);
+      } else {
+        // Mode 2 Joueurs Tablette côte à côte
+        const p1 = document.createElement('div');
+        p1.className = 'touch-cluster';
+        const p1L = document.createElement('button'); p1L.className = 'touch-btn ignis-accent'; p1L.textContent = '◀';
+        const p1R = document.createElement('button'); p1R.className = 'touch-btn ignis-accent'; p1R.textContent = '▶';
+        const p1J = document.createElement('button'); p1J.className = 'touch-btn ignis-accent'; p1J.textContent = '▲';
+        const p1P = document.createElement('button'); p1P.className = 'touch-btn ignis-accent'; p1P.textContent = 'Feu';
+        bindTouchHoldButton(p1L, () => { touchState.p1.left = true; }, () => { touchState.p1.left = false; });
+        bindTouchHoldButton(p1R, () => { touchState.p1.right = true; }, () => { touchState.p1.right = false; });
+        bindTouchHoldButton(p1J, () => { touchState.p1.jump = true; touchState.justJumpP1 = true; }, () => { touchState.p1.jump = false; });
+        bindTouchHoldButton(p1P, () => { touchState.p1.power = true; touchState.justPowerP1 = true; }, () => { touchState.p1.power = false; });
+        p1.append(p1L, p1R, p1J, p1P);
+
+        const p2 = document.createElement('div');
+        p2.className = 'touch-cluster';
+        const p2P = document.createElement('button'); p2P.className = 'touch-btn aqua-accent'; p2P.textContent = 'Eau';
+        const p2J = document.createElement('button'); p2J.className = 'touch-btn aqua-accent'; p2J.textContent = '▲';
+        const p2L = document.createElement('button'); p2L.className = 'touch-btn aqua-accent'; p2L.textContent = '◀';
+        const p2R = document.createElement('button'); p2R.className = 'touch-btn aqua-accent'; p2R.textContent = '▶';
+        bindTouchHoldButton(p2P, () => { touchState.p2.power = true; touchState.justPowerP2 = true; }, () => { touchState.p2.power = false; });
+        bindTouchHoldButton(p2J, () => { touchState.p2.jump = true; touchState.justJumpP2 = true; }, () => { touchState.p2.jump = false; });
+        bindTouchHoldButton(p2L, () => { touchState.p2.left = true; }, () => { touchState.p2.left = false; });
+        bindTouchHoldButton(p2R, () => { touchState.p2.right = true; }, () => { touchState.p2.right = false; });
+        p2.append(p2P, p2J, p2L, p2R);
+
+        wrap.append(p1, p2);
+      }
+    }
+
+    /* =========================================================================
+       15. CÂBLAGE DES BOUTONS UI
+       ========================================================================= */
+    function setMode2P(val) {
+      mode2P = val;
+      saveData.mode2P = val;
+      persistSave(saveData);
+      document.getElementById('title-mode-1p').classList.toggle('selected', !val);
+      document.getElementById('title-mode-2p').classList.toggle('selected', val);
+      updateHUD();
+      renderTouchControls();
+    }
+
+    setMode2P(mode2P);
+    document.getElementById('btn-title-mute').textContent = sound.muted ? 'Son : Coupé' : 'Son : Activé';
+
+    document.getElementById('title-mode-1p').addEventListener('click', () => setMode2P(false));
+    document.getElementById('title-mode-2p').addEventListener('click', () => setMode2P(true));
+    document.getElementById('btn-start-play').addEventListener('click', () => {
+      startLevel(Math.min(saveData.unlocked - 1, LEVELS.length - 1));
+    });
+    document.getElementById('btn-open-map').addEventListener('click', () => {
+      selectedMapChapter = Math.floor(Math.min(saveData.unlocked - 1, LEVELS.length - 1) / 10);
+      setGameState('LEVEL_SELECT');
+    });
+    document.getElementById('btn-title-mute').addEventListener('click', toggleMute);
+
+    document.getElementById('btn-close-map').addEventListener('click', () => setGameState('TITLE_MENU'));
+    document.querySelectorAll('.chapter-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        selectedMapChapter = Number(tab.dataset.chapter);
+        renderLevelSelect();
+      });
+    });
+
+    document.getElementById('btn-pause').addEventListener('click', () => { setGameState('PAUSED'); updateHUD(); });
+    document.getElementById('btn-mode-toggle').addEventListener('click', () => setMode2P(!mode2P));
+    document.getElementById('btn-shield').addEventListener('click', activateShieldBoost);
+    document.getElementById('btn-skip-hud').addEventListener('click', skipCurrentLevel);
+    document.getElementById('btn-touch-toggle').addEventListener('click', () => {
+      touchState.enabled = !touchState.enabled;
+      renderTouchControls();
+    });
+    document.getElementById('btn-restart').addEventListener('click', () => startLevel(currentLevelIdx, true));
+    document.getElementById('btn-mute').addEventListener('click', toggleMute);
+
+    document.getElementById('btn-resume').addEventListener('click', () => setGameState('PLAYING'));
+    document.getElementById('btn-pause-restart').addEventListener('click', () => startLevel(currentLevelIdx, true));
+    document.getElementById('btn-pause-shield').addEventListener('click', activateShieldBoost);
+    document.getElementById('btn-pause-skip').addEventListener('click', skipCurrentLevel);
+    document.getElementById('btn-pause-map').addEventListener('click', () => setGameState('LEVEL_SELECT'));
+    document.getElementById('btn-pause-title').addEventListener('click', () => setGameState('TITLE_MENU'));
+
+    document.getElementById('btn-victory-map').addEventListener('click', () => setGameState('LEVEL_SELECT'));
+    document.getElementById('btn-victory-replay').addEventListener('click', () => startLevel(currentLevelIdx, false));
+    document.getElementById('btn-victory-next').addEventListener('click', () => {
+      goToNextLevel();
+    });
+
+    // Lancement de la boucle 60fps
+    requestAnimationFrame(mainLoop);
+  })();
+  </script>
+</body>
+</html>

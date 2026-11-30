@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>La Forêt Enchantée — Jeu de Logique pour Enfants</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Comic Sans MS', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(180deg, #60a5fa 0%, #93c5fd 38%, #bbf7d0 78%, #4ade80 100%);
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Nuages décoratifs animés dans le ciel */
+    .sky-clouds {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .cloud {
+      position: absolute;
+      font-size: 64px;
+      opacity: 0.75;
+      filter: drop-shadow(0 6px 10px rgba(255,255,255,0.5));
+      animation: driftCloud 34s linear infinite;
+    }
+
+    @keyframes driftCloud {
+      0% { transform: translateX(-140px); }
+      100% { transform: translateX(calc(100vw + 140px)); }
+    }
+
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 880px;
+      background: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(12px);
+      border: 5px solid #ffffff;
+      border-radius: 32px;
+      padding: 18px 24px;
+      box-shadow: 0 24px 55px rgba(22, 101, 52, 0.25), 0 0 0 4px rgba(255, 255, 255, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* En-tête */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 50px;
+      height: 50px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #fde047, #f97316);
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      box-shadow: 0 6px 0 #ea580c;
+      animation: bounceSlow 2.6s ease-in-out infinite;
+    }
+
+    @keyframes bounceSlow {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-4px) rotate(4deg); }
+    }
+
+    h1 {
+      font-size: clamp(20px, 3.8vw, 30px);
+      font-weight: 900;
+      background: linear-gradient(90deg, #ea580c, #ec4899, #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #64748b;
+      font-weight: 700;
+    }
+
+    .top-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      background: #fef3c7;
+      border: 2.5px solid #fbbf24;
+      color: #b45309;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 14px;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 4px 0 #f59e0b;
+      transition: transform 0.12s;
+    }
+    .pill-btn:active { transform: translateY(2px); }
+
+    .sound-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2.5px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 19px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 0 #cbd5e1;
+    }
+
+    /* Panneau options */
+    .settings-box {
+      background: linear-gradient(135deg, #f0fdf4, #eff6ff);
+      border: 2.5px solid #bbf7d0;
+      border-radius: 22px;
+      padding: 11px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .row-lbl {
+      font-size: 12px;
+      font-weight: 900;
+      color: #15803d;
+      text-transform: uppercase;
+      min-width: 72px;
+    }
+
+    .btn-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      flex: 1;
+    }
+
+    .chip {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #334155;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 3px 0 #cbd5e1;
+      transition: all 0.13s;
+    }
+
+    .chip:hover { transform: translateY(-1px); border-color: #fb923c; }
+    .chip.active {
+      background: linear-gradient(135deg, #f97316, #ec4899);
+      color: #ffffff;
+      border-color: #ea580c;
+      box-shadow: 0 3px 0 #be185d;
+    }
+
+    /* Chemin d'aventure vers le Coffre au Trésor */
+    .adventure-map {
+      background: linear-gradient(90deg, #dcfce7, #fef9c3, #fce7f3);
+      border: 2.5px solid #86efac;
+      border-radius: 20px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      overflow-x: auto;
+    }
+
+    .trail-step {
+      flex: 1;
+      min-width: 24px;
+      height: 30px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 2px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      color: #94a3b8;
+      transition: all 0.25s ease;
+    }
+
+    .trail-step.done {
+      background: #4ade80;
+      border-color: #16a34a;
+      color: #ffffff;
+      box-shadow: 0 3px 0 #16a34a;
+    }
+
+    .trail-step.current {
+      background: #fde047;
+      border-color: #eab308;
+      color: #854d0e;
+      transform: scale(1.16);
+      font-size: 18px;
+      box-shadow: 0 4px 10px rgba(234, 179, 8, 0.4);
+    }
+
+    .treasure-end {
+      font-size: 28px;
+      margin-left: 4px;
+      filter: drop-shadow(0 3px 4px rgba(0,0,0,0.15));
+    }
+
+    /* Mascotte Léo + Bulle */
+    .mascot-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #fffbeb;
+      border: 2.5px solid #fde68a;
+      border-radius: 22px;
+      padding: 10px 16px;
+    }
+
+    .mascot-face {
+      font-size: 46px;
+      line-height: 1;
+      flex-shrink: 0;
+      transition: transform 0.25s;
+    }
+    .mascot-face.happy { animation: jumpHappy 0.5s ease; }
+    .mascot-face.oops  { animation: wobbleOops 0.4s ease; }
+
+    @keyframes jumpHappy {
+      0%, 100% { transform: translateY(0) scale(1); }
+      45% { transform: translateY(-10px) scale(1.18); }
+    }
+    @keyframes wobbleOops {
+      0%, 100% { transform: rotate(0); }
+      25% { transform: rotate(-12deg); }
+      75% { transform: rotate(12deg); }
+    }
+
+    .mascot-bubble {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .prompt-title {
+      font-size: clamp(18px, 3vw, 23px);
+      font-weight: 900;
+      color: #1e293b;
+    }
+
+    .mascot-say {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #b45309;
+    }
+    .mascot-say.good { color: #059669; }
+    .mascot-say.bad  { color: #dc2626; }
+
+    /* Zone Énigme */
+    .puzzle-area {
+      background: linear-gradient(180deg, #f8fafc, #f1f5f9);
+      border: 2.5px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .sequence-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 3px solid #a5b4fc;
+      border-radius: 22px;
+      padding: 14px 18px;
+      width: 100%;
+      box-shadow: 0 6px 0 #c7d2fe;
+    }
+
+    .seq-slot {
+      width: clamp(50px, 11vw, 72px);
+      height: clamp(50px, 11vw, 72px);
+      background: #f8fafc;
+      border: 2.5px solid #cbd5e1;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(26px, 5vw, 38px);
+      font-weight: 900;
+    }
+
+    .seq-slot.mystery {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border: 3px dashed #f59e0b;
+      color: #d97706;
+      animation: pulseMystery 1.4s infinite ease-in-out;
+    }
+
+    @keyframes pulseMystery {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    /* 4 Cartes Glossy "Bonbon" */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      width: 100%;
+    }
+
+    @media (max-width: 600px) {
+      .choices-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .choice-card {
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 3px solid #cbd5e1;
+      border-radius: 22px;
+      padding: 18px 10px;
+      min-height: 124px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 8px 0 #cbd5e1;
+      transition: transform 0.14s, box-shadow 0.14s, border-color 0.14s, background 0.14s;
+    }
+
+    .choice-card:hover:not(:disabled) {
+      border-color: #f97316;
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+      transform: translateY(-4px);
+      box-shadow: 0 11px 0 #fbbf24;
+    }
+
+    .choice-card:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 3px 0 #cbd5e1;
+    }
+
+    .choice-card.correct {
+      background: linear-gradient(180deg, #ecfdf5 0%, #a7f3d0 100%);
+      border-color: #10b981;
+      box-shadow: 0 7px 0 #059669;
+      animation: cardWin 0.45s ease;
+    }
+
+    .choice-card.wrong {
+      background: linear-gradient(180deg, #fef2f2 0%, #fecaca 100%);
+      border-color: #ef4444;
+      box-shadow: 0 5px 0 #dc2626;
+      opacity: 0.72;
+    }
+
+    @keyframes cardWin {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    .choice-vis {
+      font-size: clamp(38px, 6vw, 52px);
+      font-weight: 900;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 3px 4px rgba(0,0,0,0.1));
+    }
+
+    .choice-lbl {
+      font-size: 13px;
+      font-weight: 800;
+      color: #475569;
+    }
+
+    /* Modales (Coffre Victoire & Album Autocollants) */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 40;
+      transition: opacity 0.2s;
+    }
+
+    .modal-bg.hidden { opacity: 0; pointer-events: none; }
+
+    .modal-card {
+      background: #ffffff;
+      border: 5px solid #fbbf24;
+      border-radius: 30px;
+      padding: 26px 28px;
+      max-width: 460px;
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    }
+
+    .sticker-unlock {
+      background: linear-gradient(135deg, #fef3c7, #fce7f3);
+      border: 3px dashed #f59e0b;
+      border-radius: 20px;
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      color: #9a3412;
+    }
+
+    .album-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      width: 100%;
+    }
+
+    .album-slot {
+      aspect-ratio: 1 / 1;
+      background: #f1f5f9;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      gap: 2px;
+    }
+    .album-slot.locked {
+      opacity: 0.4;
+      filter: grayscale(1);
+    }
+    .album-slot span {
+      font-size: 10px;
+      font-weight: 800;
+      color: #475569;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #f97316, #ec4899);
+      color: #ffffff;
+      border: none;
+      padding: 14px 20px;
+      border-radius: 18px;
+      font-size: 17px;
+      font-weight: 900;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 6px 0 #be185d;
+    }
+    .btn-primary:active { transform: translateY(3px); box-shadow: 0 2px 0 #be185d; }
+  </style>
+</head>
+<body>
+
+  <div class="sky-clouds">
+    <div class="cloud" style="top:4%;animation-duration:32s;">☁️</div>
+    <div class="cloud" style="top:16%;animation-duration:44s;animation-delay:-14s;font-size:50px;">☁️</div>
+    <div class="cloud" style="top:9%;animation-duration:38s;animation-delay:-24s;font-size:74px;">☁️</div>
+  </div>
+
+  <canvas id="fxCanvas"></canvas>
+
+  <div class="shell">
+    <div class="header">
+      <div class="brand">
+        <div class="brand-badge">🦊</div>
+        <div>
+          <h1>La Forêt Enchantée</h1>
+          <div class="subtitle">Aide Léo le Renard à trouver le Coffre au Trésor !</div>
+        </div>
+      </div>
+
+      <div class="top-pills">
+        <button class="pill-btn" id="btnAlbum">🏆 Album (<span id="albumCount">0/8</span>)</button>
+        <div class="pill-btn" style="cursor:default;">⭐ <span id="totalStars">0</span></div>
+        <button class="sound-btn" id="btnSound" title="Son">🔊</button>
+      </div>
+    </div>
+
+    <div class="settings-box">
+      <div class="setting-row">
+        <span class="row-lbl">Mission :</span>
+        <div class="btn-wrap" id="modeBtns"></div>
+      </div>
+      <div class="setting-row">
+        <span class="row-lbl">Âge :</span>
+        <div class="btn-wrap" id="lvlBtns"></div>
+      </div>
+    </div>
+
+    <!-- Chemin de progression vers le Coffre -->
+    <div class="adventure-map" id="adventureMap"></div>
+
+    <!-- Mascotte Léo & consigne -->
+    <div class="mascot-row">
+      <div class="mascot-face" id="mascotFace">🦊</div>
+      <div class="mascot-bubble">
+        <div class="prompt-title" id="promptTitle">Trouve l'intrus !</div>
+        <div class="mascot-say" id="mascotSay">Regarde bien les 4 cartes, une seule ne va pas avec les autres !</div>
+      </div>
+    </div>
+
+    <div class="puzzle-area">
+      <div class="sequence-strip" id="sequenceStrip" style="display:none;"></div>
+      <div class="choices-grid" id="choicesGrid"></div>
+    </div>
+  </div>
+
+  <!-- Modal Victoire & Coffre au Trésor -->
+  <div class="modal-bg hidden" id="winModal">
+    <div class="modal-card">
+      <div style="font-size:50px;" id="winStars">⭐⭐⭐</div>
+      <h2 style="font-size:28px;font-weight:900;color:#ea580c;">Trésor Ouvert ! 🎁</h2>
+      <p style="font-size:15px;color:#475569;font-weight:700;" id="winMsg">Léo a traversé toute la forêt grâce à toi !</p>
+      <div class="sticker-unlock" id="unlockedStickerBox">
+        <span style="font-size:38px;" id="newStickerIcon">🦄</span>
+        <div style="text-align:left;">
+          <div style="font-size:11px;text-transform:uppercase;color:#d97706;">Nouvel Autocollant !</div>
+          <div style="font-size:16px;" id="newStickerName">Licorne Magique</div>
+        </div>
+      </div>
+      <button class="btn-primary" id="btnPlayAgain">▶ Nouvelle Aventure</button>
+    </div>
+  </div>
+
+  <!-- Modal Album d'Autocollants -->
+  <div class="modal-bg hidden" id="albumModal">
+    <div class="modal-card">
+      <h2 style="font-size:24px;font-weight:900;color:#8b5cf6;">🏆 Mon Album de Trésors</h2>
+      <p style="font-size:13px;color:#64748b;font-weight:700;">Finis des parties pour collectionner les 8 autocollants magiques !</p>
+      <div class="album-grid" id="albumGrid"></div>
+      <button class="btn-primary" id="btnCloseAlbum">Fermer</button>
+    </div>
+  </div>
+
+<script>
+(() => {
+  const MODES = [
+    { id: 'mix',    label: '🎲 Aventure Complète' },
+    { id: 'intrus', label: "🔎 Trouve l'Intrus" },
+    { id: 'suite',  label: '🧩 Suites Magiques' }
+  ];
+
+  const LEVELS = [
+    { id: 'easy',   label: '4-6 ans' },
+    { id: 'medium', label: '6-8 ans' },
+    { id: 'hard',   label: '8-11 ans' }
+  ];
+
+  const STICKERS = [
+    { id: 'unicorn', icon: '🦄', name: 'Licorne' },
+    { id: 'dragon',  icon: '🐉', name: 'Dragon' },
+    { id: 'crown',   icon: '👑', name: 'Couronne' },
+    { id: 'rocket',  icon: '🚀', name: 'Fusée' },
+    { id: 'dolphin', icon: '🐬', name: 'Dauphin' },
+    { id: 'dino',    icon: '🦖', name: 'T-Rex' },
+    { id: 'rainbow', icon: '🌈', name: 'Arc-en-ciel' },
+    { id: 'gem',     icon: '💎', name: 'Diamant' }
+  ];
+
+  const TOTAL_STEPS = 10;
+
+  // Sauvegarde
+  const SAVE_KEY = 'foret_enchantee_v1';
+  let save = { stars: 0, stickers: [], mode: 'mix', level: 'easy', muted: false };
+  try {
+    const r = localStorage.getItem(SAVE_KEY);
+    if (r) save = { ...save, ...JSON.parse(r) };
+  } catch (e) {}
+  function writeSave() {
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {}
+  }
+
+  // Audio joyeux (sons doux type xylophone)
+  let audioCtx = null;
+  function initAudio() {
+    if (save.muted) return;
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  }
+  function note(f, d, t = 'sine', v = 0.11, delay = 0) {
+    if (save.muted || !audioCtx) return;
+    const now = audioCtx.currentTime + delay;
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = t; o.frequency.setValueAtTime(f, now);
+    g.gain.setValueAtTime(v, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + d);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(now); o.stop(now + d);
+  }
+  function sfxGood() {
+    note(587.3, 0.12, 'triangle', 0.11, 0);
+    note(783.9, 0.14, 'triangle', 0.11, 0.07);
+    note(987.7, 0.2,  'sine',     0.12, 0.14);
+  }
+  function sfxBad() {
+    note(260, 0.14, 'sine', 0.08, 0);
+    note(210, 0.18, 'sine', 0.08, 0.09);
+  }
+  function sfxWin() {
+    [523, 659, 784, 1046, 1318].forEach((f, i) => note(f, 0.22, 'triangle', 0.12, i * 0.09));
+  }
+
+  // Particules & Confettis
+  const fxCanvas = document.getElementById('fxCanvas');
+  const fxCtx = fxCanvas.getContext('2d');
+  let particles = [];
+  function resizeFx() { fxCanvas.width = window.innerWidth; fxCanvas.height = window.innerHeight; }
+  resizeFx();
+  window.addEventListener('resize', resizeFx);
+
+  function burstAt(x, y, count = 22) {
+    const cols = ['#f97316', '#ec4899', '#fbbf24', '#10b981', '#38bdf8', '#a855f7'];
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const spd = 2 + Math.random() * 6;
+      particles.push({
+        x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 2,
+        s: 6 + Math.random() * 7, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.2,
+        c: cols[i % cols.length], life: 1.0
+      });
+    }
+  }
+
+  function launchConfetti() {
+    const cols = ['#f97316', '#ec4899', '#fbbf24', '#10b981', '#38bdf8'];
+    for (let i = 0; i < 95; i++) {
+      particles.push({
+        x: Math.random() * fxCanvas.width, y: -20 - Math.random() * 180,
+        vx: (Math.random() - 0.5) * 4, vy: 2.5 + Math.random() * 4.5,
+        s: 7 + Math.random() * 7, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.15,
+        c: cols[i % cols.length], life: 2.5
+      });
+    }
+  }
+
+  function animFx() {
+    requestAnimationFrame(animFx);
+    if (!particles.length) { fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height); return; }
+    fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx; p.y += p.vy; p.vy += 0.08; p.rot += p.vr; p.life -= 0.016;
+      fxCtx.save();
+      fxCtx.globalAlpha = Math.max(0, Math.min(1, p.life));
+      fxCtx.translate(p.x, p.y); fxCtx.rotate(p.rot);
+      fxCtx.fillStyle = p.c;
+      fxCtx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+      fxCtx.restore();
+      if (p.life <= 0 || p.y > fxCanvas.height + 40) particles.splice(i, 1);
+    }
+  }
+  animFx();
+
+  // =========================================================
+  // FORMES GÉOMÉTRIQUES BRILLANTES (SVG) & CATÉGORIES ENFANTS
+  // =========================================================
+  const COLORS = [
+    { id: 'red',    name: 'Rouge',  hex: '#ff4757' },
+    { id: 'blue',   name: 'Bleu',   hex: '#1e90ff' },
+    { id: 'green',  name: 'Vert',   hex: '#2ed573' },
+    { id: 'yellow', name: 'Jaune',  hex: '#ffa502' },
+    { id: 'purple', name: 'Violet', hex: '#a855f7' }
+  ];
+  const SHAPES = [
+    { id: 'circle',   name: 'Rond' },
+    { id: 'square',   name: 'Carré' },
+    { id: 'triangle', name: 'Triangle' },
+    { id: 'star',     name: 'Étoile' },
+    { id: 'heart',    name: 'Cœur' }
+  ];
+
+  function makeShapeSVG(shapeId, colorHex, size = 48) {
+    let shape = '';
+    if (shapeId === 'circle') {
+      shape = `<circle cx="32" cy="32" r="24" fill="${colorHex}" stroke="#1e293b" stroke-width="3"/>
+               <ellipse cx="24" cy="21" rx="8" ry="4" fill="rgba(255,255,255,0.45)" transform="rotate(-25 24 21)"/>`;
+    } else if (shapeId === 'square') {
+      shape = `<rect x="10" y="10" width="44" height="44" rx="10" fill="${colorHex}" stroke="#1e293b" stroke-width="3"/>
+               <rect x="15" y="15" width="20" height="6" rx="3" fill="rgba(255,255,255,0.45)"/>`;
+    } else if (shapeId === 'triangle') {
+      shape = `<polygon points="32,7 57,54 7,54" fill="${colorHex}" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>`;
+    } else if (shapeId === 'heart') {
+      shape = `<path d="M32 54 C12 40 7 26 14 16 C20 8 29 12 32 19 C35 12 44 8 50 16 C57 26 52 40 32 54 Z" fill="${colorHex}" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>`;
+    } else {
+      shape = `<polygon points="32,5 39,22 58,23 43,35 48,54 32,43 16,54 21,35 6,23 25,22" fill="${colorHex}" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>`;
+    }
+    return `<svg width="${size}" height="${size}" viewBox="0 0 64 64">${shape}</svg>`;
+  }
+
+  const FAMILIES = {
+    easy: [
+      { name: 'les animaux de la forêt', items: [['🦊','Renard'],['🦉','Hibou'],['🐻','Ours'],['🐰','Lapin'],['🐿️','Écureuil']] },
+      { name: 'les gourmandises', items: [['🍰','Gâteau'],['🍩','Donut'],['🍪','Cookie'],['🍦','Glace'],['🧁','Cupcake']] },
+      { name: 'les fruits', items: [['🍓','Fraise'],['🍌','Banane'],['🍉','Pastèque'],['🍎','Pomme'],['🍇','Raisin']] },
+      { name: 'les véhicules', items: [['🚗','Voiture'],['🚂','Train'],['🚌','Bus'],['🚜','Tracteur'],['🚲','Vélo']] }
+    ],
+    medium: [
+      { name: 'les animaux de la mer', items: [['🐳','Baleine'],['🐬','Dauphin'],['🐙','Poulpe'],['🦀','Crabe'],['🐠','Poisson']] },
+      { name: 'les dinosaures & créatures', items: [['🦖','T-Rex'],['🦕','Diplodocus'],['🦄','Licorne'],['🐉','Dragon'],['🦋','Papillon']] },
+      { name: 'les jouets & jeux', items: [['⚽','Ballon'],['🧸','Nounours'],['🎨','Peinture'],['🪁','Cerf-volant'],['🧩','Puzzle']] },
+      { name: 'la météo', items: [['☀️','Soleil'],['☁️','Nuage'],['🌧️','Pluie'],['🌈','Arc-en-ciel'],['❄️','Flocon']] }
+    ],
+    hard: [
+      { name: 'les instruments de musique', items: [['🎸','Guitare'],['🎹','Piano'],['🎺','Trompette'],['🥁','Tambour'],['🎻','Violon']] },
+      { name: 'l’espace', items: [['🚀','Fusée'],['🪐','Saturne'],['🌙','Lune'],['☄️','Comète'],['🛸','Soucoupe']] },
+      { name: 'les animaux d’Afrique', items: [['🦁','Lion'],['🐘','Éléphant'],['🦒','Girafe'],['🦓','Zèbre'],['🦏','Rhinocéros']] },
+      { name: 'les sports', items: [['⚽','Football'],['🏀','Basket'],['🎾','Tennis'],['🏓','Ping-pong'],['🥊','Boxe']] }
+    ]
+  };
+
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function buildIntrus() {
+    const lvl = save.level;
+    const roll = Math.random();
+
+    if (roll < 0.42) {
+      if (Math.random() > 0.5) {
+        const mainS = pick(SHAPES), oddS = pick(SHAPES.filter(s => s.id !== mainS.id));
+        const cols = shuffle(COLORS).slice(0, 4);
+        const cards = [0, 1, 2].map(i => ({ html: makeShapeSVG(mainS.id, cols[i].hex), label: `${mainS.name} ${cols[i].name}`, correct: false }));
+        cards.push({ html: makeShapeSVG(oddS.id, cols[3].hex), label: `${oddS.name} ${cols[3].name}`, correct: true });
+        return {
+          title: "🔎 Trouve l'intrus parmi les formes !",
+          seq: null, choices: shuffle(cards),
+          explain: `Les 3 autres sont des ${mainS.name}s ! Lui, c'est un ${oddS.name}.`
+        };
+      } else {
+        const mainC = pick(COLORS), oddC = pick(COLORS.filter(c => c.id !== mainC.id));
+        const sh = shuffle(SHAPES).slice(0, 4);
+        const cards = [0, 1, 2].map(i => ({ html: makeShapeSVG(sh[i].id, mainC.hex), label: `${sh[i].name} ${mainC.name}`, correct: false }));
+        cards.push({ html: makeShapeSVG(sh[3].id, oddC.hex), label: `${sh[3].name} ${oddC.name}`, correct: true });
+        return {
+          title: "🔎 Trouve la couleur intruse !",
+          seq: null, choices: shuffle(cards),
+          explain: `Les 3 autres sont ${mainC.name}, pas ${oddC.name} !`
+        };
+      }
+    }
+
+    if (lvl === 'hard' && roll < 0.65) {
+      const mult = pick([2, 5, 10]);
+      const base = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 3).map(n => n * mult);
+      const odd = base[0] + (mult === 2 ? 1 : 3);
+      const cards = base.map(n => ({ html: `<span>${n}</span>`, label: '', correct: false }));
+      cards.push({ html: `<span>${odd}</span>`, label: '', correct: true });
+      return {
+        title: "🔎 Quel nombre est l'intrus ?",
+        seq: null, choices: shuffle(cards),
+        explain: `${base.join(', ')} sont dans la table de ${mult}, mais pas ${odd} !`
+      };
+    }
+
+    const fams = shuffle(FAMILIES[lvl] || FAMILIES.easy);
+    const threes = shuffle(fams[0].items).slice(0, 3);
+    const odd = pick(fams[1].items);
+    const cards = threes.map(([em, nm]) => ({ html: em, label: nm, correct: false }));
+    cards.push({ html: odd[0], label: odd[1], correct: true });
+    return {
+      title: "🔎 Qui ne fait pas partie de la famille ?",
+      seq: null, choices: shuffle(cards),
+      explain: `Les 3 autres sont ${fams[0].name}, alors que "${odd[1]}" est dans ${fams[1].name} !`
+    };
+  }
+
+  function buildSuite() {
+    const lvl = save.level;
+    const roll = Math.random();
+
+    if ((lvl === 'medium' && roll < 0.45) || (lvl === 'hard' && roll < 0.55)) {
+      const step = lvl === 'medium' ? pick([2, 3, 5, 10]) : pick([3, 4, 6, 7, 8, -2, -3]);
+      const start = step < 0 ? 25 + Math.floor(Math.random() * 15) : 2 + Math.floor(Math.random() * 8);
+      const seq = [0, 1, 2, 3].map(i => ({ html: `${start + i * step}` }));
+      const ans = start + 4 * step;
+      const set = new Set([ans]);
+      while (set.size < 4) {
+        const fk = ans + pick([-4, -2, -1, 1, 2, 3, 5]);
+        if (fk >= 0) set.add(fk);
+      }
+      return {
+        title: "🧩 Trouve le nombre manquant !",
+        seq,
+        choices: shuffle(Array.from(set)).map(v => ({ html: `<span>${v}</span>`, label: '', correct: v === ans })),
+        explain: `On avance de ${step > 0 ? '+' + step : step} à chaque saut : réponse ${ans} !`
+      };
+    }
+
+    const useShapes = Math.random() < 0.6;
+    let tokens = [];
+    if (useShapes) {
+      const sP = shuffle(SHAPES).slice(0, 3), cP = shuffle(COLORS).slice(0, 3);
+      tokens = [0, 1, 2].map(i => ({
+        key: sP[i].id + cP[i].id,
+        html: makeShapeSVG(sP[i].id, cP[i].hex, 42),
+        cHtml: makeShapeSVG(sP[i].id, cP[i].hex, 48),
+        label: `${sP[i].name} ${cP[i].name}`
+      }));
+    } else {
+      const ems = shuffle([
+        ['🦊','Renard'],['🦉','Hibou'],['🍄','Champignon'],['🍓','Fraise'],
+        ['🌸','Fleur'],['🦋','Papillon'],['🌞','Soleil'],['🌙','Lune'],['⭐','Étoile']
+      ]).slice(0, 3);
+      tokens = ems.map(([em, lb]) => ({ key: lb, html: em, cHtml: em, label: lb }));
+    }
+
+    let pat, exp;
+    if (lvl === 'easy') {
+      pat = [tokens[0], tokens[1], tokens[0], tokens[1], tokens[0]];
+      exp = `Ça alterne toujours : ${tokens[0].label}, puis ${tokens[1].label} !`;
+    } else if (lvl === 'medium') {
+      if (Math.random() > 0.5) {
+        pat = [tokens[0], tokens[0], tokens[1], tokens[0], tokens[0], tokens[1]];
+        exp = `Le rythme est : deux ${tokens[0].label}, puis un ${tokens[1].label} !`;
+      } else {
+        pat = [tokens[0], tokens[1], tokens[2], tokens[0], tokens[1], tokens[2]];
+        exp = `On répète les 3 dans l'ordre : ${tokens[0].label}, ${tokens[1].label}, ${tokens[2].label} !`;
+      }
+    } else {
+      if (Math.random() > 0.5) {
+        pat = [tokens[0], tokens[1], tokens[1], tokens[0], tokens[1], tokens[1]];
+        exp = `Le motif est : 1× ${tokens[0].label}, puis 2× ${tokens[1].label} !`;
+      } else {
+        pat = [tokens[0], tokens[1], tokens[2], tokens[0], tokens[1], tokens[2]];
+        exp = `On recommence la boucle de 3 à chaque fois !`;
+      }
+    }
+
+    const ans = pat[pat.length - 1];
+    const dists = [];
+    if (useShapes) {
+      const sh = shuffle(SHAPES), co = shuffle(COLORS);
+      for (let i = 0; i < 6 && dists.length < 3; i++) {
+        const k = sh[i % sh.length].id + co[(i + 1) % co.length].id;
+        if (k !== ans.key && !dists.some(d => d.key === k)) {
+          dists.push({
+            key: k,
+            cHtml: makeShapeSVG(sh[i % sh.length].id, co[(i + 1) % co.length].hex, 48),
+            label: `${sh[i % sh.length].name} ${co[(i + 1) % co.length].name}`
+          });
+        }
+      }
+    } else {
+      [tokens[0], tokens[1], tokens[2], { key: 'Trèfle', cHtml: '🍀', label: 'Trèfle' }]
+        .filter(t => t.key !== ans.key).slice(0, 3).forEach(t => dists.push(t));
+    }
+
+    return {
+      title: "🧩 Que faut-il mettre à la place du ❓ ?",
+      seq: pat.slice(0, -1).map(t => ({ html: t.html })),
+      choices: shuffle([
+        { html: ans.cHtml, label: ans.label, correct: true },
+        ...dists.slice(0, 3).map(d => ({ html: d.cHtml, label: d.label, correct: false }))
+      ]),
+      explain: exp
+    };
+  }
+
+  // =========================================================
+  // DÉROULEMENT DE L'AVENTURE
+  // =========================================================
+  let step = 0, firstTry = 0, hadErr = false, locked = false;
+
+  function renderMapTrail() {
+    const map = document.getElementById('adventureMap');
+    map.innerHTML = '';
+    for (let i = 0; i < TOTAL_STEPS; i++) {
+      const d = document.createElement('div');
+      if (i < step) {
+        d.className = 'trail-step done';
+        d.textContent = '✓';
+      } else if (i === step) {
+        d.className = 'trail-step current';
+        d.textContent = '🦊';
+      } else {
+        d.className = 'trail-step';
+        d.textContent = i + 1;
+      }
+      map.appendChild(d);
+    }
+    const chest = document.createElement('div');
+    chest.className = 'treasure-end';
+    chest.textContent = step >= TOTAL_STEPS ? '👑' : '🎁';
+    map.appendChild(chest);
+  }
+
+  function loadPuzzle() {
+    locked = false;
+    hadErr = false;
+    renderMapTrail();
+
+    const mFace = document.getElementById('mascotFace');
+    mFace.className = 'mascot-face';
+    const say = document.getElementById('mascotSay');
+    say.className = 'mascot-say';
+    say.textContent = 'Observe bien chaque indice pour m’aider à avancer !';
+
+    const type = save.mode === 'mix' ? (Math.random() > 0.5 ? 'intrus' : 'suite') : save.mode;
+    const puz = type === 'intrus' ? buildIntrus() : buildSuite();
+    document.getElementById('promptTitle').textContent = puz.title;
+
+    const strip = document.getElementById('sequenceStrip');
+    if (puz.seq) {
+      strip.style.display = 'flex';
+      strip.innerHTML = puz.seq.map(x => `<div class="seq-slot">${x.html}</div>`).join('') +
+                        `<div class="seq-slot mystery">❓</div>`;
+    } else {
+      strip.style.display = 'none';
+    }
+
+    const grid = document.getElementById('choicesGrid');
+    grid.innerHTML = '';
+    puz.choices.forEach(ch => {
+      const btn = document.createElement('button');
+      btn.className = 'choice-card';
+      btn.innerHTML = `<div class="choice-vis">${ch.html}</div>${ch.label ? `<div class="choice-lbl">${ch.label}</div>` : ''}`;
+      btn.onclick = (ev) => onPick(ch, btn, puz.explain, ev);
+      grid.appendChild(btn);
+    });
+  }
+
+  function onPick(ch, btn, explain, ev) {
+    initAudio();
+    if (locked) return;
+
+    const mFace = document.getElementById('mascotFace');
+    const say = document.getElementById('mascotSay');
+
+    if (ch.correct) {
+      locked = true;
+      btn.classList.add('correct');
+      if (!hadErr) firstTry++;
+      sfxGood();
+
+      const rect = btn.getBoundingClientRect();
+      burstAt(rect.left + rect.width / 2, rect.top + rect.height / 2, 24);
+
+      mFace.className = 'mascot-face happy';
+      say.className = 'mascot-say good';
+      say.textContent = `Youpi ! ${explain}`;
+
+      step++;
+      renderMapTrail();
+
+      setTimeout(() => {
+        if (step >= TOTAL_STEPS) finishGame();
+        else loadPuzzle();
+      }, 1500);
+    } else {
+      hadErr = true;
+      btn.classList.add('wrong');
+      btn.disabled = true;
+      sfxBad();
+
+      mFace.className = 'mascot-face oops';
+      say.className = 'mascot-say bad';
+      say.textContent = 'Oups ! Essaie une autre carte, je sais que tu vas trouver 💪';
+    }
+  }
+
+  function finishGame() {
+    sfxWin();
+    launchConfetti();
+    const stars = firstTry >= 9 ? 3 : (firstTry >= 6 ? 2 : 1);
+    save.stars += stars;
+
+    // Débloquer un autocollant pas encore possédé (ou aléatoire si tous débloqués)
+    const missing = STICKERS.filter(s => !save.stickers.includes(s.id));
+    const rewardSticker = missing.length > 0 ? pick(missing) : pick(STICKERS);
+    if (!save.stickers.includes(rewardSticker.id)) save.stickers.push(rewardSticker.id);
+
+    writeSave();
+    renderSettings();
+
+    document.getElementById('winStars').textContent = '⭐'.repeat(stars);
+    document.getElementById('winMsg').textContent = `Tu as réussi ${firstTry} énigmes du premier coup !`;
+    document.getElementById('newStickerIcon').textContent = rewardSticker.icon;
+    document.getElementById('newStickerName').textContent = rewardSticker.name;
+    document.getElementById('winModal').classList.remove('hidden');
+  }
+
+  function startNew() {
+    particles = [];
+    step = 0;
+    firstTry = 0;
+    document.getElementById('winModal').classList.add('hidden');
+    loadPuzzle();
+  }
+
+  function renderAlbum() {
+    const g = document.getElementById('albumGrid');
+    g.innerHTML = '';
+    STICKERS.forEach(s => {
+      const has = save.stickers.includes(s.id);
+      const d = document.createElement('div');
+      d.className = 'album-slot' + (has ? '' : ' locked');
+      d.innerHTML = `${has ? s.icon : '❓'}<span>${has ? s.name : 'À trouver'}</span>`;
+      g.appendChild(d);
+    });
+  }
+
+  function renderSettings() {
+    document.getElementById('totalStars').textContent = save.stars;
+    document.getElementById('albumCount').textContent = `${save.stickers.length}/${STICKERS.length}`;
+    document.getElementById('btnSound').textContent = save.muted ? '🔇' : '🔊';
+
+    const mW = document.getElementById('modeBtns');
+    mW.innerHTML = '';
+    MODES.forEach(m => {
+      const b = document.createElement('button');
+      b.className = 'chip' + (save.mode === m.id ? ' active' : '');
+      b.textContent = m.label;
+      b.onclick = () => { save.mode = m.id; writeSave(); renderSettings(); startNew(); };
+      mW.appendChild(b);
+    });
+
+    const lW = document.getElementById('lvlBtns');
+    lW.innerHTML = '';
+    LEVELS.forEach(l => {
+      const b = document.createElement('button');
+      b.className = 'chip' + (save.level === l.id ? ' active' : '');
+      b.textContent = l.label;
+      b.onclick = () => { save.level = l.id; writeSave(); renderSettings(); startNew(); };
+      lW.appendChild(b);
+    });
+  }
+
+  document.getElementById('btnPlayAgain').onclick = startNew;
+  document.getElementById('btnAlbum').onclick = () => {
+    renderAlbum();
+    document.getElementById('albumModal').classList.remove('hidden');
+  };
+  document.getElementById('btnCloseAlbum').onclick = () => {
+    document.getElementById('albumModal').classList.add('hidden');
+  };
+  document.getElementById('btnSound').onclick = () => {
+    save.muted = !save.muted;
+    writeSave();
+    if (!save.muted) initAudio();
+    renderSettings();
+  };
+
+  renderSettings();
+  startNew();
+})();
+</script>
+</body>
+</html>

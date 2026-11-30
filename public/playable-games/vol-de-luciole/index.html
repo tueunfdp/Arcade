@@ -1,0 +1,133 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Vol de Luciole</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Nunito:wght@600;800&display=swap">
+<style>
+/* Plein écran : une grotte (toujours sombre), le canvas remplit la page */
+:root{--nuit:#0b1530;--roche:#2b3f66;--lueur:#d8ff5a;--texte:#eef4ff;--discret:#9fb2d8;color-scheme:dark}
+html,body{height:100%}
+body{background:var(--nuit);color:var(--texte);font-family:Nunito,system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-sizing:border-box;display:flex;justify-content:center;align-items:center;overflow:hidden}
+#cadre{position:relative;width:min(100%,calc((100vh - 24px) * 2 / 3));aspect-ratio:2/3;border:2px solid var(--roche);border-radius:12px;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer;user-select:none}
+canvas:focus-visible{outline:3px solid var(--lueur);outline-offset:-3px}
+</style>
+<div id="cadre"><canvas id="c" width="400" height="600" tabindex="0" aria-label="Vol de Luciole. Touchez ou appuyez sur Espace pour voler."></canvas></div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+const W=400,H=600,R=12,L=64,GRAV=1300,SAUT=-390;
+const NIVEAUX=[
+ {nom:'Grotte',but:10,fond:'#0b1530',roc:'#2b3f66',clair:'#4a6aa5',vit:150,trou:180},
+ {nom:'Forêt',but:15,fond:'#0c2418',roc:'#285438',clair:'#478a57',vit:170,trou:165},
+ {nom:'Volcan',but:20,fond:'#2a0d10',roc:'#6b2a22',clair:'#b0502f',vit:190,trou:155},
+ {nom:'Espace',but:25,fond:'#120a2a',roc:'#46327a',clair:'#7a5cc0',vit:210,trou:145}];
+const SKINS=[{nom:'Lime',c:'#d8ff5a',g:'216,255,90'},{nom:'Braise',c:'#ff9a3c',g:'255,154,60'},{nom:'Glace',c:'#6fe8ff',g:'111,232,255'},{nom:'Rose',c:'#ff7ac8',g:'255,122,200'},{nom:'Or',c:'#ffd700',g:'255,215,0'}];
+let niv=0,skin=0,faits=0;
+try{faits=Math.min(4,+localStorage.getItem('luciole-faits')||0);skin=Math.min(faits,+localStorage.getItem('luciole-skin')||0);niv=Math.min(3,faits)}catch(e){}
+function garder(){try{localStorage.setItem('luciole-faits',faits);localStorage.setItem('luciole-skin',skin);localStorage.setItem('luciole-records',JSON.stringify(records))}catch(e){}}
+let annonce=0,records=[0,0,0,0];
+try{const a=JSON.parse(localStorage.getItem('luciole-records'));if(Array.isArray(a))records=records.map((_,i)=>+a[i]||0)}catch(e){}
+let etat,y,v,murs,score,t=0,fin=0,prev=0;
+const poussiere=Array.from({length:40},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.5}));
+function reset(){annonce=0;etat='menu';y=H/2;v=0;murs=[];score=0}
+function ajouter(){const trou=Math.max(125,NIVEAUX[niv].trou-score*1.2);murs.push({x:W+20,h:60+Math.random()*(H-trou-120),trou,compte:false})}
+function jouer(){reset();etat='pret'}
+function agir(){
+  if(etat==='menu')return jouer();
+  if(etat==='perdu'){if(t-fin>.5)jouer();return}
+  if(etat==='pret'){etat='jeu';ajouter()}
+  v=SAUT;
+}
+function perdre(){etat='perdu';fin=t;records[niv]=Math.max(records[niv],score);garder()}
+function reussir(){annonce=t+2.5;faits=Math.max(faits,niv+1);garder()}
+function toucher(px,py){
+  if(etat==='menu'){
+    for(let i=0;i<4;i++)if(py>=130+i*58&&py<178+i*58){if(i<=faits){niv=i;jouer()}return}
+    if(py>=420&&py<500){const i=Math.floor((px-20)/72);if(i>=0&&i<SKINS.length&&i<=faits){skin=i;garder()}}
+    return;
+  }
+  if(etat==='perdu'&&py>440){
+    if(t-fin<.5)return;
+    if(py>=500)reset();else if(score>=NIVEAUX[niv].but&&niv<3){niv++;jouer()}else jouer();
+    return;
+  }
+  agir();
+}
+function maj(dt){
+  t+=dt;
+  if(etat==='menu')return;
+  if(etat==='pret'){y=H/2+Math.sin(t*3)*8;return}
+  v+=GRAV*dt;y+=v*dt;
+  if(etat==='perdu'){y=Math.min(y,H-R);return}
+  const vit=NIVEAUX[niv].vit+Math.min(130,score*3);
+  for(const m of murs){
+    m.x-=vit*dt;
+    if(!m.compte&&m.x+L<100-R){m.compte=true;score++;if(score===NIVEAUX[niv].but)reussir()}
+    const dansX=100+R*.8>m.x&&100-R*.8<m.x+L;
+    if(dansX&&(y-R*.8<m.h||y+R*.8>m.h+m.trou))perdre();
+  }
+  if(murs.length&&murs[murs.length-1].x<W-220)ajouter();
+  murs=murs.filter(m=>m.x>-L-10);
+  if(y>H-R||y<R)perdre();
+}
+function cristal(m,haut){
+  const bord=haut?m.h:m.h+m.trou,base=haut?0:H,s=haut?-1:1;
+  x.fillStyle=NIVEAUX[niv].roc;x.beginPath();
+  x.moveTo(m.x,base);x.lineTo(m.x,bord+s*26);x.lineTo(m.x+L/2,bord);x.lineTo(m.x+L,bord+s*26);x.lineTo(m.x+L,base);x.fill();
+  x.fillStyle=NIVEAUX[niv].clair;x.beginPath();
+  x.moveTo(m.x,base);x.lineTo(m.x,bord+s*26);x.lineTo(m.x+L/2,bord);x.lineTo(m.x+L/3,base);x.fill();
+}
+function texte(s,py,taille,coul,police='Nunito'){x.fillStyle=coul;x.font=(police==='Chango'?'':'800 ')+taille+'px '+police+', sans-serif';x.textAlign='center';x.fillText(s,W/2,py)}
+function dessin(){
+  x.fillStyle=NIVEAUX[niv].fond;x.fillRect(0,0,W,H);
+  x.fillStyle='rgba(159,178,216,.35)';
+  for(const p of poussiere){const px=((p.x-t*12*p.r)%W+W)%W;x.beginPath();x.arc(px,p.y,p.r,0,7);x.fill()}
+  for(const m of murs){cristal(m,true);cristal(m,false)}
+  if(etat==='menu')return menu();
+  const g=x.createRadialGradient(100,y,2,100,y,55);
+  const k=SKINS[skin];g.addColorStop(0,'rgba('+k.g+',.7)');g.addColorStop(1,'rgba('+k.g+',0)');
+  x.fillStyle=g;x.beginPath();x.arc(100,y,55,0,7);x.fill();
+  x.save();x.translate(100,y);x.rotate(Math.max(-.4,Math.min(.8,v/700)));
+  x.fillStyle='rgba(238,244,255,.75)';const a=Math.sin(t*30)*.4;
+  x.beginPath();x.ellipse(-2,-12,6,11,-.5+a,0,7);x.fill();
+  x.fillStyle=k.c;x.beginPath();x.arc(-5,1,R-1,0,7);x.fill();
+  x.fillStyle='#6b4a3a';x.beginPath();x.arc(7,-1,8,0,7);x.fill();
+  x.fillStyle='#fff';x.beginPath();x.arc(10,-3,2.5,0,7);x.fill();
+  x.restore();
+  const n=NIVEAUX[niv];
+  if(etat==='jeu'){
+    texte(score<n.but?score+' / '+n.but:score,72,36,score<n.but?'#eef4ff':k.c,'Chango');
+    if(t<annonce){texte('Niveau réussi !',130,26,k.c,'Chango');texte('Continue, ça se corse',162,18,'#eef4ff')}
+  }
+  if(etat==='pret'){texte(n.nom,150,40,k.c,'Chango');texte('Objectif : '+n.but+', puis continue',200,20,'#eef4ff');texte('Touche pour voler',420,22,'#eef4ff')}
+  if(etat==='perdu'){
+    const ok=score>=n.but;x.fillStyle='rgba(5,8,20,.8)';x.fillRect(0,0,W,H);
+    texte(ok?'Bravo !':'Perdu !',180,40,ok?k.c:'#eef4ff','Chango');
+    texte(score,260,60,'#eef4ff','Chango');
+    texte('Record : '+records[niv],300,20,'#9fb2d8');
+    if(ok&&niv<3)texte('Skin '+SKINS[niv+1].nom+' débloqué',345,20,k.c);
+    else if(!ok)texte('Objectif : '+n.but,345,20,'#9fb2d8');
+    texte('Touche pour rejouer',405,22,'#eef4ff');
+    if(ok&&niv<3){bouton(80,442,240,48,k.c);texte('Niveau suivant',473,20,'#0b1530')}
+    bouton(100,505,200,48,'#2b3f66');texte('Menu',536,20,'#eef4ff');
+  }
+}
+function bouton(bx,by,l,h,coul){x.fillStyle=coul;x.beginPath();x.roundRect(bx,by,l,h,10);x.fill()}
+function menu(){
+  texte('Vol de Luciole',70,30,SKINS[skin].c,'Chango');texte('Choisis un niveau',112,18,'#eef4ff');
+  NIVEAUX.forEach((n,i)=>{const ouvert=i<=faits;bouton(50,130+i*58,300,48,ouvert?n.roc:'#26293a');
+    texte((i+1)+'. '+n.nom+(i<faits?'  ✓':ouvert?'':'  (bloqué)'),161+i*58,19,ouvert?'#fff':'#8a8fa6')});
+  texte('Skins',405,18,'#eef4ff');
+  SKINS.forEach((k,i)=>{const cx=56+i*72,ouvert=i<=faits;
+    if(i===skin){x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.arc(cx,450,28,0,7);x.stroke()}
+    x.fillStyle=ouvert?k.c:'#3a3e52';x.beginPath();x.arc(cx,450,20,0,7);x.fill();
+    x.fillStyle='#eef4ff';x.font='800 13px Nunito, sans-serif';x.fillText(ouvert?k.nom:'Niv. '+i,cx,496)});
+  texte('Réussis un niveau pour gagner un skin',550,15,'#9fb2d8');
+}
+function boucle(ms){const dt=Math.min(.033,(ms-prev)/1000||0);prev=ms;maj(dt);dessin();requestAnimationFrame(boucle)}
+c.addEventListener('pointerdown',e=>{e.preventDefault();c.focus();const b=c.getBoundingClientRect();toucher((e.clientX-b.left)*W/b.width,(e.clientY-b.top)*H/b.height)});
+addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();if(!e.repeat)agir()}
+  if(e.code==='Escape')reset();});
+reset();requestAnimationFrame(boucle);
+</script>
+
+</body></html>

@@ -1,0 +1,3595 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kingdom Fall: Stick Defense</title>
+  <meta name="description" content="Jeu de défense de château en HTML5 Canvas 2D inspiré de Defend Your Castle." />
+  <meta property="og:title" content="Kingdom Fall: Stick Defense" />
+  <meta property="og:description" content="Défendez votre forteresse à la force de la main royale, recrutez archers et mages, et lancez des sorts dévastateurs." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --bg-night: #120922;
+      --bg-panel: rgba(20, 14, 36, 0.92);
+      --bg-card: rgba(34, 24, 58, 0.88);
+      --border-subtle: rgba(253, 230, 138, 0.16);
+      --border-strong: rgba(245, 158, 11, 0.45);
+      --text-primary: #f8fafc;
+      --text-muted: #cbd5e1;
+      --accent-gold: #f59e0b;
+      --accent-moon: #fde68a;
+      --accent-crimson: #ef4444;
+      --accent-emerald: #10b981;
+      --accent-azure: #38bdf8;
+      --font-display: 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-night);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+    }
+
+    #game-wrapper {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background: #0d061c;
+    }
+
+    #gameCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    #gameCanvas.grabbing {
+      cursor: grabbing;
+    }
+
+    #gameCanvas.targeting {
+      cursor: crosshair;
+    }
+
+    .tabular {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* HUD Supérieur */
+    #top-hud {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: linear-gradient(180deg, rgba(13, 6, 28, 0.88) 0%, rgba(13, 6, 28, 0.42) 75%, transparent 100%);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      pointer-events: auto;
+      flex-wrap: wrap;
+    }
+
+    .hud-stat {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(18, 12, 34, 0.82);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 6px 12px;
+      backdrop-filter: blur(6px);
+    }
+
+    .hud-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .hud-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .hud-value.gold {
+      color: var(--accent-moon);
+    }
+
+    .hp-bar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 145px;
+    }
+
+    .hp-bar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .hp-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .hp-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #dc2626 0%, #10b981 100%);
+      transition: width 0.18s ease, background-color 0.2s ease;
+    }
+
+    .hp-fill.danger {
+      background: #ef4444;
+    }
+
+    .hp-fill.warning {
+      background: #f59e0b;
+    }
+
+    .hp-fill.healthy {
+      background: #10b981;
+    }
+
+    .wave-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .wave-track {
+      width: 78px;
+      height: 6px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+
+    .wave-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-gold);
+      transition: width 0.2s ease;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(18, 12, 34, 0.85);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      background: rgba(34, 24, 58, 0.95);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Barre des Sorts Actifs (Bas de l'écran) */
+    #spell-bar {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 12px;
+      background: rgba(16, 11, 30, 0.88);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      backdrop-filter: blur(8px);
+      z-index: 10;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .spell-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 170px;
+      min-height: 48px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(35, 25, 62, 0.9);
+      color: var(--text-primary);
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+      text-align: left;
+    }
+
+    .spell-btn:hover:not(:disabled) {
+      border-color: var(--accent-gold);
+      transform: translateY(-1px);
+    }
+
+    .spell-btn.armed {
+      border-color: #fde68a;
+      box-shadow: 0 0 0 2px rgba(253, 230, 138, 0.35);
+      background: rgba(68, 42, 92, 0.96);
+    }
+
+    .spell-btn:disabled,
+    .spell-btn.locked-spell {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .spell-cooldown-overlay {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      top: 0;
+      width: 0%;
+      background: rgba(10, 6, 20, 0.68);
+      pointer-events: none;
+      transition: width 0.1s linear;
+    }
+
+    .spell-icon {
+      position: relative;
+      z-index: 1;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .spell-icon.fire {
+      background: rgba(239, 68, 68, 0.22);
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      color: #fca5a5;
+    }
+
+    .spell-icon.lightning {
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: #bae6fd;
+    }
+
+    .spell-info {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .spell-title {
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .spell-status {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .spell-key {
+      position: relative;
+      z-index: 1;
+      margin-left: auto;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Toast discret */
+    #toast-banner {
+      position: absolute;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      background: rgba(18, 12, 34, 0.95);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-moon);
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 30;
+      white-space: nowrap;
+    }
+
+    #toast-banner.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Modales (Menu Titre, Entre-Vagues, Game Over, Pub simulée) */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 4, 18, 0.78);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 40;
+    }
+
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .panel {
+      width: 100%;
+      max-width: 1120px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 24px 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .panel.compact {
+      max-width: 560px;
+      text-align: center;
+    }
+
+    .display-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--accent-moon);
+      margin: 0;
+      text-wrap: balance;
+    }
+
+    .subtitle {
+      margin: 8px 0 0;
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .records-strip {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin: 18px 0;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      font-size: 14px;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 18px 0 22px;
+      text-align: left;
+    }
+
+    .guide-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .guide-item strong {
+      display: block;
+      font-size: 13px;
+      color: var(--accent-moon);
+      margin-bottom: 4px;
+    }
+
+    .guide-item span {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+      display: block;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 24px;
+      border-radius: 10px;
+      border: 1px solid rgba(253, 230, 138, 0.5);
+      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(40, 30, 68, 0.9);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--accent-gold);
+      background: rgba(54, 41, 88, 0.95);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-ad {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      background: rgba(6, 78, 59, 0.72);
+      color: #a7f3d0;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-ad:hover:not(:disabled) {
+      background: rgba(6, 95, 70, 0.9);
+    }
+
+    .btn-ad:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Conseil du Royaume (Écran d'entre-vagues) */
+    .council-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .council-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .council-stats strong {
+      color: var(--text-primary);
+    }
+
+    .council-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 16px 0 20px;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+    }
+
+    .council-actions-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Arbre d'amélioration en 3 branches avec connecteurs SVG */
+    .tree-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .branch-col {
+      position: relative;
+      background: rgba(15, 10, 28, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .branch-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent-moon);
+      margin: 0;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .branch-subtitle {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .branch-nodes-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 4px 0;
+    }
+
+    .branch-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .node-row {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 10px;
+    }
+
+    .node-row.cols-1 {
+      grid-template-columns: 1fr;
+    }
+
+    .node-row.cols-2 {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .upgrade-node {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease, opacity 0.14s ease;
+      min-height: 92px;
+    }
+
+    .upgrade-node:hover:not(:disabled) {
+      border-color: var(--accent-gold);
+      transform: translateY(-1px);
+      background: rgba(46, 33, 76, 0.95);
+    }
+
+    .upgrade-node.locked {
+      opacity: 0.5;
+      cursor: not-allowed;
+      background: rgba(20, 15, 34, 0.7);
+    }
+
+    .upgrade-node.maxed {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(14, 46, 38, 0.55);
+      cursor: default;
+    }
+
+    .upgrade-node.unaffordable:not(.maxed):not(.locked) {
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .node-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .node-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .node-level {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-moon);
+      white-space: nowrap;
+    }
+
+    .node-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .node-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 2px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .node-cost {
+      color: var(--accent-moon);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .node-cost.too-expensive {
+      color: #f87171;
+    }
+
+    .node-cost.done {
+      color: #6ee7b7;
+    }
+
+    .node-cost.req {
+      color: #94a3b8;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 11px;
+    }
+
+    @media (max-width: 980px) {
+      .tree-grid {
+        grid-template-columns: 1fr;
+      }
+      .panel {
+        padding: 18px 16px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      #top-hud {
+        padding: 8px 10px;
+        gap: 6px;
+      }
+      .hud-stat {
+        padding: 4px 8px;
+        gap: 6px;
+      }
+      .hp-bar-wrap {
+        min-width: 110px;
+      }
+      .spell-btn {
+        min-width: 142px;
+        padding: 6px 10px;
+      }
+      .spell-key {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="game-wrapper">
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- HUD Supérieur -->
+    <header id="top-hud" aria-label="Tableau de bord du royaume">
+      <div class="hud-group">
+        <div class="hud-stat">
+          <span class="hud-label">Jour</span>
+          <span id="hud-day" class="hud-value tabular">1</span>
+          <span class="wave-progress-wrap" aria-label="Progression de la vague">
+            <span class="wave-track"><span id="hud-wave-fill" class="wave-fill"></span></span>
+          </span>
+        </div>
+
+        <div class="hud-stat">
+          <div class="hp-bar-wrap">
+            <div class="hp-bar-head">
+              <span class="hud-label">Château</span>
+              <span id="hud-hp-text" class="tabular" style="font-weight:700;">100/100</span>
+            </div>
+            <div class="hp-track">
+              <div id="hud-hp-fill" class="hp-fill healthy"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-stat">
+          <span class="hud-label">Or</span>
+          <span id="hud-gold" class="hud-value gold tabular">0</span>
+        </div>
+
+        <div class="hud-stat">
+          <span class="hud-label">Score</span>
+          <span id="hud-score" class="hud-value tabular">0</span>
+        </div>
+      </div>
+
+      <div class="hud-group">
+        <button id="mute-btn" class="icon-btn" type="button" aria-label="Activer ou couper le son">
+          <span id="mute-label">Son : Actif</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Barre des Sorts Actifs -->
+    <div id="spell-bar" aria-label="Sorts du Roi">
+      <button id="spell-fireball-btn" class="spell-btn" type="button">
+        <div id="spell-fireball-cd" class="spell-cooldown-overlay"></div>
+        <div class="spell-icon fire">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c.5 3.5 4 5.5 4 9a4 4 0 1 1-8 0c0-1.5.7-3 1.7-4.2C9.5 8 10.5 9 11 9c0-2.5.4-4.8 1-7z"/><path d="M12 18a3 3 0 0 1-3-3c0-1.5 1-2.5 2-3.5.5 1 1.5 1.5 2 2.5.5.8 1 1.5 1 2a3 3 0 0 1-2 2z"/></svg>
+        </div>
+        <div class="spell-info">
+          <span class="spell-title">Boule de Feu</span>
+          <span id="spell-fireball-status" class="spell-status">Prêt</span>
+        </div>
+        <span class="spell-key">1</span>
+      </button>
+
+      <button id="spell-lightning-btn" class="spell-btn" type="button">
+        <div id="spell-lightning-cd" class="spell-cooldown-overlay"></div>
+        <div class="spell-icon lightning">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <div class="spell-info">
+          <span class="spell-title">Éclair Divin</span>
+          <span id="spell-lightning-status" class="spell-status">À débloquer</span>
+        </div>
+        <span class="spell-key">2</span>
+      </button>
+    </div>
+
+    <div id="toast-banner" role="status" aria-live="polite"></div>
+
+    <!-- Écran Titre -->
+    <div id="title-modal" class="modal-backdrop">
+      <div class="panel compact">
+        <h1 class="display-title" style="font-size: clamp(1.75rem, 4vw, 2.5rem);">KINGDOM FALL : STICK DEFENSE</h1>
+        <p class="subtitle">Saisissez les envahisseurs à pleine main et projetez-les dans les airs pour protéger votre forteresse jusqu'à l'aube.</p>
+
+        <div class="records-strip">
+          <div>Jour max atteint : <strong id="title-best-day" class="tabular" style="color:var(--accent-moon);">0</strong></div>
+          <span aria-hidden="true">·</span>
+          <div>Meilleur score : <strong id="title-best-score" class="tabular" style="color:var(--accent-moon);">0</strong></div>
+        </div>
+
+        <div class="guide-grid">
+          <div class="guide-item">
+            <strong>Main Royale</strong>
+            <span>Cliquez ou touchez un ennemi, glissez vite et relâchez pour l'écraser au sol.</span>
+          </div>
+          <div class="guide-item">
+            <strong>Garnison</strong>
+            <span>Recrutez archers, mages et maçons sur vos remparts entre chaque vague.</span>
+          </div>
+          <div class="guide-item">
+            <strong>Ennemis Lourds</strong>
+            <span>Les Géants et Béliers exigent la Force Titanesque ou le feu de vos mages.</span>
+          </div>
+          <div class="guide-item">
+            <strong>Sorts du Roi</strong>
+            <span>Utilisez Boule de Feu et Éclair Divin pour briser les assauts massifs.</span>
+          </div>
+        </div>
+
+        <button id="start-game-btn" class="btn-primary" type="button">Commencer la Bataille</button>
+      </div>
+    </div>
+
+    <!-- Écran Entre-Vagues : Conseil du Royaume & Arbre d'Amélioration -->
+    <div id="upgrade-modal" class="modal-backdrop hidden">
+      <div class="panel">
+        <div class="council-header">
+          <div>
+            <h2 id="council-title" class="display-title" style="font-size: 1.55rem;">Conseil du Royaume — Jour 1 Survécu</h2>
+            <p class="subtitle" style="margin-top:4px; font-size:13px;">Renforcez vos murailles, déployez votre garnison et éveillez la puissance du Roi.</p>
+          </div>
+          <div class="council-stats">
+            <div>Or disponible : <strong id="council-gold" class="tabular" style="color:var(--accent-moon);">0</strong></div>
+            <span aria-hidden="true">·</span>
+            <div>Butin du jour : <strong id="council-earned" class="tabular" style="color:#6ee7b7;">+0</strong></div>
+            <span aria-hidden="true">·</span>
+            <div>État du Château : <strong id="council-hp" class="tabular">100 / 100</strong></div>
+          </div>
+        </div>
+
+        <div class="council-actions">
+          <div class="council-actions-left">
+            <button id="repair-btn" class="btn-secondary" type="button">Réparer le Château (+30 PV · 35 Or)</button>
+            <button id="ad-reward-btn" class="btn-ad" type="button">Réparation Gratuite / +50% Or [Pub]</button>
+          </div>
+          <button id="next-wave-btn" class="btn-primary" type="button">Lancer le Jour 2</button>
+        </div>
+
+        <div class="tree-grid">
+          <!-- Branche 1 : Château -->
+          <section class="branch-col" aria-label="Branche Château">
+            <h3 class="branch-title">Branche Château <span class="branch-subtitle">Défense &amp; Économie</span></h3>
+            <div class="branch-nodes-wrap" id="branch-castle">
+              <svg class="branch-svg" id="svg-castle"></svg>
+              <div class="node-row cols-1">
+                <button class="upgrade-node" data-upgrade="walls" id="node-walls" type="button"></button>
+              </div>
+              <div class="node-row cols-2">
+                <button class="upgrade-node" data-upgrade="masons" id="node-masons" type="button"></button>
+                <button class="upgrade-node" data-upgrade="treasury" id="node-treasury" type="button"></button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Branche 2 : Garnison -->
+          <section class="branch-col" aria-label="Branche Garnison">
+            <h3 class="branch-title">Branche Garnison <span class="branch-subtitle">Unités automatiques</span></h3>
+            <div class="branch-nodes-wrap" id="branch-garrison">
+              <svg class="branch-svg" id="svg-garrison"></svg>
+              <div class="node-row cols-1">
+                <button class="upgrade-node" data-upgrade="archers" id="node-archers" type="button"></button>
+              </div>
+              <div class="node-row cols-2">
+                <button class="upgrade-node" data-upgrade="fireRate" id="node-fireRate" type="button"></button>
+                <button class="upgrade-node" data-upgrade="mages" id="node-mages" type="button"></button>
+              </div>
+              <div class="node-row cols-1">
+                <button class="upgrade-node" data-upgrade="fireArrows" id="node-fireArrows" type="button"></button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Branche 3 : Pouvoir du Roi -->
+          <section class="branch-col" aria-label="Branche Pouvoir du Roi">
+            <h3 class="branch-title">Branche Pouvoir du Roi <span class="branch-subtitle">Main &amp; Sorts</span></h3>
+            <div class="branch-nodes-wrap" id="branch-king">
+              <svg class="branch-svg" id="svg-king"></svg>
+              <div class="node-row cols-2">
+                <button class="upgrade-node" data-upgrade="strength" id="node-strength" type="button"></button>
+                <button class="upgrade-node" data-upgrade="fireball" id="node-fireball" type="button"></button>
+              </div>
+              <div class="node-row cols-2">
+                <button class="upgrade-node" data-upgrade="multiGrab" id="node-multiGrab" type="button"></button>
+                <button class="upgrade-node" data-upgrade="lightning" id="node-lightning" type="button"></button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- Écran Game Over -->
+    <div id="gameover-modal" class="modal-backdrop hidden">
+      <div class="panel compact">
+        <h2 class="display-title" style="font-size: 2rem; color:#fca5a5;">LE CHÂTEAU EST TOMBÉ</h2>
+        <p class="subtitle">Vos remparts ont cédé sous l'assaut des légions stickmen.</p>
+
+        <div class="records-strip" style="flex-direction:column; gap:10px;">
+          <div>Jour atteint : <strong id="go-day" class="tabular" style="color:var(--accent-moon);">1</strong> · Record : <strong id="go-best-day" class="tabular">1</strong></div>
+          <div>Score final : <strong id="go-score" class="tabular" style="color:var(--accent-moon);">0</strong> · Meilleur score : <strong id="go-best-score" class="tabular">0</strong></div>
+        </div>
+
+        <button id="restart-btn" class="btn-primary" type="button">Rejouer</button>
+      </div>
+    </div>
+
+    <!-- Modale Récompense Publicitaire (Simulation prête pour AdSense H5) -->
+    <div id="ad-modal" class="modal-backdrop hidden">
+      <div class="panel compact">
+        <h3 class="display-title" style="font-size: 1.35rem;">Bénédiction du Royaume</h3>
+        <p id="ad-status-text" class="subtitle">Annonce sponsorisée en cours... Récompense dans <span id="ad-countdown" class="tabular">2</span>s</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    'use strict';
+
+    // =========================================================================
+    // HOOKS DE MONÉTISATION (GOOGLE ADSENSE H5 GAMES ADS)
+    // =========================================================================
+
+    /**
+     * Hook appelé automatiquement à la fin de chaque vague (Jour survécu).
+     * Pour brancher Google AdSense H5 Games Ads, appelez adBreak() ici :
+     *   if (typeof adBreak === 'function') {
+     *     adBreak({ type: 'next', name: 'wave_end_' + day });
+     *   }
+     * @param {number} day - Numéro du jour qui vient de se terminer.
+     */
+    function onWaveEnd(day) {
+      // Hook vide prêt pour intégration Google AdSense H5 Games Ads
+    }
+
+    /**
+     * Hook appelé automatiquement lorsque les PV du château tombent à 0.
+     * Pour brancher Google AdSense H5 Games Ads, appelez adBreak() ici :
+     *   if (typeof adBreak === 'function') {
+     *     adBreak({ type: 'start', name: 'game_over_day_' + day });
+     *   }
+     * @param {number} day - Numéro du jour atteint avant la défaite.
+     */
+    function onGameOver(day) {
+      // Hook vide prêt pour intégration Google AdSense H5 Games Ads
+    }
+
+    /**
+     * Déclencheur du bouton "Réparation Gratuite / +50% Or [Pub]".
+     * Remplacez la simulation ci-dessous par adBreak({ type: 'reward', ... }).
+     * @param {Function} onRewardGranted - Callback exécuté lorsque la pub est validée.
+     */
+    function triggerRewardedAd(onRewardGranted) {
+      const adModal = document.getElementById('ad-modal');
+      const countdownEl = document.getElementById('ad-countdown');
+      adModal.classList.remove('hidden');
+      let remaining = 2;
+      countdownEl.textContent = String(remaining);
+
+      const timer = setInterval(() => {
+        remaining -= 1;
+        countdownEl.textContent = String(Math.max(0, remaining));
+        if (remaining <= 0) {
+          clearInterval(timer);
+          adModal.classList.add('hidden');
+          onRewardGranted();
+        }
+      }, 700);
+    }
+
+    // =========================================================================
+    // MOTEUR AUDIO PROCÉDURAL (WEB AUDIO API — AUCUN FICHIER EXTERNE)
+    // =========================================================================
+    const AudioEngine = (() => {
+      let ctx = null;
+      let muted = localStorage.getItem('kingdomFall_muted') === '1';
+
+      function ensureContext() {
+        if (muted) return null;
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function createNoiseBuffer(audioCtx, duration) {
+        const sampleRate = audioCtx.sampleRate;
+        const length = Math.floor(sampleRate * duration);
+        const buffer = audioCtx.createBuffer(1, length, sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < length; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+        return buffer;
+      }
+
+      return {
+        isMuted() {
+          return muted;
+        },
+        toggleMute() {
+          muted = !muted;
+          localStorage.setItem('kingdomFall_muted', muted ? '1' : '0');
+          return muted;
+        },
+        playGrab() {
+          const c = ensureContext();
+          if (!c) return;
+          const now = c.currentTime;
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(160, now);
+          osc.frequency.exponentialRampToValueAtTime(280, now + 0.06);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.connect(gain).connect(c.destination);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        },
+        playHeavyReject() {
+          const c = ensureContext();
+          if (!c) return;
+          const now = c.currentTime;
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(110, now);
+          osc.frequency.linearRampToValueAtTime(75, now + 0.14);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+          osc.connect(gain).connect(c.destination);
+          osc.start(now);
+          osc.stop(now + 0.16);
+        },
+        playThrow(speed) {
+          const c = ensureContext();
+          if (!c) return;
+          const now = c.currentTime;
+          const noise = c.createBufferSource();
+          noise.buffer = createNoiseBuffer(c, 0.18);
+          const filter = c.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(420, now);
+          filter.frequency.exponentialRampToValueAtTime(Math.min(1800, 700 + speed * 0.4), now + 0.16);
+          const gain = c.createGain();
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+          noise.connect(filter).connect(gain).connect(c.destination);
+          noise.start(now);
+        },
+        playImpact(lethal) {
+          const c = ensureContext();
+          if (!c) return;
+          const now = c.currentTime;
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = lethal ? 'square' : 'sine';
+          osc.frequency.setValueAtTime(lethal ? 150 : 120, now);
+          osc.frequency.exponentialRampToValueAtTime(36, now + (lethal ? 0.18 : 0.11));
+          gain.gain.setValueAtTime(lethal ? 0.22 : 0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + (lethal ? 0.19 : 0.12));
+          osc.connect(gain).connect(c.destination);
+          osc.start(now);
+          osc.stop(now + 0.2);
+
+          if (lethal) {
+            const noise = c.createBufferSource();
+            noise.buffer = createNoiseBuffer(c, 0.12);
+            const filter = c.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.value = 950;
+            const nGain = c.createGain();
+            nGain.gain.setValueAtTime(0.16, now);
+            nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+            noise.connect(filter).connect(nGain).connect(c.destination);
+            noise.start(now);
+          }
+        },
+        playBow() {
+          const c = ensureContext();
+          if (!c) return;
+          const now = c.currentTime;
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(480, now);
+          osc.frequency.exponentialRampToValueAtTime(190, now + 0.08);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.connect(gain).connect(c.destination);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        },
+        playWallHit() {
+          const c = ensureContext();
+          if (!c) return;
+          const now = c.currentTime;
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(95, now);
+          osc.frequency.exponentialRampToValueAtTime(42, now + 0.12);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+          osc.connect(gain).connect(c.destination);
+          osc.start(now);
+          osc.stop(now + 0.14);
+        },
+        playFireball() {
+          const c = ensureContext();
+          if (!c) return;
+          const now = c.currentTime;
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(140, now);
+          osc.frequency.exponentialRampToValueAtTime(28, now + 0.45);
+          gain.gain.setValueAtTime(0.28, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.46);
+          osc.connect(gain).connect(c.destination);
+          osc.start(now);
+          osc.stop(now + 0.48);
+
+          const noise = c.createBufferSource();
+          noise.buffer = createNoiseBuffer(c, 0.42);
+          const filter = c.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(1200, now);
+          filter.frequency.exponentialRampToValueAtTime(180, now + 0.42);
+          const nGain = c.createGain();
+          nGain.gain.setValueAtTime(0.24, now);
+          nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+          noise.connect(filter).connect(nGain).connect(c.destination);
+          noise.start(now);
+        },
+        playLightning() {
+          const c = ensureContext();
+          if (!c) return;
+          const now = c.currentTime;
+          const noise = c.createBufferSource();
+          noise.buffer = createNoiseBuffer(c, 0.3);
+          const filter = c.createBiquadFilter();
+          filter.type = 'highpass';
+          filter.frequency.value = 1400;
+          const nGain = c.createGain();
+          nGain.gain.setValueAtTime(0.22, now);
+          nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          noise.connect(filter).connect(nGain).connect(c.destination);
+          noise.start(now);
+
+          const osc = c.createOscillator();
+          const oGain = c.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(920, now);
+          osc.frequency.exponentialRampToValueAtTime(180, now + 0.24);
+          oGain.gain.setValueAtTime(0.14, now);
+          oGain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.connect(oGain).connect(c.destination);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        },
+        playUpgrade() {
+          const c = ensureContext();
+          if (!c) return;
+          const now = c.currentTime;
+          [440, 554.37, 659.25].forEach((freq, idx) => {
+            const osc = c.createOscillator();
+            const gain = c.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.055);
+            gain.gain.setValueAtTime(0.12, now + idx * 0.055);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.055 + 0.22);
+            osc.connect(gain).connect(c.destination);
+            osc.start(now + idx * 0.055);
+            osc.stop(now + idx * 0.055 + 0.24);
+          });
+        },
+        playRepair() {
+          const c = ensureContext();
+          if (!c) return;
+          const now = c.currentTime;
+          [0, 0.09].forEach((offset) => {
+            const osc = c.createOscillator();
+            const gain = c.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(320, now + offset);
+            osc.frequency.exponentialRampToValueAtTime(140, now + offset + 0.06);
+            gain.gain.setValueAtTime(0.14, now + offset);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.07);
+            osc.connect(gain).connect(c.destination);
+            osc.start(now + offset);
+            osc.stop(now + offset + 0.08);
+          });
+        },
+        playWaveStart() {
+          const c = ensureContext();
+          if (!c) return;
+          const now = c.currentTime;
+          [220, 329.63].forEach((freq, idx) => {
+            const osc = c.createOscillator();
+            const gain = c.createGain();
+            osc.type = 'sawtooth';
+            const filter = c.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.value = 800;
+            osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+            gain.gain.setValueAtTime(0.1, now + idx * 0.12);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.35);
+            osc.connect(filter).connect(gain).connect(c.destination);
+            osc.start(now + idx * 0.12);
+            osc.stop(now + idx * 0.12 + 0.36);
+          });
+        },
+        playGameOver() {
+          const c = ensureContext();
+          if (!c) return;
+          const now = c.currentTime;
+          [196, 174.61, 146.83].forEach((freq, idx) => {
+            const osc = c.createOscillator();
+            const gain = c.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.18);
+            gain.gain.setValueAtTime(0.16, now + idx * 0.18);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.18 + 0.55);
+            osc.connect(gain).connect(c.destination);
+            osc.start(now + idx * 0.18);
+            osc.stop(now + idx * 0.18 + 0.58);
+          });
+        }
+      };
+    })();
+
+    // =========================================================================
+    // CONFIGURATION DES AMÉLIORATIONS (ARBRE EN 3 BRANCHES)
+    // =========================================================================
+    const UPGRADE_DEFS = {
+      // Branche Château
+      walls: {
+        id: 'walls',
+        name: 'Fortifications',
+        maxLevel: 3,
+        tierNames: ['Murs de Pierre', 'Murs d\'Acier', 'Forteresse Royale'],
+        costs: [110, 260, 520],
+        req: null,
+        desc: (lvl) => {
+          const next = ['Murs de Pierre (+80 PV Max)', 'Murs d\'Acier (+120 PV Max)', 'Forteresse Royale (+180 PV Max)'];
+          return lvl >= 3 ? 'Forteresse Royale complète' : 'Évolue vers : ' + next[lvl];
+        }
+      },
+      masons: {
+        id: 'masons',
+        name: 'Atelier de Maçons',
+        maxLevel: 3,
+        costs: [95, 210, 400],
+        req: { key: 'walls', level: 1, label: 'Murs de Pierre' },
+        desc: (lvl) => lvl === 0 ? 'Débloque la réparation auto pendant les vagues' : `Répare +${[0, 2.5, 5.5, 10][lvl]} PV/s en combat`
+      },
+      treasury: {
+        id: 'treasury',
+        name: 'Trésorerie',
+        maxLevel: 5,
+        costs: [85, 160, 270, 410, 600],
+        req: { key: 'walls', level: 1, label: 'Murs de Pierre' },
+        desc: (lvl) => `Bonus d'or par ennemi : +${lvl * 20}% (max +100%)`
+      },
+
+      // Branche Garnison
+      archers: {
+        id: 'archers',
+        name: 'Tour d\'Archers',
+        maxLevel: 5,
+        costs: [80, 150, 240, 360, 520],
+        req: null,
+        desc: (lvl) => `Déploie ${lvl}/5 archers sur les créneaux`
+      },
+      fireRate: {
+        id: 'fireRate',
+        name: 'Cadence de Tir',
+        maxLevel: 4,
+        costs: [100, 190, 320, 480],
+        req: { key: 'archers', level: 1, label: 'Tour d\'Archers Nv.1' },
+        desc: (lvl) => `Vitesse de tir des archers : +${lvl * 22}%`
+      },
+      mages: {
+        id: 'mages',
+        name: 'Tour des Mages',
+        maxLevel: 3,
+        costs: [160, 340, 580],
+        req: { key: 'archers', level: 1, label: 'Tour d\'Archers Nv.1' },
+        desc: (lvl) => lvl === 0 ? 'Débloque les mages sur le donjon central' : `${lvl}/3 mages lançant des traits arcaniques`
+      },
+      fireArrows: {
+        id: 'fireArrows',
+        name: 'Flèches Enflammées',
+        maxLevel: 3,
+        costs: [140, 280, 460],
+        req: { key: 'archers', level: 2, label: 'Tour d\'Archers Nv.2' },
+        desc: (lvl) => lvl === 0 ? 'Enflamme les flèches (dégâts + brûlure)' : `Brûlure de feu Nv.${lvl} (+${lvl * 8} dégâts/s)`
+      },
+
+      // Branche Pouvoir du Roi
+      strength: {
+        id: 'strength',
+        name: 'Force Titanesque',
+        maxLevel: 3,
+        costs: [120, 260, 480],
+        req: null,
+        desc: (lvl) => {
+          if (lvl === 0) return 'Lancers plus forts & soulève Géants/Béliers';
+          if (lvl === 1) return 'Nv.2 : Soulève même les Boss & +25% force';
+          return `Puissance de lancer +${lvl * 25}%`;
+        }
+      },
+      multiGrab: {
+        id: 'multiGrab',
+        name: 'Poigne Multiple',
+        maxLevel: 2,
+        costs: [170, 390],
+        req: { key: 'strength', level: 1, label: 'Force Titanesque' },
+        desc: (lvl) => `Attrape jusqu'à ${lvl + 1} stickmen d'un coup`
+      },
+      fireball: {
+        id: 'fireball',
+        name: 'Boule de Feu',
+        maxLevel: 3,
+        costs: [0, 180, 380],
+        req: null,
+        desc: (lvl) => `Explosion de zone Nv.${lvl} (rayon ${105 + lvl * 22}px)`
+      },
+      lightning: {
+        id: 'lightning',
+        name: 'Éclair Divin',
+        maxLevel: 3,
+        costs: [130, 290, 510],
+        req: { key: 'fireball', level: 1, label: 'Boule de Feu' },
+        desc: (lvl) => lvl === 0 ? 'Débloque le sort Éclair Divin (chaîne)' : `Frappe jusqu'à ${3 + lvl * 2} ennemis en chaîne`
+      }
+    };
+
+    const BRANCH_CONNECTIONS = {
+      castle: [
+        { from: 'node-walls', to: 'node-masons', reqKey: 'walls', reqLvl: 1 },
+        { from: 'node-walls', to: 'node-treasury', reqKey: 'walls', reqLvl: 1 }
+      ],
+      garrison: [
+        { from: 'node-archers', to: 'node-fireRate', reqKey: 'archers', reqLvl: 1 },
+        { from: 'node-archers', to: 'node-mages', reqKey: 'archers', reqLvl: 1 },
+        { from: 'node-fireRate', to: 'node-fireArrows', reqKey: 'archers', reqLvl: 2 }
+      ],
+      king: [
+        { from: 'node-strength', to: 'node-multiGrab', reqKey: 'strength', reqLvl: 1 },
+        { from: 'node-fireball', to: 'node-lightning', reqKey: 'fireball', reqLvl: 1 }
+      ]
+    };
+
+    // =========================================================================
+    // ÉTAT GLOBAL DU JEU & CONSTANTES PHYSIQUES
+    // =========================================================================
+    const GRAVITY = 1580;
+
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let W = window.innerWidth;
+    let H = window.innerHeight;
+    let DPR = Math.min(window.devicePixelRatio || 1, 2);
+    let groundY = H - 88;
+    let gateX = W - 220;
+
+    const state = {
+      mode: 'TITLE_MENU', // 'TITLE_MENU' | 'PLAYING' | 'ROUND_SUMMARY' | 'GAME_OVER'
+      day: 1,
+      gold: 0,
+      waveGoldEarned: 0,
+      score: 0,
+      bestDay: Number(localStorage.getItem('kingdomFall_bestDay') || 0),
+      bestScore: Number(localStorage.getItem('kingdomFall_bestScore') || 0),
+      adUsedThisWave: false,
+      waveBannerTimer: 0,
+      waveBannerText: '',
+      castleShake: 0,
+      screenShake: 0,
+      castle: {
+        hp: 100,
+        maxHp: 100
+      },
+      upgrades: {
+        walls: 0,
+        masons: 0,
+        treasury: 0,
+        archers: 0,
+        fireRate: 0,
+        mages: 0,
+        fireArrows: 0,
+        strength: 0,
+        multiGrab: 0,
+        fireball: 1,
+        lightning: 0
+      },
+      spells: {
+        armed: null, // 'fireball' | 'lightning' | null
+        fireballCd: 0,
+        fireballMaxCd: 9,
+        lightningCd: 0,
+        lightningMaxCd: 15
+      },
+      wave: {
+        queue: [],
+        spawnTimer: 0,
+        totalToSpawn: 0,
+        defeated: 0,
+        clearedDelay: 0
+      },
+      entities: {
+        enemies: [],
+        projectiles: [],
+        effects: [],
+        particles: [],
+        floatingTexts: [],
+        lightningBolts: []
+      },
+      defenders: {
+        archerTimers: [0, 0.3, 0.6, 0.9, 1.2],
+        archerAngles: [-2.7, -2.7, -2.7, -2.7, -2.7],
+        mageTimers: [0, 0.8, 1.5],
+        masonTimer: 0
+      },
+      pointer: {
+        x: W * 0.45,
+        y: H * 0.5,
+        isDown: false,
+        grabbedIds: [],
+        samples: [] // { x, y, t }
+      },
+      scenery: {
+        stars: [],
+        clouds: []
+      }
+    };
+
+    // =========================================================================
+    // INITIALISATION DÉCOR & REDIMENSIONNEMENT
+    // =========================================================================
+    function initScenery() {
+      state.scenery.stars = [];
+      for (let i = 0; i < 65; i++) {
+        state.scenery.stars.push({
+          x: Math.random(),
+          y: Math.random() * 0.58,
+          r: 0.7 + Math.random() * 1.5,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.8 + Math.random() * 1.8
+        });
+      }
+      state.scenery.clouds = [];
+      for (let i = 0; i < 5; i++) {
+        state.scenery.clouds.push({
+          x: Math.random() * W,
+          y: 55 + Math.random() * (H * 0.3),
+          w: 120 + Math.random() * 140,
+          h: 26 + Math.random() * 18,
+          speed: 8 + Math.random() * 10
+        });
+      }
+    }
+
+    function handleResize() {
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.floor(W * DPR);
+      canvas.height = Math.floor(H * DPR);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+      groundY = H - 88;
+      const castleWidth = Math.min(265, Math.max(165, W * 0.21));
+      gateX = W - castleWidth;
+
+      // Recaler les ennemis au sol si la fenêtre change
+      for (const e of state.entities.enemies) {
+        if (e.state !== 'AIRBORNE' && e.state !== 'GRABBED') {
+          e.y = groundY;
+        }
+        if (e.x > gateX) {
+          e.x = gateX;
+        }
+      }
+      if (state.mode === 'ROUND_SUMMARY') {
+        drawBranchConnectors();
+      }
+    }
+
+    window.addEventListener('resize', handleResize);
+    initScenery();
+    handleResize();
+
+    // =========================================================================
+    // GESTION DES RECORDS & RÉINITIALISATION
+    // =========================================================================
+    function saveRecords() {
+      if (state.day > state.bestDay) {
+        state.bestDay = state.day;
+        localStorage.setItem('kingdomFall_bestDay', String(state.bestDay));
+      }
+      if (state.score > state.bestScore) {
+        state.bestScore = state.score;
+        localStorage.setItem('kingdomFall_bestScore', String(state.bestScore));
+      }
+    }
+
+    function resetGame() {
+      state.day = 1;
+      state.gold = 0;
+      state.waveGoldEarned = 0;
+      state.score = 0;
+      state.adUsedThisWave = false;
+      state.castle.maxHp = 100;
+      state.castle.hp = 100;
+      state.upgrades = {
+        walls: 0,
+        masons: 0,
+        treasury: 0,
+        archers: 0,
+        fireRate: 0,
+        mages: 0,
+        fireArrows: 0,
+        strength: 0,
+        multiGrab: 0,
+        fireball: 1,
+        lightning: 0
+      };
+      state.spells.armed = null;
+      state.spells.fireballCd = 0;
+      state.spells.lightningCd = 0;
+      state.entities.enemies = [];
+      state.entities.projectiles = [];
+      state.entities.effects = [];
+      state.entities.particles = [];
+      state.entities.floatingTexts = [];
+      state.entities.lightningBolts = [];
+      state.pointer.grabbedIds = [];
+      state.pointer.isDown = false;
+      startWave(1);
+    }
+
+    // =========================================================================
+    // GÉNÉRATION DES VAGUES (ÉQUILIBRAGE FIDÈLE À DEFEND YOUR CASTLE)
+    // =========================================================================
+    let nextEnemyId = 1;
+
+    function buildWaveQueue(day) {
+      const queue = [];
+      const count = Math.floor(7 + day * 3.4);
+
+      for (let i = 0; i < count; i++) {
+        const roll = Math.random();
+        let type = 'soldier';
+        if (day >= 2 && roll < 0.22 + Math.min(0.12, day * 0.01)) {
+          type = 'assassin';
+        } else if (day >= 3 && roll > 0.78 - Math.min(0.14, day * 0.015)) {
+          type = 'giant';
+        } else if (day >= 4 && roll > 0.65 && roll <= 0.78) {
+          type = 'ram';
+        }
+
+        const delay = i === 0 ? 0.45 : Math.max(0.32, (1.45 - day * 0.045)) * (0.65 + Math.random() * 0.75);
+        queue.push({ type, delay });
+      }
+
+      if (day % 5 === 0) {
+        queue.push({ type: 'boss', delay: 2.2 });
+      }
+      return queue;
+    }
+
+    function createEnemy(type, day) {
+      const scaleHp = 1 + (day - 1) * 0.14;
+      const scaleDmg = 1 + (day - 1) * 0.08;
+
+      const templates = {
+        soldier: {
+          name: 'Soldat',
+          hp: Math.round(40 * scaleHp),
+          speed: 62 + Math.random() * 14,
+          dmg: 5 * scaleDmg,
+          atkInterval: 1.05,
+          weight: 1,
+          gold: 12,
+          score: 25,
+          height: 44,
+          radius: 22
+        },
+        assassin: {
+          name: 'Assassin',
+          hp: Math.round(28 * scaleHp),
+          speed: 118 + Math.random() * 20,
+          dmg: 4 * scaleDmg,
+          atkInterval: 0.75,
+          weight: 1,
+          gold: 16,
+          score: 35,
+          height: 38,
+          radius: 20
+        },
+        giant: {
+          name: 'Chevalier Lourd',
+          hp: Math.round(135 * scaleHp),
+          speed: 38 + Math.random() * 7,
+          dmg: 12 * scaleDmg,
+          atkInterval: 1.4,
+          weight: 2,
+          gold: 34,
+          score: 80,
+          height: 70,
+          radius: 30
+        },
+        ram: {
+          name: 'Bélier de Siège',
+          hp: Math.round(190 * scaleHp),
+          speed: 32,
+          dmg: 22 * scaleDmg,
+          atkInterval: 1.85,
+          weight: 2,
+          gold: 46,
+          score: 110,
+          height: 54,
+          radius: 38
+        },
+        boss: {
+          name: 'Seigneur de Guerre',
+          hp: Math.round(520 * (1 + (day / 5 - 1) * 0.45)),
+          speed: 30,
+          dmg: 28 * scaleDmg,
+          atkInterval: 1.5,
+          weight: 3,
+          gold: 160,
+          score: 400,
+          height: 92,
+          radius: 40
+        }
+      };
+
+      const t = templates[type];
+      return {
+        id: nextEnemyId++,
+        type,
+        name: t.name,
+        x: -35,
+        y: groundY,
+        vx: 0,
+        vy: 0,
+        hp: t.hp,
+        maxHp: t.hp,
+        speed: t.speed,
+        dmg: t.dmg,
+        atkInterval: t.atkInterval,
+        atkTimer: 0.3,
+        weight: t.weight,
+        gold: t.gold,
+        score: t.score,
+        height: t.height,
+        radius: t.radius,
+        state: 'MARCHING', // 'MARCHING' | 'ATTACKING' | 'GRABBED' | 'AIRBORNE' | 'FALLEN'
+        peakY: groundY,
+        angle: 0,
+        angularVel: 0,
+        animPhase: Math.random() * Math.PI * 2,
+        fallTimer: 0,
+        leapTimer: 1.4 + Math.random() * 2.2,
+        burnTimer: 0,
+        burnDps: 0,
+        burnTick: 0,
+        hitFlash: 0,
+        grabOffsetX: 0,
+        grabOffsetY: 0,
+        dead: false
+      };
+    }
+
+    function startWave(day) {
+      state.day = day;
+      state.mode = 'PLAYING';
+      state.waveGoldEarned = 0;
+      state.adUsedThisWave = false;
+      state.spells.armed = null;
+      state.entities.enemies = [];
+      state.entities.projectiles = [];
+      state.entities.effects = [];
+      state.entities.lightningBolts = [];
+      state.pointer.grabbedIds = [];
+
+      const q = buildWaveQueue(day);
+      state.wave.queue = q;
+      state.wave.totalToSpawn = q.length;
+      state.wave.defeated = 0;
+      state.wave.spawnTimer = q.length > 0 ? q[0].delay : 0.5;
+      state.wave.clearedDelay = 0;
+
+      state.waveBannerText = day % 5 === 0 ? `JOUR ${day} — ASSAUT DU BOSS !` : `JOUR ${day} — À VOS POSTES !`;
+      state.waveBannerTimer = 2.4;
+
+      document.getElementById('title-modal').classList.add('hidden');
+      document.getElementById('upgrade-modal').classList.add('hidden');
+      document.getElementById('gameover-modal').classList.add('hidden');
+      AudioEngine.playWaveStart();
+      updateHUD();
+    }
+
+    // =========================================================================
+    // EFFETS, PARTICULES & COMBAT
+    // =========================================================================
+    function addFloatingText(x, y, text, color = '#fde68a', size = 14) {
+      state.entities.floatingTexts.push({
+        x,
+        y,
+        text,
+        color,
+        size,
+        life: 1.0,
+        maxLife: 1.0,
+        vy: -38
+      });
+    }
+
+    function spawnParticles(x, y, count, color, speedMin, speedMax, gravityScale = 1, size = 3) {
+      for (let i = 0; i < count; i++) {
+        const angle = -Math.PI * Math.random();
+        const spd = speedMin + Math.random() * (speedMax - speedMin);
+        state.entities.particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * spd + (Math.random() - 0.5) * 60,
+          vy: Math.sin(angle) * spd,
+          color,
+          size: size * (0.7 + Math.random() * 0.7),
+          life: 0.45 + Math.random() * 0.35,
+          maxLife: 0.8,
+          gravityScale
+        });
+      }
+    }
+
+    function spawnBloodAndDust(x, y, lethal) {
+      spawnParticles(x, y - 8, lethal ? 18 : 7, '#dc2626', 60, lethal ? 280 : 140, 1.1, lethal ? 3.8 : 2.6);
+      spawnParticles(x, y, lethal ? 14 : 6, '#94a3b8', 40, 160, 0.3, 3.2);
+    }
+
+    function damageEnemy(enemy, amount, source = 'hit') {
+      if (enemy.dead) return;
+      enemy.hp -= amount;
+      enemy.hitFlash = 0.14;
+
+      if (enemy.hp <= 0) {
+        enemy.dead = true;
+        state.wave.defeated += 1;
+
+        const goldMult = 1 + state.upgrades.treasury * 0.2;
+        const gainedGold = Math.round(enemy.gold * goldMult);
+        state.gold += gainedGold;
+        state.waveGoldEarned += gainedGold;
+        state.score += enemy.score;
+
+        // Libérer de la main s'il était tenu
+        state.pointer.grabbedIds = state.pointer.grabbedIds.filter(id => id !== enemy.id);
+
+        spawnBloodAndDust(enemy.x, Math.min(enemy.y, groundY), true);
+        addFloatingText(enemy.x, Math.min(enemy.y, groundY) - enemy.height - 6, `+${gainedGold} Or`, '#fde68a', 14);
+        if (source === 'fall') {
+          state.screenShake = Math.max(state.screenShake, 5);
+        }
+      }
+    }
+
+    function canGrabEnemy(enemy) {
+      const str = state.upgrades.strength;
+      if (enemy.weight === 1) return true;
+      if (enemy.weight === 2) return str >= 1;
+      if (enemy.weight === 3) return str >= 2;
+      return false;
+    }
+
+    function castFireball(tx, ty) {
+      const lvl = state.upgrades.fireball;
+      const radius = 105 + lvl * 22;
+      const dmg = 95 + lvl * 55;
+      const targetY = Math.min(ty, groundY);
+
+      state.spells.fireballCd = Math.max(5.5, state.spells.fireballMaxCd - (lvl - 1) * 1.2);
+      state.screenShake = 11;
+      AudioEngine.playFireball();
+
+      state.entities.effects.push({
+        type: 'fireball',
+        x: tx,
+        y: targetY,
+        radius,
+        life: 0.55,
+        maxLife: 0.55
+      });
+
+      spawnParticles(tx, targetY, 34, '#f97316', 110, 340, 0.5, 4.8);
+      spawnParticles(tx, targetY, 20, '#fde047', 80, 260, 0.3, 3.5);
+
+      for (const e of state.entities.enemies) {
+        if (e.dead) continue;
+        const dist = Math.hypot(e.x - tx, (e.y - e.height * 0.5) - targetY);
+        if (dist <= radius + e.radius) {
+          const falloff = 1 - (dist / (radius + e.radius)) * 0.45;
+          damageEnemy(e, Math.round(dmg * falloff), 'spell');
+          if (!e.dead) {
+            e.burnTimer = 3.5;
+            e.burnDps = 12 + lvl * 6;
+            if (e.weight <= 1 + state.upgrades.strength) {
+              e.vy = -260;
+              e.vx = (e.x < tx ? -1 : 1) * 180;
+              e.y -= 4;
+              e.peakY = e.y;
+              e.state = 'AIRBORNE';
+            }
+          }
+        }
+      }
+    }
+
+    function castLightning(tx, ty) {
+      const lvl = state.upgrades.lightning;
+      if (lvl <= 0) return;
+
+      const maxTargets = 3 + lvl * 2;
+      const baseDmg = 135 + lvl * 65;
+      state.spells.lightningCd = Math.max(9.5, state.spells.lightningMaxCd - (lvl - 1) * 1.5);
+      state.screenShake = 9;
+      AudioEngine.playLightning();
+
+      // Trouver la cible la plus proche du clic
+      const candidates = state.entities.enemies
+        .filter(e => !e.dead)
+        .sort((a, b) => Math.hypot(a.x - tx, a.y - ty) - Math.hypot(b.x - tx, b.y - ty));
+
+      const hitList = [];
+      if (candidates.length > 0 && Math.hypot(candidates[0].x - tx, (candidates[0].y - 20) - ty) < 220) {
+        let curr = candidates[0];
+        hitList.push(curr);
+        while (hitList.length < maxTargets) {
+          let best = null;
+          let bestDist = 230;
+          for (const e of state.entities.enemies) {
+            if (e.dead || hitList.includes(e)) continue;
+            const d = Math.hypot(e.x - curr.x, e.y - curr.y);
+            if (d < bestDist) {
+              bestDist = d;
+              best = e;
+            }
+          }
+          if (!best) break;
+          hitList.push(best);
+          curr = best;
+        }
+      }
+
+      // Créer les segments d'éclair visuels
+      const points = [{ x: tx, y: 0 }];
+      if (hitList.length === 0) {
+        points.push({ x: tx, y: Math.min(ty, groundY) });
+      } else {
+        for (const e of hitList) {
+          points.push({ x: e.x, y: e.y - e.height * 0.55 });
+        }
+      }
+
+      state.entities.lightningBolts.push({
+        points,
+        life: 0.32,
+        maxLife: 0.32
+      });
+
+      hitList.forEach((e, idx) => {
+        const dmg = Math.round(baseDmg * Math.pow(0.85, idx));
+        damageEnemy(e, dmg, 'spell');
+        spawnParticles(e.x, e.y - e.height * 0.5, 10, '#38bdf8', 70, 220, 0.2, 3);
+      });
+    }
+
+    // =========================================================================
+    // CONTRÔLES SOURIS & TACTILE (MAIN GÉANTE + LANCER PHYSIQUE)
+    // =========================================================================
+    function getCanvasPos(ev) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: ev.clientX - rect.left,
+        y: ev.clientY - rect.top
+      };
+    }
+
+    function recordPointerSample(x, y) {
+      const now = performance.now();
+      state.pointer.samples.push({ x, y, t: now });
+      while (state.pointer.samples.length > 0 && now - state.pointer.samples[0].t > 100) {
+        state.pointer.samples.shift();
+      }
+    }
+
+    function computeThrowVelocity() {
+      const samples = state.pointer.samples;
+      if (samples.length < 2) return { vx: 0, vy: 0 };
+      const first = samples[0];
+      const last = samples[samples.length - 1];
+      const dt = Math.max(0.016, (last.t - first.t) / 1000);
+      const boost = 1 + state.upgrades.strength * 0.25;
+      const vx = Math.max(-1350, Math.min(1350, ((last.x - first.x) / dt) * 0.85 * boost));
+      const vy = Math.max(-1450, Math.min(900, ((last.y - first.y) / dt) * 0.9 * boost));
+      return { vx, vy };
+    }
+
+    canvas.addEventListener('pointerdown', (ev) => {
+      if (state.mode !== 'PLAYING') return;
+      canvas.setPointerCapture(ev.pointerId);
+      const pos = getCanvasPos(ev);
+      state.pointer.x = pos.x;
+      state.pointer.y = pos.y;
+
+      // Si un sort actif est armé, déclencher au clic
+      if (state.spells.armed) {
+        if (state.spells.armed === 'fireball') {
+          castFireball(pos.x, pos.y);
+        } else if (state.spells.armed === 'lightning') {
+          castLightning(pos.x, pos.y);
+        }
+        state.spells.armed = null;
+        canvas.classList.remove('targeting');
+        updateSpellBar();
+        return;
+      }
+
+      state.pointer.isDown = true;
+      state.pointer.samples = [];
+      recordPointerSample(pos.x, pos.y);
+
+      const maxGrab = 1 + state.upgrades.multiGrab;
+      const grabRadius = 44;
+
+      // Trier les ennemis proches du curseur
+      const nearby = state.entities.enemies
+        .filter(e => !e.dead && Math.hypot(e.x - pos.x, (e.y - e.height * 0.5) - pos.y) <= grabRadius + e.radius * 0.7)
+        .sort((a, b) => Math.hypot(a.x - pos.x, (a.y - a.height * 0.5) - pos.y) - Math.hypot(b.x - pos.x, (b.y - b.height * 0.5) - pos.y));
+
+      let rejectedHeavy = false;
+      const grabbed = [];
+      for (const e of nearby) {
+        if (grabbed.length >= maxGrab) break;
+        if (!canGrabEnemy(e)) {
+          rejectedHeavy = true;
+          continue;
+        }
+        e.state = 'GRABBED';
+        e.vx = 0;
+        e.vy = 0;
+        e.angularVel = 0;
+        e.angle = 0;
+        e.peakY = e.y;
+        const spreadIdx = grabbed.length;
+        e.grabOffsetX = spreadIdx === 0 ? 0 : (spreadIdx === 1 ? -18 : 18);
+        e.grabOffsetY = spreadIdx === 0 ? 18 : 24;
+        grabbed.push(e.id);
+      }
+
+      state.pointer.grabbedIds = grabbed;
+      if (grabbed.length > 0) {
+        canvas.classList.add('grabbing');
+        AudioEngine.playGrab();
+      } else if (rejectedHeavy) {
+        AudioEngine.playHeavyReject();
+        addFloatingText(pos.x, pos.y - 24, 'Trop lourd !', '#f87171', 14);
+      }
+    });
+
+    canvas.addEventListener('pointermove', (ev) => {
+      const pos = getCanvasPos(ev);
+      state.pointer.x = pos.x;
+      state.pointer.y = pos.y;
+      if (!state.pointer.isDown || state.mode !== 'PLAYING') return;
+      recordPointerSample(pos.x, pos.y);
+    });
+
+    function releaseGrabbedEnemies() {
+      if (!state.pointer.isDown) return;
+      state.pointer.isDown = false;
+      canvas.classList.remove('grabbing');
+
+      if (state.pointer.grabbedIds.length === 0) return;
+      const { vx, vy } = computeThrowVelocity();
+      const throwSpeed = Math.hypot(vx, vy);
+      if (throwSpeed > 150) {
+        AudioEngine.playThrow(throwSpeed);
+      }
+
+      for (const id of state.pointer.grabbedIds) {
+        const e = state.entities.enemies.find(item => item.id === id);
+        if (!e || e.dead) continue;
+        e.state = 'AIRBORNE';
+        e.vx = vx + (Math.random() - 0.5) * 45;
+        e.vy = vy;
+        e.peakY = Math.min(e.y, groundY);
+        e.angularVel = (vx * 0.009) + (Math.random() - 0.5) * 4;
+      }
+      state.pointer.grabbedIds = [];
+    }
+
+    canvas.addEventListener('pointerup', releaseGrabbedEnemies);
+    canvas.addEventListener('pointercancel', releaseGrabbedEnemies);
+
+    // =========================================================================
+    // BOUCLE DE MISE À JOUR (60 FPS DELTA-TIME)
+    // =========================================================================
+    let lastTime = performance.now();
+
+    function update(dt) {
+      // Nuages en arrière-plan
+      for (const c of state.scenery.clouds) {
+        c.x += c.speed * dt;
+        if (c.x - c.w > W) c.x = -c.w;
+      }
+
+      if (state.mode !== 'PLAYING') return;
+
+      // Bannières & tremblements
+      if (state.waveBannerTimer > 0) state.waveBannerTimer = Math.max(0, state.waveBannerTimer - dt);
+      if (state.castleShake > 0) state.castleShake = Math.max(0, state.castleShake - dt * 28);
+      if (state.screenShake > 0) state.screenShake = Math.max(0, state.screenShake - dt * 30);
+
+      // Cooldown des sorts
+      if (state.spells.fireballCd > 0) state.spells.fireballCd = Math.max(0, state.spells.fireballCd - dt);
+      if (state.spells.lightningCd > 0) state.spells.lightningCd = Math.max(0, state.spells.lightningCd - dt);
+
+      // Réparation automatique des maçons
+      if (state.upgrades.masons > 0 && state.castle.hp < state.castle.maxHp) {
+        const rate = [0, 2.5, 5.5, 10][state.upgrades.masons];
+        state.castle.hp = Math.min(state.castle.maxHp, state.castle.hp + rate * dt);
+        state.defenders.masonTimer -= dt;
+        if (state.defenders.masonTimer <= 0) {
+          state.defenders.masonTimer = 0.75;
+          spawnParticles(gateX + 26, groundY - 22, 3, '#fbbf24', 20, 60, 0.2, 2.2);
+        }
+      }
+
+      // Apparition des ennemis
+      if (state.wave.queue.length > 0) {
+        state.wave.spawnTimer -= dt;
+        if (state.wave.spawnTimer <= 0) {
+          const next = state.wave.queue.shift();
+          state.entities.enemies.push(createEnemy(next.type, state.day));
+          if (state.wave.queue.length > 0) {
+            state.wave.spawnTimer = state.wave.queue[0].delay;
+          }
+        }
+      }
+
+      // Tir automatique des Archers sur les créneaux
+      const archerCount = state.upgrades.archers;
+      const fireInterval = 1.45 / (1 + state.upgrades.fireRate * 0.22);
+      const archerPositions = getArcherPositions();
+
+      for (let i = 0; i < archerCount; i++) {
+        state.defenders.archerTimers[i] -= dt;
+        if (state.defenders.archerTimers[i] <= 0) {
+          const target = pickTargetEnemy();
+          if (target) {
+            const origin = archerPositions[i];
+            fireArrow(origin.x, origin.y, target, i);
+            state.defenders.archerTimers[i] = fireInterval * (0.9 + Math.random() * 0.2);
+          } else {
+            state.defenders.archerTimers[i] = 0.25;
+          }
+        }
+      }
+
+      // Tir automatique des Mages sur le donjon central
+      const mageCount = state.upgrades.mages;
+      const magePositions = getMagePositions();
+      for (let i = 0; i < mageCount; i++) {
+        state.defenders.mageTimers[i] -= dt;
+        if (state.defenders.mageTimers[i] <= 0) {
+          const target = pickPriorityEnemy();
+          if (target) {
+            const origin = magePositions[i];
+            fireArcaneBolt(origin.x, origin.y, target);
+            state.defenders.mageTimers[i] = Math.max(1.2, 2.3 - state.upgrades.mages * 0.25);
+          } else {
+            state.defenders.mageTimers[i] = 0.3;
+          }
+        }
+      }
+
+      // Mise à jour des ennemis
+      for (const e of state.entities.enemies) {
+        if (e.dead) continue;
+        if (e.hitFlash > 0) e.hitFlash = Math.max(0, e.hitFlash - dt);
+
+        // Brûlure (Flèches enflammées / Boule de Feu)
+        if (e.burnTimer > 0) {
+          e.burnTimer -= dt;
+          e.burnTick += dt;
+          if (e.burnTick >= 0.35) {
+            e.burnTick = 0;
+            damageEnemy(e, e.burnDps * 0.35, 'burn');
+            spawnParticles(e.x, e.y - e.height * 0.6, 2, '#fb923c', 15, 45, -0.3, 2.5);
+          }
+        }
+        if (e.dead) continue;
+
+        if (e.state === 'GRABBED') {
+          const targetX = Math.max(20, Math.min(gateX - 18, state.pointer.x + e.grabOffsetX));
+          const targetY = Math.max(26, Math.min(groundY, state.pointer.y + e.grabOffsetY));
+          e.x += (targetX - e.x) * 0.55;
+          e.y += (targetY - e.y) * 0.55;
+          e.peakY = Math.min(e.peakY, e.y);
+          e.animPhase += dt * 22;
+        } else if (e.state === 'AIRBORNE') {
+          e.vy += GRAVITY * dt;
+          e.x += e.vx * dt;
+          e.y += e.vy * dt;
+          e.angle += e.angularVel * dt;
+          e.animPhase += dt * 16;
+          e.peakY = Math.min(e.peakY, e.y);
+
+          // Rebond sur les bords gauche/droit (mur du château)
+          if (e.x < 16) {
+            e.x = 16;
+            e.vx = Math.abs(e.vx) * 0.55;
+          } else if (e.x > gateX - 8) {
+            e.x = gateX - 8;
+            e.vx = -Math.abs(e.vx) * 0.5;
+          }
+
+          // Collision en vol contre d'autres stickmen au sol (effet bowling)
+          const flySpeed = Math.hypot(e.vx, e.vy);
+          if (flySpeed > 280 && e.y > groundY - 75) {
+            for (const other of state.entities.enemies) {
+              if (other === e || other.dead || other.state === 'GRABBED' || other.state === 'AIRBORNE') continue;
+              const dist = Math.hypot(e.x - other.x, (e.y - 18) - (other.y - other.height * 0.5));
+              if (dist < e.radius + other.radius) {
+                const impactDmg = Math.round(18 + flySpeed * 0.035);
+                damageEnemy(other, impactDmg, 'collision');
+                if (!other.dead && other.weight <= 1 + state.upgrades.strength) {
+                  other.state = 'FALLEN';
+                  other.fallTimer = 0.55;
+                  other.x = Math.max(20, other.x + (e.vx >= 0 ? 18 : -18));
+                }
+                e.vx *= 0.65;
+              }
+            }
+          }
+
+          // Impact au sol
+          if (e.y >= groundY) {
+            e.y = groundY;
+            const dropHeight = groundY - e.peakY;
+            const impactSpeed = Math.abs(e.vy);
+            e.vx = 0;
+            e.vy = 0;
+            e.angle = 0;
+            e.angularVel = 0;
+
+            if (dropHeight > 70 || impactSpeed > 340) {
+              const fallDmg = Math.round((dropHeight * 0.24) + (impactSpeed * 0.075));
+              const willDie = e.hp - fallDmg <= 0 || (e.weight === 1 && dropHeight > 260);
+              AudioEngine.playImpact(willDie);
+              if (willDie && e.weight === 1 && dropHeight > 260) {
+                damageEnemy(e, e.hp + 10, 'fall');
+              } else {
+                damageEnemy(e, fallDmg, 'fall');
+              }
+              if (!e.dead) {
+                spawnBloodAndDust(e.x, groundY, false);
+                e.state = 'FALLEN';
+                e.fallTimer = 0.55;
+              }
+            } else {
+              e.state = 'MARCHING';
+            }
+          }
+        } else if (e.state === 'FALLEN') {
+          e.fallTimer -= dt;
+          if (e.fallTimer <= 0) {
+            e.state = e.x >= gateX - e.radius ? 'ATTACKING' : 'MARCHING';
+          }
+        } else if (e.state === 'MARCHING') {
+          e.animPhase += dt * (e.speed * 0.14);
+          e.x += e.speed * dt;
+
+          // Saut occasionnel des assassins
+          if (e.type === 'assassin' && e.x > 80 && e.x < gateX - 90) {
+            e.leapTimer -= dt;
+            if (e.leapTimer <= 0) {
+              e.leapTimer = 1.8 + Math.random() * 1.6;
+              e.state = 'AIRBORNE';
+              e.vx = e.speed * 1.9;
+              e.vy = -340;
+              e.y = groundY - 2;
+              e.peakY = e.y;
+            }
+          }
+
+          if (e.x >= gateX - 10) {
+            e.x = gateX - 10;
+            e.state = 'ATTACKING';
+          }
+        } else if (e.state === 'ATTACKING') {
+          e.animPhase += dt * 8;
+          e.atkTimer -= dt;
+          if (e.atkTimer <= 0) {
+            e.atkTimer = e.atkInterval;
+            state.castle.hp = Math.max(0, state.castle.hp - e.dmg);
+            state.castleShake = Math.max(state.castleShake, e.type === 'ram' || e.type === 'boss' ? 8 : 3.5);
+            AudioEngine.playWallHit();
+            spawnParticles(gateX + 4, groundY - 24, 5, '#cbd5e1', 35, 110, 0.7, 2.5);
+            if (state.castle.hp <= 0) {
+              triggerGameOver();
+              return;
+            }
+          }
+        }
+      }
+
+      // Mise à jour des projectiles (flèches paraboliques & traits arcaniques)
+      for (const p of state.entities.projectiles) {
+        if (p.dead) continue;
+        p.trail.push({ x: p.x, y: p.y });
+        if (p.trail.length > 7) p.trail.shift();
+
+        if (p.kind === 'arrow') {
+          p.vy += GRAVITY * 0.55 * dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.angle = Math.atan2(p.vy, p.vx);
+
+          for (const e of state.entities.enemies) {
+            if (e.dead) continue;
+            if (Math.hypot(p.x - e.x, p.y - (e.y - e.height * 0.55)) <= e.radius + 6) {
+              p.dead = true;
+              damageEnemy(e, p.dmg, 'arrow');
+              if (!e.dead && p.fireLevel > 0) {
+                e.burnTimer = 2.8;
+                e.burnDps = Math.max(e.burnDps, p.fireLevel * 8);
+              }
+              spawnParticles(p.x, p.y, 4, p.fireLevel > 0 ? '#f97316' : '#e2e8f0', 40, 120, 0.4, 2.2);
+              break;
+            }
+          }
+          if (p.y >= groundY || p.x < -40 || p.x > W + 40) {
+            p.dead = true;
+          }
+        } else if (p.kind === 'arcane') {
+          if (p.target && !p.target.dead) {
+            const tx = p.target.x;
+            const ty = p.target.y - p.target.height * 0.55;
+            const ang = Math.atan2(ty - p.y, tx - p.x);
+            p.vx = Math.cos(ang) * 460;
+            p.vy = Math.sin(ang) * 460;
+          }
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          for (const e of state.entities.enemies) {
+            if (e.dead) continue;
+            if (Math.hypot(p.x - e.x, p.y - (e.y - e.height * 0.55)) <= e.radius + 10) {
+              p.dead = true;
+              damageEnemy(e, p.dmg, 'magic');
+              spawnParticles(p.x, p.y, 9, '#a855f7', 50, 160, 0.1, 3);
+              break;
+            }
+          }
+          if (p.x < -50 || p.y > groundY + 10) p.dead = true;
+        }
+      }
+
+      // Nettoyage des listes
+      state.entities.enemies = state.entities.enemies.filter(e => !e.dead);
+      state.entities.projectiles = state.entities.projectiles.filter(p => !p.dead);
+
+      // Particules, effets & textes flottants
+      for (const pt of state.entities.particles) {
+        pt.vy += GRAVITY * pt.gravityScale * dt;
+        pt.x += pt.vx * dt;
+        pt.y += pt.vy * dt;
+        if (pt.y > groundY) {
+          pt.y = groundY;
+          pt.vy *= -0.35;
+          pt.vx *= 0.7;
+        }
+        pt.life -= dt;
+      }
+      state.entities.particles = state.entities.particles.filter(pt => pt.life > 0);
+
+      for (const ef of state.entities.effects) {
+        ef.life -= dt;
+      }
+      state.entities.effects = state.entities.effects.filter(ef => ef.life > 0);
+
+      for (const lb of state.entities.lightningBolts) {
+        lb.life -= dt;
+      }
+      state.entities.lightningBolts = state.entities.lightningBolts.filter(lb => lb.life > 0);
+
+      for (const ft of state.entities.floatingTexts) {
+        ft.y += ft.vy * dt;
+        ft.life -= dt;
+      }
+      state.entities.floatingTexts = state.entities.floatingTexts.filter(ft => ft.life > 0);
+
+      // Vérifier la fin de la vague
+      if (state.wave.queue.length === 0 && state.entities.enemies.length === 0) {
+        state.wave.clearedDelay += dt;
+        if (state.wave.clearedDelay >= 0.85) {
+          completeWave();
+        }
+      }
+
+      updateHUD();
+      updateSpellBar();
+    }
+
+    // =========================================================================
+    // LOGIQUE GARNISON (ARCHERS & MAGES)
+    // =========================================================================
+    function getCastleMetrics() {
+      const tier = state.upgrades.walls;
+      const castleW = W - gateX;
+      const wallH = 128 + tier * 18;
+      return { castleW, wallH, tier };
+    }
+
+    function getArcherPositions() {
+      const { castleW, wallH } = getCastleMetrics();
+      const topY = groundY - wallH - 12;
+      return [
+        { x: gateX + 24, y: topY - 12 },
+        { x: gateX + Math.min(castleW * 0.32, 68), y: topY - 12 },
+        { x: gateX + Math.min(castleW * 0.52, 112), y: topY - 36 },
+        { x: gateX + Math.min(castleW * 0.72, 154), y: topY - 12 },
+        { x: gateX + Math.min(castleW * 0.88, 194), y: topY - 24 }
+      ];
+    }
+
+    function getMagePositions() {
+      const { castleW, wallH } = getCastleMetrics();
+      const spireY = groundY - wallH - 64;
+      const centerX = gateX + Math.min(castleW * 0.56, 125);
+      return [
+        { x: centerX, y: spireY },
+        { x: centerX - 24, y: spireY + 14 },
+        { x: centerX + 24, y: spireY + 14 }
+      ];
+    }
+
+    function pickTargetEnemy() {
+      let best = null;
+      let bestX = -Infinity;
+      for (const e of state.entities.enemies) {
+        if (e.dead || e.x < 10) continue;
+        if (e.x > bestX) {
+          bestX = e.x;
+          best = e;
+        }
+      }
+      return best;
+    }
+
+    function pickPriorityEnemy() {
+      let best = null;
+      let bestScore = -Infinity;
+      for (const e of state.entities.enemies) {
+        if (e.dead || e.x < 20) continue;
+        const score = e.weight * 400 + e.x;
+        if (score > bestScore) {
+          bestScore = score;
+          best = e;
+        }
+      }
+      return best;
+    }
+
+    function fireArrow(ox, oy, target, archerIdx) {
+      const gArrow = GRAVITY * 0.55;
+      const dist = Math.max(60, Math.abs(ox - target.x));
+      const flightTime = Math.max(0.32, Math.min(1.05, dist / 620));
+      const leadX = target.state === 'MARCHING' ? target.x + target.speed * flightTime * 0.65 : target.x;
+      const ty = target.y - target.height * 0.5;
+
+      const vx = (leadX - ox) / flightTime;
+      const vy = (ty - oy - 0.5 * gArrow * flightTime * flightTime) / flightTime;
+      state.defenders.archerAngles[archerIdx] = Math.atan2(vy, vx);
+
+      const fireLvl = state.upgrades.fireArrows;
+      state.entities.projectiles.push({
+        kind: 'arrow',
+        x: ox,
+        y: oy,
+        vx,
+        vy,
+        angle: Math.atan2(vy, vx),
+        dmg: 16 + fireLvl * 8,
+        fireLevel: fireLvl,
+        trail: [],
+        dead: false
+      });
+      AudioEngine.playBow();
+    }
+
+    function fireArcaneBolt(ox, oy, target) {
+      const ty = target.y - target.height * 0.55;
+      const ang = Math.atan2(ty - oy, target.x - ox);
+      state.entities.projectiles.push({
+        kind: 'arcane',
+        x: ox,
+        y: oy,
+        vx: Math.cos(ang) * 460,
+        vy: Math.sin(ang) * 460,
+        target,
+        dmg: 38 + state.upgrades.mages * 18,
+        trail: [],
+        dead: false
+      });
+    }
+
+    // =========================================================================
+    // FIN DE VAGUE & GAME OVER
+    // =========================================================================
+    function completeWave() {
+      state.mode = 'ROUND_SUMMARY';
+      state.spells.armed = null;
+      canvas.classList.remove('targeting', 'grabbing');
+
+      const waveBonus = 25 + state.day * 15;
+      state.gold += waveBonus;
+      state.waveGoldEarned += waveBonus;
+      state.score += state.day * 100;
+
+      saveRecords();
+      onWaveEnd(state.day);
+      openUpgradeModal();
+    }
+
+    function triggerGameOver() {
+      state.mode = 'GAME_OVER';
+      state.spells.armed = null;
+      canvas.classList.remove('targeting', 'grabbing');
+      saveRecords();
+      AudioEngine.playGameOver();
+      onGameOver(state.day);
+
+      document.getElementById('go-day').textContent = String(state.day);
+      document.getElementById('go-best-day').textContent = String(state.bestDay);
+      document.getElementById('go-score').textContent = String(state.score);
+      document.getElementById('go-best-score').textContent = String(state.bestScore);
+      document.getElementById('gameover-modal').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // RENDU CANVAS 2D (CRÉPUSCULE ROYAL, CHÂTEAU, STICKMEN, SORTS)
+    // =========================================================================
+    function render(nowSec) {
+      ctx.save();
+      if (state.screenShake > 0.2) {
+        const sx = (Math.random() - 0.5) * state.screenShake;
+        const sy = (Math.random() - 0.5) * state.screenShake;
+        ctx.translate(sx, sy);
+      }
+
+      drawSkyAndBackdrop(nowSec);
+      drawGround();
+      drawCastle(nowSec);
+      drawDefenders(nowSec);
+      drawEnemies(nowSec);
+      drawProjectiles();
+      drawEffectsAndBolts(nowSec);
+      drawParticlesAndTexts();
+      drawHandCursor(nowSec);
+      drawWaveBanner();
+
+      ctx.restore();
+    }
+
+    function drawSkyAndBackdrop(nowSec) {
+      // Dégradé Crépuscule Royal
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, groundY);
+      skyGrad.addColorStop(0, '#0d061c');
+      skyGrad.addColorStop(0.45, '#21113b');
+      skyGrad.addColorStop(0.78, '#3f1e56');
+      skyGrad.addColorStop(1, '#66305e');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, W, groundY);
+
+      // Étoiles scintillantes
+      for (const s of state.scenery.stars) {
+        const alpha = 0.35 + 0.55 * (0.5 + 0.5 * Math.sin(nowSec * s.speed + s.phase));
+        ctx.fillStyle = `rgba(253, 230, 138, ${alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(s.x * W, s.y * groundY, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Lune dorée avec halo
+      const moonX = W * 0.24;
+      const moonY = Math.max(92, groundY * 0.23);
+      const moonR = Math.min(48, Math.max(30, W * 0.036));
+      const halo = ctx.createRadialGradient(moonX, moonY, moonR * 0.6, moonX, moonY, moonR * 3.8);
+      halo.addColorStop(0, 'rgba(253, 230, 138, 0.35)');
+      halo.addColorStop(0.5, 'rgba(245, 158, 11, 0.10)');
+      halo.addColorStop(1, 'rgba(245, 158, 11, 0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(moonX, moonY, moonR * 3.8, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#fde68a';
+      ctx.beginPath();
+      ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(217, 119, 6, 0.16)';
+      ctx.beginPath();
+      ctx.arc(moonX - moonR * 0.28, moonY - moonR * 0.15, moonR * 0.22, 0, Math.PI * 2);
+      ctx.arc(moonX + moonR * 0.24, moonY + moonR * 0.28, moonR * 0.16, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Nuages lents
+      for (const c of state.scenery.clouds) {
+        ctx.fillStyle = 'rgba(25, 12, 46, 0.36)';
+        ctx.beginPath();
+        ctx.ellipse(c.x, c.y, c.w * 0.5, c.h * 0.5, 0, 0, Math.PI * 2);
+        ctx.ellipse(c.x - c.w * 0.28, c.y + 4, c.w * 0.32, c.h * 0.4, 0, 0, Math.PI * 2);
+        ctx.ellipse(c.x + c.w * 0.28, c.y + 5, c.w * 0.3, c.h * 0.38, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Collines lointaines en silhouette
+      ctx.fillStyle = '#1b0f31';
+      ctx.beginPath();
+      ctx.moveTo(0, groundY);
+      ctx.lineTo(0, groundY - 58);
+      ctx.quadraticCurveTo(W * 0.18, groundY - 125, W * 0.38, groundY - 68);
+      ctx.quadraticCurveTo(W * 0.62, groundY - 10, W * 0.82, groundY - 76);
+      ctx.lineTo(W, groundY - 52);
+      ctx.lineTo(W, groundY);
+      ctx.closePath();
+      ctx.fill();
+
+      // Forêt sombre au second plan
+      ctx.fillStyle = '#130b24';
+      ctx.beginPath();
+      ctx.moveTo(0, groundY);
+      for (let x = 0; x <= W; x += 28) {
+        const treeH = 18 + Math.sin(x * 0.045) * 12 + Math.cos(x * 0.11) * 7;
+        ctx.lineTo(x, groundY - treeH);
+      }
+      ctx.lineTo(W, groundY);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawGround() {
+      const groundGrad = ctx.createLinearGradient(0, groundY, 0, H);
+      groundGrad.addColorStop(0, '#1e3a2b');
+      groundGrad.addColorStop(0.28, '#13261c');
+      groundGrad.addColorStop(1, '#09120d');
+      ctx.fillStyle = groundGrad;
+      ctx.fillRect(0, groundY, W, H - groundY);
+
+      // Liseré d'herbe
+      ctx.fillStyle = '#2b523d';
+      ctx.fillRect(0, groundY - 3, W, 5);
+      for (let x = 8; x < gateX; x += 18) {
+        const bladeH = 5 + (x % 3) * 2;
+        ctx.beginPath();
+        ctx.moveTo(x, groundY);
+        ctx.lineTo(x + 3, groundY - bladeH);
+        ctx.lineTo(x + 6, groundY);
+        ctx.fill();
+      }
+    }
+
+    function drawCastle(nowSec) {
+      const { castleW, wallH, tier } = getCastleMetrics();
+      const shakeX = state.castleShake > 0.2 ? (Math.random() - 0.5) * state.castleShake : 0;
+
+      ctx.save();
+      ctx.translate(shakeX, 0);
+
+      const wallColors = [
+        { body: '#3b3348', dark: '#272033', trim: '#574a66', gate: '#4a2e1b' }, // Tier 0
+        { body: '#475569', dark: '#334155', trim: '#64748b', gate: '#3f2818' }, // Tier 1 : Pierre
+        { body: '#334155', dark: '#1e293b', trim: '#94a3b8', gate: '#1e293b' }, // Tier 2 : Acier
+        { body: '#1f2433', dark: '#111622', trim: '#f59e0b', gate: '#2b1d12' }  // Tier 3 : Forteresse Royale
+      ][tier];
+
+      // Donjon central (plus imposant selon le niveau)
+      const keepW = Math.min(castleW * 0.45, 92);
+      const keepX = gateX + Math.min(castleW * 0.35, 76);
+      const keepH = wallH + 62 + tier * 10;
+      ctx.fillStyle = wallColors.dark;
+      ctx.fillRect(keepX, groundY - keepH, keepW, keepH);
+
+      // Toit conique du donjon
+      ctx.fillStyle = tier === 3 ? '#7c2d12' : '#2e1a47';
+      ctx.beginPath();
+      ctx.moveTo(keepX - 8, groundY - keepH);
+      ctx.lineTo(keepX + keepW * 0.5, groundY - keepH - 42 - tier * 5);
+      ctx.lineTo(keepX + keepW + 8, groundY - keepH);
+      ctx.closePath();
+      ctx.fill();
+
+      // Étendard royal au sommet
+      const poleX = keepX + keepW * 0.5;
+      const poleTop = groundY - keepH - 42 - tier * 5;
+      ctx.strokeStyle = '#fde68a';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(poleX, poleTop);
+      ctx.lineTo(poleX, poleTop - 26);
+      ctx.stroke();
+
+      const wave = Math.sin(nowSec * 4.5) * 4;
+      ctx.fillStyle = tier >= 3 ? '#f59e0b' : '#9333ea';
+      ctx.beginPath();
+      ctx.moveTo(poleX, poleTop - 25);
+      ctx.quadraticCurveTo(poleX + 14, poleTop - 21 + wave, poleX + 28, poleTop - 18 - wave * 0.5);
+      ctx.lineTo(poleX, poleTop - 12);
+      ctx.closePath();
+      ctx.fill();
+
+      // Fenêtre lumineuse du donjon
+      ctx.fillStyle = '#fde68a';
+      ctx.beginPath();
+      ctx.arc(keepX + keepW * 0.5, groundY - keepH + 28, 7, Math.PI, 0);
+      ctx.lineTo(keepX + keepW * 0.5 + 7, groundY - keepH + 42);
+      ctx.lineTo(keepX + keepW * 0.5 - 7, groundY - keepH + 42);
+      ctx.closePath();
+      ctx.fill();
+
+      // Muraille principale
+      const wallTop = groundY - wallH;
+      ctx.fillStyle = wallColors.body;
+      ctx.fillRect(gateX, wallTop, castleW + 20, wallH);
+
+      // Jointures de pierre / blindage
+      ctx.strokeStyle = wallColors.dark;
+      ctx.lineWidth = 1.5;
+      for (let y = wallTop + 22; y < groundY; y += 22) {
+        ctx.beginPath();
+        ctx.moveTo(gateX, y);
+        ctx.lineTo(W + 10, y);
+        ctx.stroke();
+      }
+
+      // Liseré doré ou acier sur le parapet
+      ctx.fillStyle = wallColors.trim;
+      ctx.fillRect(gateX - 4, wallTop, castleW + 24, 7);
+
+      // Créneaux
+      const merlonW = 20;
+      const gap = 14;
+      for (let x = gateX - 2; x < W; x += merlonW + gap) {
+        ctx.fillStyle = wallColors.body;
+        ctx.fillRect(x, wallTop - 16, merlonW, 16);
+        ctx.fillStyle = wallColors.trim;
+        ctx.fillRect(x, wallTop - 16, merlonW, 3);
+      }
+
+      // Tour de garde avant
+      const towerW = 36;
+      const towerH = wallH + 24;
+      ctx.fillStyle = wallColors.dark;
+      ctx.fillRect(gateX - 4, groundY - towerH, towerW, towerH);
+      ctx.fillStyle = wallColors.trim;
+      ctx.fillRect(gateX - 7, groundY - towerH, towerW + 6, 5);
+
+      // Porte fortifiée
+      const doorW = 36;
+      const doorH = 62;
+      ctx.fillStyle = wallColors.gate;
+      ctx.beginPath();
+      ctx.arc(gateX + 26, groundY - doorH + 18, doorW * 0.5, Math.PI, 0);
+      ctx.lineTo(gateX + 26 + doorW * 0.5, groundY);
+      ctx.lineTo(gateX + 26 - doorW * 0.5, groundY);
+      ctx.closePath();
+      ctx.fill();
+
+      // Herse en acier au palier 2+
+      if (tier >= 2) {
+        ctx.strokeStyle = tier === 3 ? '#f59e0b' : '#94a3b8';
+        ctx.lineWidth = 2;
+        for (let gx = gateX + 13; gx <= gateX + 39; gx += 6) {
+          ctx.beginPath();
+          ctx.moveTo(gx, groundY - doorH + 6);
+          ctx.lineTo(gx, groundY);
+          ctx.stroke();
+        }
+      }
+
+      // Torches vacillantes
+      drawTorch(gateX + 54, wallTop + 34, nowSec);
+      drawTorch(gateX + 108, wallTop + 34, nowSec + 1.4);
+
+      // Fissures si château endommagé
+      const hpRatio = state.castle.hp / state.castle.maxHp;
+      if (hpRatio < 0.65) {
+        ctx.strokeStyle = '#090512';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(gateX + 6, groundY - 48);
+        ctx.lineTo(gateX + 18, groundY - 34);
+        ctx.lineTo(gateX + 12, groundY - 18);
+        ctx.stroke();
+      }
+      if (hpRatio < 0.35) {
+        ctx.beginPath();
+        ctx.moveTo(gateX + 4, wallTop + 35);
+        ctx.lineTo(gateX + 22, wallTop + 52);
+        ctx.lineTo(gateX + 16, wallTop + 72);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    function drawTorch(tx, ty, t) {
+      const flicker = 0.85 + 0.3 * Math.sin(t * 14);
+      const glow = ctx.createRadialGradient(tx, ty - 6, 2, tx, ty - 6, 26 * flicker);
+      glow.addColorStop(0, 'rgba(251, 146, 60, 0.55)');
+      glow.addColorStop(1, 'rgba(251, 146, 60, 0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(tx, ty - 6, 26 * flicker, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(tx - 2, ty, 4, 12);
+      ctx.fillStyle = '#fb923c';
+      ctx.beginPath();
+      ctx.ellipse(tx, ty - 4, 4 * flicker, 7 * flicker, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#fef08a';
+      ctx.beginPath();
+      ctx.arc(tx, ty - 3, 2.2 * flicker, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawDefenders(nowSec) {
+      // Archers visibles sur les créneaux
+      const archerPos = getArcherPositions();
+      for (let i = 0; i < state.upgrades.archers; i++) {
+        const p = archerPos[i];
+        const ang = state.defenders.archerAngles[i] || -2.7;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        // Corps stickman archer
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(0, -10);
+        ctx.lineTo(0, 6);
+        ctx.stroke();
+        // Tête & capuche
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath();
+        ctx.arc(0, -15, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = state.upgrades.fireArrows > 0 ? '#ea580c' : '#10b981';
+        ctx.beginPath();
+        ctx.moveTo(-6, -15);
+        ctx.lineTo(5, -19);
+        ctx.lineTo(2, -11);
+        ctx.closePath();
+        ctx.fill();
+        // Arc orienté vers la cible
+        ctx.rotate(ang);
+        ctx.strokeStyle = '#d97706';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(4, 0, 10, -Math.PI * 0.42, Math.PI * 0.42);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Mages visibles sur le donjon central
+      const magePos = getMagePositions();
+      for (let i = 0; i < state.upgrades.mages; i++) {
+        const p = magePos[i];
+        const hover = Math.sin(nowSec * 3 + i) * 2;
+        ctx.save();
+        ctx.translate(p.x, p.y + hover);
+        // Robe violette
+        ctx.fillStyle = '#581c87';
+        ctx.beginPath();
+        ctx.moveTo(0, -12);
+        ctx.lineTo(-7, 8);
+        ctx.lineTo(7, 8);
+        ctx.closePath();
+        ctx.fill();
+        // Tête & chapeau pointu
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(0, -16, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#7e22ce';
+        ctx.beginPath();
+        ctx.moveTo(-7, -18);
+        ctx.lineTo(0, -30);
+        ctx.lineTo(7, -18);
+        ctx.closePath();
+        ctx.fill();
+        // Bâton lumineux
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-8, 8);
+        ctx.lineTo(-10, -20);
+        ctx.stroke();
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath();
+        ctx.arc(-10, -22, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Maçon visible près de la porte si débloqué
+      if (state.upgrades.masons > 0) {
+        const bob = Math.abs(Math.sin(nowSec * 6)) * 3;
+        ctx.save();
+        ctx.translate(gateX + 44, groundY - 8);
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(0, -12);
+        ctx.lineTo(0, 6);
+        ctx.stroke();
+        ctx.fillStyle = '#f59e0b';
+        ctx.beginPath();
+        ctx.arc(0, -16, 4.5, Math.PI, 0);
+        ctx.fill();
+        // Marteau animé
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.beginPath();
+        ctx.moveTo(0, -6);
+        ctx.lineTo(-8, -10 - bob);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    function drawEnemies(nowSec) {
+      for (const e of state.entities.enemies) {
+        if (e.dead) continue;
+        ctx.save();
+        ctx.translate(e.x, e.y);
+
+        if (e.state === 'AIRBORNE') {
+          ctx.translate(0, -e.height * 0.5);
+          ctx.rotate(e.angle);
+          ctx.translate(0, e.height * 0.5);
+        } else if (e.state === 'FALLEN') {
+          ctx.rotate(e.type === 'ram' ? -0.22 : -Math.PI * 0.44);
+        }
+
+        if (e.type === 'ram') {
+          drawSiegeRam(e);
+        } else {
+          drawStickman(e, nowSec);
+        }
+
+        ctx.restore();
+
+        // Barre de vie (si endommagé ou boss/géant)
+        if (e.hp < e.maxHp || e.type === 'boss' || e.type === 'giant' || e.type === 'ram') {
+          const bw = e.type === 'boss' ? 68 : (e.weight >= 2 ? 42 : 28);
+          const bh = e.type === 'boss' ? 6 : 4;
+          const bx = e.x - bw * 0.5;
+          const by = e.y - e.height - 14;
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.6)';
+          ctx.fillRect(bx, by, bw, bh);
+          ctx.fillStyle = e.type === 'boss' ? '#f59e0b' : '#ef4444';
+          ctx.fillRect(bx, by, bw * Math.max(0, e.hp / e.maxHp), bh);
+        }
+      }
+    }
+
+    function drawStickman(e, nowSec) {
+      const scale = e.type === 'boss' ? 1.95 : (e.type === 'giant' ? 1.5 : (e.type === 'assassin' ? 0.88 : 1));
+      const stroke = e.hitFlash > 0 ? '#ffffff' : '#0b0814';
+      const outline = e.hitFlash > 0 ? '#fde68a' : (e.type === 'boss' ? '#f59e0b' : 'rgba(255,255,255,0.22)');
+
+      ctx.scale(scale, scale);
+
+      const phase = e.animPhase;
+      const flail = e.state === 'GRABBED' || e.state === 'AIRBORNE';
+      const legSwing = flail ? Math.sin(phase * 1.4) * 12 : Math.sin(phase) * 9;
+      const armSwing = e.state === 'ATTACKING'
+        ? -Math.abs(Math.sin(phase * 1.5)) * 18
+        : (flail ? Math.cos(phase * 1.3) * 14 : Math.cos(phase) * 8);
+
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      // Aura de liseré léger pour détacher les silhouettes sur le décor crépusculaire
+      ctx.strokeStyle = outline;
+      ctx.lineWidth = 4.6;
+      drawStickmanLimbs(legSwing, armSwing, e.state === 'GRABBED');
+
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = 2.8;
+      drawStickmanLimbs(legSwing, armSwing, e.state === 'GRABBED');
+
+      // Tête
+      ctx.fillStyle = stroke;
+      ctx.beginPath();
+      ctx.arc(0, -34, 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Détails par classe
+      if (e.type === 'soldier') {
+        // Bandeau rouge & épée
+        ctx.fillStyle = '#dc2626';
+        ctx.fillRect(-6, -37, 12, 3);
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(8, -22 + armSwing * 0.4);
+        ctx.lineTo(18, -32 + armSwing * 0.7);
+        ctx.stroke();
+      } else if (e.type === 'assassin') {
+        // Écharpe violette & dagues
+        ctx.strokeStyle = '#a855f7';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(-2, -30);
+        ctx.lineTo(-13, -27 + Math.sin(nowSec * 12) * 3);
+        ctx.stroke();
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(8, -22 + armSwing * 0.3);
+        ctx.lineTo(16, -24 + armSwing * 0.4);
+        ctx.stroke();
+      } else if (e.type === 'giant') {
+        // Casque à cornes & bouclier lourd
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(-5, -38);
+        ctx.lineTo(-9, -45);
+        ctx.moveTo(5, -38);
+        ctx.lineTo(9, -45);
+        ctx.stroke();
+        ctx.fillStyle = '#334155';
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 1.8;
+        ctx.fillRect(5, -30, 8, 20);
+        ctx.strokeRect(5, -30, 8, 20);
+      } else if (e.type === 'boss') {
+        // Couronne & marteau de guerre
+        ctx.fillStyle = '#f59e0b';
+        ctx.beginPath();
+        ctx.moveTo(-6, -38);
+        ctx.lineTo(-7, -46);
+        ctx.lineTo(-2, -41);
+        ctx.lineTo(0, -47);
+        ctx.lineTo(2, -41);
+        ctx.lineTo(7, -46);
+        ctx.lineTo(6, -38);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(8, -22 + armSwing * 0.3);
+        ctx.lineTo(20, -34 + armSwing * 0.6);
+        ctx.stroke();
+        ctx.fillStyle = '#475569';
+        ctx.fillRect(16, -40 + armSwing * 0.6, 9, 10);
+      }
+    }
+
+    function drawStickmanLimbs(legSwing, armSwing, hanging) {
+      // Torse
+      ctx.beginPath();
+      ctx.moveTo(0, -28);
+      ctx.lineTo(0, -14);
+      ctx.stroke();
+
+      // Jambes
+      ctx.beginPath();
+      ctx.moveTo(0, -14);
+      ctx.lineTo(-legSwing, 0);
+      ctx.moveTo(0, -14);
+      ctx.lineTo(legSwing, 0);
+      ctx.stroke();
+
+      // Bras
+      ctx.beginPath();
+      if (hanging) {
+        ctx.moveTo(0, -26);
+        ctx.lineTo(-8, -36);
+        ctx.moveTo(0, -26);
+        ctx.lineTo(8, -36);
+      } else {
+        ctx.moveTo(0, -25);
+        ctx.lineTo(-7 - armSwing * 0.3, -16);
+        ctx.moveTo(0, -25);
+        ctx.lineTo(8, -22 + armSwing * 0.4);
+      }
+      ctx.stroke();
+    }
+
+    function drawSiegeRam(e) {
+      const flash = e.hitFlash > 0;
+      // Roues
+      ctx.fillStyle = flash ? '#fff' : '#1c1917';
+      ctx.strokeStyle = '#78350f';
+      ctx.lineWidth = 3;
+      [-20, 16].forEach(wx => {
+        ctx.beginPath();
+        ctx.arc(wx, -10, 10, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      });
+      // Châssis & toit
+      ctx.fillStyle = flash ? '#fff' : '#451a03';
+      ctx.fillRect(-30, -38, 58, 22);
+      ctx.fillStyle = '#78350f';
+      ctx.beginPath();
+      ctx.moveTo(-34, -38);
+      ctx.lineTo(0, -52);
+      ctx.lineTo(34, -38);
+      ctx.closePath();
+      ctx.fill();
+      // Poutre du bélier + tête en fer
+      const thrust = e.state === 'ATTACKING' ? Math.sin(e.animPhase * 2) * 8 : 0;
+      ctx.fillStyle = '#292524';
+      ctx.fillRect(-26 + thrust, -24, 60, 10);
+      ctx.fillStyle = '#94a3b8';
+      ctx.beginPath();
+      ctx.moveTo(34 + thrust, -26);
+      ctx.lineTo(44 + thrust, -19);
+      ctx.lineTo(34 + thrust, -12);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawProjectiles() {
+      for (const p of state.entities.projectiles) {
+        if (p.kind === 'arrow') {
+          // Traînée
+          if (p.trail.length > 1) {
+            ctx.strokeStyle = p.fireLevel > 0 ? 'rgba(249, 115, 22, 0.55)' : 'rgba(226, 232, 240, 0.35)';
+            ctx.lineWidth = p.fireLevel > 0 ? 3 : 1.5;
+            ctx.beginPath();
+            ctx.moveTo(p.trail[0].x, p.trail[0].y);
+            for (const pt of p.trail) ctx.lineTo(pt.x, pt.y);
+            ctx.stroke();
+          }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.strokeStyle = p.fireLevel > 0 ? '#fdba74' : '#e2e8f0';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(-10, 0);
+          ctx.lineTo(8, 0);
+          ctx.stroke();
+          if (p.fireLevel > 0) {
+            ctx.fillStyle = '#ef4444';
+            ctx.beginPath();
+            ctx.arc(8, 0, 3.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        } else if (p.kind === 'arcane') {
+          ctx.fillStyle = '#c084fc';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#f0abfc';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    function drawEffectsAndBolts() {
+      for (const ef of state.entities.effects) {
+        if (ef.type === 'fireball') {
+          const progress = 1 - ef.life / ef.maxLife;
+          const r = ef.radius * (0.35 + progress * 0.65);
+          const alpha = ef.life / ef.maxLife;
+          const grad = ctx.createRadialGradient(ef.x, ef.y, 4, ef.x, ef.y, r);
+          grad.addColorStop(0, `rgba(254, 240, 138, ${alpha})`);
+          grad.addColorStop(0.5, `rgba(249, 115, 22, ${alpha * 0.8})`);
+          grad.addColorStop(1, 'rgba(220, 38, 38, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(ef.x, ef.y, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      for (const lb of state.entities.lightningBolts) {
+        const alpha = lb.life / lb.maxLife;
+        ctx.save();
+        ctx.strokeStyle = `rgba(186, 230, 253, ${alpha})`;
+        ctx.lineWidth = 4;
+        ctx.shadowColor = '#38bdf8';
+        ctx.shadowBlur = 16;
+        ctx.beginPath();
+        for (let i = 0; i < lb.points.length - 1; i++) {
+          const a = lb.points[i];
+          const b = lb.points[i + 1];
+          ctx.moveTo(a.x, a.y);
+          const segs = 5;
+          for (let s = 1; s < segs; s++) {
+            const t = s / segs;
+            const jx = a.x + (b.x - a.x) * t + (Math.random() - 0.5) * 26;
+            const jy = a.y + (b.y - a.y) * t + (Math.random() - 0.5) * 18;
+            ctx.lineTo(jx, jy);
+          }
+          ctx.lineTo(b.x, b.y);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    function drawParticlesAndTexts() {
+      for (const pt of state.entities.particles) {
+        const alpha = Math.max(0, pt.life / pt.maxLife);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = pt.color;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      for (const ft of state.entities.floatingTexts) {
+        const alpha = Math.max(0, ft.life / ft.maxLife);
+        ctx.globalAlpha = alpha;
+        ctx.font = `700 ${ft.size}px ${getComputedStyle(document.body).fontFamily}`;
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#090512';
+        ctx.fillText(ft.text, ft.x + 1, ft.y + 1);
+        ctx.fillStyle = ft.color;
+        ctx.fillText(ft.text, ft.x, ft.y);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function drawHandCursor() {
+      if (state.mode !== 'PLAYING') return;
+      const { x, y, isDown, grabbedIds } = state.pointer;
+
+      if (state.spells.armed) {
+        const r = state.spells.armed === 'fireball' ? (105 + state.upgrades.fireball * 22) : 65;
+        ctx.save();
+        ctx.strokeStyle = state.spells.armed === 'fireball' ? 'rgba(249, 115, 22, 0.85)' : 'rgba(56, 189, 248, 0.85)';
+        ctx.fillStyle = state.spells.armed === 'fireball' ? 'rgba(249, 115, 22, 0.14)' : 'rgba(56, 189, 248, 0.12)';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 6]);
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+        return;
+      }
+
+      // Anneau subtil de la Main Royale
+      ctx.save();
+      ctx.strokeStyle = grabbedIds.length > 0 ? '#fde68a' : 'rgba(253, 230, 138, 0.45)';
+      ctx.lineWidth = grabbedIds.length > 0 ? 2.5 : 1.5;
+      ctx.beginPath();
+      ctx.arc(x, y, isDown ? 20 : 24, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawWaveBanner() {
+      if (state.waveBannerTimer <= 0) return;
+      const alpha = Math.min(1, state.waveBannerTimer * 1.2);
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.font = `700 26px Palatino Linotype, Georgia, serif`;
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(13, 6, 28, 0.85)';
+      const w = 360;
+      ctx.fillRect(W * 0.5 - w * 0.5, 92, w, 46);
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.65)';
+      ctx.strokeRect(W * 0.5 - w * 0.5, 92, w, 46);
+      ctx.fillStyle = '#fde68a';
+      ctx.fillText(state.waveBannerText, W * 0.5, 123);
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // MISES À JOUR DOM (HUD, SORTS, CONSEIL DU ROYAUME & CONNECTEURS SVG)
+    // =========================================================================
+    function updateHUD() {
+      document.getElementById('hud-day').textContent = String(state.day);
+      document.getElementById('hud-gold').textContent = String(state.gold);
+      document.getElementById('hud-score').textContent = String(state.score);
+
+      const hp = Math.ceil(state.castle.hp);
+      const maxHp = state.castle.maxHp;
+      const pct = Math.max(0, Math.min(100, (hp / maxHp) * 100));
+      document.getElementById('hud-hp-text').textContent = `${hp}/${maxHp}`;
+      const hpFill = document.getElementById('hud-hp-fill');
+      hpFill.style.width = `${pct}%`;
+      hpFill.className = 'hp-fill ' + (pct > 55 ? 'healthy' : (pct > 25 ? 'warning' : 'danger'));
+
+      const wavePct = state.wave.totalToSpawn > 0
+        ? Math.min(100, (state.wave.defeated / state.wave.totalToSpawn) * 100)
+        : 0;
+      document.getElementById('hud-wave-fill').style.width = `${wavePct}%`;
+    }
+
+    function updateSpellBar() {
+      // Boule de feu
+      const fbBtn = document.getElementById('spell-fireball-btn');
+      const fbCd = document.getElementById('spell-fireball-cd');
+      const fbStatus = document.getElementById('spell-fireball-status');
+      const fbMax = Math.max(5.5, state.spells.fireballMaxCd - (state.upgrades.fireball - 1) * 1.2);
+      if (state.spells.fireballCd > 0) {
+        fbBtn.disabled = true;
+        fbBtn.classList.remove('armed');
+        fbCd.style.width = `${(state.spells.fireballCd / fbMax) * 100}%`;
+        fbStatus.textContent = `${state.spells.fireballCd.toFixed(1)}s`;
+      } else {
+        fbBtn.disabled = false;
+        fbCd.style.width = '0%';
+        fbBtn.classList.toggle('armed', state.spells.armed === 'fireball');
+        fbStatus.textContent = state.spells.armed === 'fireball' ? 'Cliquez la cible' : 'Prêt';
+      }
+
+      // Éclair Divin
+      const ltBtn = document.getElementById('spell-lightning-btn');
+      const ltCd = document.getElementById('spell-lightning-cd');
+      const ltStatus = document.getElementById('spell-lightning-status');
+      if (state.upgrades.lightning <= 0) {
+        ltBtn.disabled = false;
+        ltBtn.classList.add('locked-spell');
+        ltBtn.classList.remove('armed');
+        ltCd.style.width = '0%';
+        ltStatus.textContent = 'À débloquer';
+      } else {
+        ltBtn.classList.remove('locked-spell');
+        const ltMax = Math.max(9.5, state.spells.lightningMaxCd - (state.upgrades.lightning - 1) * 1.5);
+        if (state.spells.lightningCd > 0) {
+          ltBtn.disabled = true;
+          ltBtn.classList.remove('armed');
+          ltCd.style.width = `${(state.spells.lightningCd / ltMax) * 100}%`;
+          ltStatus.textContent = `${state.spells.lightningCd.toFixed(1)}s`;
+        } else {
+          ltBtn.disabled = false;
+          ltCd.style.width = '0%';
+          ltBtn.classList.toggle('armed', state.spells.armed === 'lightning');
+          ltStatus.textContent = state.spells.armed === 'lightning' ? 'Cliquez la cible' : 'Prêt';
+        }
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-banner');
+      el.textContent = msg;
+      el.classList.add('visible');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('visible'), 2200);
+    }
+
+    function openUpgradeModal() {
+      const modal = document.getElementById('upgrade-modal');
+      modal.classList.remove('hidden');
+      renderCouncil();
+      requestAnimationFrame(drawBranchConnectors);
+    }
+
+    function renderCouncil() {
+      document.getElementById('council-title').textContent = `Conseil du Royaume — Jour ${state.day} Survécu`;
+      document.getElementById('council-gold').textContent = String(state.gold);
+      document.getElementById('council-earned').textContent = `+${state.waveGoldEarned}`;
+      document.getElementById('council-hp').textContent = `${Math.ceil(state.castle.hp)} / ${state.castle.maxHp}`;
+      document.getElementById('next-wave-btn').textContent = `Lancer le Jour ${state.day + 1}`;
+
+      const repairCost = 35 + Math.floor(state.day * 4);
+      const repairBtn = document.getElementById('repair-btn');
+      const needsRepair = state.castle.hp < state.castle.maxHp;
+      repairBtn.textContent = needsRepair ? `Réparer le Château (+35 PV · ${repairCost} Or)` : 'Château intact';
+      repairBtn.disabled = !needsRepair || state.gold < repairCost;
+      repairBtn.dataset.cost = String(repairCost);
+
+      const adBtn = document.getElementById('ad-reward-btn');
+      adBtn.disabled = state.adUsedThisWave;
+      adBtn.textContent = state.adUsedThisWave ? 'Récompense reçue' : 'Réparation Gratuite / +50% Or [Pub]';
+
+      for (const key of Object.keys(UPGRADE_DEFS)) {
+        const def = UPGRADE_DEFS[key];
+        const lvl = state.upgrades[key];
+        const el = document.getElementById('node-' + key);
+        const maxed = lvl >= def.maxLevel;
+        const reqMet = !def.req || state.upgrades[def.req.key] >= def.req.level;
+        const cost = maxed ? 0 : def.costs[lvl];
+        const canAfford = state.gold >= cost;
+
+        el.className = 'upgrade-node';
+        if (maxed) el.classList.add('maxed');
+        else if (!reqMet) el.classList.add('locked');
+        else if (!canAfford) el.classList.add('unaffordable');
+
+        el.disabled = maxed || !reqMet || !canAfford;
+
+        let footerHtml = '';
+        if (maxed) {
+          footerHtml = `<span class="node-cost done">Maximum</span>`;
+        } else if (!reqMet) {
+          footerHtml = `<span class="node-cost req">Requis : ${def.req.label}</span>`;
+        } else {
+          footerHtml = `<span class="node-cost ${canAfford ? '' : 'too-expensive'}">${cost} Or</span>`;
+        }
+
+        const displayName = def.tierNames && lvl < def.maxLevel
+          ? `${def.name} · ${def.tierNames[lvl]}`
+          : (def.tierNames && lvl >= def.maxLevel ? def.tierNames[def.maxLevel - 1] : def.name);
+
+        el.innerHTML = `
+          <div class="node-head">
+            <span class="node-name">${displayName}</span>
+            <span class="node-level">${lvl}/${def.maxLevel}</span>
+          </div>
+          <div class="node-desc">${def.desc(lvl)}</div>
+          <div class="node-footer">${footerHtml}</div>
+        `;
+      }
+      updateHUD();
+    }
+
+    function drawBranchConnectors() {
+      const configs = [
+        { wrapId: 'branch-castle', svgId: 'svg-castle', links: BRANCH_CONNECTIONS.castle },
+        { wrapId: 'branch-garrison', svgId: 'svg-garrison', links: BRANCH_CONNECTIONS.garrison },
+        { wrapId: 'branch-king', svgId: 'svg-king', links: BRANCH_CONNECTIONS.king }
+      ];
+
+      for (const cfg of configs) {
+        const wrap = document.getElementById(cfg.wrapId);
+        const svg = document.getElementById(cfg.svgId);
+        if (!wrap || !svg) continue;
+
+        const wRect = wrap.getBoundingClientRect();
+        svg.setAttribute('viewBox', `0 0 ${wRect.width} ${wRect.height}`);
+        let paths = '';
+
+        for (const link of cfg.links) {
+          const fromEl = document.getElementById(link.from);
+          const toEl = document.getElementById(link.to);
+          if (!fromEl || !toEl) continue;
+
+          const fRect = fromEl.getBoundingClientRect();
+          const tRect = toEl.getBoundingClientRect();
+
+          const x1 = fRect.left - wRect.left + fRect.width * 0.5;
+          const y1 = fRect.bottom - wRect.top;
+          const x2 = tRect.left - wRect.left + tRect.width * 0.5;
+          const y2 = tRect.top - wRect.top;
+          const midY = (y1 + y2) * 0.5;
+
+          const unlocked = state.upgrades[link.reqKey] >= link.reqLvl;
+          const stroke = unlocked ? 'rgba(245, 158, 11, 0.75)' : 'rgba(148, 163, 184, 0.28)';
+          const dash = unlocked ? '' : 'stroke-dasharray="4 4"';
+
+          paths += `<path d="M ${x1} ${y1} L ${x1} ${midY} L ${x2} ${midY} L ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-width="2" ${dash} />`;
+        }
+        svg.innerHTML = paths;
+      }
+    }
+
+    // =========================================================================
+    // ÉVÉNEMENTS DES BOUTONS UI
+    // =========================================================================
+    document.getElementById('start-game-btn').addEventListener('click', () => {
+      resetGame();
+    });
+
+    document.getElementById('restart-btn').addEventListener('click', () => {
+      resetGame();
+    });
+
+    document.getElementById('next-wave-btn').addEventListener('click', () => {
+      startWave(state.day + 1);
+    });
+
+    document.getElementById('repair-btn').addEventListener('click', () => {
+      const cost = Number(document.getElementById('repair-btn').dataset.cost || 35);
+      if (state.gold >= cost && state.castle.hp < state.castle.maxHp) {
+        state.gold -= cost;
+        state.castle.hp = Math.min(state.castle.maxHp, state.castle.hp + 35);
+        AudioEngine.playRepair();
+        renderCouncil();
+      }
+    });
+
+    document.getElementById('ad-reward-btn').addEventListener('click', () => {
+      if (state.adUsedThisWave) return;
+      triggerRewardedAd(() => {
+        state.adUsedThisWave = true;
+        const bonusGold = Math.max(25, Math.round(state.waveGoldEarned * 0.5));
+        const healAmt = Math.round(state.castle.maxHp * 0.5);
+        state.gold += bonusGold;
+        state.castle.hp = Math.min(state.castle.maxHp, state.castle.hp + healAmt);
+        AudioEngine.playUpgrade();
+        renderCouncil();
+        showToast(`Récompense reçue : +${bonusGold} Or et +${healAmt} PV !`);
+      });
+    });
+
+    // Achat des améliorations de l'arbre
+    document.querySelectorAll('.upgrade-node').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.upgrade;
+        const def = UPGRADE_DEFS[key];
+        const lvl = state.upgrades[key];
+        if (!def || lvl >= def.maxLevel) return;
+        if (def.req && state.upgrades[def.req.key] < def.req.level) return;
+        const cost = def.costs[lvl];
+        if (state.gold < cost) return;
+
+        state.gold -= cost;
+        state.upgrades[key] += 1;
+
+        if (key === 'walls') {
+          const hpGain = [80, 120, 180][state.upgrades.walls - 1];
+          state.castle.maxHp += hpGain;
+          state.castle.hp = Math.min(state.castle.maxHp, state.castle.hp + hpGain);
+        }
+
+        AudioEngine.playUpgrade();
+        renderCouncil();
+        requestAnimationFrame(drawBranchConnectors);
+      });
+    });
+
+    // Sorts (Clic barre inférieure & Raccourcis 1 / 2)
+    function toggleSpell(spellName) {
+      if (state.mode !== 'PLAYING') return;
+      if (spellName === 'fireball' && state.spells.fireballCd > 0) return;
+      if (spellName === 'lightning') {
+        if (state.upgrades.lightning <= 0) {
+          showToast('Débloquez Éclair Divin dans le Conseil du Royaume');
+          return;
+        }
+        if (state.spells.lightningCd > 0) return;
+      }
+
+      state.spells.armed = state.spells.armed === spellName ? null : spellName;
+      canvas.classList.toggle('targeting', state.spells.armed !== null);
+      updateSpellBar();
+    }
+
+    document.getElementById('spell-fireball-btn').addEventListener('click', () => toggleSpell('fireball'));
+    document.getElementById('spell-lightning-btn').addEventListener('click', () => toggleSpell('lightning'));
+
+    window.addEventListener('keydown', (ev) => {
+      if (ev.key === '1') toggleSpell('fireball');
+      if (ev.key === '2') toggleSpell('lightning');
+      if (ev.key === 'Escape' && state.spells.armed) {
+        state.spells.armed = null;
+        canvas.classList.remove('targeting');
+        updateSpellBar();
+      }
+    });
+
+    // Bouton Mute
+    const muteBtn = document.getElementById('mute-btn');
+    const muteLabel = document.getElementById('mute-label');
+    function syncMuteLabel() {
+      muteLabel.textContent = AudioEngine.isMuted() ? 'Son : Muet' : 'Son : Actif';
+    }
+    syncMuteLabel();
+    muteBtn.addEventListener('click', () => {
+      AudioEngine.toggleMute();
+      syncMuteLabel();
+    });
+
+    // Records à l'écran d'accueil
+    document.getElementById('title-best-day').textContent = String(state.bestDay);
+    document.getElementById('title-best-score').textContent = String(state.bestScore);
+    updateHUD();
+    updateSpellBar();
+
+    // =========================================================================
+    // BOUCLE PRINCIPALE
+    // =========================================================================
+    function gameLoop(now) {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+      lastTime = now;
+      update(dt);
+      render(now / 1000);
+      requestAnimationFrame(gameLoop);
+    }
+
+    requestAnimationFrame(gameLoop);
+  </script>
+</body>
+</html>

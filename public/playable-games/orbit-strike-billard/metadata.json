@@ -1,0 +1,6 @@
+{
+  "name": "ORBIT STRIKE : Billard Circulaire",
+  "description": "Jeu de billard circulaire sur table ronde à physique 2D de précision, 6 poches, IA tactique, 12 villes et boutique de personnalisation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,3935 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>SUGAR GEMS 3D : PUZZLE SUCRÉ</title>
+    <meta
+      name="description"
+      content="Jeu de Match-3 en 3D WebGL avec Three.js : 6 gemmes sucrées composites, pièces spéciales laser et bombe, 50 niveaux progressifs sur carte sinueuse, boosters et audio procédural."
+    />
+    <meta property="og:title" content="SUGAR GEMS 3D : PUZZLE SUCRÉ" />
+    <meta
+      property="og:description"
+      content="Jeu de Match-3 en 3D WebGL avec Three.js : 6 gemmes sucrées composites, pièces spéciales laser et bombe, 50 niveaux progressifs sur carte sinueuse, boosters et audio procédural."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Importmap Three.js (version unique jsDelivr) -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/"
+        }
+      }
+    </script>
+
+    <style>
+      :root {
+        --bg-top: #ffdff1;
+        --bg-mid: #ebe4ff;
+        --bg-bot: #d5f0ff;
+        --ink: #3c2246;
+        --ink-soft: #6f527c;
+        --cream: rgba(255, 250, 253, 0.94);
+        --cream-solid: #fff9fc;
+        --rose: #ff3b7f;
+        --rose-dark: #d91c5c;
+        --gold: #ffbe26;
+        --gold-dark: #d98a00;
+        --mint: #1ed882;
+        --sky: #2f8cff;
+        --shadow-soft: 0 12px 30px rgba(84, 38, 102, 0.16);
+        --shadow-card: 0 16px 42px rgba(72, 32, 92, 0.22);
+        --font-ui: 'Fredoka', 'Nunito', 'Quicksand', ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        font-family: var(--font-ui);
+        color: var(--ink);
+        background: linear-gradient(170deg, var(--bg-top) 0%, var(--bg-mid) 48%, var(--bg-bot) 100%);
+        touch-action: none;
+      }
+
+      #webgl-container {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+      }
+
+      #webgl-container canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+      }
+
+      /* Calque des textes flottants 2D */
+      #floating-texts {
+        position: fixed;
+        inset: 0;
+        z-index: 15;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .float-callout {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%) scale(0.6);
+        font-weight: 900;
+        letter-spacing: 0.03em;
+        text-align: center;
+        white-space: nowrap;
+        color: #fff;
+        text-shadow:
+          0 3px 0 #8a235f,
+          0 6px 16px rgba(96, 20, 74, 0.45);
+        -webkit-text-stroke: 1.5px #7f1d56;
+        opacity: 0;
+        animation: calloutPop 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      @keyframes calloutPop {
+        0% {
+          opacity: 0;
+          transform: translate(-50%, -30%) scale(0.45) rotate(-4deg);
+        }
+        20% {
+          opacity: 1;
+          transform: translate(-50%, -65%) scale(1.16) rotate(2deg);
+        }
+        42% {
+          opacity: 1;
+          transform: translate(-50%, -82%) scale(1) rotate(0deg);
+        }
+        100% {
+          opacity: 0;
+          transform: translate(-50%, -145%) scale(0.92);
+        }
+      }
+
+      /* Enveloppe UI générale non-occlusive */
+      .screen {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        pointer-events: none;
+        display: flex;
+        flex-direction: column;
+        transition: opacity 0.28s ease;
+      }
+
+      .screen.hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none !important;
+      }
+
+      .interactive {
+        pointer-events: auto;
+      }
+
+      /* Boutons sucrés génériques */
+      .btn-candy {
+        appearance: none;
+        border: 2px solid rgba(255, 255, 255, 0.85);
+        border-radius: 18px;
+        padding: 12px 24px;
+        font-family: inherit;
+        font-weight: 800;
+        font-size: 16px;
+        color: #fff;
+        background: linear-gradient(180deg, #ff639b 0%, var(--rose) 55%, var(--rose-dark) 100%);
+        box-shadow: 0 5px 0 #a31347, 0 10px 22px rgba(217, 28, 92, 0.34);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+      }
+
+      .btn-candy:hover {
+        filter: brightness(1.06);
+        transform: translateY(-1px);
+      }
+
+      .btn-candy:active {
+        transform: translateY(3px);
+        box-shadow: 0 2px 0 #a31347, 0 4px 12px rgba(217, 28, 92, 0.28);
+      }
+
+      .btn-candy.gold {
+        color: #4f2800;
+        background: linear-gradient(180deg, #ffe573 0%, var(--gold) 58%, var(--gold-dark) 100%);
+        box-shadow: 0 5px 0 #9f6000, 0 10px 20px rgba(217, 138, 0, 0.32);
+      }
+
+      .btn-candy.gold:active {
+        box-shadow: 0 2px 0 #9f6000, 0 4px 10px rgba(217, 138, 0, 0.25);
+      }
+
+      .btn-candy.mint {
+        background: linear-gradient(180deg, #52f3a8 0%, #1ed882 58%, #0f9f5c 100%);
+        box-shadow: 0 5px 0 #0a6e3f, 0 10px 20px rgba(15, 159, 92, 0.3);
+      }
+
+      .btn-candy.mint:active {
+        box-shadow: 0 2px 0 #0a6e3f, 0 4px 10px rgba(15, 159, 92, 0.24);
+      }
+
+      .btn-candy.soft {
+        color: var(--ink);
+        background: linear-gradient(180deg, #ffffff 0%, #f5ebfa 100%);
+        border-color: #ead8f5;
+        box-shadow: 0 4px 0 #d5bedf, 0 8px 18px rgba(84, 38, 102, 0.14);
+      }
+
+      .btn-candy.soft:active {
+        box-shadow: 0 2px 0 #d5bedf;
+      }
+
+      .btn-icon {
+        width: 42px;
+        height: 42px;
+        padding: 0;
+        border-radius: 14px;
+      }
+
+      /* ================= ÉCRAN TITRE ================= */
+      #title-screen {
+        justify-content: space-between;
+        align-items: center;
+        padding: max(20px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+        background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.12) 0%, rgba(246, 228, 255, 0.42) 100%);
+      }
+
+      .title-top-bar {
+        width: 100%;
+        max-width: 960px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .title-badge {
+        background: var(--cream);
+        border: 2px solid #fff;
+        border-radius: 14px;
+        padding: 7px 14px;
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--ink);
+        box-shadow: var(--shadow-soft);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .title-center-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 18px;
+        max-width: 520px;
+        padding: 22px 26px;
+        border-radius: 28px;
+        background: rgba(255, 249, 253, 0.84);
+        border: 3px solid #ffffff;
+        box-shadow: var(--shadow-card);
+      }
+
+      .title-lockup {
+        width: min(390px, 82vw);
+        height: auto;
+        filter: drop-shadow(0 8px 14px rgba(154, 42, 112, 0.22));
+      }
+
+      .title-sub {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--ink-soft);
+        line-height: 1.4;
+      }
+
+      .title-cta {
+        font-size: 20px;
+        padding: 15px 42px;
+        border-radius: 22px;
+        min-width: 220px;
+      }
+
+      .control-hint {
+        background: var(--cream);
+        border: 2px solid #fff;
+        border-radius: 14px;
+        padding: 8px 16px;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--ink-soft);
+        box-shadow: var(--shadow-soft);
+        text-align: center;
+      }
+
+      /* ================= CARTE DES 50 NIVEAUX ================= */
+      #map-screen {
+        pointer-events: auto;
+        background: linear-gradient(180deg, #ffe9f6 0%, #ede6ff 45%, #d9f3ff 100%);
+      }
+
+      .map-header {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: max(12px, env(safe-area-inset-top)) 16px 12px;
+        background: var(--cream-solid);
+        border-bottom: 2px solid #f0dcf6;
+        box-shadow: 0 6px 20px rgba(84, 38, 102, 0.1);
+        z-index: 4;
+      }
+
+      .map-title-group {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .map-title {
+        font-size: 18px;
+        font-weight: 900;
+        color: var(--ink);
+        line-height: 1.1;
+      }
+
+      .map-subtitle {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--ink-soft);
+      }
+
+      .map-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .stat-chip {
+        background: #fff3fa;
+        border: 2px solid #f5d3eb;
+        border-radius: 14px;
+        padding: 6px 12px;
+        font-size: 14px;
+        font-weight: 800;
+        color: var(--ink);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .map-scroll {
+        flex: 1;
+        overflow-y: auto;
+        overflow-x: hidden;
+        position: relative;
+        padding: 20px 12px 96px;
+        scroll-behavior: smooth;
+      }
+
+      .map-canvas-wrap {
+        position: relative;
+        width: min(640px, 100%);
+        margin: 0 auto;
+      }
+
+      #map-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      .zone-banner {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--cream-solid);
+        border: 2px solid #fff;
+        border-radius: 16px;
+        padding: 6px 16px;
+        font-size: 13px;
+        font-weight: 900;
+        color: var(--ink);
+        box-shadow: var(--shadow-soft);
+        white-space: nowrap;
+        z-index: 2;
+      }
+
+      .level-node {
+        position: absolute;
+        width: 66px;
+        height: 66px;
+        transform: translate(-50%, -50%);
+        border-radius: 22px;
+        border: 3px solid #ffffff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        font-size: 19px;
+        cursor: pointer;
+        transition: transform 0.16s ease, filter 0.16s ease;
+        z-index: 3;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .level-node.unlocked {
+        color: #fff;
+        background: linear-gradient(180deg, #ff6da3 0%, #ff3b7f 60%, #d41b5a 100%);
+        box-shadow: 0 5px 0 #9f1242, 0 10px 20px rgba(212, 27, 90, 0.3);
+      }
+
+      .level-node.completed {
+        color: #fff;
+        background: linear-gradient(180deg, #52e59f 0%, #1bc477 60%, #0d9957 100%);
+        box-shadow: 0 5px 0 #0a6c3d, 0 10px 18px rgba(13, 153, 87, 0.26);
+      }
+
+      .level-node.current {
+        color: #4f2800;
+        background: linear-gradient(180deg, #ffea78 0%, #ffbe26 60%, #e08d00 100%);
+        box-shadow: 0 5px 0 #a36200, 0 0 0 6px rgba(255, 190, 38, 0.35), 0 12px 24px rgba(224, 141, 0, 0.4);
+        transform: translate(-50%, -50%) scale(1.12);
+      }
+
+      .level-node.locked {
+        color: #9e8aa8;
+        background: linear-gradient(180deg, #f3edf7 0%, #e2d7ea 100%);
+        box-shadow: 0 4px 0 #cbbad6;
+        cursor: not-allowed;
+      }
+
+      .level-node:not(.locked):hover {
+        transform: translate(-50%, -54%) scale(1.14);
+      }
+
+      .node-stars {
+        display: flex;
+        gap: 2px;
+        margin-top: 2px;
+      }
+
+      .map-footer-bar {
+        position: fixed;
+        bottom: max(14px, env(safe-area-inset-bottom));
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--cream-solid);
+        border: 2px solid #fff;
+        border-radius: 20px;
+        padding: 8px 14px;
+        box-shadow: var(--shadow-card);
+        z-index: 6;
+        max-width: 94vw;
+      }
+
+      /* ================= HUD EN JEU ================= */
+      #game-screen {
+        justify-content: space-between;
+        padding: max(10px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom));
+      }
+
+      .hud-top {
+        width: 100%;
+        max-width: 980px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: nowrap;
+      }
+
+      .hud-cluster {
+        pointer-events: auto;
+        background: var(--cream);
+        border: 2px solid #ffffff;
+        border-radius: 18px;
+        padding: 7px 12px;
+        box-shadow: var(--shadow-soft);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .hud-level-box {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.05;
+      }
+
+      .hud-label {
+        font-size: 10px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--ink-soft);
+      }
+
+      .hud-value {
+        font-size: 18px;
+        font-weight: 900;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .moves-box {
+        min-width: 58px;
+        text-align: center;
+        padding: 4px 10px;
+        border-radius: 13px;
+        background: linear-gradient(180deg, #ffedf5 0%, #ffd8ea 100%);
+        border: 2px solid #ffbcd9;
+      }
+
+      .moves-box.low {
+        background: linear-gradient(180deg, #ffe0e0 0%, #ffb7b7 100%);
+        border-color: #ff6b6b;
+      }
+
+      .moves-box.low .hud-value {
+        color: #b71128;
+      }
+
+      .hud-goals {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .goal-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: #fff;
+        border: 2px solid #f0dff5;
+        border-radius: 12px;
+        padding: 4px 9px;
+        font-size: 14px;
+        font-weight: 900;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .goal-item.done {
+        background: #e6fff2;
+        border-color: #82e8b5;
+        color: #0b7a44;
+      }
+
+      .score-track-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 112px;
+      }
+
+      .score-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+      }
+
+      .score-bar {
+        position: relative;
+        width: 100%;
+        height: 10px;
+        border-radius: 8px;
+        background: #eadcf2;
+        overflow: visible;
+      }
+
+      .score-fill {
+        height: 100%;
+        width: 0%;
+        border-radius: 8px;
+        background: linear-gradient(90deg, #ff5492 0%, #ffb824 100%);
+        transition: width 0.25s ease;
+      }
+
+      .star-marker {
+        position: absolute;
+        top: -4px;
+        transform: translateX(-50%);
+        width: 16px;
+        height: 16px;
+        pointer-events: none;
+      }
+
+      .hud-controls-right {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      /* Dock Boosters en bas */
+      .hud-bottom {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .hammer-banner {
+        background: #ff3b7f;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 800;
+        padding: 6px 14px;
+        border-radius: 14px;
+        border: 2px solid #fff;
+        box-shadow: var(--shadow-soft);
+        pointer-events: auto;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .hammer-banner.hidden {
+        display: none;
+      }
+
+      .booster-dock {
+        pointer-events: auto;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--cream);
+        border: 2px solid #ffffff;
+        border-radius: 22px;
+        padding: 8px 14px;
+        box-shadow: var(--shadow-card);
+      }
+
+      .booster-btn {
+        position: relative;
+        appearance: none;
+        border: 2px solid #f0dff5;
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 7px 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: inherit;
+        font-weight: 800;
+        font-size: 13px;
+        color: var(--ink);
+        cursor: pointer;
+        box-shadow: 0 3px 0 #e2cde9;
+        transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+      }
+
+      .booster-btn:hover:not(:disabled) {
+        transform: translateY(-2px);
+        border-color: var(--rose);
+      }
+
+      .booster-btn:active:not(:disabled) {
+        transform: translateY(2px);
+        box-shadow: 0 1px 0 #e2cde9;
+      }
+
+      .booster-btn.active {
+        background: #ffe8f1;
+        border-color: var(--rose);
+        box-shadow: 0 0 0 3px rgba(255, 59, 127, 0.25);
+      }
+
+      .booster-btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+
+      .booster-count {
+        min-width: 22px;
+        height: 22px;
+        padding: 0 5px;
+        border-radius: 10px;
+        background: var(--rose);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 900;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* ================= MODALES ================= */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        background: rgba(52, 20, 68, 0.56);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+      }
+
+      .modal-backdrop.hidden {
+        display: none;
+      }
+
+      .modal-card {
+        width: min(410px, 94vw);
+        background: var(--cream-solid);
+        border: 3px solid #ffffff;
+        border-radius: 28px;
+        padding: 24px 22px;
+        box-shadow: var(--shadow-card);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 14px;
+        animation: modalIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      @keyframes modalIn {
+        from {
+          opacity: 0;
+          transform: scale(0.9) translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      .modal-title {
+        margin: 0;
+        font-size: 26px;
+        font-weight: 900;
+        color: var(--ink);
+      }
+
+      .modal-desc {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--ink-soft);
+        line-height: 1.4;
+      }
+
+      .modal-stars {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin: 4px 0;
+      }
+
+      .modal-stats {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .modal-stat-box {
+        background: #f9effc;
+        border: 2px solid #ecd9f5;
+        border-radius: 16px;
+        padding: 10px;
+      }
+
+      .modal-btn-col {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 4px;
+      }
+
+      .modal-btn-row {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      /* Mobile responsive adjustments */
+      @media (max-width: 640px) {
+        .hud-top {
+          flex-wrap: wrap;
+          gap: 6px;
+        }
+        .hud-cluster {
+          padding: 5px 9px;
+          gap: 7px;
+          border-radius: 14px;
+        }
+        .hud-value {
+          font-size: 15px;
+        }
+        .score-track-wrap {
+          min-width: 86px;
+        }
+        .booster-dock {
+          gap: 6px;
+          padding: 6px 10px;
+        }
+        .booster-btn {
+          padding: 6px 9px;
+          font-size: 12px;
+          gap: 5px;
+        }
+        .map-header {
+          padding: max(10px, env(safe-area-inset-top)) 10px 10px;
+        }
+        .map-title {
+          font-size: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Scène WebGL Three.js isolée -->
+    <div id="webgl-container" aria-label="Plateau de jeu 3D Sugar Gems"></div>
+
+    <!-- Calque des textes flottants 2D -->
+    <div id="floating-texts"></div>
+
+    <!-- ==================== ÉCRAN TITRE 3D ==================== -->
+    <section id="title-screen" class="screen">
+      <div class="title-top-bar">
+        <div class="title-badge interactive">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#ffbe26" stroke="#c97d00" stroke-width="1.5">
+            <polygon points="12 2 15.1 8.3 22 9.3 17 14.2 18.2 21 12 17.8 5.8 21 7 14.2 2 9.3 8.9 8.3" />
+          </svg>
+          <span id="title-stars-total">0 / 150 Étoiles</span>
+        </div>
+        <button id="btn-mute-title" class="btn-candy soft btn-icon interactive" title="Son">
+          <span class="mute-icon"></span>
+        </button>
+      </div>
+
+      <div class="title-center-card interactive">
+        <svg class="title-lockup" viewBox="0 0 420 150" role="img" aria-label="SUGAR GEMS 3D : PUZZLE SUCRÉ">
+          <defs>
+            <linearGradient id="gTitle" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ff7eb6" />
+              <stop offset="55%" stop-color="#ff3178" />
+              <stop offset="100%" stop-color="#c81054" />
+            </linearGradient>
+            <linearGradient id="gGold" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fff199" />
+              <stop offset="60%" stop-color="#ffbe26" />
+              <stop offset="100%" stop-color="#d97b00" />
+            </linearGradient>
+          </defs>
+          <!-- Gemmes décoratives -->
+          <polygon points="44,32 58,48 44,64 30,48" fill="#ff2255" stroke="#fff" stroke-width="2.5" />
+          <circle cx="376" cy="46" r="14" fill="#2673ff" stroke="#fff" stroke-width="2.5" />
+          <ellipse cx="376" cy="46" rx="22" ry="6" fill="none" stroke="#ffd217" stroke-width="2.5" transform="rotate(-18 376 46)" />
+          <!-- Titre principal -->
+          <text
+            x="210"
+            y="66"
+            text-anchor="middle"
+            font-size="44"
+            font-weight="900"
+            fill="url(#gTitle)"
+            stroke="#ffffff"
+            stroke-width="6"
+            paint-order="stroke"
+            letter-spacing="1.5"
+          >
+            SUGAR GEMS 3D
+          </text>
+          <!-- Bandeau sous-titre -->
+          <rect x="86" y="86" width="248" height="36" rx="18" fill="url(#gGold)" stroke="#ffffff" stroke-width="3" />
+          <text x="210" y="110" text-anchor="middle" font-size="18" font-weight="900" fill="#4f2600" letter-spacing="2">
+            PUZZLE SUCRÉ
+          </text>
+        </svg>
+
+        <p class="title-sub">
+          Alignez les gemmes cristallines dans un ciel pastel, déclenchez des rayons laser 3D et conquérez les 50 niveaux !
+        </p>
+
+        <button id="btn-play" class="btn-candy title-cta">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5.14v14l11-7-11-7z" />
+          </svg>
+          JOUER
+        </button>
+      </div>
+
+      <div class="control-hint">
+        Glisser ou cliquer-cliquer pour échanger deux gemmes · Entrée Jouer · Échap Pause
+      </div>
+    </section>
+
+    <!-- ==================== CARTE DES 50 NIVEAUX ==================== -->
+    <section id="map-screen" class="screen hidden">
+      <header class="map-header">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button id="btn-map-back" class="btn-candy soft btn-icon" title="Accueil">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+          <div class="map-title-group">
+            <span class="map-title">Carte des 50 Niveaux</span>
+            <span class="map-subtitle">5 Royaumes Sucrés · Progression sauvegardée</span>
+          </div>
+        </div>
+
+        <div class="map-actions">
+          <div class="stat-chip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#ffbe26" stroke="#c97d00" stroke-width="1.5">
+              <polygon points="12 2 15.1 8.3 22 9.3 17 14.2 18.2 21 12 17.8 5.8 21 7 14.2 2 9.3 8.9 8.3" />
+            </svg>
+            <span id="map-stars-count">0 / 150</span>
+          </div>
+          <button id="btn-map-ad-hammer" class="btn-candy gold" style="padding:7px 12px;font-size:13px;">
+            +1 Marteau [Pub]
+          </button>
+          <button id="btn-mute-map" class="btn-candy soft btn-icon" title="Son">
+            <span class="mute-icon"></span>
+          </button>
+        </div>
+      </header>
+
+      <div id="map-scroll" class="map-scroll">
+        <div id="map-canvas-wrap" class="map-canvas-wrap">
+          <svg id="map-svg"></svg>
+          <div id="map-nodes"></div>
+        </div>
+      </div>
+
+      <div class="map-footer-bar">
+        <span style="font-size:13px;font-weight:800;color:var(--ink-soft);" id="map-stock-summary">
+          Stock : 3 Marteaux · 3 Mélanges · 2 (+5 Coups)
+        </span>
+        <button id="btn-jump-current" class="btn-candy" style="padding:8px 16px;font-size:14px;">
+          Niveau actuel
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== HUD DE JEU ==================== -->
+    <section id="game-screen" class="screen hidden">
+      <div class="hud-top">
+        <div class="hud-cluster">
+          <div class="hud-level-box">
+            <span class="hud-label">Niveau</span>
+            <span id="hud-level" class="hud-value">1</span>
+          </div>
+          <div id="hud-moves-box" class="moves-box">
+            <span class="hud-label">Coups</span>
+            <div id="hud-moves" class="hud-value">20</div>
+          </div>
+        </div>
+
+        <div class="hud-cluster hud-goals" id="hud-goals"></div>
+
+        <div class="hud-cluster">
+          <div class="score-track-wrap">
+            <div class="score-row">
+              <span class="hud-label">Score</span>
+              <span id="hud-score" class="hud-value" style="font-size:15px;">0</span>
+            </div>
+            <div class="score-bar">
+              <div id="hud-score-fill" class="score-fill"></div>
+              <svg id="star-mark-1" class="star-marker" style="left:40%;" viewBox="0 0 24 24"><polygon points="12 2 15.1 8.3 22 9.3 17 14.2 18.2 21 12 17.8 5.8 21 7 14.2 2 9.3 8.9 8.3" fill="#fff" stroke="#d98a00" stroke-width="2"/></svg>
+              <svg id="star-mark-2" class="star-marker" style="left:70%;" viewBox="0 0 24 24"><polygon points="12 2 15.1 8.3 22 9.3 17 14.2 18.2 21 12 17.8 5.8 21 7 14.2 2 9.3 8.9 8.3" fill="#fff" stroke="#d98a00" stroke-width="2"/></svg>
+              <svg id="star-mark-3" class="star-marker" style="left:100%;" viewBox="0 0 24 24"><polygon points="12 2 15.1 8.3 22 9.3 17 14.2 18.2 21 12 17.8 5.8 21 7 14.2 2 9.3 8.9 8.3" fill="#fff" stroke="#d98a00" stroke-width="2"/></svg>
+            </div>
+          </div>
+          <div class="hud-controls-right">
+            <button id="btn-mute-game" class="btn-candy soft btn-icon" title="Son">
+              <span class="mute-icon"></span>
+            </button>
+            <button id="btn-pause" class="btn-candy soft btn-icon" title="Pause">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="6" y="4" width="4" height="16" rx="1.5" />
+                <rect x="14" y="4" width="4" height="16" rx="1.5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-bottom">
+        <div id="hammer-banner" class="hammer-banner hidden">
+          <span>Cliquez sur une case pour frapper avec le Marteau !</span>
+          <button id="btn-cancel-hammer" class="btn-candy soft" style="padding:3px 10px;font-size:12px;">Annuler</button>
+        </div>
+
+        <div class="booster-dock">
+          <button id="boost-hammer" class="booster-btn" title="Détruit un bonbon ou casse une glace/caisse">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff3b7f" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 12l-8.5 8.5a2.12 2.12 0 0 1-3-3L12 9" />
+              <path d="M17.64 15L22 10.64" />
+              <path d="M20.91 11.7l-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91" />
+            </svg>
+            <span>Marteau</span>
+            <span id="count-hammer" class="booster-count">3</span>
+          </button>
+
+          <button id="boost-shuffle" class="booster-btn" title="Mélange tout le plateau">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2f8cff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 3 21 3 21 8" />
+              <line x1="4" y1="20" x2="21" y2="3" />
+              <polyline points="21 16 21 21 16 21" />
+              <line x1="15" y1="15" x2="21" y2="21" />
+              <line x1="4" y1="4" x2="9" y2="9" />
+            </svg>
+            <span>Mélange</span>
+            <span id="count-shuffle" class="booster-count">3</span>
+          </button>
+
+          <button id="boost-moves" class="booster-btn" title="Ajoute 5 coups supplémentaires">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1ed882" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 8v8M8 12h8" />
+            </svg>
+            <span>+5 Coups</span>
+            <span id="count-moves" class="booster-count">2</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODALES ==================== -->
+    <div id="modal-overlay" class="modal-backdrop hidden">
+      <div class="modal-card" id="modal-card">
+        <h2 id="modal-title" class="modal-title">Niveau terminé !</h2>
+        <div id="modal-stars" class="modal-stars"></div>
+        <p id="modal-desc" class="modal-desc"></p>
+        <div id="modal-stats" class="modal-stats"></div>
+        <div id="modal-actions" class="modal-btn-col"></div>
+      </div>
+    </div>
+
+    <script type="module">
+      import * as THREE from 'three';
+      import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+      // =========================================================================
+      // 1. HOOKS GOOGLE ADSENSE H5 GAMES ADS (PRÊTS À BRANCHER)
+      // =========================================================================
+      /**
+       * Appelé à la victoire d'un niveau (idéal pour une pub interstitielle H5 Games).
+       * @param {number} level - Numéro du niveau réussi (1..50)
+       * @param {number} stars - Étoiles gagnées (1..3)
+       */
+      export function onLevelComplete(level, stars) {
+        /*
+         * Exemple d'intégration Google AdSense H5 Games Ads :
+         * if (typeof adBreak === 'function') {
+         *   adBreak({
+         *     type: 'next',
+         *     name: `level_complete_${level}`,
+         *     beforeAd: () => { AudioEngine.setPausedByAd(true); },
+         *     afterAd: () => { AudioEngine.setPausedByAd(false); },
+         *   });
+         * }
+         */
+        void level;
+        void stars;
+      }
+
+      /**
+       * Appelé quand le joueur n'a plus de coups (offre la pub récompensée +5 Coups).
+       * @param {number} level - Numéro du niveau en cours
+       */
+      export function onOutOfMoves(level) {
+        /*
+         * Exemple d'intégration Google AdSense H5 Games Ads :
+         * Préparer ou précharger l'emplacement récompensé pour "+5 Coups".
+         */
+        void level;
+      }
+
+      /**
+       * Appelé pour déclencher une pub récompensée et offrir un booster gratuit.
+       * @param {'hammer' | 'shuffle' | 'extraMoves'} type - Type de booster offert
+       * @param {() => void} [onGranted] - Callback interne exécuté après récompense
+       */
+      export function onAdRewardBooster(type, onGranted) {
+        /*
+         * Exemple d'intégration Google AdSense H5 Games Ads :
+         * if (typeof adBreak === 'function') {
+         *   adBreak({
+         *     type: 'reward',
+         *     name: `reward_booster_${type}`,
+         *     beforeAd: () => { AudioEngine.setPausedByAd(true); },
+         *     beforeReward: (showAdFn) => { showAdFn(); },
+         *     adViewed: () => { if (onGranted) onGranted(); },
+         *     adDismissed: () => {},
+         *     afterAd: () => { AudioEngine.setPausedByAd(false); },
+         *   });
+         *   return;
+         * }
+         */
+        // Simulation fluide en environnement sans SDK AdSense actif
+        if (typeof onGranted === 'function') {
+          onGranted();
+        }
+      }
+
+      window.onLevelComplete = onLevelComplete;
+      window.onOutOfMoves = onOutOfMoves;
+      window.onAdRewardBooster = onAdRewardBooster;
+
+      // =========================================================================
+      // 2. CONSTANTES, COULEURS & CATALOGUE DES 6 GEMMES
+      // =========================================================================
+      const ROWS = 8;
+      const COLS = 8;
+      const CELL_SIZE = 1.06;
+      const STORAGE_KEY = 'sugar_gems_3d_save_v1';
+
+      const GEM_TYPES = [
+        { id: 0, name: 'Rubis Fraise', short: 'Rouges', color: 0xff2255, hex: '#ff2255', emissive: 0x440014 },
+        { id: 1, name: 'Citron Étoile', short: 'Jaunes', color: 0xffd217, hex: '#ffd217', emissive: 0x3b2a00 },
+        { id: 2, name: 'Menthe Cube', short: 'Verts', color: 0x1de38a, hex: '#1de38a', emissive: 0x003a1e },
+        { id: 3, name: 'Myrtille Sphère', short: 'Bleus', color: 0x2673ff, hex: '#2673ff', emissive: 0x041d4e },
+        { id: 4, name: 'Raisin Donut', short: 'Violets', color: 0xa340ff, hex: '#a340ff', emissive: 0x27084d },
+        { id: 5, name: 'Orange Cristal', short: 'Oranges', color: 0xff7518, hex: '#ff7518', emissive: 0x3f1800 },
+      ];
+
+      const ZONES = [
+        { name: '1. Prairie Fraise', tint: '#ff7aa8' },
+        { name: '2. Jardin Citron', tint: '#ffbe26' },
+        { name: '3. Glacier Menthe', tint: '#1ed882' },
+        { name: '4. Lagon Myrtille', tint: '#2f8cff' },
+        { name: '5. Palais Cristal', tint: '#a340ff' },
+      ];
+
+      // =========================================================================
+      // 3. SAUVEGARDE LOCALSTORAGE
+      // =========================================================================
+      function defaultSave() {
+        return {
+          unlockedLevel: 1,
+          stars: {},
+          highScores: {},
+          boosters: {
+            hammer: 3,
+            shuffle: 3,
+            extraMoves: 2,
+          },
+          muted: false,
+        };
+      }
+
+      let saveState = (() => {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultSave();
+          const parsed = JSON.parse(raw);
+          const def = defaultSave();
+          return {
+            unlockedLevel: Math.max(1, Math.min(50, Number(parsed.unlockedLevel) || 1)),
+            stars: parsed.stars && typeof parsed.stars === 'object' ? parsed.stars : {},
+            highScores: parsed.highScores && typeof parsed.highScores === 'object' ? parsed.highScores : {},
+            boosters: {
+              hammer: Number.isFinite(parsed.boosters?.hammer) ? parsed.boosters.hammer : def.boosters.hammer,
+              shuffle: Number.isFinite(parsed.boosters?.shuffle) ? parsed.boosters.shuffle : def.boosters.shuffle,
+              extraMoves: Number.isFinite(parsed.boosters?.extraMoves) ? parsed.boosters.extraMoves : def.boosters.extraMoves,
+            },
+            muted: Boolean(parsed.muted),
+          };
+        } catch {
+          return defaultSave();
+        }
+      })();
+
+      function persistSave() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(saveState));
+        } catch {
+          // Ignore quota errors
+        }
+      }
+
+      function getTotalStars() {
+        let total = 0;
+        for (let i = 1; i <= 50; i++) total += saveState.stars[i] || 0;
+        return total;
+      }
+
+      // =========================================================================
+      // 4. GÉNÉRATEUR DES 50 NIVEAUX PROGRESSIFS
+      // =========================================================================
+      function buildMask(patternId) {
+        const mask = Array.from({ length: ROWS }, () => Array(COLS).fill(true));
+        if (patternId === 1) {
+          // Coins coupés
+          mask[0][0] = mask[0][7] = mask[7][0] = mask[7][7] = false;
+        } else if (patternId === 2) {
+          // Diamant doux
+          const holes = [[0,0],[0,1],[0,6],[0,7],[1,0],[1,7],[6,0],[6,7],[7,0],[7,1],[7,6],[7,7]];
+          holes.forEach(([r, c]) => (mask[r][c] = false));
+        } else if (patternId === 3) {
+          // Sablier latéral
+          mask[3][0] = mask[4][0] = mask[3][7] = mask[4][7] = false;
+          mask[2][0] = mask[5][0] = mask[2][7] = mask[5][7] = false;
+        } else if (patternId === 4) {
+          // Îlot central ouvert
+          mask[3][3] = mask[3][4] = mask[4][3] = mask[4][4] = false;
+        } else if (patternId === 5) {
+          // Arche royale
+          mask[0][0] = mask[0][7] = mask[1][0] = mask[1][7] = false;
+          mask[6][3] = mask[6][4] = mask[7][3] = mask[7][4] = false;
+        }
+        return mask;
+      }
+
+      function generateLevels() {
+        const levels = [];
+        for (let id = 1; id <= 50; id++) {
+          const zoneIdx = Math.floor((id - 1) / 10);
+          const progress = (id - 1) / 49; // 0..1
+          const colorsCount = id <= 4 ? 5 : 6;
+
+          // Masque varié mais toujours jouable
+          let patternId = 0;
+          if (id >= 6 && id % 5 === 1) patternId = 1;
+          else if (id >= 12 && id % 7 === 0) patternId = 2;
+          else if (id >= 18 && id % 9 === 0) patternId = 3;
+          else if (id >= 26 && id % 11 === 0) patternId = 4;
+          else if (id >= 34 && id % 10 === 4) patternId = 5;
+          const mask = buildMask(patternId);
+
+          // Glace & Caisses selon le niveau
+          const iceMap = Array.from({ length: ROWS }, () => Array(COLS).fill(0));
+          const crateMap = Array.from({ length: ROWS }, () => Array(COLS).fill(0));
+
+          const useIce = id >= 3 && (id % 3 === 0 || id % 5 === 0 || id >= 21);
+          const useCrates = id >= 7 && (id % 4 === 3 || id % 5 === 4 || id >= 31);
+
+          if (useIce) {
+            const iceTarget = Math.min(22, 6 + Math.floor(id * 0.34));
+            let placed = 0;
+            for (let r = 2; r < 7 && placed < iceTarget; r++) {
+              for (let c = 1; c < 7 && placed < iceTarget; c++) {
+                if (!mask[r][c]) continue;
+                if (((r * 7 + c * 3 + id) % 3) !== 0) {
+                  iceMap[r][c] = id >= 24 && (r + c + id) % 3 === 0 ? 2 : 1;
+                  placed++;
+                }
+              }
+            }
+          }
+
+          if (useCrates) {
+            const crateTarget = Math.min(10, 3 + Math.floor(id * 0.16));
+            let placed = 0;
+            for (let r = 2; r < 6 && placed < crateTarget; r++) {
+              for (let c = 1; c < 7 && placed < crateTarget; c++) {
+                if (!mask[r][c] || iceMap[r][c] > 0) continue;
+                if (((r * 5 + c * 11 + id) % 5) === 0) {
+                  crateMap[r][c] = id >= 32 && placed % 2 === 0 ? 2 : 1;
+                  placed++;
+                }
+              }
+            }
+          }
+
+          let iceCount = 0;
+          let crateCount = 0;
+          for (let r = 0; r < ROWS; r++) {
+            for (let c = 0; c < COLS; c++) {
+              if (iceMap[r][c] > 0) iceCount++;
+              if (crateMap[r][c] > 0) crateCount++;
+            }
+          }
+
+          // Choix de l'objectif principal pour une vraie variété
+          let goalType = 'score';
+          if (id === 1) goalType = 'score';
+          else if (id === 2) goalType = 'collect';
+          else if (iceCount > 0 && crateCount > 0 && id % 2 === 0) goalType = 'mixed';
+          else if (iceCount > 0 && (id % 4 === 3 || id % 3 === 0)) goalType = 'ice';
+          else if (crateCount > 0 && id % 4 === 2) goalType = 'crates';
+          else if (id % 2 === 0) goalType = 'collect';
+          else goalType = 'score';
+
+          const moves = Math.round(18 + (id <= 5 ? 2 : 0) + progress * 10 - (goalType === 'score' ? 1 : 0));
+          const s1 = Math.round(1400 + id * 290);
+          const s2 = Math.round(s1 * 1.55);
+          const s3 = Math.round(s1 * 2.15);
+
+          const collect = {};
+          if (goalType === 'collect' || goalType === 'mixed') {
+            const c1 = id % colorsCount;
+            const c2 = (id + 2) % colorsCount;
+            const amt = Math.round(14 + progress * 18);
+            collect[c1] = amt;
+            collect[c2] = Math.round(amt * 0.9);
+            if (id >= 25 && goalType === 'collect') {
+              const c3 = (id + 4) % colorsCount;
+              collect[c3] = Math.round(amt * 0.75);
+            }
+          }
+
+          levels.push({
+            id,
+            zoneIdx,
+            moves,
+            colorsCount,
+            mask,
+            iceMap,
+            crateMap,
+            iceCount,
+            crateCount,
+            goalType,
+            scoreTarget: s1,
+            starThresholds: [s1, s2, s3],
+            collect,
+          });
+        }
+        return levels;
+      }
+
+      const LEVELS = generateLevels();
+
+      // =========================================================================
+      // 5. AUDIO PROCÉDURAL WEB AUDIO API
+      // =========================================================================
+      const AudioEngine = (() => {
+        let ctx = null;
+        let pausedByAd = false;
+
+        function ensureCtx() {
+          if (saveState.muted || pausedByAd) return null;
+          if (!ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return null;
+            ctx = new AC();
+          }
+          if (ctx.state === 'suspended') {
+            ctx.resume().catch(() => {});
+          }
+          return ctx;
+        }
+
+        const SCALE_FREQS = [523.25, 587.33, 659.25, 698.46, 783.99, 880.0, 987.77, 1046.5, 1174.66, 1318.51];
+
+        function tone(freq, type, duration, gainPeak = 0.14, endFreq = null, delay = 0) {
+          const ac = ensureCtx();
+          if (!ac) return;
+          const now = ac.currentTime + delay;
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          if (endFreq !== null) {
+            osc.frequency.exponentialRampToValueAtTime(Math.max(30, endFreq), now + duration);
+          }
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        }
+
+        return {
+          unlock() {
+            ensureCtx();
+          },
+          setPausedByAd(flag) {
+            pausedByAd = flag;
+          },
+          playSelect() {
+            tone(660, 'sine', 0.08, 0.08, 820);
+          },
+          playSwap() {
+            tone(340, 'triangle', 0.12, 0.1, 560);
+          },
+          playInvalid() {
+            tone(220, 'triangle', 0.11, 0.1, 150, 0);
+            tone(175, 'triangle', 0.13, 0.09, 120, 0.09);
+          },
+          playMatch(comboStep) {
+            const idx = Math.min(SCALE_FREQS.length - 1, Math.max(0, comboStep - 1));
+            const base = SCALE_FREQS[idx];
+            tone(base, 'sine', 0.22, 0.16, base * 1.04, 0);
+            tone(base * 1.5, 'triangle', 0.16, 0.07, base * 1.52, 0.02);
+          },
+          playLaser() {
+            tone(1180, 'sawtooth', 0.24, 0.09, 240, 0);
+            tone(880, 'sine', 0.22, 0.11, 1480, 0.02);
+          },
+          playBomb() {
+            const ac = ensureCtx();
+            if (!ac) return;
+            tone(145, 'sawtooth', 0.36, 0.22, 36, 0);
+            tone(92, 'sine', 0.42, 0.24, 28, 0);
+            // Bruit d'explosion sucré
+            const len = Math.floor(ac.sampleRate * 0.26);
+            const buf = ac.createBuffer(1, len, ac.sampleRate);
+            const data = buf.getChannelData(0);
+            for (let i = 0; i < len; i++) {
+              data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 1.8);
+            }
+            const src = ac.createBufferSource();
+            const filter = ac.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.value = 1100;
+            const g = ac.createGain();
+            g.gain.setValueAtTime(0.18, ac.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.26);
+            src.buffer = buf;
+            src.connect(filter);
+            filter.connect(g);
+            g.connect(ac.destination);
+            src.start();
+          },
+          playRainbow() {
+            [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach((f, i) => {
+              tone(f, 'sine', 0.28, 0.12, f * 1.08, i * 0.045);
+            });
+          },
+          playIceBreak() {
+            tone(1420, 'triangle', 0.12, 0.12, 920, 0);
+            tone(1980, 'sine', 0.1, 0.08, 1280, 0.03);
+          },
+          playCrateBreak() {
+            tone(240, 'square', 0.09, 0.08, 110, 0);
+            tone(180, 'triangle', 0.12, 0.12, 75, 0.02);
+          },
+          playVictory() {
+            const notes = [523.25, 659.25, 783.99, 1046.5, 1318.51];
+            notes.forEach((f, i) => {
+              tone(f, 'triangle', 0.32, 0.14, f, i * 0.09);
+            });
+          },
+          playDefeat() {
+            [440, 392, 349.23, 293.66].forEach((f, i) => {
+              tone(f, 'triangle', 0.26, 0.11, f * 0.94, i * 0.12);
+            });
+          },
+        };
+      })();
+
+      // =========================================================================
+      // 6. DÉTECTION SOFTWARE WEBGL & INITIALISATION SCÈNE THREE.JS
+      // =========================================================================
+      const isSoftwareGl = (() => {
+        try {
+          const canvas = document.createElement('canvas');
+          const gl = canvas.getContext('webgl2');
+          if (!gl) return true;
+          const ext = gl.getExtension('WEBGL_debug_renderer_info');
+          const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
+          const gpu = String(gl.getParameter(param));
+          gl.getExtension('WEBGL_lose_context')?.loseContext();
+          return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+        } catch {
+          return true;
+        }
+      })();
+
+      const containerEl = document.getElementById('webgl-container');
+      const scene = new THREE.Scene();
+
+      // Texture ciel pastel doux (aquarelle rose-lavande-azur)
+      function createPastelSkyTexture() {
+        const c = document.createElement('canvas');
+        c.width = 512;
+        c.height = 512;
+        const g = c.getContext('2d');
+        const grad = g.createLinearGradient(0, 0, 0, 512);
+        grad.addColorStop(0.0, '#ffd9ee');
+        grad.addColorStop(0.45, '#e8e2ff');
+        grad.addColorStop(0.85, '#cceeff');
+        grad.addColorStop(1.0, '#ffe8f5');
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 512, 512);
+
+        // Halos pastel doux
+        const halo1 = g.createRadialGradient(130, 120, 10, 130, 120, 190);
+        halo1.addColorStop(0, 'rgba(255,255,255,0.65)');
+        halo1.addColorStop(1, 'rgba(255,255,255,0)');
+        g.fillStyle = halo1;
+        g.fillRect(0, 0, 512, 512);
+
+        const halo2 = g.createRadialGradient(390, 340, 10, 390, 340, 210);
+        halo2.addColorStop(0, 'rgba(255,235,248,0.6)');
+        halo2.addColorStop(1, 'rgba(255,235,248,0)');
+        g.fillStyle = halo2;
+        g.fillRect(0, 0, 512, 512);
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
+      scene.background = createPastelSkyTexture();
+      scene.fog = new THREE.FogExp2(0xe6e4ff, 0.014);
+
+      const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 140);
+
+      const renderer = new THREE.WebGLRenderer({
+        antialias: !isSoftwareGl,
+        powerPreference: 'high-performance',
+      });
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.08;
+      renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.shadowMap.enabled = !isSoftwareGl;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      containerEl.appendChild(renderer.domElement);
+
+      // Environnement studio obligatoire (reflets brillants sur les gemmes)
+      const pmremGenerator = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
+      pmremGenerator.dispose();
+
+      // Éclairage 3-points chaud/froid
+      const hemiLight = new THREE.HemisphereLight(0xdff4ff, 0xffd5ea, 0.92);
+      scene.add(hemiLight);
+
+      const keyLight = new THREE.DirectionalLight(0xfff6ea, 1.45);
+      keyLight.position.set(5.5, 9.5, 11.0);
+      keyLight.castShadow = !isSoftwareGl;
+      keyLight.shadow.mapSize.set(1024, 1024);
+      keyLight.shadow.camera.near = 1;
+      keyLight.shadow.camera.far = 32;
+      keyLight.shadow.camera.left = -6.5;
+      keyLight.shadow.camera.right = 6.5;
+      keyLight.shadow.camera.top = 6.5;
+      keyLight.shadow.camera.bottom = -6.5;
+      keyLight.shadow.bias = -0.001;
+      keyLight.shadow.normalBias = 0.03;
+      scene.add(keyLight);
+
+      const rimLight = new THREE.DirectionalLight(0xffcef0, 0.72);
+      rimLight.position.set(-7, -4, 6);
+      scene.add(rimLight);
+
+      // =========================================================================
+      // 7. DÉCOR PASTEL : NUAGES BRILLANTS 3D & PARTICULES FLOTTANTES
+      // =========================================================================
+      const skyDecorGroup = new THREE.Group();
+      scene.add(skyDecorGroup);
+
+      const cloudMat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        emissive: 0xffeef9,
+        emissiveIntensity: 0.25,
+        roughness: 0.55,
+        metalness: 0.02,
+      });
+      const cloudGeo = new THREE.SphereGeometry(1, 14, 12);
+      const clouds = [];
+
+      function spawnClouds() {
+        const positions = [
+          [-9.5, 5.2, -7.5, 1.15],
+          [9.2, 4.4, -8.5, 1.25],
+          [-10.8, -3.8, -6.5, 1.05],
+          [10.2, -4.6, -7.0, 1.1],
+          [-4.0, 7.6, -10.5, 1.35],
+          [5.4, -7.2, -9.8, 1.2],
+        ];
+        positions.forEach(([x, y, z, scale], idx) => {
+          const g = new THREE.Group();
+          const puffs = [
+            [0, 0, 0, 1.0],
+            [-0.95, -0.18, 0.1, 0.72],
+            [0.95, -0.14, -0.08, 0.78],
+            [0.35, 0.45, 0.12, 0.66],
+            [-0.4, 0.36, -0.12, 0.6],
+          ];
+          puffs.forEach(([px, py, pz, ps]) => {
+            const m = new THREE.Mesh(cloudGeo, cloudMat);
+            m.position.set(px, py, pz);
+            m.scale.set(ps * 1.25, ps * 0.85, ps * 0.9);
+            g.add(m);
+          });
+          g.position.set(x, y, z);
+          g.scale.setScalar(scale);
+          g.userData = { baseX: x, baseY: y, phase: idx * 1.3, speed: 0.22 + idx * 0.04 };
+          skyDecorGroup.add(g);
+          clouds.push(g);
+        });
+      }
+      spawnClouds();
+
+      // Particules sucrées flottantes (Points procéduraux)
+      function createGlowSpriteTexture() {
+        const c = document.createElement('canvas');
+        c.width = 64;
+        c.height = 64;
+        const g = c.getContext('2d');
+        const grad = g.createRadialGradient(32, 32, 2, 32, 32, 30);
+        grad.addColorStop(0, 'rgba(255,255,255,1)');
+        grad.addColorStop(0.45, 'rgba(255,235,250,0.75)');
+        grad.addColorStop(1, 'rgba(255,255,255,0)');
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 64, 64);
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
+      const ambientSparkles = (() => {
+        const count = 90;
+        const pos = new Float32Array(count * 3);
+        const cols = new Float32Array(count * 3);
+        const palette = [0xffffff, 0xffb3d9, 0xffe48f, 0xb8e6ff, 0xd9c2ff];
+        const c = new THREE.Color();
+        for (let i = 0; i < count; i++) {
+          pos[i * 3] = (Math.random() - 0.5) * 24;
+          pos[i * 3 + 1] = (Math.random() - 0.5) * 18;
+          pos[i * 3 + 2] = -2 - Math.random() * 10;
+          c.setHex(palette[i % palette.length]);
+          cols[i * 3] = c.r;
+          cols[i * 3 + 1] = c.g;
+          cols[i * 3 + 2] = c.b;
+        }
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        geo.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+        const mat = new THREE.PointsMaterial({
+          size: 0.34,
+          map: createGlowSpriteTexture(),
+          transparent: true,
+          opacity: 0.85,
+          depthWrite: false,
+          vertexColors: true,
+          blending: THREE.AdditiveBlending,
+        });
+        const pts = new THREE.Points(geo, mat);
+        scene.add(pts);
+        return pts;
+      })();
+
+      // =========================================================================
+      // 8. FABRIQUE DES 6 GEMMES 3D COMPOSITES, SPÉCIALES & OBSTACLES
+      // =========================================================================
+      const boardRoot = new THREE.Group();
+      scene.add(boardRoot);
+
+      const tilesGroup = new THREE.Group();
+      const iceGroup = new THREE.Group();
+      const cratesGroup = new THREE.Group();
+      const gemsGroup = new THREE.Group();
+      const fxGroup = new THREE.Group();
+      const hitboxesGroup = new THREE.Group();
+      boardRoot.add(tilesGroup, iceGroup, cratesGroup, gemsGroup, fxGroup, hitboxesGroup);
+
+      // Géométries & Matériaux partagés
+      const maxAniso = renderer.capabilities.getMaxAnisotropy();
+      void maxAniso;
+
+      function createStarShape(outerR, innerR, points) {
+        const shape = new THREE.Shape();
+        for (let i = 0; i < points * 2; i++) {
+          const r = i % 2 === 0 ? outerR : innerR;
+          const a = (i / (points * 2)) * Math.PI * 2 - Math.PI / 2;
+          const x = Math.cos(a) * r;
+          const y = Math.sin(a) * r;
+          if (i === 0) shape.moveTo(x, y);
+          else shape.lineTo(x, y);
+        }
+        shape.closePath();
+        return shape;
+      }
+
+      function createRoundedSquareShape(size, radius) {
+        const s = size / 2;
+        const r = radius;
+        const shape = new THREE.Shape();
+        shape.moveTo(-s + r, -s);
+        shape.lineTo(s - r, -s);
+        shape.quadraticCurveTo(s, -s, s, -s + r);
+        shape.lineTo(s, s - r);
+        shape.quadraticCurveTo(s, s, s - r, s);
+        shape.lineTo(-s + r, s);
+        shape.quadraticCurveTo(-s, s, -s, s - r);
+        shape.lineTo(-s, -s + r);
+        shape.quadraticCurveTo(-s, -s, -s + r, -s);
+        return shape;
+      }
+
+      // Géométries précalculées des gemmes (optimisé mémoire & draw calls)
+      const starGeo = new THREE.ExtrudeGeometry(createStarShape(0.39, 0.19, 5), {
+        depth: 0.16,
+        bevelEnabled: true,
+        bevelThickness: 0.055,
+        bevelSize: 0.045,
+        bevelSegments: 2,
+      });
+      starGeo.center();
+
+      const mintGeo = new THREE.ExtrudeGeometry(createRoundedSquareShape(0.56, 0.12), {
+        depth: 0.34,
+        bevelEnabled: true,
+        bevelThickness: 0.07,
+        bevelSize: 0.06,
+        bevelSegments: 3,
+      });
+      mintGeo.center();
+
+      const tileGeo = new THREE.ExtrudeGeometry(createRoundedSquareShape(0.94, 0.14), {
+        depth: 0.08,
+        bevelEnabled: true,
+        bevelThickness: 0.02,
+        bevelSize: 0.02,
+        bevelSegments: 2,
+      });
+      tileGeo.center();
+
+      const iceGeo = new THREE.ExtrudeGeometry(createRoundedSquareShape(0.92, 0.13), {
+        depth: 0.05,
+        bevelEnabled: true,
+        bevelThickness: 0.015,
+        bevelSize: 0.015,
+        bevelSegments: 2,
+      });
+      iceGeo.center();
+
+      const sharedGeos = {
+        ruby: new THREE.OctahedronGeometry(0.36, 0),
+        rubyCrown: new THREE.CylinderGeometry(0.11, 0.22, 0.11, 8),
+        rubyRing: new THREE.TorusGeometry(0.29, 0.032, 10, 24),
+        starCore: new THREE.OctahedronGeometry(0.17, 0),
+        starRing: new THREE.TorusGeometry(0.21, 0.024, 8, 20),
+        mintBand: new THREE.BoxGeometry(0.72, 0.14, 0.52),
+        mintStud: new THREE.SphereGeometry(0.065, 10, 8),
+        sphere: new THREE.SphereGeometry(0.32, 24, 18),
+        sphereRing: new THREE.TorusGeometry(0.41, 0.036, 10, 28),
+        moonlet: new THREE.SphereGeometry(0.065, 10, 10),
+        donut: new THREE.TorusGeometry(0.245, 0.13, 14, 28),
+        donutFrost: new THREE.TorusGeometry(0.248, 0.088, 12, 24),
+        sprinkle: new THREE.CapsuleGeometry(0.024, 0.06, 4, 6),
+        orange: new THREE.DodecahedronGeometry(0.34, 0),
+        orangeCollar: new THREE.CylinderGeometry(0.22, 0.30, 0.13, 6),
+        orangeCore: new THREE.IcosahedronGeometry(0.16, 0),
+        stripedRing: new THREE.TorusGeometry(0.45, 0.038, 10, 28),
+        stripedTip: new THREE.ConeGeometry(0.075, 0.18, 8),
+        bombCage: new THREE.IcosahedronGeometry(0.44, 0),
+        bombHalo: new THREE.TorusGeometry(0.43, 0.03, 8, 24),
+        rainbowCore: new THREE.SphereGeometry(0.31, 24, 20),
+        rainbowGem: new THREE.OctahedronGeometry(0.095, 0),
+        rainbowRing: new THREE.TorusGeometry(0.42, 0.026, 8, 28),
+        crateBox: new THREE.BoxGeometry(0.80, 0.80, 0.50),
+        crateBar: new THREE.BoxGeometry(0.86, 0.13, 0.55),
+        crateArmor: new THREE.TorusGeometry(0.36, 0.05, 8, 16),
+      };
+
+      const gemMaterials = GEM_TYPES.map(
+        (t) =>
+          new THREE.MeshPhysicalMaterial({
+            color: t.color,
+            emissive: t.emissive,
+            emissiveIntensity: 0.26,
+            roughness: 0.18,
+            metalness: 0.08,
+            clearcoat: 0.85,
+            clearcoatRoughness: 0.16,
+          }),
+      );
+
+      const goldAccentMat = new THREE.MeshStandardMaterial({
+        color: 0xffd564,
+        emissive: 0x3b2200,
+        emissiveIntensity: 0.25,
+        roughness: 0.2,
+        metalness: 0.88,
+      });
+
+      const sugarFrostMat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        emissive: 0xffeef8,
+        emissiveIntensity: 0.2,
+        roughness: 0.58,
+        metalness: 0.02,
+      });
+
+      const pearlMat = new THREE.MeshPhysicalMaterial({
+        color: 0xdff1ff,
+        emissive: 0x2c6dff,
+        emissiveIntensity: 0.2,
+        roughness: 0.25,
+        metalness: 0.25,
+        clearcoat: 0.9,
+      });
+
+      const stripedLaserMat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        emissive: 0xfff0a0,
+        emissiveIntensity: 0.95,
+        roughness: 0.18,
+        metalness: 0.65,
+      });
+
+      const bombCageMat = new THREE.MeshStandardMaterial({
+        color: 0xffdf70,
+        emissive: 0xff6220,
+        emissiveIntensity: 0.65,
+        roughness: 0.25,
+        metalness: 0.7,
+        wireframe: true,
+      });
+
+      const rainbowCoreMat = new THREE.MeshPhysicalMaterial({
+        color: 0x241638,
+        emissive: 0x421a66,
+        emissiveIntensity: 0.4,
+        roughness: 0.1,
+        metalness: 0.45,
+        clearcoat: 1.0,
+      });
+
+      function createGemVisual(type, special = 'none') {
+        const root = new THREE.Group();
+        const spin = new THREE.Group();
+        root.add(spin);
+        root.userData.spinGroup = spin;
+
+        if (special === 'rainbow') {
+          const core = new THREE.Mesh(sharedGeos.rainbowCore, rainbowCoreMat);
+          core.castShadow = !isSoftwareGl;
+          spin.add(core);
+
+          for (let i = 0; i < 6; i++) {
+            const ang = (i / 6) * Math.PI * 2;
+            const orb = new THREE.Mesh(sharedGeos.rainbowGem, gemMaterials[i]);
+            orb.position.set(Math.cos(ang) * 0.34, Math.sin(ang) * 0.34, (i % 2 === 0 ? 1 : -1) * 0.1);
+            orb.rotation.set(ang, ang * 0.5, 0);
+            spin.add(orb);
+          }
+          const r1 = new THREE.Mesh(sharedGeos.rainbowRing, goldAccentMat);
+          r1.rotation.x = Math.PI / 3;
+          const r2 = new THREE.Mesh(sharedGeos.rainbowRing, sugarFrostMat);
+          r2.rotation.y = Math.PI / 3;
+          spin.add(r1, r2);
+          root.userData.specialBadge = spin;
+          return root;
+        }
+
+        const mat = gemMaterials[type];
+
+        if (type === 0) {
+          // 1. Rubis Fraise : Octaèdre taillé + couronne + anneau doré
+          const main = new THREE.Mesh(sharedGeos.ruby, mat);
+          main.scale.set(0.95, 1.18, 0.85);
+          main.castShadow = !isSoftwareGl;
+          const crown = new THREE.Mesh(sharedGeos.rubyCrown, mat);
+          crown.position.y = 0.31;
+          const ring = new THREE.Mesh(sharedGeos.rubyRing, goldAccentMat);
+          ring.rotation.x = Math.PI / 2;
+          spin.add(main, crown, ring);
+        } else if (type === 1) {
+          // 2. Citron Étoile : Prisme étoilé + cœur double cône + anneau
+          const star = new THREE.Mesh(starGeo, mat);
+          star.castShadow = !isSoftwareGl;
+          const core = new THREE.Mesh(sharedGeos.starCore, goldAccentMat);
+          core.scale.set(1, 1, 1.6);
+          const ring = new THREE.Mesh(sharedGeos.starRing, sugarFrostMat);
+          ring.position.z = 0.15;
+          spin.add(star, core, ring);
+        } else if (type === 2) {
+          // 3. Menthe Cube : Cube arrondi biseauté + ruban sucré givré + plots
+          const cube = new THREE.Mesh(mintGeo, mat);
+          cube.castShadow = !isSoftwareGl;
+          const band = new THREE.Mesh(sharedGeos.mintBand, sugarFrostMat);
+          const stud1 = new THREE.Mesh(sharedGeos.mintStud, goldAccentMat);
+          stud1.position.set(0, 0.24, 0.25);
+          const stud2 = new THREE.Mesh(sharedGeos.mintStud, goldAccentMat);
+          stud2.position.set(0, -0.24, 0.25);
+          spin.add(cube, band, stud1, stud2);
+        } else if (type === 3) {
+          // 4. Myrtille Sphère : Sphère nacrée + anneau orbital + 2 lunes
+          const sphere = new THREE.Mesh(sharedGeos.sphere, mat);
+          sphere.castShadow = !isSoftwareGl;
+          const ring = new THREE.Mesh(sharedGeos.sphereRing, pearlMat);
+          ring.rotation.set(1.05, 0.45, 0);
+          const m1 = new THREE.Mesh(sharedGeos.moonlet, sugarFrostMat);
+          m1.position.set(0.41, 0, 0);
+          const m2 = new THREE.Mesh(sharedGeos.moonlet, goldAccentMat);
+          m2.position.set(-0.41, 0, 0);
+          ring.add(m1, m2);
+          spin.add(sphere, ring);
+        } else if (type === 4) {
+          // 5. Raisin Donut : Tore glacé + glaçage + pépites
+          const torus = new THREE.Mesh(sharedGeos.donut, mat);
+          torus.castShadow = !isSoftwareGl;
+          const frost = new THREE.Mesh(sharedGeos.donutFrost, sugarFrostMat);
+          frost.position.z = 0.085;
+          spin.add(torus, frost);
+          for (let i = 0; i < 6; i++) {
+            const a = (i / 6) * Math.PI * 2;
+            const sp = new THREE.Mesh(sharedGeos.sprinkle, gemMaterials[(i * 2) % 6]);
+            sp.position.set(Math.cos(a) * 0.25, Math.sin(a) * 0.25, 0.175);
+            sp.rotation.z = a + 0.7;
+            spin.add(sp);
+          }
+        } else {
+          // 6. Orange Cristal : Dodécaèdre facetté + collet hexagonal + cœur
+          const crystal = new THREE.Mesh(sharedGeos.orange, mat);
+          crystal.castShadow = !isSoftwareGl;
+          const collar = new THREE.Mesh(sharedGeos.orangeCollar, goldAccentMat);
+          collar.rotation.x = Math.PI / 2;
+          const core = new THREE.Mesh(sharedGeos.orangeCore, sugarFrostMat);
+          core.position.z = 0.28;
+          spin.add(crystal, collar, core);
+        }
+
+        // Attributs visuels 3D des pièces spéciales
+        if (special === 'stripedH' || special === 'stripedV') {
+          const badge = new THREE.Group();
+          const ring = new THREE.Mesh(sharedGeos.stripedRing, stripedLaserMat);
+          if (special === 'stripedH') {
+            ring.rotation.y = Math.PI / 2;
+          } else {
+            ring.rotation.x = Math.PI / 2;
+          }
+          const t1 = new THREE.Mesh(sharedGeos.stripedTip, stripedLaserMat);
+          const t2 = new THREE.Mesh(sharedGeos.stripedTip, stripedLaserMat);
+          if (special === 'stripedH') {
+            t1.position.set(0.46, 0, 0);
+            t1.rotation.z = -Math.PI / 2;
+            t2.position.set(-0.46, 0, 0);
+            t2.rotation.z = Math.PI / 2;
+          } else {
+            t1.position.set(0, 0.46, 0);
+            t2.position.set(0, -0.46, 0);
+            t2.rotation.z = Math.PI;
+          }
+          badge.add(ring, t1, t2);
+          root.add(badge);
+          root.userData.specialBadge = badge;
+        } else if (special === 'bomb') {
+          const badge = new THREE.Group();
+          const cage = new THREE.Mesh(sharedGeos.bombCage, bombCageMat);
+          const halo = new THREE.Mesh(sharedGeos.bombHalo, stripedLaserMat);
+          badge.add(cage, halo);
+          root.add(badge);
+          root.userData.specialBadge = badge;
+        }
+
+        return root;
+      }
+
+      // =========================================================================
+      // 9. PLATEAU 3D, CADRE & HITBOXES RAYCASTER
+      // =========================================================================
+      const frameMat = new THREE.MeshStandardMaterial({
+        color: 0xffd1e6,
+        roughness: 0.35,
+        metalness: 0.08,
+      });
+      const frameTrimMat = new THREE.MeshStandardMaterial({
+        color: 0xffd36e,
+        roughness: 0.25,
+        metalness: 0.72,
+      });
+
+      const boardBacking = new THREE.Group();
+      const outerFrameGeo = new THREE.ExtrudeGeometry(createRoundedSquareShape(9.15, 0.55), {
+        depth: 0.24,
+        bevelEnabled: true,
+        bevelThickness: 0.08,
+        bevelSize: 0.08,
+        bevelSegments: 3,
+      });
+      outerFrameGeo.center();
+      const outerFrame = new THREE.Mesh(outerFrameGeo, frameMat);
+      outerFrame.position.z = -0.56;
+      outerFrame.receiveShadow = true;
+      boardBacking.add(outerFrame);
+
+      const trimGeo = new THREE.ExtrudeGeometry(createRoundedSquareShape(8.75, 0.44), {
+        depth: 0.06,
+        bevelEnabled: true,
+        bevelThickness: 0.02,
+        bevelSize: 0.02,
+        bevelSegments: 2,
+      });
+      trimGeo.center();
+      const trimMesh = new THREE.Mesh(trimGeo, frameTrimMat);
+      trimMesh.position.z = -0.30;
+      boardBacking.add(trimMesh);
+      boardRoot.add(boardBacking);
+
+      // Anneau de sélection 3D
+      const selectRingMat = new THREE.MeshBasicMaterial({
+        color: 0xffe857,
+        transparent: true,
+        opacity: 0.92,
+      });
+      const selectRingMesh = new THREE.Mesh(new THREE.TorusGeometry(0.49, 0.045, 10, 32), selectRingMat);
+      selectRingMesh.position.z = 0.02;
+      selectRingMesh.visible = false;
+      boardRoot.add(selectRingMesh);
+
+      const tileMatA = new THREE.MeshStandardMaterial({ color: 0xfff8fc, roughness: 0.42, metalness: 0.04 });
+      const tileMatB = new THREE.MeshStandardMaterial({ color: 0xf4ecff, roughness: 0.42, metalness: 0.04 });
+
+      const iceMat1 = new THREE.MeshPhysicalMaterial({
+        color: 0x7fd8ff,
+        emissive: 0x1668b8,
+        emissiveIntensity: 0.28,
+        roughness: 0.14,
+        metalness: 0.06,
+        transparent: true,
+        opacity: 0.55,
+        depthWrite: false,
+      });
+      const iceMat2 = new THREE.MeshPhysicalMaterial({
+        color: 0x45b8ff,
+        emissive: 0x1254a8,
+        emissiveIntensity: 0.45,
+        roughness: 0.1,
+        metalness: 0.1,
+        transparent: true,
+        opacity: 0.8,
+        depthWrite: false,
+      });
+
+      const crateWoodMat = new THREE.MeshStandardMaterial({ color: 0xd98a42, roughness: 0.65, metalness: 0.04 });
+      const crateSugarMat = new THREE.MeshStandardMaterial({ color: 0xffe6c7, roughness: 0.48, metalness: 0.05 });
+
+      const hitboxGeo = new THREE.PlaneGeometry(CELL_SIZE * 0.98, CELL_SIZE * 0.98);
+      const hitboxMat = new THREE.MeshBasicMaterial({ visible: false });
+      const cellHitboxes = [];
+
+      function cellToWorld(r, c) {
+        return {
+          x: (c - (COLS - 1) / 2) * CELL_SIZE,
+          y: ((ROWS - 1) / 2 - r) * CELL_SIZE,
+        };
+      }
+
+      // Création unique des hitboxes par case (couche Raycaster 1)
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const hb = new THREE.Mesh(hitboxGeo, hitboxMat);
+          const pos = cellToWorld(r, c);
+          hb.position.set(pos.x, pos.y, 0.40);
+          hb.userData = { r, c };
+          hb.layers.set(1);
+          hitboxesGroup.add(hb);
+          cellHitboxes.push(hb);
+        }
+      }
+
+      function createCrateMesh(hp) {
+        const g = new THREE.Group();
+        const box = new THREE.Mesh(sharedGeos.crateBox, crateWoodMat);
+        box.castShadow = !isSoftwareGl;
+        box.receiveShadow = true;
+        const bar1 = new THREE.Mesh(sharedGeos.crateBar, crateSugarMat);
+        bar1.rotation.z = Math.PI / 4;
+        const bar2 = new THREE.Mesh(sharedGeos.crateBar, crateSugarMat);
+        bar2.rotation.z = -Math.PI / 4;
+        g.add(box, bar1, bar2);
+        if (hp >= 2) {
+          const armor = new THREE.Mesh(sharedGeos.crateArmor, goldAccentMat);
+          armor.position.z = 0.30;
+          g.add(armor);
+          g.userData.armor = armor;
+        }
+        return g;
+      }
+
+      // =========================================================================
+      // 10. PARTICULES 3D, RAYONS LASER & TREMBLEMENT CAMÉRA
+      // =========================================================================
+      const burstParticles = [];
+      const laserBeams = [];
+      const particleGeo = new THREE.OctahedronGeometry(0.11, 0);
+
+      function spawnBurst(wx, wy, wz, colorHex, count = 12, speed = 4.6) {
+        const mat = new THREE.MeshStandardMaterial({
+          color: colorHex,
+          emissive: colorHex,
+          emissiveIntensity: 0.45,
+          roughness: 0.25,
+        });
+        for (let i = 0; i < count; i++) {
+          const m = new THREE.Mesh(particleGeo, mat);
+          m.position.set(wx, wy, wz);
+          const ang = Math.random() * Math.PI * 2;
+          const spd = (0.45 + Math.random() * 0.75) * speed;
+          const vz = (Math.random() * 0.8 + 0.2) * speed * 0.65;
+          fxGroup.add(m);
+          burstParticles.push({
+            mesh: m,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd + 1.2,
+            vz,
+            life: 0,
+            maxLife: 0.45 + Math.random() * 0.35,
+            ownsMat: i === 0,
+            mat,
+          });
+        }
+      }
+
+      function spawnLaserBeam(x1, y1, x2, y2, colorHex = 0xfff299) {
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        const len = Math.max(0.2, Math.hypot(dx, dy));
+        const geo = new THREE.CylinderGeometry(0.14, 0.14, len, 10);
+        const mat = new THREE.MeshBasicMaterial({
+          color: colorHex,
+          transparent: true,
+          opacity: 0.95,
+        });
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.set((x1 + x2) / 2, (y1 + y2) / 2, 0.68);
+        mesh.rotation.z = Math.atan2(dy, dx) - Math.PI / 2;
+        fxGroup.add(mesh);
+        laserBeams.push({ mesh, geo, mat, life: 0, maxLife: 0.34 });
+      }
+
+      const floatingTextsEl = document.getElementById('floating-texts');
+      function showFloatingText(text, color = '#ff3b7f', worldPos = null, fontSize = 32) {
+        const el = document.createElement('div');
+        el.className = 'float-callout';
+        el.textContent = text;
+        el.style.fontSize = `${fontSize}px`;
+        if (color) {
+          el.style.color = color;
+        }
+        if (worldPos) {
+          _vec3.set(worldPos.x, worldPos.y, 0.4).project(camera);
+          const sx = ((_vec3.x + 1) / 2) * window.innerWidth;
+          const sy = ((-_vec3.y + 1) / 2) * window.innerHeight;
+          el.style.left = `${Math.max(90, Math.min(window.innerWidth - 90, sx))}px`;
+          el.style.top = `${Math.max(100, Math.min(window.innerHeight - 120, sy))}px`;
+        } else {
+          el.style.left = '50%';
+          el.style.top = '44%';
+        }
+        floatingTextsEl.appendChild(el);
+        setTimeout(() => el.remove(), 1100);
+      }
+
+      let cameraShake = 0;
+      function addCameraShake(amount) {
+        cameraShake = Math.min(0.45, Math.max(cameraShake, amount));
+      }
+
+      // =========================================================================
+      // 11. CAMÉRA RESPONSIVE & PARALLAXE (~20° PLONGEANTE)
+      // =========================================================================
+      const baseCamPos = new THREE.Vector3(0, 5, 14);
+      const baseLookAt = new THREE.Vector3(0, -0.05, 0);
+      const pointerNDC = new THREE.Vector2(0, 0);
+      let smoothParX = 0;
+      let smoothParY = 0;
+
+      function updateCameraFraming() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const aspect = Math.max(0.4, w / Math.max(1, h));
+        camera.aspect = aspect;
+
+        const fovDeg = aspect < 0.85 ? 44 : 38;
+        camera.fov = fovDeg;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+
+        // Espace utile hors HUD haut & dock bas
+        const usableHRatio = Math.max(0.56, (h - 176) / Math.max(240, h));
+        const boardSpan = 9.5;
+        const tanHalf = Math.tan(THREE.MathUtils.degToRad(fovDeg * 0.5));
+
+        const distV = boardSpan / (2 * tanHalf * usableHRatio * 0.94);
+        const distH = boardSpan / (2 * tanHalf * aspect * 0.93);
+        const dist = Math.max(distV, distH, 10.2);
+
+        const tiltRad = THREE.MathUtils.degToRad(20);
+        baseCamPos.set(0, Math.sin(tiltRad) * dist, Math.cos(tiltRad) * dist);
+        baseLookAt.set(0, aspect < 1 ? -0.1 : -0.04, 0);
+      }
+
+      window.addEventListener('resize', updateCameraFraming);
+      updateCameraFraming();
+
+      // =========================================================================
+      // 12. ÉTAT DU JEU MATCH-3 & MACHINE À ÉTATS
+      // =========================================================================
+      let appMode = 'title'; // 'title' | 'map' | 'game'
+      let currentLevel = LEVELS[0];
+      let board = [];
+      let gameState = 'IDLE'; // 'IDLE' | 'BUSY' | 'END'
+      let movesLeft = 20;
+      let score = 0;
+      let comboCount = 0;
+      let collectedColors = [0, 0, 0, 0, 0, 0];
+      let clearedIce = 0;
+      let clearedCrates = 0;
+      let selectedCell = null;
+      let activeTool = null; // null | 'hammer'
+      let idleTimer = 0;
+      let hintCells = null;
+      let gemUid = 1;
+      let activeAnimations = [];
+
+      function clearBoardGroups() {
+        while (tilesGroup.children.length) tilesGroup.remove(tilesGroup.children[0]);
+        while (iceGroup.children.length) iceGroup.remove(iceGroup.children[0]);
+        while (cratesGroup.children.length) cratesGroup.remove(cratesGroup.children[0]);
+        while (gemsGroup.children.length) gemsGroup.remove(gemsGroup.children[0]);
+        selectRingMesh.visible = false;
+      }
+
+      function createGemObject(r, c, type, special = 'none', spawnAboveRow = 0) {
+        const mesh = createGemVisual(type, special);
+        const target = cellToWorld(r, c);
+        const startY = spawnAboveRow > 0 ? cellToWorld(-spawnAboveRow, c).y : target.y;
+        mesh.position.set(target.x, startY, 0.40);
+        gemsGroup.add(mesh);
+        return {
+          id: gemUid++,
+          type,
+          special,
+          mesh,
+          x: target.x,
+          y: startY,
+          targetX: target.x,
+          targetY: target.y,
+          vy: 0,
+          falling: spawnAboveRow > 0,
+          scalePulse: 1,
+        };
+      }
+
+      function buildLevelBoard(level) {
+        clearBoardGroups();
+        currentLevel = level;
+        movesLeft = level.moves;
+        score = 0;
+        comboCount = 0;
+        collectedColors = [0, 0, 0, 0, 0, 0];
+        clearedIce = 0;
+        clearedCrates = 0;
+        selectedCell = null;
+        activeTool = null;
+        hintCells = null;
+        idleTimer = 0;
+        activeAnimations = [];
+        gameState = 'IDLE';
+
+        board = Array.from({ length: ROWS }, (_, r) =>
+          Array.from({ length: COLS }, (_, c) => ({
+            r,
+            c,
+            active: level.mask[r][c],
+            ice: level.mask[r][c] ? level.iceMap[r][c] : 0,
+            crate: level.mask[r][c] ? level.crateMap[r][c] : 0,
+            iceMesh: null,
+            crateMesh: null,
+            gem: null,
+          })),
+        );
+
+        // Création des dalles, glaces, caisses
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            const cell = board[r][c];
+            if (!cell.active) continue;
+            const pos = cellToWorld(r, c);
+            const tile = new THREE.Mesh(tileGeo, (r + c) % 2 === 0 ? tileMatA : tileMatB);
+            tile.position.set(pos.x, pos.y, -0.17);
+            tile.receiveShadow = true;
+            tilesGroup.add(tile);
+
+            if (cell.ice > 0) {
+              const im = new THREE.Mesh(iceGeo, cell.ice >= 2 ? iceMat2 : iceMat1);
+              im.position.set(pos.x, pos.y, -0.05);
+              im.renderOrder = 3;
+              iceGroup.add(im);
+              cell.iceMesh = im;
+            }
+
+            if (cell.crate > 0) {
+              const cm = createCrateMesh(cell.crate);
+              cm.position.set(pos.x, pos.y, 0.40);
+              cratesGroup.add(cm);
+              cell.crateMesh = cm;
+            }
+          }
+        }
+
+        // Remplissage initial sans aucun alignement de 3
+        fillInitialGemsNoMatch();
+        if (!findValidMove()) {
+          reshuffleBoardLogic();
+        }
+        updateGameHUD();
+      }
+
+      function fillInitialGemsNoMatch() {
+        const nColors = currentLevel.colorsCount;
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            const cell = board[r][c];
+            if (!cell.active || cell.crate > 0) continue;
+            const forbidden = new Set();
+            if (c >= 2 && board[r][c - 1].gem && board[r][c - 2].gem) {
+              if (board[r][c - 1].gem.type === board[r][c - 2].gem.type) {
+                forbidden.add(board[r][c - 1].gem.type);
+              }
+            }
+            if (r >= 2 && board[r - 1][c].gem && board[r - 2][c].gem) {
+              if (board[r - 1][c].gem.type === board[r - 2][c].gem.type) {
+                forbidden.add(board[r - 1][c].gem.type);
+              }
+            }
+            const candidates = [];
+            for (let t = 0; t < nColors; t++) {
+              if (!forbidden.has(t)) candidates.push(t);
+            }
+            const chosen = candidates.length
+              ? candidates[Math.floor(Math.random() * candidates.length)]
+              : Math.floor(Math.random() * nColors);
+            cell.gem = createGemObject(r, c, chosen, 'none', 0);
+          }
+        }
+      }
+
+      // =========================================================================
+      // 13. DÉTECTION DE MATCHS, IMPASSE & INDICE 4 SECONDES
+      // =========================================================================
+      function canContainGem(r, c) {
+        return r >= 0 && r < ROWS && c >= 0 && c < COLS && board[r][c].active && board[r][c].crate === 0;
+      }
+
+      function findMatchClusters() {
+        const hRuns = [];
+        const vRuns = [];
+
+        // Horizontaux
+        for (let r = 0; r < ROWS; r++) {
+          let c = 0;
+          while (c < COLS) {
+            const gem = board[r][c].gem;
+            if (!gem || gem.special === 'rainbow') {
+              c++;
+              continue;
+            }
+            let end = c + 1;
+            while (end < COLS && board[r][end].gem && board[r][end].gem.special !== 'rainbow' && board[r][end].gem.type === gem.type) {
+              end++;
+            }
+            if (end - c >= 3) {
+              const cells = [];
+              for (let k = c; k < end; k++) cells.push({ r, c: k });
+              hRuns.push({ type: gem.type, cells, len: end - c });
+            }
+            c = end;
+          }
+        }
+
+        // Verticaux
+        for (let c = 0; c < COLS; c++) {
+          let r = 0;
+          while (r < ROWS) {
+            const gem = board[r][c].gem;
+            if (!gem || gem.special === 'rainbow') {
+              r++;
+              continue;
+            }
+            let end = r + 1;
+            while (end < ROWS && board[end][c].gem && board[end][c].gem.special !== 'rainbow' && board[end][c].gem.type === gem.type) {
+              end++;
+            }
+            if (end - r >= 3) {
+              const cells = [];
+              for (let k = r; k < end; k++) cells.push({ r: k, c });
+              vRuns.push({ type: gem.type, cells, len: end - r });
+            }
+            r = end;
+          }
+        }
+
+        if (!hRuns.length && !vRuns.length) return [];
+
+        // Fusionner les segments qui se croisent pour identifier 4, L/T, 5
+        const cellToRuns = new Map();
+        const allRuns = [
+          ...hRuns.map((run, idx) => ({ ...run, dir: 'h', id: `h${idx}` })),
+          ...vRuns.map((run, idx) => ({ ...run, dir: 'v', id: `v${idx}` })),
+        ];
+
+        allRuns.forEach((run) => {
+          run.cells.forEach(({ r, c }) => {
+            const key = `${r},${c}`;
+            if (!cellToRuns.has(key)) cellToRuns.set(key, []);
+            cellToRuns.get(key).push(run);
+          });
+        });
+
+        const visitedRuns = new Set();
+        const clusters = [];
+
+        for (const startRun of allRuns) {
+          if (visitedRuns.has(startRun.id)) continue;
+          const queue = [startRun];
+          visitedRuns.add(startRun.id);
+          const clusterRuns = [];
+          const cellMap = new Map();
+
+          while (queue.length) {
+            const cur = queue.shift();
+            clusterRuns.push(cur);
+            cur.cells.forEach(({ r, c }) => {
+              const key = `${r},${c}`;
+              cellMap.set(key, { r, c });
+              for (const other of cellToRuns.get(key)) {
+                if (!visitedRuns.has(other.id) && other.type === cur.type) {
+                  visitedRuns.add(other.id);
+                  queue.push(other);
+                }
+              }
+            });
+          }
+
+          let maxH = 0;
+          let maxV = 0;
+          clusterRuns.forEach((run) => {
+            if (run.dir === 'h') maxH = Math.max(maxH, run.len);
+            else maxV = Math.max(maxV, run.len);
+          });
+
+          clusters.push({
+            type: startRun.type,
+            cells: Array.from(cellMap.values()),
+            maxH,
+            maxV,
+          });
+        }
+
+        return clusters;
+      }
+
+      function hasAnyMatchAt(r1, c1, r2, c2) {
+        const g1 = board[r1][c1].gem;
+        const g2 = board[r2][c2].gem;
+        if (!g1 || !g2) return false;
+        if (g1.special === 'rainbow' || g2.special === 'rainbow') return true;
+        if (g1.special !== 'none' && g2.special !== 'none') return true;
+        if (g1.type === g2.type) return false;
+
+        board[r1][c1].gem = g2;
+        board[r2][c2].gem = g1;
+
+        const checkLine = (r, c) => {
+          const t = board[r][c].gem.type;
+          let cntH = 1;
+          for (let k = c - 1; k >= 0 && board[r][k].gem && board[r][k].gem.special !== 'rainbow' && board[r][k].gem.type === t; k--) cntH++;
+          for (let k = c + 1; k < COLS && board[r][k].gem && board[r][k].gem.special !== 'rainbow' && board[r][k].gem.type === t; k++) cntH++;
+          if (cntH >= 3) return true;
+          let cntV = 1;
+          for (let k = r - 1; k >= 0 && board[k][c].gem && board[k][c].gem.special !== 'rainbow' && board[k][c].gem.type === t; k--) cntV++;
+          for (let k = r + 1; k < ROWS && board[k][c].gem && board[k][c].gem.special !== 'rainbow' && board[k][c].gem.type === t; k++) cntV++;
+          return cntV >= 3;
+        };
+
+        const ok = checkLine(r1, c1) || checkLine(r2, c2);
+        board[r1][c1].gem = g1;
+        board[r2][c2].gem = g2;
+        return ok;
+      }
+
+      function findValidMove() {
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            if (!board[r][c].gem) continue;
+            if (c + 1 < COLS && board[r][c + 1].gem && hasAnyMatchAt(r, c, r, c + 1)) {
+              return [
+                { r, c },
+                { r, c: c + 1 },
+              ];
+            }
+            if (r + 1 < ROWS && board[r + 1][c].gem && hasAnyMatchAt(r, c, r + 1, c)) {
+              return [
+                { r, c },
+                { r: r + 1, c },
+              ];
+            }
+          }
+        }
+        return null;
+      }
+
+      function reshuffleBoardLogic() {
+        const gemCells = [];
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            if (board[r][c].gem) gemCells.push(board[r][c]);
+          }
+        }
+        if (gemCells.length < 3) return;
+
+        for (let attempt = 0; attempt < 30; attempt++) {
+          const gems = gemCells.map((cell) => cell.gem);
+          for (let i = gems.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [gems[i], gems[j]] = [gems[j], gems[i]];
+          }
+          gemCells.forEach((cell, idx) => {
+            cell.gem = gems[idx];
+          });
+          if (findMatchClusters().length === 0 && findValidMove()) {
+            break;
+          }
+        }
+
+        // Si vraiment bloqué avec peu de cases, injecter une couleur assortie
+        if (!findValidMove()) {
+          const c0 = gemCells[0];
+          const t = c0.gem.type;
+          for (let i = 1; i < Math.min(3, gemCells.length); i++) {
+            gemCells[i].gem.type = t;
+            gemsGroup.remove(gemCells[i].gem.mesh);
+            gemCells[i].gem.mesh = createGemVisual(t, gemCells[i].gem.special);
+            gemsGroup.add(gemCells[i].gem.mesh);
+          }
+        }
+
+        // Synchroniser les cibles 3D
+        gemCells.forEach((cell) => {
+          const pos = cellToWorld(cell.r, cell.c);
+          cell.gem.targetX = pos.x;
+          cell.gem.targetY = pos.y;
+          cell.gem.x = pos.x;
+          cell.gem.y = pos.y;
+          cell.gem.mesh.position.set(pos.x, pos.y, 0.40);
+        });
+      }
+
+      // =========================================================================
+      // 14. RÉSOLUTION DES MATCHS, SPÉCIALES, OBSTACLES & GRAVITÉ
+      // =========================================================================
+      function waitMs(ms) {
+        return new Promise((resolve) => setTimeout(resolve, ms));
+      }
+
+      function animateGemTween(gem, toX, toY, duration = 0.17, arcZ = 0) {
+        return new Promise((resolve) => {
+          activeAnimations.push({
+            gem,
+            fromX: gem.x,
+            fromY: gem.y,
+            toX,
+            toY,
+            arcZ,
+            elapsed: 0,
+            duration,
+            resolve,
+          });
+        });
+      }
+
+      function damageIceAt(r, c) {
+        const cell = board[r][c];
+        if (cell.ice <= 0) return;
+        cell.ice--;
+        const pos = cellToWorld(r, c);
+        spawnBurst(pos.x, pos.y, 0.1, 0x7fd8ff, 8, 3.6);
+        AudioEngine.playIceBreak();
+        if (cell.ice === 0) {
+          clearedIce++;
+          if (cell.iceMesh) {
+            iceGroup.remove(cell.iceMesh);
+            cell.iceMesh = null;
+          }
+          score += 60;
+        } else if (cell.iceMesh) {
+          cell.iceMesh.material = iceMat1;
+          score += 30;
+        }
+      }
+
+      function damageCrateAt(r, c) {
+        const cell = board[r][c];
+        if (cell.crate <= 0) return;
+        cell.crate--;
+        const pos = cellToWorld(r, c);
+        spawnBurst(pos.x, pos.y, 0.2, 0xe89b4e, 10, 4.0);
+        AudioEngine.playCrateBreak();
+        if (cell.crate === 0) {
+          clearedCrates++;
+          if (cell.crateMesh) {
+            cratesGroup.remove(cell.crateMesh);
+            cell.crateMesh = null;
+          }
+          score += 90;
+        } else if (cell.crateMesh && cell.crateMesh.userData.armor) {
+          cell.crateMesh.remove(cell.crateMesh.userData.armor);
+          cell.crateMesh.userData.armor = null;
+          score += 45;
+        }
+      }
+
+      function replaceGemVisual(cell, type, special) {
+        if (cell.gem) {
+          gemsGroup.remove(cell.gem.mesh);
+        }
+        cell.gem = createGemObject(cell.r, cell.c, type, special, 0);
+        const pos = cellToWorld(cell.r, cell.c);
+        spawnBurst(pos.x, pos.y, 0.25, 0xfff08a, 10, 3.2);
+      }
+
+      async function destroyCellsAndChain(initialTargets, spawnSpecs = [], adjacentMatchCells = []) {
+        const clearedSet = new Set();
+        const spawnMap = new Map();
+        spawnSpecs.forEach((sp) => spawnMap.set(`${sp.r},${sp.c}`, sp));
+
+        const queue = [];
+        const enqueueCell = (r, c) => {
+          if (r < 0 || r >= ROWS || c < 0 || c >= COLS) return;
+          const key = `${r},${c}`;
+          if (clearedSet.has(key)) return;
+          clearedSet.add(key);
+          queue.push({ r, c });
+        };
+
+        initialTargets.forEach(({ r, c }) => enqueueCell(r, c));
+
+        // Dégâts aux caisses adjacentes aux matchs normaux
+        const crateDamagedThisWave = new Set();
+        adjacentMatchCells.forEach(({ r, c }) => {
+          const dirs = [[1,0],[-1,0],[0,1],[0,-1]];
+          dirs.forEach(([dr, dc]) => {
+            const nr = r + dr;
+            const nc = c + dc;
+            const k = `${nr},${nc}`;
+            if (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS && board[nr][nc].crate > 0 && !crateDamagedThisWave.has(k)) {
+              crateDamagedThisWave.add(k);
+              damageCrateAt(nr, nc);
+            }
+          });
+        });
+
+        let specialsFired = 0;
+
+        while (queue.length > 0) {
+          const { r, c } = queue.shift();
+          const cell = board[r][c];
+          if (!cell.active) continue;
+
+          const pos = cellToWorld(r, c);
+
+          if (cell.crate > 0) {
+            if (!crateDamagedThisWave.has(`${r},${c}`)) {
+              crateDamagedThisWave.add(`${r},${c}`);
+              damageCrateAt(r, c);
+            }
+            continue;
+          }
+
+          // Glace brisée sur la case touchée
+          if (cell.ice > 0) {
+            damageIceAt(r, c);
+          }
+
+          const gem = cell.gem;
+          if (!gem) continue;
+
+          // Déclenchement d'une pièce spéciale existante
+          if (gem.special === 'stripedH') {
+            specialsFired++;
+            AudioEngine.playLaser();
+            addCameraShake(0.14);
+            const left = cellToWorld(r, 0).x - 0.5;
+            const right = cellToWorld(r, COLS - 1).x + 0.5;
+            spawnLaserBeam(left, pos.y, right, pos.y, GEM_TYPES[gem.type].color);
+            for (let cc = 0; cc < COLS; cc++) enqueueCell(r, cc);
+          } else if (gem.special === 'stripedV') {
+            specialsFired++;
+            AudioEngine.playLaser();
+            addCameraShake(0.14);
+            const top = cellToWorld(0, c).y + 0.5;
+            const bot = cellToWorld(ROWS - 1, c).y - 0.5;
+            spawnLaserBeam(pos.x, top, pos.x, bot, GEM_TYPES[gem.type].color);
+            for (let rr = 0; rr < ROWS; rr++) enqueueCell(rr, c);
+          } else if (gem.special === 'bomb') {
+            specialsFired++;
+            AudioEngine.playBomb();
+            addCameraShake(0.24);
+            spawnBurst(pos.x, pos.y, 0.3, 0xffd24a, 20, 6.2);
+            for (let rr = r - 1; rr <= r + 1; rr++) {
+              for (let cc = c - 1; cc <= c + 1; cc++) {
+                enqueueCell(rr, cc);
+              }
+            }
+          } else if (gem.special === 'rainbow') {
+            specialsFired++;
+            AudioEngine.playRainbow();
+            addCameraShake(0.24);
+            const targetType = Math.floor(Math.random() * currentLevel.colorsCount);
+            for (let rr = 0; rr < ROWS; rr++) {
+              for (let cc = 0; cc < COLS; cc++) {
+                if (board[rr][cc].gem && board[rr][cc].gem.type === targetType) {
+                  const tp = cellToWorld(rr, cc);
+                  spawnLaserBeam(pos.x, pos.y, tp.x, tp.y, GEM_TYPES[targetType].color);
+                  enqueueCell(rr, cc);
+                }
+              }
+            }
+          }
+
+          // Retrait / collecte du bonbon
+          if (gem.special !== 'rainbow') {
+            collectedColors[gem.type] += 1;
+            spawnBurst(pos.x, pos.y, 0.2, GEM_TYPES[gem.type].color, 10, 4.4);
+          } else {
+            spawnBurst(pos.x, pos.y, 0.25, 0xffffff, 18, 5.5);
+          }
+
+          score += (gem.special === 'none' ? 30 : 120) * Math.max(1, comboCount);
+          gemsGroup.remove(gem.mesh);
+          cell.gem = null;
+        }
+
+        // Création des nouvelles pièces spéciales obtenues par ce match
+        spawnSpecs.forEach(({ r, c, type, special }) => {
+          const cell = board[r][c];
+          if (cell.active && cell.crate === 0) {
+            replaceGemVisual(cell, type, special);
+          }
+        });
+
+        if (specialsFired > 0) {
+          await waitMs(170);
+        }
+      }
+
+      function applyGravityAndRefill() {
+        const nColors = currentLevel.colorsCount;
+        let maxDrop = 0;
+
+        for (let c = 0; c < COLS; c++) {
+          // Liste des cases actives sans caisse de bas en haut
+          const openRows = [];
+          for (let r = ROWS - 1; r >= 0; r--) {
+            if (canContainGem(r, c)) openRows.push(r);
+          }
+          if (!openRows.length) continue;
+
+          // Gemmes existantes de bas en haut
+          const existing = [];
+          for (const r of openRows) {
+            if (board[r][c].gem) {
+              existing.push(board[r][c].gem);
+              board[r][c].gem = null;
+            }
+          }
+
+          let spawnIdx = 1;
+          for (let i = 0; i < openRows.length; i++) {
+            const targetR = openRows[i];
+            const targetPos = cellToWorld(targetR, c);
+            if (i < existing.length) {
+              const g = existing[i];
+              board[targetR][c].gem = g;
+              if (Math.abs(g.y - targetPos.y) > 0.01) {
+                g.targetX = targetPos.x;
+                g.targetY = targetPos.y;
+                g.falling = true;
+                maxDrop = Math.max(maxDrop, (g.y - targetPos.y) / CELL_SIZE);
+              }
+            } else {
+              const newType = Math.floor(Math.random() * nColors);
+              const g = createGemObject(targetR, c, newType, 'none', spawnIdx + 0.5);
+              board[targetR][c].gem = g;
+              g.falling = true;
+              maxDrop = Math.max(maxDrop, spawnIdx + 2);
+              spawnIdx++;
+            }
+          }
+        }
+
+        const waitTime = Math.min(430, Math.max(170, Math.round(maxDrop * 55 + 140)));
+        return waitMs(waitTime);
+      }
+
+      async function resolveCascadeLoop(lastSwapCells = []) {
+        comboCount = 0;
+        let swapHintUsed = false;
+
+        while (true) {
+          const clusters = findMatchClusters();
+          if (!clusters.length) break;
+
+          comboCount++;
+          AudioEngine.playMatch(comboCount);
+
+          if (comboCount === 2) {
+            showFloatingText('SUCRÉ !', '#ff4791', null, 34);
+          } else if (comboCount === 3) {
+            showFloatingText('COMBO x3 !', '#ffbe26', null, 38);
+            addCameraShake(0.12);
+          } else if (comboCount >= 4) {
+            showFloatingText(`INCROYABLE x${comboCount} !`, '#43e8ff', null, 42);
+            addCameraShake(0.2);
+          }
+
+          const toClear = [];
+          const spawnSpecs = [];
+
+          clusters.forEach((cluster) => {
+            let newSpecial = 'none';
+            if (cluster.maxH >= 5 || cluster.maxV >= 5) {
+              newSpecial = 'rainbow';
+            } else if (cluster.maxH >= 3 && cluster.maxV >= 3) {
+              newSpecial = 'bomb';
+            } else if (cluster.maxH === 4 || cluster.maxV === 4) {
+              newSpecial = cluster.maxH === 4 ? 'stripedV' : 'stripedH';
+            }
+
+            if (newSpecial !== 'none') {
+              let anchor = null;
+              if (!swapHintUsed && lastSwapCells.length) {
+                anchor = cluster.cells.find((cl) =>
+                  lastSwapCells.some((sc) => sc.r === cl.r && sc.c === cl.c),
+                );
+              }
+              if (!anchor) {
+                anchor = cluster.cells[Math.floor(cluster.cells.length / 2)];
+              }
+              spawnSpecs.push({
+                r: anchor.r,
+                c: anchor.c,
+                type: cluster.type,
+                special: newSpecial,
+              });
+            }
+
+            cluster.cells.forEach((cl) => toClear.push(cl));
+          });
+          swapHintUsed = true;
+
+          await destroyCellsAndChain(toClear, spawnSpecs, toClear);
+          updateGameHUD();
+          await applyGravityAndRefill();
+        }
+
+        // Vérifier victoire ou défaite ou impasse
+        if (checkObjectivesMet()) {
+          finishLevel(true);
+          return;
+        }
+
+        if (movesLeft <= 0) {
+          finishLevel(false);
+          return;
+        }
+
+        if (!findValidMove()) {
+          showFloatingText('MÉLANGE !', '#ffbe26', null, 36);
+          AudioEngine.playRainbow();
+          await waitMs(380);
+          reshuffleBoardLogic();
+        }
+
+        gameState = 'IDLE';
+        idleTimer = 0;
+        hintCells = null;
+      }
+
+      // =========================================================================
+      // 15. ÉCHANGE & COMBINAISONS SPÉCIALES
+      // =========================================================================
+      async function attemptSwap(r1, c1, r2, c2) {
+        if (gameState !== 'IDLE') return;
+        if (Math.abs(r1 - r2) + Math.abs(c1 - c2) !== 1) return;
+        const cell1 = board[r1]?.[c1];
+        const cell2 = board[r2]?.[c2];
+        if (!cell1?.gem || !cell2?.gem) return;
+
+        gameState = 'BUSY';
+        clearSelection();
+        hintCells = null;
+        idleTimer = 0;
+
+        const g1 = cell1.gem;
+        const g2 = cell2.gem;
+        const p1 = cellToWorld(r1, c1);
+        const p2 = cellToWorld(r2, c2);
+
+        AudioEngine.playSwap();
+        await Promise.all([
+          animateGemTween(g1, p2.x, p2.y, 0.16, 0.25),
+          animateGemTween(g2, p1.x, p1.y, 0.16, -0.1),
+        ]);
+
+        // Swap logique
+        cell1.gem = g2;
+        cell2.gem = g1;
+        g1.targetX = p2.x;
+        g1.targetY = p2.y;
+        g2.targetX = p1.x;
+        g2.targetY = p1.y;
+
+        // Cas 1 : Sphère Arc-en-Ciel échangée !
+        if (g1.special === 'rainbow' || g2.special === 'rainbow') {
+          movesLeft--;
+          comboCount = 1;
+          updateGameHUD();
+          await triggerRainbowInteraction(cell1, cell2);
+          await applyGravityAndRefill();
+          await resolveCascadeLoop([]);
+          return;
+        }
+
+        // Cas 2 : Deux pièces spéciales échangées !
+        if (g1.special !== 'none' && g2.special !== 'none') {
+          movesLeft--;
+          comboCount = 1;
+          updateGameHUD();
+          await triggerDoubleSpecialCombo(cell1, cell2);
+          await applyGravityAndRefill();
+          await resolveCascadeLoop([]);
+          return;
+        }
+
+        // Cas 3 : Match classique
+        const clusters = findMatchClusters();
+        if (!clusters.length) {
+          // Retour élastique
+          AudioEngine.playInvalid();
+          cell1.gem = g1;
+          cell2.gem = g2;
+          g1.targetX = p1.x;
+          g1.targetY = p1.y;
+          g2.targetX = p2.x;
+          g2.targetY = p2.y;
+          await Promise.all([
+            animateGemTween(g1, p1.x, p1.y, 0.17, 0.15),
+            animateGemTween(g2, p2.x, p2.y, 0.17, -0.05),
+          ]);
+          gameState = 'IDLE';
+          return;
+        }
+
+        movesLeft--;
+        updateGameHUD();
+        await resolveCascadeLoop([
+          { r: r1, c: c1 },
+          { r: r2, c: c2 },
+        ]);
+      }
+
+      async function triggerRainbowInteraction(cellA, cellB) {
+        const rbCell = cellA.gem.special === 'rainbow' ? cellA : cellB;
+        const otherCell = rbCell === cellA ? cellB : cellA;
+        const rbPos = cellToWorld(rbCell.r, rbCell.c);
+
+        AudioEngine.playRainbow();
+        addCameraShake(0.28);
+        showFloatingText('ARC-EN-CIEL !', '#ff70e3', rbPos, 36);
+
+        const targets = [{ r: rbCell.r, c: rbCell.c }];
+
+        if (otherCell.gem.special === 'rainbow') {
+          // Double Arc-en-Ciel : vide tout le plateau !
+          for (let r = 0; r < ROWS; r++) {
+            for (let c = 0; c < COLS; c++) {
+              const tp = cellToWorld(r, c);
+              if (board[r][c].active) {
+                if ((r + c) % 2 === 0) spawnLaserBeam(rbPos.x, rbPos.y, tp.x, tp.y, 0xffffff);
+                targets.push({ r, c });
+              }
+            }
+          }
+          // Empêcher la seconde sphère de relancer une couleur aléatoire
+          otherCell.gem.special = 'none';
+        } else {
+          const targetColor = otherCell.gem.type;
+          const colorHex = GEM_TYPES[targetColor].color;
+          const convertTo = otherCell.gem.special; // 'none', 'stripedH', 'stripedV', 'bomb'
+
+          for (let r = 0; r < ROWS; r++) {
+            for (let c = 0; c < COLS; c++) {
+              const cCell = board[r][c];
+              if (cCell.gem && cCell.gem.type === targetColor && cCell !== rbCell) {
+                const tp = cellToWorld(r, c);
+                spawnLaserBeam(rbPos.x, rbPos.y, tp.x, tp.y, colorHex);
+                if (convertTo !== 'none' && cCell.gem.special === 'none') {
+                  const chosenSp = convertTo.startsWith('striped')
+                    ? (Math.random() < 0.5 ? 'stripedH' : 'stripedV')
+                    : 'bomb';
+                  replaceGemVisual(cCell, targetColor, chosenSp);
+                }
+                targets.push({ r, c });
+              }
+            }
+          }
+        }
+
+        // Neutraliser rbCell.gem.special pour éviter double déclenchement interne
+        rbCell.gem.special = 'none';
+        await waitMs(220);
+        await destroyCellsAndChain(targets, [], []);
+        updateGameHUD();
+      }
+
+      async function triggerDoubleSpecialCombo(cell1, cell2) {
+        const s1 = cell1.gem.special;
+        const s2 = cell2.gem.special;
+        const pos = cellToWorld(cell2.r, cell2.c);
+        const targets = [];
+
+        if (s1 === 'bomb' && s2 === 'bomb') {
+          AudioEngine.playBomb();
+          addCameraShake(0.36);
+          showFloatingText('MÉGA BOMBE !', '#ffbe26', pos, 38);
+          spawnBurst(pos.x, pos.y, 0.3, 0xffbe26, 28, 7.5);
+          cell1.gem.special = 'none';
+          cell2.gem.special = 'none';
+          for (let r = cell2.r - 2; r <= cell2.r + 2; r++) {
+            for (let c = cell2.c - 2; c <= cell2.c + 2; c++) {
+              targets.push({ r, c });
+            }
+          }
+        } else if (s1 === 'bomb' || s2 === 'bomb') {
+          // Rayé + Bombe : croix géante de 3 lignes + 3 colonnes
+          AudioEngine.playBomb();
+          AudioEngine.playLaser();
+          addCameraShake(0.32);
+          showFloatingText('SUPER CROIX !', '#43e8ff', pos, 36);
+          cell1.gem.special = 'none';
+          cell2.gem.special = 'none';
+          for (let d = -1; d <= 1; d++) {
+            const rr = cell2.r + d;
+            const cc = cell2.c + d;
+            if (rr >= 0 && rr < ROWS) {
+              const pL = cellToWorld(rr, 0);
+              const pR = cellToWorld(rr, COLS - 1);
+              spawnLaserBeam(pL.x - 0.5, pL.y, pR.x + 0.5, pR.y, 0xffd24a);
+              for (let c = 0; c < COLS; c++) targets.push({ r: rr, c });
+            }
+            if (cc >= 0 && cc < COLS) {
+              const pT = cellToWorld(0, cc);
+              const pB = cellToWorld(ROWS - 1, cc);
+              spawnLaserBeam(pT.x, pT.y + 0.5, pB.x, pB.y - 0.5, 0xffd24a);
+              for (let r = 0; r < ROWS; r++) targets.push({ r, c: cc });
+            }
+          }
+        } else {
+          // Rayé + Rayé : croix 1 ligne + 1 colonne
+          AudioEngine.playLaser();
+          addCameraShake(0.22);
+          showFloatingText('CROIX LASER !', '#ff70e3', pos, 34);
+          cell1.gem.special = 'none';
+          cell2.gem.special = 'none';
+          const pL = cellToWorld(cell2.r, 0);
+          const pR = cellToWorld(cell2.r, COLS - 1);
+          spawnLaserBeam(pL.x - 0.5, pL.y, pR.x + 0.5, pR.y, 0xffffff);
+          const pT = cellToWorld(0, cell2.c);
+          const pB = cellToWorld(ROWS - 1, cell2.c);
+          spawnLaserBeam(pT.x, pT.y + 0.5, pB.x, pB.y - 0.5, 0xffffff);
+          for (let c = 0; c < COLS; c++) targets.push({ r: cell2.r, c });
+          for (let r = 0; r < ROWS; r++) targets.push({ r, c: cell2.c });
+        }
+
+        await waitMs(180);
+        await destroyCellsAndChain(targets, [], []);
+        updateGameHUD();
+      }
+
+      // =========================================================================
+      // 16. CONTRÔLES RAYCASTER (GLISSER/SWIPER + CLIC-CLIC + MARTEAU)
+      // =========================================================================
+      const raycaster = new THREE.Raycaster();
+      raycaster.layers.set(1);
+      const rayMouse = new THREE.Vector2();
+
+      let dragState = null;
+
+      function pickCellFromPointer(clientX, clientY) {
+        const rect = renderer.domElement.getBoundingClientRect();
+        rayMouse.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+        rayMouse.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(rayMouse, camera);
+        const hits = raycaster.intersectObjects(cellHitboxes, false);
+        if (!hits.length) return null;
+        return hits[0].object.userData;
+      }
+
+      function clearSelection() {
+        selectedCell = null;
+        selectRingMesh.visible = false;
+      }
+
+      function setSelection(r, c) {
+        selectedCell = { r, c };
+        const pos = cellToWorld(r, c);
+        selectRingMesh.position.set(pos.x, pos.y, 0.08);
+        selectRingMesh.visible = true;
+        AudioEngine.playSelect();
+      }
+
+      async function useHammerAt(r, c) {
+        const cell = board[r]?.[c];
+        if (!cell || !cell.active) return;
+        if (!cell.gem && cell.ice === 0 && cell.crate === 0) return;
+
+        if (saveState.boosters.hammer <= 0) return;
+        saveState.boosters.hammer--;
+        persistSave();
+        setActiveTool(null);
+        gameState = 'BUSY';
+        AudioEngine.playBomb();
+        addCameraShake(0.18);
+        const pos = cellToWorld(r, c);
+        showFloatingText('Boum !', '#ff3b7f', pos, 30);
+
+        comboCount = 1;
+        if (cell.crate > 0) {
+          damageCrateAt(r, c);
+        } else {
+          await destroyCellsAndChain([{ r, c }], [], []);
+        }
+        updateGameHUD();
+        await applyGravityAndRefill();
+        await resolveCascadeLoop([]);
+      }
+
+      renderer.domElement.addEventListener('pointerdown', (e) => {
+        AudioEngine.unlock();
+        if (appMode !== 'game' || gameState !== 'IDLE') return;
+        const hit = pickCellFromPointer(e.clientX, e.clientY);
+        if (!hit) {
+          clearSelection();
+          return;
+        }
+        dragState = {
+          r: hit.r,
+          c: hit.c,
+          startX: e.clientX,
+          startY: e.clientY,
+          swiped: false,
+        };
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        // Parallaxe douce de caméra
+        pointerNDC.x = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+        pointerNDC.y = -(e.clientY / Math.max(1, window.innerHeight)) * 2 + 1;
+
+        if (!dragState || dragState.swiped || appMode !== 'game' || gameState !== 'IDLE' || activeTool === 'hammer') {
+          return;
+        }
+
+        const dx = e.clientX - dragState.startX;
+        const dy = e.clientY - dragState.startY;
+        const dist = Math.hypot(dx, dy);
+        if (dist >= 24) {
+          dragState.swiped = true;
+          let nr = dragState.r;
+          let nc = dragState.c;
+          if (Math.abs(dx) > Math.abs(dy)) {
+            nc += dx > 0 ? 1 : -1;
+          } else {
+            nr += dy > 0 ? 1 : -1;
+          }
+          const sr = dragState.r;
+          const sc = dragState.c;
+          dragState = null;
+          attemptSwap(sr, sc, nr, nc);
+        }
+      });
+
+      window.addEventListener('pointerup', (e) => {
+        if (!dragState) return;
+        const wasSwiped = dragState.swiped;
+        const { r, c } = dragState;
+        dragState = null;
+        if (wasSwiped || appMode !== 'game' || gameState !== 'IDLE') return;
+
+        if (activeTool === 'hammer') {
+          useHammerAt(r, c);
+          return;
+        }
+
+        const cell = board[r]?.[c];
+        if (!cell?.gem) return;
+
+        if (!selectedCell) {
+          setSelection(r, c);
+        } else if (selectedCell.r === r && selectedCell.c === c) {
+          clearSelection();
+        } else if (Math.abs(selectedCell.r - r) + Math.abs(selectedCell.c - c) === 1) {
+          attemptSwap(selectedCell.r, selectedCell.c, r, c);
+        } else {
+          setSelection(r, c);
+        }
+      });
+
+      // =========================================================================
+      // 17. OBJECTIFS, FIN DE NIVEAU & BOOSTERS
+      // =========================================================================
+      function checkObjectivesMet() {
+        const lv = currentLevel;
+        if (lv.goalType === 'score') {
+          return score >= lv.scoreTarget;
+        }
+        if (lv.goalType === 'ice') {
+          return clearedIce >= lv.iceCount;
+        }
+        if (lv.goalType === 'crates') {
+          return clearedCrates >= lv.crateCount;
+        }
+        if (lv.goalType === 'collect') {
+          return Object.entries(lv.collect).every(([type, target]) => collectedColors[Number(type)] >= target);
+        }
+        if (lv.goalType === 'mixed') {
+          const colorsDone = Object.entries(lv.collect).every(([type, target]) => collectedColors[Number(type)] >= target);
+          const obsDone = clearedIce >= lv.iceCount && clearedCrates >= lv.crateCount;
+          return colorsDone && obsDone;
+        }
+        return false;
+      }
+
+      function computeEarnedStars(finalScore) {
+        const [s1, s2, s3] = currentLevel.starThresholds;
+        if (finalScore >= s3) return 3;
+        if (finalScore >= s2) return 2;
+        if (finalScore >= s1) return 1;
+        return 1; // Au moins 1 étoile si les objectifs sont remplis
+      }
+
+      async function finishLevel(won) {
+        gameState = 'END';
+        clearSelection();
+        setActiveTool(null);
+
+        if (won) {
+          // Bonus coups restants !
+          if (movesLeft > 0) {
+            score += movesLeft * 180;
+            showFloatingText(`BONUS +${movesLeft * 180} !`, '#ffbe26', null, 34);
+          }
+          const stars = computeEarnedStars(score);
+          const prevStars = saveState.stars[currentLevel.id] || 0;
+          if (stars > prevStars) saveState.stars[currentLevel.id] = stars;
+          const prevBest = saveState.highScores[currentLevel.id] || 0;
+          if (score > prevBest) saveState.highScores[currentLevel.id] = score;
+
+          const newlyUnlocked = currentLevel.id >= saveState.unlockedLevel && currentLevel.id < 50;
+          if (newlyUnlocked) {
+            saveState.unlockedLevel = currentLevel.id + 1;
+            if (currentLevel.id % 5 === 0) {
+              saveState.boosters.hammer += 1;
+              saveState.boosters.shuffle += 1;
+            }
+          }
+          persistSave();
+          updateGameHUD();
+
+          AudioEngine.playVictory();
+          onLevelComplete(currentLevel.id, stars);
+          showVictoryModal(stars);
+        } else {
+          AudioEngine.playDefeat();
+          onOutOfMoves(currentLevel.id);
+          showOutOfMovesModal();
+        }
+      }
+
+      // =========================================================================
+      // 18. INTERFACE DOM : ÉCRAN TITRE, CARTE SINUEUSE, HUD & MODALES
+      // =========================================================================
+      const titleScreen = document.getElementById('title-screen');
+      const mapScreen = document.getElementById('map-screen');
+      const gameScreen = document.getElementById('game-screen');
+      const modalOverlay = document.getElementById('modal-overlay');
+
+      function updateMuteIcons() {
+        const muted = saveState.muted;
+        const svg = muted
+          ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`
+          : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+        document.querySelectorAll('.mute-icon').forEach((el) => {
+          el.innerHTML = svg;
+        });
+      }
+
+      function toggleMute() {
+        saveState.muted = !saveState.muted;
+        persistSave();
+        updateMuteIcons();
+      }
+
+      function switchScreen(mode) {
+        appMode = mode;
+        titleScreen.classList.toggle('hidden', mode !== 'title');
+        mapScreen.classList.toggle('hidden', mode !== 'map');
+        gameScreen.classList.toggle('hidden', mode !== 'game');
+        modalOverlay.classList.add('hidden');
+
+        if (mode === 'title') {
+          document.getElementById('title-stars-total').textContent = `${getTotalStars()} / 150 Étoiles`;
+          // Montrer un joli plateau démo animé derrière l'écran titre
+          if (!board.length) buildLevelBoard(LEVELS[0]);
+        } else if (mode === 'map') {
+          renderWindingMap();
+        }
+      }
+
+      function renderStarRow(count, size = 14) {
+        let html = '';
+        for (let i = 1; i <= 3; i++) {
+          const filled = i <= count;
+          html += `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${filled ? '#ffbe26' : '#e4d4ed'}" stroke="${filled ? '#b76c00' : '#b7a1c5'}" stroke-width="2"><polygon points="12 2 15.1 8.3 22 9.3 17 14.2 18.2 21 12 17.8 5.8 21 7 14.2 2 9.3 8.9 8.3"/></svg>`;
+        }
+        return html;
+      }
+
+      function renderWindingMap() {
+        const wrap = document.getElementById('map-canvas-wrap');
+        const svg = document.getElementById('map-svg');
+        const nodesEl = document.getElementById('map-nodes');
+        const scrollEl = document.getElementById('map-scroll');
+
+        document.getElementById('map-stars-count').textContent = `${getTotalStars()} / 150`;
+        document.getElementById('map-stock-summary').textContent =
+          `Stock : ${saveState.boosters.hammer} Marteau${saveState.boosters.hammer > 1 ? 'x' : ''} · ${saveState.boosters.shuffle} Mélange${saveState.boosters.shuffle > 1 ? 's' : ''} · ${saveState.boosters.extraMoves} (+5 Coups)`;
+
+        const width = Math.min(620, Math.max(320, wrap.clientWidth || 520));
+        const rowStep = 104;
+        const topPad = 76;
+        const totalH = topPad + 50 * rowStep + 60;
+        wrap.style.height = `${totalH}px`;
+        svg.setAttribute('viewBox', `0 0 ${width} ${totalH}`);
+        nodesEl.innerHTML = '';
+
+        // Calcul des positions sinueuses (Niveau 1 en bas -> Niveau 50 en haut !)
+        const pts = [];
+        for (let i = 0; i < 50; i++) {
+          const lvNum = i + 1;
+          const y = totalH - 60 - i * rowStep;
+          const wave = Math.sin(i * 0.62) * 0.34;
+          const x = width * (0.5 + wave);
+          pts.push({ lvNum, x, y });
+        }
+
+        // Chemin SVG lissé
+        let d = `M ${pts[0].x} ${pts[0].y}`;
+        for (let i = 1; i < pts.length; i++) {
+          const prev = pts[i - 1];
+          const cur = pts[i];
+          const midY = (prev.y + cur.y) / 2;
+          d += ` C ${prev.x} ${midY}, ${cur.x} ${midY}, ${cur.x} ${cur.y}`;
+        }
+
+        svg.innerHTML = `
+          <path d="${d}" fill="none" stroke="#ffffff" stroke-width="18" stroke-linecap="round" opacity="0.88" />
+          <path d="${d}" fill="none" stroke="#f7a8ce" stroke-width="9" stroke-dasharray="14 12" stroke-linecap="round" />
+        `;
+
+        // Bannières de zone tous les 10 niveaux
+        ZONES.forEach((zone, zIdx) => {
+          const firstPt = pts[zIdx * 10];
+          const banner = document.createElement('div');
+          banner.className = 'zone-banner';
+          banner.style.top = `${firstPt.y + 44}px`;
+          banner.style.borderColor = zone.tint;
+          banner.textContent = zone.name;
+          nodesEl.appendChild(banner);
+        });
+
+        let currentTargetY = totalH;
+
+        pts.forEach(({ lvNum, x, y }) => {
+          const btn = document.createElement('button');
+          const unlocked = lvNum <= saveState.unlockedLevel;
+          const stars = saveState.stars[lvNum] || 0;
+          const isCurrent = lvNum === saveState.unlockedLevel;
+          if (isCurrent) currentTargetY = y;
+
+          let cls = 'level-node ';
+          if (!unlocked) cls += 'locked';
+          else if (isCurrent) cls += 'current';
+          else if (stars > 0) cls += 'completed';
+          else cls += 'unlocked';
+
+          btn.className = cls;
+          btn.style.left = `${x}px`;
+          btn.style.top = `${y}px`;
+          btn.disabled = !unlocked;
+          btn.innerHTML = `
+            <span>${lvNum}</span>
+            <div class="node-stars">${unlocked ? renderStarRow(stars, 11) : ''}</div>
+          `;
+          if (unlocked) {
+            btn.addEventListener('click', () => startLevel(lvNum));
+          }
+          nodesEl.appendChild(btn);
+        });
+
+        // Centrer sur le niveau en cours
+        requestAnimationFrame(() => {
+          const targetScroll = Math.max(0, currentTargetY - scrollEl.clientHeight * 0.55);
+          scrollEl.scrollTop = targetScroll;
+        });
+      }
+
+      function renderGemMiniIcon(type) {
+        const hex = GEM_TYPES[type].hex;
+        if (type === 0) {
+          return `<svg width="18" height="18" viewBox="0 0 24 24"><polygon points="12 2 20 12 12 22 4 12" fill="${hex}" stroke="#fff" stroke-width="2"/></svg>`;
+        }
+        if (type === 1) {
+          return `<svg width="18" height="18" viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9.5 16.5 14.5 18 22 12 18 6 22 7.5 14.5 2 9.5 9 9" fill="${hex}" stroke="#fff" stroke-width="1.5"/></svg>`;
+        }
+        if (type === 2) {
+          return `<svg width="18" height="18" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="${hex}" stroke="#fff" stroke-width="2"/></svg>`;
+        }
+        if (type === 3) {
+          return `<svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="${hex}" stroke="#fff" stroke-width="2"/></svg>`;
+        }
+        if (type === 4) {
+          return `<svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="${hex}" stroke-width="5"/></svg>`;
+        }
+        return `<svg width="18" height="18" viewBox="0 0 24 24"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7" fill="${hex}" stroke="#fff" stroke-width="2"/></svg>`;
+      }
+
+      function updateGameHUD() {
+        const lv = currentLevel;
+        document.getElementById('hud-level').textContent = `${lv.id}`;
+        document.getElementById('hud-moves').textContent = `${movesLeft}`;
+        document.getElementById('hud-moves-box').classList.toggle('low', movesLeft <= 5);
+        document.getElementById('hud-score').textContent = score.toLocaleString('fr-FR');
+
+        // Barre de score + positions d'étoiles
+        const [s1, s2, s3] = lv.starThresholds;
+        const pct = Math.min(100, Math.round((score / Math.max(1, s3)) * 100));
+        document.getElementById('hud-score-fill').style.width = `${pct}%`;
+
+        const m1 = document.getElementById('star-mark-1');
+        const m2 = document.getElementById('star-mark-2');
+        const m3 = document.getElementById('star-mark-3');
+        m1.style.left = `${Math.round((s1 / s3) * 100)}%`;
+        m2.style.left = `${Math.round((s2 / s3) * 100)}%`;
+        m3.style.left = '100%';
+        m1.querySelector('polygon').setAttribute('fill', score >= s1 ? '#ffbe26' : '#ffffff');
+        m2.querySelector('polygon').setAttribute('fill', score >= s2 ? '#ffbe26' : '#ffffff');
+        m3.querySelector('polygon').setAttribute('fill', score >= s3 ? '#ffbe26' : '#ffffff');
+
+        // Objectifs
+        const goalsEl = document.getElementById('hud-goals');
+        const items = [];
+
+        if (lv.goalType === 'score') {
+          const done = score >= lv.scoreTarget;
+          items.push(`
+            <div class="goal-item ${done ? 'done' : ''}">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="#ffbe26"><polygon points="12 2 15.1 8.3 22 9.3 17 14.2 18.2 21 12 17.8 5.8 21 7 14.2 2 9.3 8.9 8.3"/></svg>
+              <span>${Math.min(score, lv.scoreTarget)}/${lv.scoreTarget}</span>
+            </div>
+          `);
+        }
+
+        if (lv.goalType === 'collect' || lv.goalType === 'mixed') {
+          Object.entries(lv.collect).forEach(([typeStr, target]) => {
+            const t = Number(typeStr);
+            const cur = Math.min(target, collectedColors[t]);
+            const rem = Math.max(0, target - cur);
+            const done = rem === 0;
+            items.push(`
+              <div class="goal-item ${done ? 'done' : ''}">
+                ${renderGemMiniIcon(t)}
+                <span>${done ? 'OK' : rem}</span>
+              </div>
+            `);
+          });
+        }
+
+        if ((lv.goalType === 'ice' || lv.goalType === 'mixed') && lv.iceCount > 0) {
+          const rem = Math.max(0, lv.iceCount - clearedIce);
+          const done = rem === 0;
+          items.push(`
+            <div class="goal-item ${done ? 'done' : ''}">
+              <svg width="17" height="17" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="#6bd0ff" stroke="#1880c9" stroke-width="2"/></svg>
+              <span>${done ? 'OK' : rem}</span>
+            </div>
+          `);
+        }
+
+        if ((lv.goalType === 'crates' || lv.goalType === 'mixed') && lv.crateCount > 0) {
+          const rem = Math.max(0, lv.crateCount - clearedCrates);
+          const done = rem === 0;
+          items.push(`
+            <div class="goal-item ${done ? 'done' : ''}">
+              <svg width="17" height="17" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" fill="#d98a42" stroke="#854814" stroke-width="2"/><line x1="4" y1="4" x2="20" y2="20" stroke="#ffe6c7" stroke-width="2"/></svg>
+              <span>${done ? 'OK' : rem}</span>
+            </div>
+          `);
+        }
+
+        goalsEl.innerHTML = items.join('');
+
+        // Boosters
+        document.getElementById('count-hammer').textContent = `${saveState.boosters.hammer}`;
+        document.getElementById('count-shuffle').textContent = `${saveState.boosters.shuffle}`;
+        document.getElementById('count-moves').textContent = `${saveState.boosters.extraMoves}`;
+        document.getElementById('boost-hammer').disabled = saveState.boosters.hammer <= 0;
+        document.getElementById('boost-shuffle').disabled = saveState.boosters.shuffle <= 0;
+        document.getElementById('boost-moves').disabled = saveState.boosters.extraMoves <= 0;
+      }
+
+      function setActiveTool(tool) {
+        activeTool = tool;
+        document.getElementById('boost-hammer').classList.toggle('active', tool === 'hammer');
+        document.getElementById('hammer-banner').classList.toggle('hidden', tool !== 'hammer');
+      }
+
+      function startLevel(levelNum) {
+        const lv = LEVELS[Math.max(0, Math.min(49, levelNum - 1))];
+        switchScreen('game');
+        buildLevelBoard(lv);
+        showFloatingText(`NIVEAU ${lv.id}`, '#ff3b7f', null, 38);
+      }
+
+      // Modales
+      function openModal({ title, starsHtml = '', desc, statsHtml = '', actionsHtml }) {
+        document.getElementById('modal-title').textContent = title;
+        const starsEl = document.getElementById('modal-stars');
+        starsEl.innerHTML = starsHtml;
+        starsEl.style.display = starsHtml ? 'flex' : 'none';
+        document.getElementById('modal-desc').textContent = desc;
+        const statsEl = document.getElementById('modal-stats');
+        statsEl.innerHTML = statsHtml;
+        statsEl.style.display = statsHtml ? 'grid' : 'none';
+        document.getElementById('modal-actions').innerHTML = actionsHtml;
+        modalOverlay.classList.remove('hidden');
+      }
+
+      function showVictoryModal(stars) {
+        const hasNext = currentLevel.id < 50;
+        openModal({
+          title: `Niveau ${currentLevel.id} réussi !`,
+          starsHtml: renderStarRow(stars, 36),
+          desc: currentLevel.id % 5 === 0
+            ? 'Bravo ! Palier atteint : +1 Marteau et +1 Mélange offerts !'
+            : 'Magnifique combinaison sucrée ! Prêt pour le défi suivant ?',
+          statsHtml: `
+            <div class="modal-stat-box">
+              <div class="hud-label">Score final</div>
+              <div class="hud-value">${score.toLocaleString('fr-FR')}</div>
+            </div>
+            <div class="modal-stat-box">
+              <div class="hud-label">Meilleur score</div>
+              <div class="hud-value">${(saveState.highScores[currentLevel.id] || score).toLocaleString('fr-FR')}</div>
+            </div>
+          `,
+          actionsHtml: `
+            ${hasNext ? `<button id="m-next" class="btn-candy mint">Niveau suivant (${currentLevel.id + 1})</button>` : ''}
+            <div class="modal-btn-row">
+              <button id="m-replay" class="btn-candy soft">Rejouer</button>
+              <button id="m-map" class="btn-candy gold">Carte</button>
+            </div>
+          `,
+        });
+        document.getElementById('m-next')?.addEventListener('click', () => startLevel(currentLevel.id + 1));
+        document.getElementById('m-replay').addEventListener('click', () => startLevel(currentLevel.id));
+        document.getElementById('m-map').addEventListener('click', () => switchScreen('map'));
+      }
+
+      function showOutOfMovesModal() {
+        const hasStockMoves = saveState.boosters.extraMoves > 0;
+        openModal({
+          title: 'Plus de coups !',
+          desc: 'Il ne manquait presque rien ! Continuez la partie avec 5 coups supplémentaires.',
+          statsHtml: `
+            <div class="modal-stat-box">
+              <div class="hud-label">Score actuel</div>
+              <div class="hud-value">${score.toLocaleString('fr-FR')}</div>
+            </div>
+            <div class="modal-stat-box">
+              <div class="hud-label">Objectif</div>
+              <div class="hud-value">${currentLevel.starThresholds[0].toLocaleString('fr-FR')}</div>
+            </div>
+          `,
+          actionsHtml: `
+            <button id="m-ad-moves" class="btn-candy gold">Continuer : +5 Coups [Pub Récompensée]</button>
+            ${hasStockMoves ? `<button id="m-stock-moves" class="btn-candy mint">Utiliser Booster +5 Coups (${saveState.boosters.extraMoves})</button>` : ''}
+            <div class="modal-btn-row">
+              <button id="m-retry" class="btn-candy">Réessayer</button>
+              <button id="m-map-lose" class="btn-candy soft">Carte</button>
+            </div>
+          `,
+        });
+
+        document.getElementById('m-ad-moves').addEventListener('click', () => {
+          onAdRewardBooster('extraMoves', () => {
+            movesLeft += 5;
+            gameState = 'IDLE';
+            modalOverlay.classList.add('hidden');
+            updateGameHUD();
+            showFloatingText('+5 COUPS !', '#ffbe26', null, 36);
+            AudioEngine.playRainbow();
+          });
+        });
+
+        document.getElementById('m-stock-moves')?.addEventListener('click', () => {
+          if (saveState.boosters.extraMoves <= 0) return;
+          saveState.boosters.extraMoves--;
+          persistSave();
+          movesLeft += 5;
+          gameState = 'IDLE';
+          modalOverlay.classList.add('hidden');
+          updateGameHUD();
+          showFloatingText('+5 COUPS !', '#1ed882', null, 36);
+          AudioEngine.playSelect();
+        });
+
+        document.getElementById('m-retry').addEventListener('click', () => startLevel(currentLevel.id));
+        document.getElementById('m-map-lose').addEventListener('click', () => switchScreen('map'));
+      }
+
+      function showPauseModal() {
+        if (appMode !== 'game' || gameState === 'END') return;
+        const prevGameState = gameState;
+        gameState = 'PAUSED';
+        openModal({
+          title: `Pause · Niveau ${currentLevel.id}`,
+          desc: 'Prenez une petite pause sucrée avant de reprendre votre puzzle.',
+          actionsHtml: `
+            <button id="m-resume" class="btn-candy mint">Reprendre</button>
+            <button id="m-restart" class="btn-candy">Recommencer le niveau</button>
+            <button id="m-pause-map" class="btn-candy soft">Retour à la Carte</button>
+          `,
+        });
+        document.getElementById('m-resume').addEventListener('click', () => {
+          modalOverlay.classList.add('hidden');
+          gameState = prevGameState === 'PAUSED' ? 'IDLE' : prevGameState;
+        });
+        document.getElementById('m-restart').addEventListener('click', () => startLevel(currentLevel.id));
+        document.getElementById('m-pause-map').addEventListener('click', () => switchScreen('map'));
+      }
+
+      // Écouteurs UI
+      document.getElementById('btn-play').addEventListener('click', () => {
+        AudioEngine.unlock();
+        AudioEngine.playSelect();
+        switchScreen('map');
+      });
+      document.getElementById('btn-map-back').addEventListener('click', () => switchScreen('title'));
+      document.getElementById('btn-jump-current').addEventListener('click', () => startLevel(saveState.unlockedLevel));
+
+      document.getElementById('btn-map-ad-hammer').addEventListener('click', () => {
+        AudioEngine.unlock();
+        onAdRewardBooster('hammer', () => {
+          saveState.boosters.hammer += 1;
+          persistSave();
+          renderWindingMap();
+          AudioEngine.playVictory();
+          showFloatingText('+1 MARTEAU OFFERT !', '#ffbe26', null, 30);
+        });
+      });
+
+      document.getElementById('btn-mute-title').addEventListener('click', toggleMute);
+      document.getElementById('btn-mute-map').addEventListener('click', toggleMute);
+      document.getElementById('btn-mute-game').addEventListener('click', toggleMute);
+      document.getElementById('btn-pause').addEventListener('click', showPauseModal);
+
+      document.getElementById('boost-hammer').addEventListener('click', () => {
+        if (gameState !== 'IDLE' || saveState.boosters.hammer <= 0) return;
+        AudioEngine.playSelect();
+        setActiveTool(activeTool === 'hammer' ? null : 'hammer');
+      });
+      document.getElementById('btn-cancel-hammer').addEventListener('click', () => setActiveTool(null));
+
+      document.getElementById('boost-shuffle').addEventListener('click', () => {
+        if (gameState !== 'IDLE' || saveState.boosters.shuffle <= 0) return;
+        saveState.boosters.shuffle--;
+        persistSave();
+        setActiveTool(null);
+        clearSelection();
+        reshuffleBoardLogic();
+        updateGameHUD();
+        AudioEngine.playRainbow();
+        showFloatingText('MÉLANGE !', '#2f8cff', null, 34);
+      });
+
+      document.getElementById('boost-moves').addEventListener('click', () => {
+        if (gameState !== 'IDLE' || saveState.boosters.extraMoves <= 0) return;
+        saveState.boosters.extraMoves--;
+        persistSave();
+        movesLeft += 5;
+        updateGameHUD();
+        AudioEngine.playSelect();
+        showFloatingText('+5 COUPS !', '#1ed882', null, 34);
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if ((e.key === 'Enter' || e.key === ' ') && appMode === 'title') {
+          e.preventDefault();
+          AudioEngine.unlock();
+          switchScreen('map');
+        } else if (e.key === 'Escape' && appMode === 'game') {
+          if (!modalOverlay.classList.contains('hidden')) {
+            modalOverlay.classList.add('hidden');
+            if (gameState === 'PAUSED') gameState = 'IDLE';
+          } else if (activeTool === 'hammer') {
+            setActiveTool(null);
+          } else {
+            showPauseModal();
+          }
+        }
+      });
+
+      window.addEventListener('blur', () => {
+        dragState = null;
+      });
+
+      // =========================================================================
+      // 19. BOUCLE DE RENDU 60 FPS (SANS ALLOCATION GC + GUARD SOFTWARE WEBGL)
+      // =========================================================================
+      const _vec3 = new THREE.Vector3();
+      const clock = new THREE.Clock();
+      let frameId = 0;
+
+      function afterDraw(cb) {
+        const gl = renderer.getContext();
+        const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+        gl.flush();
+        const poll = () => {
+          const state = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
+          if (state === gl.UNSIGNALED) {
+            frameId = window.setTimeout(poll, 5);
+          } else {
+            if (sync) gl.deleteSync(sync);
+            frameId = window.setTimeout(cb, 80);
+          }
+        };
+        frameId = window.setTimeout(poll, 5);
+      }
+
+      function tick() {
+        const dt = Math.min(clock.getDelta(), 0.05);
+        const elapsed = clock.elapsedTime;
+
+        // 1. Nuages pastel & particules célestes
+        for (let i = 0; i < clouds.length; i++) {
+          const cl = clouds[i];
+          const u = cl.userData;
+          cl.position.x = u.baseX + Math.sin(elapsed * u.speed + u.phase) * 0.9;
+          cl.position.y = u.baseY + Math.cos(elapsed * (u.speed * 0.8) + u.phase) * 0.35;
+        }
+        ambientSparkles.rotation.y = Math.sin(elapsed * 0.08) * 0.08;
+
+        // 2. Parallaxe douce + tremblement caméra
+        smoothParX = THREE.MathUtils.damp(smoothParX, pointerNDC.x * 0.38, 5.5, dt);
+        smoothParY = THREE.MathUtils.damp(smoothParY, pointerNDC.y * 0.25, 5.5, dt);
+
+        let shakeX = 0;
+        let shakeY = 0;
+        if (cameraShake > 0.001) {
+          shakeX = (Math.random() - 0.5) * cameraShake;
+          shakeY = (Math.random() - 0.5) * cameraShake;
+          cameraShake = THREE.MathUtils.damp(cameraShake, 0, 12, dt);
+        }
+
+        camera.position.set(
+          baseCamPos.x + smoothParX + shakeX,
+          baseCamPos.y + smoothParY + shakeY,
+          baseCamPos.z,
+        );
+        camera.lookAt(baseLookAt);
+
+        // Sur l'écran titre, légère flottaison du plateau 3D
+        if (appMode === 'title') {
+          boardRoot.rotation.y = Math.sin(elapsed * 0.45) * 0.09;
+          boardRoot.rotation.x = Math.cos(elapsed * 0.35) * 0.04;
+        } else {
+          boardRoot.rotation.y = THREE.MathUtils.damp(boardRoot.rotation.y, 0, 8, dt);
+          boardRoot.rotation.x = THREE.MathUtils.damp(boardRoot.rotation.x, 0, 8, dt);
+        }
+
+        // 3. Indice automatique après 4s d'inactivité
+        if (appMode === 'game' && gameState === 'IDLE') {
+          idleTimer += dt;
+          if (idleTimer >= 4.0 && !hintCells) {
+            hintCells = findValidMove();
+          }
+        } else {
+          idleTimer = 0;
+          hintCells = null;
+        }
+
+        // 4. Tweens d'échange
+        for (let i = activeAnimations.length - 1; i >= 0; i--) {
+          const anim = activeAnimations[i];
+          anim.elapsed += dt;
+          const t = Math.min(1, anim.elapsed / anim.duration);
+          const ease = 1 - Math.pow(1 - t, 3);
+          anim.gem.x = THREE.MathUtils.lerp(anim.fromX, anim.toX, ease);
+          anim.gem.y = THREE.MathUtils.lerp(anim.fromY, anim.toY, ease);
+          const zLift = Math.sin(t * Math.PI) * anim.arcZ;
+          anim.gem.mesh.position.set(anim.gem.x, anim.gem.y, 0.40 + zLift);
+          if (t >= 1) {
+            activeAnimations.splice(i, 1);
+            anim.resolve();
+          }
+        }
+
+        // 5. Gravité avec léger rebond + rotation douce des 6 gemmes
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            const gem = board[r]?.[c]?.gem;
+            if (!gem) continue;
+
+            if (gem.falling) {
+              gem.vy -= 36 * dt;
+              gem.y += gem.vy * dt;
+              if (gem.y <= gem.targetY) {
+                gem.y = gem.targetY;
+                if (Math.abs(gem.vy) > 4.2) {
+                  gem.vy = -gem.vy * 0.24; // Petit rebond sucré !
+                } else {
+                  gem.vy = 0;
+                  gem.falling = false;
+                }
+              }
+              gem.mesh.position.set(gem.x, gem.y, 0.40);
+            }
+
+            // Rotation continue de la gemme
+            const spin = gem.mesh.userData.spinGroup;
+            if (spin) {
+              spin.rotation.y += dt * 0.85;
+              spin.rotation.x = Math.sin(elapsed * 1.4 + gem.id * 0.5) * 0.12;
+            }
+
+            // Animation badge spécial
+            if (gem.special === 'bomb' && gem.mesh.userData.specialBadge) {
+              const p = 1 + Math.sin(elapsed * 7) * 0.09;
+              gem.mesh.userData.specialBadge.scale.setScalar(p);
+              gem.mesh.userData.specialBadge.rotation.z += dt * 1.6;
+            } else if ((gem.special === 'stripedH' || gem.special === 'stripedV') && gem.mesh.userData.specialBadge) {
+              gem.mesh.userData.specialBadge.rotation.z = Math.sin(elapsed * 3) * 0.08;
+            }
+
+            // Grossissement sélection ou pulsation d'indice 4s
+            const isSel = selectedCell && selectedCell.r === r && selectedCell.c === c;
+            const isHint = hintCells && ((hintCells[0].r === r && hintCells[0].c === c) || (hintCells[1].r === r && hintCells[1].c === c));
+            let targetScale = 1.0;
+            if (isSel) targetScale = 1.2 + Math.sin(elapsed * 8) * 0.05;
+            else if (isHint) targetScale = 1.08 + Math.sin(elapsed * 7) * 0.12;
+
+            gem.scalePulse = THREE.MathUtils.damp(gem.scalePulse, targetScale, 12, dt);
+            gem.mesh.scale.setScalar(gem.scalePulse);
+          }
+        }
+
+        if (selectRingMesh.visible) {
+          selectRingMesh.rotation.z += dt * 2.2;
+          selectRingMesh.scale.setScalar(1 + Math.sin(elapsed * 7) * 0.06);
+        }
+
+        // 6. Particules 3D
+        for (let i = burstParticles.length - 1; i >= 0; i--) {
+          const p = burstParticles[i];
+          p.life += dt;
+          if (p.life >= p.maxLife) {
+            fxGroup.remove(p.mesh);
+            if (p.ownsMat) p.mat.dispose();
+            burstParticles.splice(i, 1);
+            continue;
+          }
+          p.vy -= 12 * dt;
+          p.mesh.position.x += p.vx * dt;
+          p.mesh.position.y += p.vy * dt;
+          p.mesh.position.z += p.vz * dt;
+          p.mesh.rotation.x += dt * 6;
+          p.mesh.rotation.y += dt * 5;
+          const s = 1 - p.life / p.maxLife;
+          p.mesh.scale.setScalar(Math.max(0.01, s));
+        }
+
+        // 7. Rayons Laser 3D
+        for (let i = laserBeams.length - 1; i >= 0; i--) {
+          const b = laserBeams[i];
+          b.life += dt;
+          if (b.life >= b.maxLife) {
+            fxGroup.remove(b.mesh);
+            b.geo.dispose();
+            b.mat.dispose();
+            laserBeams.splice(i, 1);
+            continue;
+          }
+          const k = 1 - b.life / b.maxLife;
+          b.mat.opacity = k;
+          b.mesh.scale.set(k * 1.35, 1, k * 1.35);
+        }
+
+        renderer.render(scene, camera);
+
+        if (isSoftwareGl) afterDraw(tick);
+        else frameId = requestAnimationFrame(tick);
+      }
+
+      // =========================================================================
+      // 20. DÉMARRAGE INITIAL
+      // =========================================================================
+      updateMuteIcons();
+      buildLevelBoard(LEVELS[saveState.unlockedLevel - 1]);
+      switchScreen('title');
+      if (!isSoftwareGl) {
+        renderer.compile(scene, camera);
+      }
+      tick();
+    </script>
+  </body>
+</html>

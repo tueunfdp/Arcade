@@ -1,0 +1,6 @@
+{
+  "name": "SUGAR GEMS 3D : PUZZLE SUCRÉ",
+  "description": "Jeu de Match-3 en 3D WebGL avec Three.js : 6 gemmes sucrées composites, pièces spéciales laser et bombe, 50 niveaux progressifs sur carte sinueuse, boosters et audio procédural.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

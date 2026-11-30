@@ -1,0 +1,6 @@
+{
+  "name": "TURBO PARKOUR 3D : ULTIMATE RACE",
+  "description": "Jeu de course d'obstacles et de parkour 3D WebGL avec Three.js : 30 niveaux, 3 biomes, IA compétitives, saut/dash, personnalisation 3D et Parc Champion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

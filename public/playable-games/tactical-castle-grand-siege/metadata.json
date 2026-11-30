@@ -1,0 +1,6 @@
+{
+  "name": "TACTICAL CASTLE: GRAND SIEGE",
+  "description": "Jeu de Tower Defense tactique complet avec 5 cartes de campagne, Mode Infini, 5 tours évolutives, 4 pièges routiers et un grand arbre technologique permanent.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

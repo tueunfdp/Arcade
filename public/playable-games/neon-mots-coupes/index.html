@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+  <!-- SEO -->
+  <title>Neon Mots Coupés — Jeu de Lettres et Syllabes Gratuit en Ligne</title>
+  <meta name="description" content="Jouez gratuitement à Neon Mots Coupés en ligne ! Reconstituez des mots coupés en deux moitiés, testez votre vocabulaire par thèmes ou en mode Chrono." />
+  <meta name="keywords" content="mots coupés, jeu de lettres, jeu de mots français, syllabes, puzzle mots en ligne, vocabulaire" />
+  <meta property="og:title" content="Neon Mots Coupés — Jeu de Lettres en Ligne" />
+  <meta property="og:description" content="Deux moitiés, un mot. Reconstituez les paires avant de perdre vos vies !" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #04080f;
+      --glass: rgba(10, 18, 30, 0.85);
+      --border: rgba(0, 229, 255, 0.28);
+      --neon-green: #00ff99;
+      --neon-cyan: #00e5ff;
+      --neon-purple: #c084fc;
+      --neon-red: #ff1e56;
+      --neon-amber: #ffaa00;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #0b192c 0%, var(--bg) 72%);
+      font-family: 'Rajdhani', 'Segoe UI', sans-serif;
+      color: #eaf7ff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 14px 28px;
+      overflow-x: hidden;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ================= HEADER ================= */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(22px, 5vw, 30px);
+      font-weight: 900;
+      letter-spacing: 2.5px;
+      background: linear-gradient(135deg, #fff 15%, var(--neon-cyan) 60%, var(--neon-green) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.05;
+    }
+
+    .brand p {
+      font-size: 13px;
+      color: #82aac4;
+      letter-spacing: 1px;
+    }
+
+    .hud-stats {
+      display: flex;
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 14px;
+      text-align: center;
+      min-width: 78px;
+    }
+
+    .stat-box span {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #7ea8c4;
+    }
+
+    .stat-box strong {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 19px;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ================= BARRE MODE & INFOS ================= */
+    .top-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mode-tabs {
+      display: flex;
+      background: rgba(8, 16, 28, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 3px;
+    }
+
+    .mode-tab {
+      background: transparent;
+      border: none;
+      color: #7ea3bd;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 7px 13px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mode-tab.active {
+      background: rgba(0, 229, 255, 0.2);
+      color: var(--neon-cyan);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.25);
+    }
+
+    .lives-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--glass);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .hearts {
+      display: flex;
+      gap: 4px;
+      font-size: 16px;
+    }
+
+    .heart.lost {
+      opacity: 0.2;
+      filter: grayscale(1);
+    }
+
+    .combo-pill {
+      display: none;
+      background: rgba(255, 170, 0, 0.2);
+      border: 1px solid var(--neon-amber);
+      color: var(--neon-amber);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      animation: popScale 0.25s ease;
+    }
+
+    .combo-pill.show { display: inline-block; }
+
+    /* ================= PANNEAU THÈME & MOTS TROUVÉS ================= */
+    .level-card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .level-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .theme-badge {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--neon-green);
+      text-transform: uppercase;
+    }
+
+    .progress-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: #8eb4cc;
+    }
+
+    .found-words {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 32px;
+    }
+
+    .word-chip {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 5px 11px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+      color: #54748c;
+      transition: all 0.25s ease;
+    }
+
+    .word-chip.solved {
+      background: rgba(0, 255, 153, 0.15);
+      border: 1px solid var(--neon-green);
+      color: #fff;
+      box-shadow: 0 0 12px rgba(0, 255, 153, 0.25);
+      animation: popScale 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Zone d'indice */
+    .hint-banner {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: rgba(255, 170, 0, 0.12);
+      border: 1px solid rgba(255, 170, 0, 0.45);
+      color: #ffe299;
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+    }
+    .hint-banner.show { display: block; animation: popScale 0.2s ease; }
+
+    /* ================= ZONE D'ASSEMBLAGE ================= */
+    .assembly-bar {
+      background: rgba(6, 12, 22, 0.92);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 68px;
+      box-shadow: inset 0 0 24px rgba(0, 229, 255, 0.06);
+      position: relative;
+    }
+
+    .slot {
+      min-width: 115px;
+      height: 44px;
+      border-radius: 9px;
+      border: 2px dashed rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #5b7b94;
+      cursor: pointer;
+      padding: 0 14px;
+      transition: all 0.18s;
+    }
+
+    .slot.filled-left {
+      border-style: solid;
+      border-color: var(--neon-cyan);
+      background: rgba(0, 229, 255, 0.16);
+      color: #fff;
+      box-shadow: 0 0 16px rgba(0, 229, 255, 0.25);
+    }
+
+    .slot.filled-right {
+      border-style: solid;
+      border-color: var(--neon-purple);
+      background: rgba(192, 132, 252, 0.16);
+      color: #fff;
+      box-shadow: 0 0 16px rgba(192, 132, 252, 0.25);
+    }
+
+    .plus-sign {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 20px;
+      color: #5d829c;
+    }
+
+    .feedback-msg {
+      position: absolute;
+      bottom: -22px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .feedback-msg.show { opacity: 1; }
+
+    /* ================= COLONNES DE CARTES COUPÉES ================= */
+    .columns-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .col-box {
+      background: var(--glass);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .col-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-align: center;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .col-title.left { color: var(--neon-cyan); }
+    .col-title.right { color: var(--neon-purple); }
+
+    .chunks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .chunk-btn {
+      width: 100%;
+      padding: 13px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #eef8ff;
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(15px, 3.6vw, 18px);
+      font-weight: 800;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chunk-btn.left:hover:not(:disabled) {
+      border-color: var(--neon-cyan);
+      background: rgba(0, 229, 255, 0.12);
+      transform: translateX(3px);
+    }
+
+    .chunk-btn.right:hover:not(:disabled) {
+      border-color: var(--neon-purple);
+      background: rgba(192, 132, 252, 0.12);
+      transform: translateX(-3px);
+    }
+
+    .chunk-btn.selected.left {
+      border-color: var(--neon-cyan);
+      background: rgba(0, 229, 255, 0.25);
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.35);
+      color: #fff;
+    }
+
+    .chunk-btn.selected.right {
+      border-color: var(--neon-purple);
+      background: rgba(192, 132, 252, 0.25);
+      box-shadow: 0 0 18px rgba(192, 132, 252, 0.35);
+      color: #fff;
+    }
+
+    .chunk-btn.hinted {
+      border-color: var(--neon-amber) !important;
+      box-shadow: 0 0 18px rgba(255, 170, 0, 0.5) !important;
+      animation: pulseAmber 1s infinite;
+    }
+
+    .chunk-btn.done {
+      opacity: 0.18;
+      pointer-events: none;
+      transform: scale(0.96);
+      border-color: transparent;
+    }
+
+    .chunk-btn.wrong {
+      border-color: var(--neon-red) !important;
+      background: rgba(255, 30, 86, 0.25) !important;
+      animation: shake 0.32s ease;
+    }
+
+    @keyframes pulseAmber {
+      0%, 100% { box-shadow: 0 0 10px rgba(255, 170, 0, 0.4); }
+      50% { box-shadow: 0 0 24px rgba(255, 170, 0, 0.85); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+
+    @keyframes popScale {
+      0% { transform: scale(0.85); opacity: 0.5; }
+      60% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* ================= ACTIONS DU BAS ================= */
+    .bottom-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      flex: 1;
+      min-width: 120px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      color: #dff4ff;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .action-btn:hover:not(:disabled) {
+      border-color: var(--neon-cyan);
+      color: #fff;
+      box-shadow: 0 0 15px rgba(0, 229, 255, 0.25);
+    }
+
+    .action-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* ================= OVERLAYS ================= */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 14, 0.86);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 30;
+      padding: 20px;
+    }
+
+    .hidden { display: none !important; }
+
+    .panel {
+      background: rgba(9, 17, 29, 0.94);
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      border-radius: 18px;
+      padding: 36px 38px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85);
+      animation: popScale 0.25s ease;
+    }
+
+    .panel h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .panel p {
+      color: #93b7cf;
+      font-size: 16px;
+      margin-bottom: 22px;
+    }
+
+    .solved-recap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-green));
+      color: #031318;
+      border: none;
+      padding: 14px 28px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(0, 229, 255, 0.4);
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); }
+  </style>
+</head>
+<body>
+
+  <div class="app">
+    <!-- En-tête -->
+    <div class="header">
+      <div class="brand">
+        <h1>NEON MOTS COUPÉS</h1>
+        <p>ASSOCIEZ LES SYLLABES POUR FORMER LES MOTS</p>
+      </div>
+      <div class="hud-stats">
+        <div class="stat-box">
+          <span>SCORE</span>
+          <strong id="score-val">0</strong>
+        </div>
+        <div class="stat-box">
+          <span>RECORD</span>
+          <strong id="best-val" style="color: var(--neon-green);">0</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modes & Vies / Chrono -->
+    <div class="top-controls">
+      <div class="mode-tabs">
+        <button class="mode-tab active" data-mode="levels">NIVEAUX</button>
+        <button class="mode-tab" data-mode="chrono">CHRONO 60s</button>
+      </div>
+
+      <div class="lives-wrap">
+        <span class="combo-pill" id="combo-pill">COMBO ×2</span>
+        <div id="lives-box" class="hearts">❤️❤️❤️</div>
+        <div id="timer-box" style="display: none; color: var(--neon-cyan);">60s</div>
+      </div>
+    </div>
+
+    <!-- Thème & Mots à trouver -->
+    <div class="level-card">
+      <div class="level-header">
+        <div class="theme-badge" id="theme-label">NIVEAU 1 • NATURE</div>
+        <div class="progress-text" id="progress-label">0 / 4 mots</div>
+      </div>
+      <div class="found-words" id="found-words"></div>
+      <div class="hint-banner" id="hint-banner"></div>
+    </div>
+
+    <!-- Barre d'assemblage -->
+    <div class="assembly-bar">
+      <div class="slot" id="slot-left">DÉBUT</div>
+      <span class="plus-sign">+</span>
+      <div class="slot" id="slot-right">FIN</div>
+      <div class="feedback-msg" id="feedback-msg"></div>
+    </div>
+
+    <!-- Deux colonnes de syllabes / moitiés -->
+    <div class="columns-grid">
+      <div class="col-box">
+        <div class="col-title left">DÉBUTS</div>
+        <div class="chunks-list" id="left-list"></div>
+      </div>
+      <div class="col-box">
+        <div class="col-title right">FINS</div>
+        <div class="chunks-list" id="right-list"></div>
+      </div>
+    </div>
+
+    <!-- Actions du bas -->
+    <div class="bottom-actions">
+      <button class="action-btn" id="hint-btn">💡 INDICE (<span id="hint-count">3</span>)</button>
+      <button class="action-btn" id="shuffle-btn">🔀 MÉLANGER</button>
+      <button class="action-btn" id="mute-btn">🔊 SON : ON</button>
+    </div>
+  </div>
+
+  <!-- Overlay Fin de Niveau / Game Over -->
+  <div class="overlay hidden" id="modal-overlay">
+    <div class="panel">
+      <h2 id="modal-title" style="color: var(--neon-green);">NIVEAU RÉUSSI !</h2>
+      <p id="modal-desc">Tous les mots ont été reconstitués.</p>
+      <div class="solved-recap" id="modal-recap"></div>
+      <button class="btn-primary" id="modal-btn">NIVEAU SUIVANT</button>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // AUDIO SYNTHÉTIQUE
+    // ==========================================
+    const AudioSys = {
+      ctx: null,
+      muted: false,
+      init() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      },
+      tone(f1, f2, dur, type = 'sine', vol = 0.06) {
+        if (this.muted || !this.ctx) return;
+        const t = this.ctx.currentTime;
+        const o = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(f1, t);
+        o.frequency.exponentialRampToValueAtTime(Math.max(40, f2), t + dur);
+        g.gain.setValueAtTime(vol, t);
+        g.gain.exponentialRampToValueAtTime(0.0005, t + dur);
+        o.connect(g);
+        g.connect(this.ctx.destination);
+        o.start(t);
+        o.stop(t + dur);
+      },
+      playTap()   { this.tone(420, 520, 0.04, 'sine', 0.04); },
+      playGood(combo) {
+        const base = 460 * Math.pow(1.07, Math.min(8, combo));
+        this.tone(base, base * 1.35, 0.12, 'triangle', 0.08);
+      },
+      playWrong() { this.tone(180, 95, 0.22, 'sawtooth', 0.09); },
+      playWin() {
+        [523, 659, 784, 1046].forEach((f, i) => {
+          setTimeout(() => this.tone(f, f * 1.04, 0.2, 'triangle', 0.08), i * 85);
+        });
+      }
+    };
+
+    // ==========================================
+    // BASE DE MOTS FRANÇAIS PAR THÈME
+    // ==========================================
+    const WORD_BANK = [
+      // Nature & Météo
+      { theme: 'Nature', l: 'SOL', r: 'EIL', clue: 'Astre lumineux au centre de notre système.' },
+      { theme: 'Nature', l: 'MON', r: 'TAGNE', clue: 'Grand relief très élevé.' },
+      { theme: 'Nature', l: 'RIVI', r: 'ÈRE', clue: 'Cours d’eau qui se jette dans un fleuve.' },
+      { theme: 'Nature', l: 'VOL', r: 'CAN', clue: 'Montagne d’où jaillit la lave.' },
+      { theme: 'Nature', l: 'ORA', r: 'GES', clue: 'Perturbations accompagnées d’éclairs.' },
+      { theme: 'Nature', l: 'NUA', r: 'GES', clue: 'Amas de gouttelettes dans le ciel.' },
+      { theme: 'Nature', l: 'OCÉ', r: 'AN', clue: 'Très vaste étendue d’eau salée.' },
+      { theme: 'Nature', l: 'FOR', r: 'ÊTS', clue: 'Grands espaces couverts d’arbres.' },
+      { theme: 'Nature', l: 'VAL', r: 'LÉE', clue: 'Creux allongé entre deux montagnes.' },
+      { theme: 'Nature', l: 'DÉS', r: 'ERT', clue: 'Région aride couverte de sable ou de roches.' },
+      { theme: 'Nature', l: 'GLAC', r: 'IER', clue: 'Énorme masse de glace en haute montagne.' },
+      { theme: 'Nature', l: 'PRAI', r: 'RIE', clue: 'Vaste terrain couvert d’herbe.' },
+
+      // Animaux
+      { theme: 'Animaux', l: 'ÉLÉ', r: 'PHANT', clue: 'Grand mammifère doté d’une trompe.' },
+      { theme: 'Animaux', l: 'GIR', r: 'AFE', clue: 'Mammifère africain au très long cou.' },
+      { theme: 'Animaux', l: 'DAU', r: 'PHIN', clue: 'Mammifère marin très intelligent.' },
+      { theme: 'Animaux', l: 'TOR', r: 'TUE', clue: 'Reptile protégé par une carapace.' },
+      { theme: 'Animaux', l: 'REQ', r: 'UIN', clue: 'Grand poisson prédateur des océans.' },
+      { theme: 'Animaux', l: 'CHE', r: 'VAL', clue: 'Animal utilisé pour l’équitation.' },
+      { theme: 'Animaux', l: 'CHA', r: 'MEAU', clue: 'Animal du désert possédant deux bosses.' },
+      { theme: 'Animaux', l: 'REN', r: 'ARD', clue: 'Canidé sauvage au pelage roux.' },
+      { theme: 'Animaux', l: 'BAL', r: 'EINE', clue: 'Plus grand mammifère marin.' },
+      { theme: 'Animaux', l: 'PAN', r: 'DAS', clue: 'Ours noir et blanc friand de bambou.' },
+      { theme: 'Animaux', l: 'AIG', r: 'LES', clue: 'Grands rapaces aux serres puissantes.' },
+      { theme: 'Animaux', l: 'ZÈB', r: 'RES', clue: 'Animaux africains au pelage rayé.' },
+
+      // Cuisine
+      { theme: 'Cuisine', l: 'FRO', r: 'MAGE', clue: 'Aliment obtenu par fermentation du lait.' },
+      { theme: 'Cuisine', l: 'CHO', r: 'COLAT', clue: 'Douceur préparée à partir de cacao.' },
+      { theme: 'Cuisine', l: 'CIT', r: 'RON', clue: 'Agrume jaune au goût très acide.' },
+      { theme: 'Cuisine', l: 'BAN', r: 'ANE', clue: 'Fruit jaune à la forme allongée.' },
+      { theme: 'Cuisine', l: 'TOM', r: 'ATE', clue: 'Fruit rouge très utilisé en sauce ou salade.' },
+      { theme: 'Cuisine', l: 'CAR', r: 'OTTE', clue: 'Légume racine de couleur orange.' },
+      { theme: 'Cuisine', l: 'BRI', r: 'OCHE', clue: 'Viennoiserie moelleuse et dorée.' },
+      { theme: 'Cuisine', l: 'GÂT', r: 'EAU', clue: 'Pâtisserie sucrée servie aux fêtes.' },
+      { theme: 'Cuisine', l: 'SAL', r: 'ADE', clue: 'Plat frais composé de feuilles vertes.' },
+      { theme: 'Cuisine', l: 'POU', r: 'LET', clue: 'Volaille souvent cuite rôtie.' },
+      { theme: 'Cuisine', l: 'NOI', r: 'SETTE', clue: 'Petit fruit sec à coque brune.' },
+      { theme: 'Cuisine', l: 'CRE', r: 'VETTE', clue: 'Petit crustacé rose comestible.' },
+
+      // Espace & Tech
+      { theme: 'Espace & Tech', l: 'PLA', r: 'NÈTE', clue: 'Astre tournant autour d’une étoile.' },
+      { theme: 'Espace & Tech', l: 'ÉTO', r: 'ILE', clue: 'Boule de gaz qui brille dans la nuit.' },
+      { theme: 'Espace & Tech', l: 'GAL', r: 'AXIE', clue: 'Immense ensemble de milliards d’étoiles.' },
+      { theme: 'Espace & Tech', l: 'FUS', r: 'ÉE', clue: 'Véhicule spatial propulsé vers l’orbite.' },
+      { theme: 'Espace & Tech', l: 'COM', r: 'ÈTE', clue: 'Petit astre glacé à queue lumineuse.' },
+      { theme: 'Espace & Tech', l: 'SAT', r: 'ELLITE', clue: 'Engin placé en orbite autour de la Terre.' },
+      { theme: 'Espace & Tech', l: 'ROB', r: 'OTS', clue: 'Machines programmées pour agir seules.' },
+      { theme: 'Espace & Tech', l: 'COS', r: 'MOS', clue: 'L’univers dans son ensemble.' },
+      { theme: 'Espace & Tech', l: 'LAS', r: 'ERS', clue: 'Faisceaux lumineux très concentrés.' },
+      { theme: 'Espace & Tech', l: 'CLAV', r: 'IER', clue: 'Périphérique muni de touches pour écrire.' },
+      { theme: 'Espace & Tech', l: 'ÉCR', r: 'ANS', clue: 'Surfaces où s’affichent les images.' },
+      { theme: 'Espace & Tech', l: 'BATT', r: 'ERIE', clue: 'Composant qui stocke l’énergie électrique.' },
+
+      // Maison & Quotidien
+      { theme: 'Maison', l: 'MAI', r: 'SON', clue: 'Bâtiment destiné à l’habitation.' },
+      { theme: 'Maison', l: 'JAR', r: 'DIN', clue: 'Terrain cultivé avec fleurs ou légumes.' },
+      { theme: 'Maison', l: 'CUI', r: 'SINE', clue: 'Pièce où l’on prépare les repas.' },
+      { theme: 'Maison', l: 'CHA', r: 'MBRE', clue: 'Pièce équipée d’un lit pour dormir.' },
+      { theme: 'Maison', l: 'FEN', r: 'ÊTRE', clue: 'Ouverture vitrée dans un mur.' },
+      { theme: 'Maison', l: 'HOR', r: 'LOGE', clue: 'Appareil qui indique l’heure.' },
+      { theme: 'Maison', l: 'MIR', r: 'OIR', clue: 'Surface polie qui réfléchit l’image.' },
+      { theme: 'Maison', l: 'COU', r: 'SSIN', clue: 'Petit sac rembourré posé sur un canapé.' },
+      { theme: 'Maison', l: 'FAU', r: 'TEUIL', clue: 'Siège confortable muni d’accoudoirs.' },
+      { theme: 'Maison', l: 'BAL', r: 'CON', clue: 'Plateforme extérieure en façade d’immeuble.' },
+      { theme: 'Maison', l: 'TAP', r: 'IS', clue: 'Pièce de tissu épais posée sur le sol.' },
+      { theme: 'Maison', l: 'LAM', r: 'PES', clue: 'Appareils servant à éclairer une pièce.' },
+
+      // Voyage
+      { theme: 'Voyage', l: 'AVI', r: 'ONS', clue: 'Appareils aériens pour voyager loin.' },
+      { theme: 'Voyage', l: 'TRA', r: 'INS', clue: 'Convois de wagons circulant sur des rails.' },
+      { theme: 'Voyage', l: 'BAT', r: 'EAU', clue: 'Construction flottante pour naviguer.' },
+      { theme: 'Voyage', l: 'VAL', r: 'ISE', clue: 'Grand bagage rigide pour les vêtements.' },
+      { theme: 'Voyage', l: 'PAS', r: 'SEPORT', clue: 'Carnet officiel pour franchir les frontières.' },
+      { theme: 'Voyage', l: 'BIL', r: 'LET', clue: 'Ticket donnant accès à un transport.' },
+      { theme: 'Voyage', l: 'HÔT', r: 'ELS', clue: 'Établissements louant des chambres.' },
+      { theme: 'Voyage', l: 'MUS', r: 'ÉES', clue: 'Lieux conservant et exposant des œuvres.' },
+      { theme: 'Voyage', l: 'PHA', r: 'RES', clue: 'Tours lumineuses guidant les navires.' },
+      { theme: 'Voyage', l: 'CAR', r: 'TES', clue: 'Plans géographiques d’un territoire.' },
+
+      // Culture & Sport
+      { theme: 'Culture & Sport', l: 'GUI', r: 'TARE', clue: 'Instrument de musique à six cordes.' },
+      { theme: 'Culture & Sport', l: 'VIO', r: 'LON', clue: 'Instrument à cordes frottées par un archet.' },
+      { theme: 'Culture & Sport', l: 'TAM', r: 'BOUR', clue: 'Instrument à membrane que l’on frappe.' },
+      { theme: 'Culture & Sport', l: 'CON', r: 'CERT', clue: 'Représentation musicale en public.' },
+      { theme: 'Culture & Sport', l: 'CIN', r: 'ÉMA', clue: 'Art du film projeté en salle.' },
+      { theme: 'Culture & Sport', l: 'TAB', r: 'LEAU', clue: 'Œuvre peinte encadrée.' },
+      { theme: 'Culture & Sport', l: 'BAL', r: 'LON', clue: 'Sphère utilisée au football ou basket.' },
+      { theme: 'Culture & Sport', l: 'TEN', r: 'NIS', clue: 'Sport de raquette avec balle jaune.' },
+      { theme: 'Culture & Sport', l: 'TRO', r: 'PHÉE', clue: 'Coupe remise au vainqueur.' },
+      { theme: 'Culture & Sport', l: 'MÉ', r: 'DAILLE', clue: 'Disque métallique récompensant un podium.' },
+      { theme: 'Culture & Sport', l: 'ÉQU', r: 'IPES', clue: 'Groupes de joueurs unis pour gagner.' },
+      { theme: 'Culture & Sport', l: 'COU', r: 'RSE', clue: 'Épreuve sportive de vitesse.' }
+    ];
+
+    const ALL_VALID_WORDS = new Set(WORD_BANK.map(w => w.l + w.r));
+    const THEMES = ['Nature', 'Animaux', 'Cuisine', 'Espace & Tech', 'Maison', 'Voyage', 'Culture & Sport'];
+
+    // ==========================================
+    // ÉTAT DU JEU
+    // ==========================================
+    let mode = 'levels'; // 'levels' | 'chrono'
+    let level = 1;
+    let score = 0;
+    let bestScore = parseInt(localStorage.getItem('neon_mots_coupes_best') || '0', 10);
+    let lives = 3;
+    let combo = 0;
+    let hintsLeft = 3;
+
+    let currentWords = [];
+    let leftChunks = [];
+    let rightChunks = [];
+    let selectedLeft = null;
+    let selectedRight = null;
+    let locked = false;
+
+    // Chrono
+    let timeLeft = 60;
+    let timerInterval = null;
+
+    // UI Elements
+    const scoreEl = document.getElementById('score-val');
+    const bestEl = document.getElementById('best-val');
+    const comboPill = document.getElementById('combo-pill');
+    const livesBox = document.getElementById('lives-box');
+    const timerBox = document.getElementById('timer-box');
+    const themeLabel = document.getElementById('theme-label');
+    const progressLabel = document.getElementById('progress-label');
+    const foundWordsEl = document.getElementById('found-words');
+    const hintBannerEl = document.getElementById('hint-banner');
+    const slotLeftEl = document.getElementById('slot-left');
+    const slotRightEl = document.getElementById('slot-right');
+    const feedbackMsg = document.getElementById('feedback-msg');
+    const leftListEl = document.getElementById('left-list');
+    const rightListEl = document.getElementById('right-list');
+    const hintBtn = document.getElementById('hint-btn');
+    const hintCountEl = document.getElementById('hint-count');
+    const modalOverlay = document.getElementById('modal-overlay');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDesc = document.getElementById('modal-desc');
+    const modalRecap = document.getElementById('modal-recap');
+    const modalBtn = document.getElementById('modal-btn');
+
+    bestEl.textContent = bestScore;
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function pickWordsForRound(count, themeName = null) {
+      const pool = themeName
+        ? WORD_BANK.filter(w => w.theme === themeName)
+        : WORD_BANK;
+
+      const shuffled = shuffle(pool);
+      const picked = [];
+      const usedL = new Set();
+      const usedR = new Set();
+
+      for (const w of shuffled) {
+        if (usedL.has(w.l) || usedR.has(w.r)) continue;
+        picked.push({ ...w, id: picked.length, solved: false });
+        usedL.add(w.l);
+        usedR.add(w.r);
+        if (picked.length === count) break;
+      }
+      return picked;
+    }
+
+    function setupRound() {
+      selectedLeft = null;
+      selectedRight = null;
+      locked = false;
+      hintBannerEl.classList.remove('show');
+
+      let wordCount, themeName;
+      if (mode === 'levels') {
+        wordCount = Math.min(8, 4 + Math.floor((level - 1) / 2));
+        themeName = level <= THEMES.length ? THEMES[level - 1] : null;
+        themeLabel.textContent = `NIVEAU ${level} • ${themeName ? themeName.toUpperCase() : 'MÉLANGÉ'}`;
+      } else {
+        wordCount = 4;
+        themeName = null;
+        themeLabel.textContent = `CHRONO • GRILLE RAPIDE`;
+      }
+
+      currentWords = pickWordsForRound(wordCount, themeName);
+      leftChunks = shuffle(currentWords.map(w => ({ id: w.id, text: w.l, done: false })));
+      rightChunks = shuffle(currentWords.map(w => ({ id: w.id, text: w.r, done: false })));
+
+      renderAll();
+    }
+
+    function renderAll() {
+      // Score & Vies
+      scoreEl.textContent = score;
+      if (score > bestScore) {
+        bestScore = score;
+        localStorage.setItem('neon_mots_coupes_best', bestScore.toString());
+        bestEl.textContent = bestScore;
+      }
+
+      hintCountEl.textContent = hintsLeft;
+      hintBtn.disabled = hintsLeft <= 0;
+
+      if (combo >= 2) {
+        comboPill.textContent = `COMBO ×${Math.min(5, combo)}`;
+        comboPill.classList.add('show');
+      } else {
+        comboPill.classList.remove('show');
+      }
+
+      // Vies
+      livesBox.innerHTML = '';
+      for (let i = 0; i < 3; i++) {
+        const h = document.createElement('span');
+        h.className = 'heart' + (i >= lives ? ' lost' : '');
+        h.textContent = '❤️';
+        livesBox.appendChild(h);
+      }
+
+      // Progression & mots trouvés
+      const solvedCount = currentWords.filter(w => w.solved).length;
+      progressLabel.textContent = `${solvedCount} / ${currentWords.length} mots`;
+
+      foundWordsEl.innerHTML = '';
+      for (const w of currentWords) {
+        const chip = document.createElement('div');
+        chip.className = 'word-chip' + (w.solved ? ' solved' : '');
+        chip.textContent = w.solved ? (w.l + w.r) : `${w.l[0]}•••••`;
+        foundWordsEl.appendChild(chip);
+      }
+
+      // Slots d'assemblage
+      if (selectedLeft) {
+        slotLeftEl.textContent = selectedLeft.text;
+        slotLeftEl.className = 'slot filled-left';
+      } else {
+        slotLeftEl.textContent = 'DÉBUT';
+        slotLeftEl.className = 'slot';
+      }
+
+      if (selectedRight) {
+        slotRightEl.textContent = selectedRight.text;
+        slotRightEl.className = 'slot filled-right';
+      } else {
+        slotRightEl.textContent = 'FIN';
+        slotRightEl.className = 'slot';
+      }
+
+      // Listes gauche & droite
+      leftListEl.innerHTML = '';
+      for (const c of leftChunks) {
+        const btn = document.createElement('button');
+        btn.className = 'chunk-btn left' + (c.done ? ' done' : '') + (selectedLeft && selectedLeft.id === c.id ? ' selected' : '') + (c.hinted ? ' hinted' : '');
+        btn.textContent = c.text;
+        btn.onclick = () => selectChunk('left', c);
+        leftListEl.appendChild(btn);
+      }
+
+      rightListEl.innerHTML = '';
+      for (const c of rightChunks) {
+        const btn = document.createElement('button');
+        btn.className = 'chunk-btn right' + (c.done ? ' done' : '') + (selectedRight && selectedRight.id === c.id ? ' selected' : '');
+        btn.textContent = c.text;
+        btn.onclick = () => selectChunk('right', c);
+        rightListEl.appendChild(btn);
+      }
+    }
+
+    function showFeedback(text, color) {
+      feedbackMsg.textContent = text;
+      feedbackMsg.style.color = color;
+      feedbackMsg.classList.add('show');
+      setTimeout(() => feedbackMsg.classList.remove('show'), 1400);
+    }
+
+    function selectChunk(side, chunk) {
+      if (locked || chunk.done) return;
+      AudioSys.init();
+      AudioSys.playTap();
+
+      if (side === 'left') {
+        selectedLeft = (selectedLeft && selectedLeft.id === chunk.id) ? null : chunk;
+      } else {
+        selectedRight = (selectedRight && selectedRight.id === chunk.id) ? null : chunk;
+      }
+
+      renderAll();
+
+      if (selectedLeft && selectedRight) {
+        evaluatePair();
+      }
+    }
+
+    function evaluatePair() {
+      locked = true;
+      const wordMatch = currentWords.find(w => w.l === selectedLeft.text && w.r === selectedRight.text && !w.solved);
+
+      if (wordMatch) {
+        // Bonne paire !
+        wordMatch.solved = true;
+        selectedLeft.done = true;
+        selectedRight.done = true;
+        selectedLeft.hinted = false;
+
+        combo++;
+        const mult = Math.min(5, combo);
+        const pts = 20 * mult;
+        score += pts;
+
+        if (mode === 'chrono') timeLeft += 2;
+
+        AudioSys.playGood(combo);
+        showFeedback(`✓ ${wordMatch.l}${wordMatch.r} (+${pts} pts)`, '#00ff99');
+        hintBannerEl.classList.remove('show');
+
+        selectedLeft = null;
+        selectedRight = null;
+        locked = false;
+        renderAll();
+
+        // Vérifier fin de grille
+        if (currentWords.every(w => w.solved)) {
+          if (mode === 'levels') {
+            AudioSys.playWin();
+            hintsLeft++;
+            setTimeout(() => showRoundModal(true), 450);
+          } else {
+            timeLeft += 6;
+            score += 50;
+            AudioSys.playWin();
+            showFeedback('GRILLE COMPLÈTE ! +6s & +50 PTS', '#00e5ff');
+            setTimeout(setupRound, 450);
+          }
+        }
+      } else {
+        // Vérifier si l'assemblage forme un vrai mot hors-grille
+        const combined = selectedLeft.text + selectedRight.text;
+        const isRealBonus = ALL_VALID_WORDS.has(combined);
+
+        combo = 0;
+        AudioSys.playWrong();
+
+        // Animer erreur sur les deux boutons
+        const leftBtn = [...leftListEl.children][leftChunks.indexOf(selectedLeft)];
+        const rightBtn = [...rightListEl.children][rightChunks.indexOf(selectedRight)];
+        if (leftBtn) leftBtn.classList.add('wrong');
+        if (rightBtn) rightBtn.classList.add('wrong');
+
+        if (isRealBonus) {
+          showFeedback(`« ${combined} » est un vrai mot, mais pas celui de cette grille !`, '#ffaa00');
+        } else if (mode === 'chrono') {
+          timeLeft = Math.max(0, timeLeft - 3);
+          showFeedback('✗ MAUVAISE PAIRE (-3s)', '#ff1e56');
+        } else {
+          lives--;
+          showFeedback('✗ MAUVAISE PAIRE (-1 VIE)', '#ff1e56');
+        }
+
+        setTimeout(() => {
+          selectedLeft = null;
+          selectedRight = null;
+          locked = false;
+          renderAll();
+
+          if (mode === 'levels' && lives <= 0) {
+            showRoundModal(false);
+          }
+        }, 420);
+      }
+    }
+
+    function showRoundModal(won) {
+      modalOverlay.classList.remove('hidden');
+      modalRecap.innerHTML = '';
+
+      for (const w of currentWords) {
+        const chip = document.createElement('div');
+        chip.className = 'word-chip' + (w.solved ? ' solved' : '');
+        chip.textContent = w.l + w.r;
+        modalRecap.appendChild(chip);
+      }
+
+      if (mode === 'chrono') {
+        modalTitle.textContent = 'TEMPS ÉCOULÉ !';
+        modalTitle.style.color = 'var(--neon-cyan)';
+        modalDesc.textContent = `Score final en mode Chrono : ${score} points.`;
+        modalBtn.textContent = 'REJOUER (60s)';
+        modalBtn.onclick = () => startMode('chrono');
+        return;
+      }
+
+      if (won) {
+        modalTitle.textContent = `NIVEAU ${level} RÉUSSI !`;
+        modalTitle.style.color = 'var(--neon-green)';
+        modalDesc.textContent = 'Bonus +1 indice gagné ! Prêt pour la suite ?';
+        modalBtn.textContent = 'NIVEAU SUIVANT';
+        modalBtn.onclick = () => {
+          level++;
+          lives = 3;
+          modalOverlay.classList.add('hidden');
+          setupRound();
+        };
+      } else {
+        modalTitle.textContent = 'PERDU !';
+        modalTitle.style.color = 'var(--neon-red)';
+        modalDesc.textContent = `Vous avez atteint le niveau ${level} avec ${score} points.`;
+        modalBtn.textContent = 'RECOMMENCER';
+        modalBtn.onclick = () => startMode('levels');
+      }
+    }
+
+    function startMode(newMode) {
+      mode = newMode;
+      clearInterval(timerInterval);
+      modalOverlay.classList.add('hidden');
+
+      score = 0;
+      level = 1;
+      lives = 3;
+      combo = 0;
+      hintsLeft = 3;
+
+      if (mode === 'chrono') {
+        livesBox.style.display = 'none';
+        timerBox.style.display = 'block';
+        timeLeft = 60;
+        timerBox.textContent = '60s';
+        timerInterval = setInterval(() => {
+          timeLeft--;
+          timerBox.textContent = timeLeft + 's';
+          timerBox.style.color = timeLeft <= 10 ? 'var(--neon-red)' : 'var(--neon-cyan)';
+          if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            showRoundModal(false);
+          }
+        }, 1000);
+      } else {
+        livesBox.style.display = 'flex';
+        timerBox.style.display = 'none';
+      }
+
+      setupRound();
+    }
+
+    // ==========================================
+    // BOUTONS D'ACTION
+    // ==========================================
+    slotLeftEl.addEventListener('click', () => {
+      if (selectedLeft && !locked) { selectedLeft = null; renderAll(); }
+    });
+    slotRightEl.addEventListener('click', () => {
+      if (selectedRight && !locked) { selectedRight = null; renderAll(); }
+    });
+
+    hintBtn.addEventListener('click', () => {
+      if (hintsLeft <= 0 || locked) return;
+      const target = currentWords.find(w => !w.solved);
+      if (!target) return;
+
+      hintsLeft--;
+      leftChunks.forEach(c => { c.hinted = (c.id === target.id); });
+      selectedLeft = leftChunks.find(c => c.id === target.id);
+      selectedRight = null;
+
+      hintBannerEl.textContent = `💡 INDICE (${target.l}...) : ${target.clue}`;
+      hintBannerEl.classList.add('show');
+      AudioSys.playTap();
+      renderAll();
+    });
+
+    document.getElementById('shuffle-btn').addEventListener('click', () => {
+      if (locked) return;
+      leftChunks = shuffle(leftChunks);
+      rightChunks = shuffle(rightChunks);
+      AudioSys.playTap();
+      renderAll();
+    });
+
+    document.getElementById('mute-btn').addEventListener('click', (e) => {
+      AudioSys.muted = !AudioSys.muted;
+      e.target.textContent = AudioSys.muted ? '🔇 SON : OFF' : '🔊 SON : ON';
+    });
+
+    document.querySelectorAll('.mode-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        startMode(tab.dataset.mode);
+      });
+    });
+
+    // Lancer le jeu au chargement
+    startMode('levels');
+  </script>
+</body>
+</html>

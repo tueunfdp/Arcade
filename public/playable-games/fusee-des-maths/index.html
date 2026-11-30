@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>La Fusée des Maths — Calcul Mental pour Enfants</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --space-dark: #0b1026;
+      --panel: rgba(255, 255, 255, 0.94);
+      --indigo: #4f46e5;
+      --amber: #f59e0b;
+      --green: #10b981;
+      --red: #ef4444;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Comic Sans MS', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+      background: radial-gradient(circle at top, #1e1b4b 0%, #090d1f 75%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-x: hidden;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 920px;
+      background: var(--panel);
+      border: 4px solid #ffffff;
+      border-radius: 28px;
+      padding: 20px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 40px rgba(99, 102, 241, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* En-tête */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-rocket {
+      font-size: 36px;
+      animation: bob 2.2s ease-in-out infinite;
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0) rotate(-6deg); }
+      50% { transform: translateY(-5px) rotate(4deg); }
+    }
+
+    h1 {
+      font-size: clamp(22px, 3.8vw, 31px);
+      font-weight: 900;
+      background: linear-gradient(90deg, #4f46e5, #ec4899, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .star-pill {
+      background: #fef3c7;
+      border: 2px solid #fbbf24;
+      color: #b45309;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 15px;
+    }
+
+    .sound-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid #e2e8f0;
+      background: #ffffff;
+      font-size: 19px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Réglages */
+    .settings-box {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .row-lbl {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      min-width: 85px;
+    }
+
+    .btn-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      flex: 1;
+    }
+
+    .chip {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 13px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.14s;
+    }
+
+    .chip:hover { border-color: #a5b4fc; }
+    .chip.active {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #ffffff;
+      border-color: #4f46e5;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+    }
+
+    /* Zone principale : Scène Spatiale + Calcul */
+    .play-grid {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 720px) {
+      .play-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Colonne Fusée & Planètes */
+    .space-stage {
+      position: relative;
+      background: linear-gradient(180deg, #090d24 0%, #1e1b4b 55%, #3b82f6 92%, #22c55e 100%);
+      border-radius: 22px;
+      border: 3px solid #cbd5e1;
+      min-height: 330px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px;
+    }
+
+    .stars-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .star-dot {
+      position: absolute;
+      background: #ffffff;
+      border-radius: 50%;
+      animation: twinkle 2.4s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+
+    .planet-stops {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .planet-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .planet-row.reached {
+      color: #fde047;
+      text-shadow: 0 0 8px rgba(253, 224, 71, 0.6);
+    }
+
+    .rocket-actor {
+      position: absolute;
+      left: 56%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      font-size: 52px;
+      line-height: 1;
+      z-index: 5;
+      transition: bottom 0.55s cubic-bezier(0.34, 1.4, 0.64, 1);
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+    }
+
+    .rocket-actor.boost {
+      animation: rocketBoost 0.45s ease;
+    }
+
+    .rocket-actor.shake {
+      animation: rocketShake 0.4s ease;
+    }
+
+    .flame-burst {
+      position: absolute;
+      left: 50%;
+      bottom: -18px;
+      transform: translateX(-50%) rotate(180deg);
+      font-size: 26px;
+      opacity: 0;
+      transition: opacity 0.18s;
+    }
+
+    .rocket-actor.boost .flame-burst {
+      opacity: 1;
+    }
+
+    @keyframes rocketBoost {
+      0% { transform: translateX(-50%) scale(1); }
+      40% { transform: translateX(-50%) scale(1.18) translateY(-6px); }
+      100% { transform: translateX(-50%) scale(1); }
+    }
+
+    @keyframes rocketShake {
+      0%, 100% { transform: translateX(-50%); }
+      25% { transform: translateX(-60%) rotate(-8deg); }
+      75% { transform: translateX(-40%) rotate(8deg); }
+    }
+
+    /* Colonne Question & Réponses */
+    .quiz-panel {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 22px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge-info {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 5px 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .streak-badge {
+      background: #ffedd5;
+      border: 2px solid #fb923c;
+      color: #c2410c;
+      border-radius: 12px;
+      padding: 5px 12px;
+      font-size: 13.5px;
+      font-weight: 900;
+    }
+
+    .question-card {
+      background: #ffffff;
+      border: 3px solid #c7d2fe;
+      border-radius: 20px;
+      padding: 24px 16px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.08);
+    }
+
+    .question-text {
+      font-size: clamp(36px, 6vw, 54px);
+      font-weight: 900;
+      color: #1e1b4b;
+      letter-spacing: 2px;
+    }
+
+    .feedback-msg {
+      min-height: 24px;
+      margin-top: 8px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .answers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .ans-btn {
+      background: #ffffff;
+      border: 3px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 16px 12px;
+      font-size: clamp(24px, 4vw, 32px);
+      font-weight: 900;
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 6px 0 #cbd5e1;
+      transition: transform 0.1s, box-shadow 0.1s, border-color 0.15s, background 0.15s;
+    }
+
+    .ans-btn:hover:not(:disabled) {
+      border-color: #6366f1;
+      background: #eef2ff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 #a5b4fc;
+    }
+
+    .ans-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #cbd5e1;
+    }
+
+    .ans-btn.correct {
+      background: #d1fae5;
+      border-color: #10b981;
+      color: #065f46;
+      box-shadow: 0 5px 0 #10b981;
+    }
+
+    .ans-btn.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+      box-shadow: 0 5px 0 #ef4444;
+    }
+
+    .progress-bar-wrap {
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4f46e5, #ec4899, #f59e0b);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* Modal de Mission Réussie */
+    .win-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 13, 31, 0.7);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 40;
+      transition: opacity 0.2s;
+    }
+
+    .win-modal.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .win-card {
+      background: #ffffff;
+      border: 4px solid #fbbf24;
+      border-radius: 28px;
+      padding: 28px 30px;
+      max-width: 430px;
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn-next-mission {
+      width: 100%;
+      background: linear-gradient(135deg, #4f46e5, #ec4899);
+      color: #ffffff;
+      border: none;
+      padding: 14px 20px;
+      border-radius: 16px;
+      font-size: 17px;
+      font-weight: 900;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35);
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="shell">
+    <div class="header">
+      <div class="brand">
+        <span class="brand-rocket">🚀</span>
+        <div>
+          <h1>La Fusée des Maths</h1>
+          <div class="subtitle">Réponds juste pour propulser la fusée jusqu'aux étoiles !</div>
+        </div>
+      </div>
+      <div class="top-right">
+        <div class="star-pill">⭐ <span id="totalStars">0</span></div>
+        <button class="sound-btn" id="btnSound" title="Son">🔊</button>
+      </div>
+    </div>
+
+    <div class="settings-box">
+      <div class="setting-row">
+        <span class="row-lbl">Opération :</span>
+        <div class="btn-wrap" id="opBtns"></div>
+      </div>
+      <div class="setting-row">
+        <span class="row-lbl">Âge / Niveau :</span>
+        <div class="btn-wrap" id="lvlBtns"></div>
+      </div>
+    </div>
+
+    <div class="play-grid">
+      <!-- Scène Spatiale -->
+      <div class="space-stage" id="spaceStage">
+        <div class="stars-bg" id="starsBg"></div>
+
+        <div class="planet-stops" id="planetStops">
+          <div class="planet-row" data-step="10">🌟 Galaxie Finale</div>
+          <div class="planet-row" data-step="8">🪐 Saturne</div>
+          <div class="planet-row" data-step="6">🔴 Mars</div>
+          <div class="planet-row" data-step="4">🌙 La Lune</div>
+          <div class="planet-row" data-step="2">☁️ Nuages</div>
+          <div class="planet-row reached" data-step="0">🌍 Base Terre</div>
+        </div>
+
+        <div class="rocket-actor" id="rocketActor">
+          🚀
+          <div class="flame-burst">🔥</div>
+        </div>
+      </div>
+
+      <!-- Panneau Calcul -->
+      <div class="quiz-panel">
+        <div class="quiz-top">
+          <div class="badge-info">🪐 Altitude : <span id="stepText">0 / 10</span></div>
+          <div class="streak-badge" id="streakText">🔥 Série : 0</div>
+        </div>
+
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+
+        <div class="question-card">
+          <div class="question-text" id="questionText">3 + 4 = ?</div>
+          <div class="feedback-msg" id="feedbackMsg"></div>
+        </div>
+
+        <div class="answers-grid" id="answersGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Victoire -->
+  <div class="win-modal hidden" id="winModal">
+    <div class="win-card">
+      <div style="font-size:48px;" id="winStars">⭐⭐⭐</div>
+      <h2 style="font-size:28px;font-weight:900;color:#4f46e5;">Mission Accomplie ! 🚀</h2>
+      <p style="font-size:15px;color:#64748b;font-weight:700;" id="winText">Ta fusée a atteint la galaxie finale !</p>
+      <div style="background:#f8fafc;border-radius:14px;padding:12px 18px;width:100%;font-weight:800;color:#334155;">
+        Erreurs : <span id="winErrors">0</span> • Meilleure série : <span id="winBestStreak">0</span>
+      </div>
+      <button class="btn-next-mission" id="btnNextMission">▶ Nouveau Vol Spatial</button>
+    </div>
+  </div>
+
+<script>
+(() => {
+  const OPS = [
+    { id: 'add',   label: '➕ Additions' },
+    { id: 'sub',   label: '➖ Soustractions' },
+    { id: 'mul',   label: '✖️ Multiplications' },
+    { id: 'mix',   label: '🎲 Mélange' }
+  ];
+
+  const LEVELS = [
+    { id: 'kid',     label: '5-7 ans (Facile)' },
+    { id: 'explore', label: '7-9 ans (Moyen)' },
+    { id: 'cmd',     label: '9-12 ans (Fort)' }
+  ];
+
+  const GOAL_STEPS = 10;
+
+  // Sauvegarde
+  const SAVE_KEY = 'fusee_maths_save_v1';
+  let save = { stars: 0, op: 'add', level: 'kid', muted: false };
+  try {
+    const r = localStorage.getItem(SAVE_KEY);
+    if (r) save = { ...save, ...JSON.parse(r) };
+  } catch (e) {}
+  function writeSave() {
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {}
+  }
+
+  // Audio Web Audio
+  let audioCtx = null;
+  function initAudio() {
+    if (save.muted) return;
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  }
+  function note(freq, dur, type = 'triangle', vol = 0.1, delay = 0) {
+    if (save.muted || !audioCtx) return;
+    const t = audioCtx.currentTime + delay;
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(t); o.stop(t + dur);
+  }
+  function sfxBoost() {
+    note(440, 0.1, 'triangle', 0.1, 0);
+    note(587, 0.12, 'triangle', 0.1, 0.06);
+    note(784, 0.18, 'sine', 0.11, 0.12);
+  }
+  function sfxWrong() {
+    note(240, 0.14, 'sine', 0.08, 0);
+    note(185, 0.18, 'sine', 0.08, 0.1);
+  }
+  function sfxWin() {
+    [523, 659, 784, 1046, 1318].forEach((f, i) => note(f, 0.22, 'triangle', 0.11, i * 0.09));
+  }
+
+  // Étoiles décoratives du ciel
+  const starsBg = document.getElementById('starsBg');
+  for (let i = 0; i < 36; i++) {
+    const d = document.createElement('div');
+    d.className = 'star-dot';
+    const sz = 2 + Math.random() * 2.5;
+    d.style.width = sz + 'px';
+    d.style.height = sz + 'px';
+    d.style.left = Math.random() * 100 + '%';
+    d.style.top = Math.random() * 82 + '%';
+    d.style.animationDelay = (Math.random() * 2.4) + 's';
+    starsBg.appendChild(d);
+  }
+
+  // Confettis
+  const confCanvas = document.getElementById('confettiCanvas');
+  const confCtx = confCanvas.getContext('2d');
+  let confetti = [];
+  function resizeConf() { confCanvas.width = window.innerWidth; confCanvas.height = window.innerHeight; }
+  resizeConf();
+  window.addEventListener('resize', resizeConf);
+
+  function launchConfetti() {
+    const cols = ['#4f46e5', '#ec4899', '#f59e0b', '#10b981', '#38bdf8'];
+    confetti = [];
+    for (let i = 0; i < 95; i++) {
+      confetti.push({
+        x: Math.random() * confCanvas.width, y: -20 - Math.random() * 180,
+        vx: (Math.random() - 0.5) * 4, vy: 2.5 + Math.random() * 4.5,
+        s: 6 + Math.random() * 7, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.15,
+        c: cols[i % cols.length]
+      });
+    }
+  }
+  function animConf() {
+    requestAnimationFrame(animConf);
+    if (!confetti.length) { confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height); return; }
+    confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+    for (let i = confetti.length - 1; i >= 0; i--) {
+      const p = confetti[i];
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      confCtx.save(); confCtx.translate(p.x, p.y); confCtx.rotate(p.rot);
+      confCtx.fillStyle = p.c; confCtx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+      confCtx.restore();
+      if (p.y > confCanvas.height + 30) confetti.splice(i, 1);
+    }
+  }
+  animConf();
+
+  // État de la partie
+  let step = 0;
+  let streak = 0;
+  let bestStreak = 0;
+  let errors = 0;
+  let currentAnswer = 0;
+  let locked = false;
+
+  function randInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  function generateQuestion() {
+    locked = false;
+    document.getElementById('feedbackMsg').textContent = '';
+
+    let op = save.op;
+    if (op === 'mix') {
+      const pool = ['add', 'sub', 'mul'];
+      op = pool[randInt(0, pool.length - 1)];
+    }
+
+    let a, b, sym, ans;
+    if (save.level === 'kid') {
+      if (op === 'add') { a = randInt(1, 9); b = randInt(1, 9); ans = a + b; sym = '+'; }
+      else if (op === 'sub') { a = randInt(3, 12); b = randInt(1, a - 1); ans = a - b; sym = '−'; }
+      else { a = randInt(1, 5); b = randInt(1, 5); ans = a * b; sym = '×'; }
+    } else if (save.level === 'explore') {
+      if (op === 'add') { a = randInt(5, 25); b = randInt(3, 20); ans = a + b; sym = '+'; }
+      else if (op === 'sub') { a = randInt(10, 30); b = randInt(2, a - 1); ans = a - b; sym = '−'; }
+      else { a = randInt(2, 7); b = randInt(2, 9); ans = a * b; sym = '×'; }
+    } else {
+      if (op === 'add') { a = randInt(15, 65); b = randInt(12, 55); ans = a + b; sym = '+'; }
+      else if (op === 'sub') { a = randInt(25, 95); b = randInt(10, a - 2); ans = a - b; sym = '−'; }
+      else { a = randInt(3, 12); b = randInt(3, 12); ans = a * b; sym = '×'; }
+    }
+
+    currentAnswer = ans;
+    document.getElementById('questionText').textContent = `${a} ${sym} ${b} = ?`;
+
+    // Générer 4 choix plausibles et uniques
+    const choices = new Set([ans]);
+    while (choices.size < 4) {
+      const offset = randInt(-6, 6);
+      const cand = ans + (offset === 0 ? 1 : offset);
+      if (cand >= 0) choices.add(cand);
+    }
+    const list = Array.from(choices).sort(() => Math.random() - 0.5);
+
+    const grid = document.getElementById('answersGrid');
+    grid.innerHTML = '';
+    list.forEach(val => {
+      const btn = document.createElement('button');
+      btn.className = 'ans-btn';
+      btn.textContent = val;
+      btn.onclick = () => checkAnswer(val, btn);
+      grid.appendChild(btn);
+    });
+  }
+
+  function updateRocketVisual() {
+    const pct = (step / GOAL_STEPS) * 100;
+    document.getElementById('stepText').textContent = `${step} / ${GOAL_STEPS}`;
+    document.getElementById('streakText').textContent = `🔥 Série : ${streak}`;
+    document.getElementById('progressFill').style.width = `${pct}%`;
+
+    const rocket = document.getElementById('rocketActor');
+    // Monte de 16px jusqu'à 250px dans la scène
+    const bottomPx = 16 + (step / GOAL_STEPS) * 238;
+    rocket.style.bottom = `${bottomPx}px`;
+
+    document.querySelectorAll('#planetStops .planet-row').forEach(row => {
+      const s = Number(row.dataset.step);
+      row.classList.toggle('reached', step >= s);
+    });
+  }
+
+  function checkAnswer(val, btn) {
+    initAudio();
+    if (locked) return;
+    locked = true;
+
+    const allBtns = document.querySelectorAll('.ans-btn');
+    allBtns.forEach(b => b.disabled = true);
+
+    const rocket = document.getElementById('rocketActor');
+    const fb = document.getElementById('feedbackMsg');
+
+    if (val === currentAnswer) {
+      btn.classList.add('correct');
+      step++;
+      streak++;
+      if (streak > bestStreak) bestStreak = streak;
+      sfxBoost();
+      fb.style.color = '#059669';
+      fb.textContent = streak >= 3 ? `Super ! Série de ${streak} 🔥` : 'Bravo ! Pleins gaz ! 🚀';
+
+      rocket.classList.remove('boost', 'shake');
+      void rocket.offsetWidth;
+      rocket.classList.add('boost');
+      updateRocketVisual();
+
+      if (step >= GOAL_STEPS) {
+        setTimeout(handleWin, 650);
+      } else {
+        setTimeout(generateQuestion, 750);
+      }
+    } else {
+      btn.classList.add('wrong');
+      allBtns.forEach(b => {
+        if (Number(b.textContent) === currentAnswer) b.classList.add('correct');
+      });
+      streak = 0;
+      errors++;
+      sfxWrong();
+      fb.style.color = '#dc2626';
+      fb.textContent = `Presque ! La réponse était ${currentAnswer} ✨`;
+
+      rocket.classList.remove('boost', 'shake');
+      void rocket.offsetWidth;
+      rocket.classList.add('shake');
+      updateRocketVisual();
+
+      setTimeout(generateQuestion, 1300);
+    }
+  }
+
+  function handleWin() {
+    sfxWin();
+    launchConfetti();
+    const earned = errors === 0 ? 3 : (errors <= 2 ? 2 : 1);
+    save.stars += earned;
+    writeSave();
+    document.getElementById('totalStars').textContent = save.stars;
+
+    document.getElementById('winStars').textContent = '⭐'.repeat(earned);
+    document.getElementById('winText').textContent = earned === 3
+      ? 'Zéro erreur ! Tu es un as du calcul spatial !'
+      : `Bravo ! Tu as gagné ${earned} étoile${earned > 1 ? 's' : ''} !`;
+    document.getElementById('winErrors').textContent = errors;
+    document.getElementById('winBestStreak').textContent = bestStreak;
+    document.getElementById('winModal').classList.remove('hidden');
+  }
+
+  function resetMission() {
+    confetti = [];
+    step = 0;
+    streak = 0;
+    bestStreak = 0;
+    errors = 0;
+    document.getElementById('winModal').classList.add('hidden');
+    updateRocketVisual();
+    generateQuestion();
+  }
+
+  function renderSettings() {
+    document.getElementById('totalStars').textContent = save.stars;
+    document.getElementById('btnSound').textContent = save.muted ? '🔇' : '🔊';
+
+    const opW = document.getElementById('opBtns');
+    opW.innerHTML = '';
+    OPS.forEach(o => {
+      const b = document.createElement('button');
+      b.className = 'chip' + (save.op === o.id ? ' active' : '');
+      b.textContent = o.label;
+      b.onclick = () => { save.op = o.id; writeSave(); renderSettings(); resetMission(); };
+      opW.appendChild(b);
+    });
+
+    const lvW = document.getElementById('lvlBtns');
+    lvW.innerHTML = '';
+    LEVELS.forEach(l => {
+      const b = document.createElement('button');
+      b.className = 'chip' + (save.level === l.id ? ' active' : '');
+      b.textContent = l.label;
+      b.onclick = () => { save.level = l.id; writeSave(); renderSettings(); resetMission(); };
+      lvW.appendChild(b);
+    });
+  }
+
+  document.getElementById('btnNextMission').onclick = resetMission;
+  document.getElementById('btnSound').onclick = () => {
+    save.muted = !save.muted;
+    writeSave();
+    if (!save.muted) initAudio();
+    renderSettings();
+  };
+
+  renderSettings();
+  resetMission();
+})();
+</script>
+</body>
+</html>

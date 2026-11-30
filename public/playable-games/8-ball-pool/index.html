@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+  <!-- SEO -->
+  <title>Neon 8 Ball Pool — Jeu de Billard Américain Gratuit en Ligne</title>
+  <meta name="description" content="Jouez gratuitement à Neon 8 Ball Pool en ligne ! Affrontez l'IA ou un ami en 2 joueurs avec visée laser, physique réaliste et règles officielles du billard." />
+  <meta name="keywords" content="8 ball pool, billard en ligne, jeu 8 pool gratuit, billard américain html5, neon pool" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #04080f;
+      --glass: rgba(8, 16, 28, 0.84);
+      --border: rgba(0, 229, 255, 0.32);
+      --neon-green: #00ff99;
+      --neon-cyan: #00e5ff;
+      --neon-red: #ff1e56;
+      --neon-amber: #ffaa00;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      background: radial-gradient(circle at center, #0a1929 0%, var(--bg) 75%);
+      font-family: 'Rajdhani', 'Segoe UI', sans-serif;
+      color: #eaf7ff;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+    }
+
+    /* ================= HUD SUPÉRIEUR ================= */
+    .top-hud {
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      z-index: 10;
+    }
+
+    .player-card {
+      flex: 1;
+      max-width: 340px;
+      background: var(--glass);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 8px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: all 0.25s ease;
+    }
+
+    .player-card.active-turn {
+      border-color: var(--neon-green);
+      box-shadow: 0 0 22px rgba(0, 255, 153, 0.28);
+      background: rgba(8, 26, 28, 0.9);
+    }
+
+    .player-card.p2.active-turn {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 22px rgba(0, 229, 255, 0.28);
+    }
+
+    .p-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    .p-group {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #a4c8df;
+    }
+
+    .ball-tray {
+      display: flex;
+      gap: 5px;
+      height: 18px;
+      align-items: center;
+    }
+
+    .tray-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 9px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    .center-hud {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    #status-banner {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #fff;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .hud-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .mini-btn {
+      background: var(--glass);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #cde8f8;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover { border-color: var(--neon-cyan); color: #fff; }
+
+    /* ================= ZONE DE JEU ================= */
+    .arena-wrap {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      max-width: 1140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      min-height: 0;
+    }
+
+    /* Jauge de puissance à gauche */
+    .power-bar-wrap {
+      width: 36px;
+      height: min(320px, 60vh);
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      touch-action: none;
+      cursor: ns-resize;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .power-track {
+      position: relative;
+      width: 14px;
+      flex: 1;
+      margin: 6px 0;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .power-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 0%;
+      background: linear-gradient(180deg, var(--neon-green), var(--neon-amber), var(--neon-red));
+      border-radius: 999px;
+    }
+
+    .power-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #82aac4;
+    }
+
+    #pool-canvas {
+      max-width: 100%;
+      max-height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+      filter: drop-shadow(0 20px 45px rgba(0, 0, 0, 0.75));
+    }
+
+    /* Toast d'événement */
+    #toast {
+      position: fixed;
+      top: 86px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: rgba(6, 14, 24, 0.92);
+      border: 1px solid var(--neon-amber);
+      padding: 9px 26px;
+      border-radius: 8px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #fff;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 20;
+      transition: all 0.25s ease;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .bottom-hint {
+      font-size: 12px;
+      color: #7096b0;
+      text-align: center;
+    }
+    .bottom-hint strong { color: var(--neon-cyan); }
+
+    /* ================= OVERLAYS ================= */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 14, 0.85);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 30;
+      padding: 20px;
+    }
+
+    .hidden { display: none !important; }
+
+    .panel {
+      background: rgba(8, 16, 28, 0.92);
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      border-radius: 18px;
+      padding: 36px 40px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85), 0 0 45px rgba(0, 229, 255, 0.12);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--neon-green);
+      background: rgba(0, 255, 153, 0.1);
+      border: 1px solid rgba(0, 255, 153, 0.35);
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1.logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 900;
+      letter-spacing: 4px;
+      background: linear-gradient(135deg, #fff 15%, var(--neon-cyan) 55%, var(--neon-green) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: #8eb3cc;
+      margin-bottom: 26px;
+    }
+
+    .mode-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-mode {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: #fff;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .btn-mode:hover {
+      border-color: var(--neon-cyan);
+      background: rgba(0, 229, 255, 0.14);
+      transform: translateY(-2px);
+    }
+
+    .btn-mode.primary {
+      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-green));
+      color: #031318;
+      border: none;
+      box-shadow: 0 0 25px rgba(0, 229, 255, 0.35);
+    }
+
+    @media (max-width: 720px) {
+      .top-hud { flex-wrap: wrap; }
+      .center-hud { order: -1; width: 100%; flex-direction: row; justify-content: space-between; }
+      .player-card { max-width: none; padding: 6px 10px; }
+      .power-bar-wrap { width: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HUD -->
+  <div class="top-hud">
+    <div class="player-card active-turn" id="card-p1">
+      <div class="p-header">
+        <span id="name-p1">JOUEUR 1</span>
+        <span class="p-group" id="group-p1">TABLE OUVERTE</span>
+      </div>
+      <div class="ball-tray" id="tray-p1"></div>
+    </div>
+
+    <div class="center-hud">
+      <div id="status-banner">CASSER LE TRIANGLE</div>
+      <div class="hud-btns">
+        <button class="mini-btn" id="menu-btn">MENU</button>
+        <button class="mini-btn" id="mute-btn">SON : ON</button>
+      </div>
+    </div>
+
+    <div class="player-card p2" id="card-p2">
+      <div class="p-header">
+        <span id="name-p2">IA PRO</span>
+        <span class="p-group" id="group-p2">TABLE OUVERTE</span>
+      </div>
+      <div class="ball-tray" id="tray-p2"></div>
+    </div>
+  </div>
+
+  <div id="toast">FAUTE ! BALLE EN MAIN</div>
+
+  <!-- Table & Jauge de puissance -->
+  <div class="arena-wrap">
+    <div class="power-bar-wrap" id="power-bar" title="Tirez vers le bas pour doser la puissance">
+      <span class="power-label">TIR</span>
+      <div class="power-track">
+        <div class="power-fill" id="power-fill"></div>
+      </div>
+      <span class="power-label" id="power-pct">0%</span>
+    </div>
+
+    <canvas id="pool-canvas" width="1160" height="650"></canvas>
+  </div>
+
+  <div class="bottom-hint">
+    Visez avec la <strong>souris / doigt</strong>, puis <strong>tirez en arrière</strong> sur la table (ou glissez la jauge <strong>TIR</strong> à gauche) pour frapper.
+  </div>
+
+  <!-- MENU PRINCIPAL -->
+  <div class="overlay" id="menu-overlay">
+    <div class="panel">
+      <div class="badge">BILLARD AMÉRICAIN • RÈGLES OFFICIELLES</div>
+      <h1 class="logo">NEON 8 POOL</h1>
+      <p class="subtitle">Empochez vos billes (Pleines 1-7 ou Rayées 9-15), puis terminez par la 8 noire.</p>
+
+      <div class="mode-btns">
+        <button class="btn-mode primary" id="btn-ai-normal">VS IA — NIVEAU NORMAL</button>
+        <button class="btn-mode" id="btn-ai-pro">VS IA — NIVEAU PRO</button>
+        <button class="btn-mode" id="btn-2p">2 JOUEURS (MÊME ÉCRAN)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIN DE PARTIE -->
+  <div class="overlay hidden" id="end-overlay">
+    <div class="panel">
+      <div class="badge" id="end-badge">PARTIE TERMINÉE</div>
+      <h1 class="logo" id="end-title">VICTOIRE !</h1>
+      <p class="subtitle" id="end-desc">Vous avez empoché la bille 8 noire légalement.</p>
+      <div class="mode-btns">
+        <button class="btn-mode primary" id="btn-rematch">REJOUER</button>
+        <button class="btn-mode" id="btn-back-menu">CHANGER DE MODE</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // AUDIO SYNTHÉTIQUE DE BILLARD
+    // ==========================================
+    const AudioSys = {
+      ctx: null,
+      muted: false,
+      init() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      },
+      playClack(speed) {
+        if (this.muted || !this.ctx) return;
+        const vol = Math.min(0.28, Math.max(0.02, speed / 1500));
+        const t = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(1400 + Math.random() * 250, t);
+        osc.frequency.exponentialRampToValueAtTime(280, t + 0.035);
+        gain.gain.setValueAtTime(vol, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.045);
+      },
+      playCueHit(power) {
+        if (this.muted || !this.ctx) return;
+        const t = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(320, t);
+        osc.frequency.exponentialRampToValueAtTime(90, t + 0.06);
+        gain.gain.setValueAtTime(0.06 + power * 0.14, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.075);
+      },
+      playRail(speed) {
+        if (this.muted || !this.ctx) return;
+        const vol = Math.min(0.14, Math.max(0.015, speed / 2200));
+        const t = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(150, t);
+        osc.frequency.exponentialRampToValueAtTime(60, t + 0.05);
+        gain.gain.setValueAtTime(vol, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.055);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.06);
+      },
+      playPocket() {
+        if (this.muted || !this.ctx) return;
+        const t = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(220, t);
+        osc.frequency.exponentialRampToValueAtTime(95, t + 0.16);
+        gain.gain.setValueAtTime(0.14, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.19);
+      },
+      playWin() {
+        if (this.muted || !this.ctx) return;
+        [523, 659, 784, 1046].forEach((f, i) => {
+          const t = this.ctx.currentTime + i * 0.09;
+          const o = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(f, t);
+          g.gain.setValueAtTime(0.09, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+          o.connect(g); g.connect(this.ctx.destination);
+          o.start(t); o.stop(t + 0.26);
+        });
+      }
+    };
+
+    // ==========================================
+    // CONFIGURATION TABLE & BILLES
+    // ==========================================
+    const canvas = document.getElementById('pool-canvas');
+    const ctx = canvas.getContext('2d');
+
+    const W = 1160;
+    const H = 650;
+    const T_LEFT = 120;
+    const T_RIGHT = 1040;
+    const T_TOP = 95;
+    const T_BOTTOM = 555;
+    const T_W = T_RIGHT - T_LEFT;   // 920
+    const T_H = T_BOTTOM - T_TOP;   // 460
+    const T_MID_X = (T_LEFT + T_RIGHT) * 0.5;
+    const T_MID_Y = (T_TOP + T_BOTTOM) * 0.5;
+
+    const BALL_R = 13.2;
+    const POCKET_R = 25;
+    const MOUTH_HALF = 24;
+    const MAX_SHOT_SPEED = 1180;
+    const FRICTION = 0.9865; // par frame à 60Hz
+
+    const POCKETS = [
+      { x: T_LEFT + 3,  y: T_TOP + 3 },
+      { x: T_MID_X,     y: T_TOP - 4 },
+      { x: T_RIGHT - 3, y: T_TOP + 3 },
+      { x: T_LEFT + 3,  y: T_BOTTOM - 3 },
+      { x: T_MID_X,     y: T_BOTTOM + 4 },
+      { x: T_RIGHT - 3, y: T_BOTTOM - 3 }
+    ];
+
+    // Petits rebords arrondis aux coins des poches pour des rebonds réalistes
+    const JAWS = [
+      { x: T_LEFT, y: T_TOP + MOUTH_HALF }, { x: T_LEFT + MOUTH_HALF, y: T_TOP },
+      { x: T_MID_X - MOUTH_HALF, y: T_TOP }, { x: T_MID_X + MOUTH_HALF, y: T_TOP },
+      { x: T_RIGHT - MOUTH_HALF, y: T_TOP }, { x: T_RIGHT, y: T_TOP + MOUTH_HALF },
+      { x: T_LEFT, y: T_BOTTOM - MOUTH_HALF }, { x: T_LEFT + MOUTH_HALF, y: T_BOTTOM },
+      { x: T_MID_X - MOUTH_HALF, y: T_BOTTOM }, { x: T_MID_X + MOUTH_HALF, y: T_BOTTOM },
+      { x: T_RIGHT - MOUTH_HALF, y: T_BOTTOM }, { x: T_RIGHT, y: T_BOTTOM - MOUTH_HALF }
+    ];
+
+    const BALL_COLORS = {
+      0:  '#f4f9ff', // Blanche
+      1:  '#facc15', // Jaune
+      2:  '#2563eb', // Bleu
+      3:  '#ef4444', // Rouge
+      4:  '#9333ea', // Violet
+      5:  '#f97316', // Orange
+      6:  '#16a34a', // Vert
+      7:  '#991b1b', // Bordeaux
+      8:  '#111827', // Noire
+      9:  '#facc15',
+      10: '#2563eb',
+      11: '#ef4444',
+      12: '#9333ea',
+      13: '#f97316',
+      14: '#16a34a',
+      15: '#991b1b'
+    };
+
+    // ==========================================
+    // ÉTAT DE LA PARTIE
+    // ==========================================
+    let gameMode = 'ai-normal'; // 'ai-normal', 'ai-pro', '2p'
+    let phase = 'menu'; // 'menu', 'aim', 'shooting', 'ballInHand', 'aiThinking', 'gameover'
+    let currentPlayer = 1; // 1 ou 2
+    let playerGroups = { 1: null, 2: null }; // 'solid' (1-7) ou 'stripe' (9-15)
+    let isBreakShot = true;
+
+    let balls = [];
+    let sinkingBalls = [];
+    let aimAngle = 0;
+    let shotPower = 0; // 0 à 1
+
+    // Suivi de tir en cours
+    let firstBallHit = null;
+    let pottedThisTurn = [];
+    let cueScratched = false;
+
+    // Contrôle drag / jauge
+    let draggingCue = false;
+    let dragStart = { x: 0, y: 0 };
+    let draggingSlider = false;
+    let pointerPos = { x: T_MID_X, y: T_MID_Y };
+
+    // IA State
+    let aiState = { timer: 0, stage: 0, targetAngle: 0, power: 0.6 };
+
+    // UI Elements
+    const cardP1 = document.getElementById('card-p1');
+    const cardP2 = document.getElementById('card-p2');
+    const nameP1 = document.getElementById('name-p1');
+    const nameP2 = document.getElementById('name-p2');
+    const groupP1 = document.getElementById('group-p1');
+    const groupP2 = document.getElementById('group-p2');
+    const trayP1 = document.getElementById('tray-p1');
+    const trayP2 = document.getElementById('tray-p2');
+    const statusBanner = document.getElementById('status-banner');
+    const toastEl = document.getElementById('toast');
+    const powerBarEl = document.getElementById('power-bar');
+    const powerFillEl = document.getElementById('power-fill');
+    const powerPctEl = document.getElementById('power-pct');
+    const menuOverlay = document.getElementById('menu-overlay');
+    const endOverlay = document.getElementById('end-overlay');
+    const muteBtn = document.getElementById('mute-btn');
+
+    let toastTimer = null;
+    function showToast(msg, color = '#ffaa00') {
+      toastEl.textContent = msg;
+      toastEl.style.borderColor = color;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+    }
+
+    // ==========================================
+    // CRÉATION & RACK DES BILLES
+    // ==========================================
+    function rackBalls() {
+      balls = [];
+      sinkingBalls = [];
+
+      // Bille blanche à gauche (point de casse)
+      balls.push({
+        num: 0,
+        x: T_LEFT + T_W * 0.25,
+        y: T_MID_Y,
+        vx: 0, vy: 0,
+        potted: false
+      });
+
+      // Ordre standard du triangle (8 au milieu, un coin plein, un coin rayé)
+      const solids = [1, 2, 3, 4, 5, 6, 7].sort(() => Math.random() - 0.5);
+      const stripes = [9, 10, 11, 12, 13, 14, 15].sort(() => Math.random() - 0.5);
+      const mixed = [];
+      for (let i = 0; i < 7; i++) {
+        mixed.push(solids[i], stripes[i]);
+      }
+
+      const startX = T_LEFT + T_W * 0.72;
+      const startY = T_MID_Y;
+      const dx = BALL_R * 1.75;
+      const dy = BALL_R * 2.04;
+
+      let idx = 0;
+      for (let col = 0; col < 5; col++) {
+        for (let row = 0; row <= col; row++) {
+          let num;
+          if (col === 2 && row === 1) {
+            num = 8; // 8 noire au centre exact
+          } else {
+            num = mixed[idx++];
+          }
+          // Assurer les deux coins arrière opposés (1 plein, 1 rayée)
+          balls.push({
+            num,
+            x: startX + col * dx + (Math.random() - 0.5) * 0.2,
+            y: startY + (row - col * 0.5) * dy + (Math.random() - 0.5) * 0.2,
+            vx: 0, vy: 0,
+            potted: false
+          });
+        }
+      }
+    }
+
+    function getCueBall() {
+      return balls.find(b => b.num === 0);
+    }
+
+    function isSolid(num) { return num >= 1 && num <= 7; }
+    function isStripe(num) { return num >= 9 && num <= 15; }
+
+    function isGroupCleared(player) {
+      const grp = playerGroups[player];
+      if (!grp) return false;
+      return balls.every(b => {
+        if (b.potted || b.num === 0 || b.num === 8) return true;
+        return grp === 'solid' ? !isSolid(b.num) : !isStripe(b.num);
+      });
+    }
+
+    function isLegalTarget(player, num) {
+      if (num === 0) return false;
+      const grp = playerGroups[player];
+      if (!grp) return num !== 8;
+      if (isGroupCleared(player)) return num === 8;
+      return grp === 'solid' ? isSolid(num) : isStripe(num);
+    }
+
+    function startNewMatch(mode) {
+      AudioSys.init();
+      gameMode = mode;
+      currentPlayer = 1;
+      playerGroups = { 1: null, 2: null };
+      isBreakShot = true;
+      shotPower = 0;
+      aimAngle = 0;
+      rackBalls();
+
+      nameP1.textContent = mode === '2p' ? 'JOUEUR 1' : 'VOUS';
+      nameP2.textContent = mode === '2p' ? 'JOUEUR 2' : (mode === 'ai-pro' ? 'IA PRO' : 'IA NORMALE');
+
+      menuOverlay.classList.add('hidden');
+      endOverlay.classList.add('hidden');
+      phase = 'aim';
+      updateHUD();
+    }
+
+    function updateHUD() {
+      cardP1.classList.toggle('active-turn', currentPlayer === 1);
+      cardP2.classList.toggle('active-turn', currentPlayer === 2);
+
+      const fmtGroup = (g) => {
+        if (!g) return 'TABLE OUVERTE';
+        return g === 'solid' ? 'PLEINES (1-7)' : 'RAYÉES (9-15)';
+      };
+      groupP1.textContent = fmtGroup(playerGroups[1]);
+      groupP2.textContent = fmtGroup(playerGroups[2]);
+
+      const renderTray = (el, grp, player) => {
+        el.innerHTML = '';
+        if (!grp) return;
+        const start = grp === 'solid' ? 1 : 9;
+        for (let n = start; n < start + 7; n++) {
+          const b = balls.find(x => x.num === n);
+          const dot = document.createElement('div');
+          dot.className = 'tray-dot';
+          if (b && !b.potted) {
+            dot.style.background = BALL_COLORS[n];
+            dot.style.borderColor = '#fff';
+            dot.textContent = n;
+          }
+          el.appendChild(dot);
+        }
+        if (isGroupCleared(player)) {
+          const dot8 = document.createElement('div');
+          dot8.className = 'tray-dot';
+          dot8.style.background = '#111';
+          dot8.style.borderColor = '#00ff99';
+          dot8.textContent = '8';
+          el.appendChild(dot8);
+        }
+      };
+
+      renderTray(trayP1, playerGroups[1], 1);
+      renderTray(trayP2, playerGroups[2], 2);
+
+      if (phase === 'ballInHand') {
+        statusBanner.textContent = `BALLE EN MAIN — ${currentPlayer === 1 ? nameP1.textContent : nameP2.textContent}`;
+        statusBanner.style.borderColor = 'var(--neon-amber)';
+      } else if (isBreakShot) {
+        statusBanner.textContent = 'CASSER LE TRIANGLE';
+        statusBanner.style.borderColor = 'var(--neon-cyan)';
+      } else {
+        const pName = currentPlayer === 1 ? nameP1.textContent : nameP2.textContent;
+        statusBanner.textContent = `TOUR : ${pName}`;
+        statusBanner.style.borderColor = currentPlayer === 1 ? 'var(--neon-green)' : 'var(--neon-cyan)';
+      }
+
+      updatePowerUI();
+    }
+
+    function updatePowerUI() {
+      const pct = Math.round(shotPower * 100);
+      powerFillEl.style.height = pct + '%';
+      powerPctEl.textContent = pct + '%';
+    }
+
+    // ==========================================
+    // TIR & FIN DE TOUR (ARBITRAGE 8-POOL)
+    // ==========================================
+    function fireShot(angle, power) {
+      const cue = getCueBall();
+      if (!cue || cue.potted) return;
+
+      const speed = Math.max(120, power * MAX_SHOT_SPEED);
+      cue.vx = Math.cos(angle) * speed;
+      cue.vy = Math.sin(angle) * speed;
+
+      firstBallHit = null;
+      pottedThisTurn = [];
+      cueScratched = false;
+      phase = 'shooting';
+      shotPower = 0;
+      updatePowerUI();
+      AudioSys.playCueHit(power);
+    }
+
+    function endTurnEvaluation() {
+      const cue = getCueBall();
+      const otherPlayer = currentPlayer === 1 ? 2 : 1;
+
+      // 1. Vérifier si la bille 8 noire a été empochée
+      const potted8 = pottedThisTurn.includes(8);
+      if (potted8) {
+        if (isBreakShot && !cueScratched) {
+          // Sur la casse, on remet la 8 noire au point de replacement
+          const b8 = balls.find(b => b.num === 8);
+          b8.potted = false;
+          b8.x = T_LEFT + T_W * 0.72;
+          b8.y = T_MID_Y;
+          b8.vx = 0; b8.vy = 0;
+          showToast('BILLE 8 REMISE EN JEU', '#00e5ff');
+        } else {
+          // Est-ce que le joueur avait vidé son groupe et n'a pas fait faute ?
+          const hadCleared = isGroupCleared(currentPlayer);
+          const legal8 = hadCleared && !cueScratched && firstBallHit === 8;
+          if (legal8) {
+            declareWinner(currentPlayer, 'La bille 8 noire a été empochée légalement !');
+          } else {
+            const reason = cueScratched
+              ? 'Faute sur la bille 8 (bille blanche empochée).'
+              : 'La bille 8 a été empochée trop tôt !';
+            declareWinner(otherPlayer, reason);
+          }
+          return;
+        }
+      }
+
+      // 2. Attribution des groupes (si table ouverte après la casse)
+      const non8Potted = pottedThisTurn.filter(n => n !== 0 && n !== 8);
+      let groupAssignedNow = false;
+      if (!isBreakShot && !playerGroups[1] && non8Potted.length > 0 && !cueScratched) {
+        const firstPot = non8Potted[0];
+        const g1 = isSolid(firstPot) ? 'solid' : 'stripe';
+        playerGroups[currentPlayer] = g1;
+        playerGroups[otherPlayer] = g1 === 'solid' ? 'stripe' : 'solid';
+        groupAssignedNow = true;
+        showToast(
+          `${currentPlayer === 1 ? nameP1.textContent : nameP2.textContent} : ${g1 === 'solid' ? 'PLEINES (1-7)' : 'RAYÉES (9-15)'}`,
+          '#00ff99'
+        );
+      }
+
+      // 3. Vérifier les fautes
+      let foul = false;
+      let foulReason = '';
+
+      if (cueScratched) {
+        foul = true;
+        foulReason = 'FAUTE : BILLE BLANCHE EMPOCHÉE !';
+      } else if (firstBallHit === null) {
+        foul = true;
+        foulReason = 'FAUTE : AUCUNE BILLE TOUCHÉE !';
+      } else if (!isBreakShot && playerGroups[currentPlayer] && !groupAssignedNow) {
+        if (!isLegalTarget(currentPlayer, firstBallHit)) {
+          foul = true;
+          foulReason = 'FAUTE : MAUVAISE BILLE TOUCHÉE EN PREMIER !';
+        }
+      }
+
+      isBreakShot = false;
+
+      if (foul) {
+        showToast(foulReason, '#ff1e56');
+        currentPlayer = otherPlayer;
+        // Replacer la blanche en main
+        cue.potted = false;
+        cue.vx = 0; cue.vy = 0;
+        cue.x = T_LEFT + T_W * 0.25;
+        cue.y = T_MID_Y;
+        phase = 'ballInHand';
+      } else {
+        // Est-ce qu'une bille légale du joueur a été empochée ?
+        const myGroup = playerGroups[currentPlayer];
+        const pottedOwn = non8Potted.some(n => {
+          if (!myGroup) return true; // Table ouverte
+          return myGroup === 'solid' ? isSolid(n) : isStripe(n);
+        });
+
+        if (!pottedOwn) {
+          currentPlayer = otherPlayer;
+        }
+        phase = 'aim';
+      }
+
+      updateHUD();
+      maybeStartAI();
+    }
+
+    function declareWinner(winner, reason) {
+      phase = 'gameover';
+      AudioSys.playWin();
+      const winName = winner === 1 ? nameP1.textContent : nameP2.textContent;
+      document.getElementById('end-title').textContent = `VICTOIRE : ${winName} !`;
+      document.getElementById('end-desc').textContent = reason;
+      endOverlay.classList.remove('hidden');
+    }
+
+    // ==========================================
+    // INTELLIGENCE ARTIFICIELLE (BOT)
+    // ==========================================
+    function maybeStartAI() {
+      if (gameMode === '2p' || currentPlayer !== 2) return;
+      if (phase === 'ballInHand') {
+        placeAIBallInHand();
+      }
+      if (phase === 'aim') {
+        phase = 'aiThinking';
+        aiState.timer = 0.75;
+        aiState.stage = 0;
+        computeAIShot();
+      }
+    }
+
+    function isPositionFree(x, y) {
+      if (x < T_LEFT + BALL_R + 2 || x > T_RIGHT - BALL_R - 2 ||
+          y < T_TOP + BALL_R + 2 || y > T_BOTTOM - BALL_R - 2) return false;
+      for (const b of balls) {
+        if (b.potted || b.num === 0) continue;
+        if (Math.hypot(b.x - x, b.y - y) < BALL_R * 2 + 2) return false;
+      }
+      return true;
+    }
+
+    function isPathClear(x1, y1, x2, y2, ignoreNum1, ignoreNum2) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const len = Math.hypot(dx, dy);
+      if (len < 1) return true;
+      const ux = dx / len, uy = dy / len;
+
+      for (const b of balls) {
+        if (b.potted || b.num === ignoreNum1 || b.num === ignoreNum2) continue;
+        const bx = b.x - x1, by = b.y - y1;
+        const proj = bx * ux + by * uy;
+        if (proj <= 0 || proj >= len) continue;
+        const perp = Math.abs(bx * (-uy) + by * ux);
+        if (perp < BALL_R * 2.02) return false;
+      }
+      return true;
+    }
+
+    function placeAIBallInHand() {
+      const cue = getCueBall();
+      let bestX = T_LEFT + T_W * 0.25;
+      let bestY = T_MID_Y;
+      let found = false;
+
+      for (const b of balls) {
+        if (b.potted || !isLegalTarget(2, b.num)) continue;
+        for (const p of POCKETS) {
+          const dx = p.x - b.x, dy = p.y - b.y;
+          const d = Math.hypot(dx, dy);
+          if (d < 10) continue;
+          const gx = b.x - (dx / d) * (BALL_R * 2);
+          const gy = b.y - (dy / d) * (BALL_R * 2);
+          const cx = gx - (dx / d) * 110;
+          const cy = gy - (dy / d) * 110;
+          if (isPositionFree(cx, cy) && isPathClear(b.x, b.y, p.x, p.y, b.num, 0)) {
+            bestX = cx; bestY = cy; found = true; break;
+          }
+        }
+        if (found) break;
+      }
+
+      if (!isPositionFree(bestX, bestY)) {
+        for (let tries = 0; tries < 40; tries++) {
+          const tx = T_LEFT + 60 + Math.random() * (T_W - 120);
+          const ty = T_TOP + 60 + Math.random() * (T_H - 120);
+          if (isPositionFree(tx, ty)) { bestX = tx; bestY = ty; break; }
+        }
+      }
+
+      cue.x = bestX;
+      cue.y = bestY;
+      phase = 'aim';
+      updateHUD();
+    }
+
+    function computeAIShot() {
+      const cue = getCueBall();
+      let bestScore = -9999;
+      let bestAngle = aimAngle;
+      let bestPower = 0.65;
+
+      for (const b of balls) {
+        if (b.potted || !isLegalTarget(2, b.num)) continue;
+
+        for (const p of POCKETS) {
+          const toPocketX = p.x - b.x;
+          const toPocketY = p.y - b.y;
+          const distP = Math.hypot(toPocketX, toPocketY);
+          const ux = toPocketX / distP;
+          const uy = toPocketY / distP;
+
+          // Bille fantôme nécessaire
+          const gx = b.x - ux * (BALL_R * 2);
+          const gy = b.y - uy * (BALL_R * 2);
+          if (gx < T_LEFT + BALL_R || gx > T_RIGHT - BALL_R || gy < T_TOP + BALL_R || gy > T_BOTTOM - BALL_R) continue;
+
+          const toGhostX = gx - cue.x;
+          const toGhostY = gy - cue.y;
+          const distG = Math.hypot(toGhostX, toGhostY);
+          const dot = (toGhostX / distG) * ux + (toGhostY / distG) * uy;
+          if (dot < 0.25) continue; // Angle trop fermé
+
+          const clear1 = isPathClear(cue.x, cue.y, gx, gy, 0, b.num);
+          const clear2 = isPathClear(b.x, b.y, p.x, p.y, b.num, 0);
+          if (!clear1 || !clear2) continue;
+
+          const score = dot * 300 - (distP + distG) * 0.25;
+          if (score > bestScore) {
+            bestScore = score;
+            bestAngle = Math.atan2(toGhostY, toGhostX);
+            bestPower = Math.min(0.9, Math.max(0.38, (distP + distG) / 950));
+          }
+        }
+      }
+
+      // Si aucun tir direct vers poche trouvé, viser simplement une bille légale
+      if (bestScore < -5000) {
+        for (const b of balls) {
+          if (b.potted || !isLegalTarget(2, b.num)) continue;
+          if (isPathClear(cue.x, cue.y, b.x, b.y, 0, b.num)) {
+            bestAngle = Math.atan2(b.y - cue.y, b.x - cue.x);
+            bestPower = 0.55;
+            bestScore = 0;
+            break;
+          }
+        }
+      }
+
+      // Légère imperfection humaine selon le niveau d'IA
+      const jitter = gameMode === 'ai-pro' ? 0.012 : 0.042;
+      aiState.targetAngle = bestAngle + (Math.random() - 0.5) * jitter;
+      aiState.power = bestPower;
+    }
+
+    // ==========================================
+    // MOTEUR PHYSIQUE (SUB-STEPPING 10x)
+    // ==========================================
+    function stepPhysics(dt) {
+      const SUBSTEPS = 10;
+      const subDt = dt / SUBSTEPS;
+      let anyMoving = false;
+
+      for (let step = 0; step < SUBSTEPS; step++) {
+        // Déplacement & poches
+        for (const b of balls) {
+          if (b.potted) continue;
+          b.x += b.vx * subDt;
+          b.y += b.vy * subDt;
+
+          // Vérifier chute dans une poche
+          for (const p of POCKETS) {
+            if (Math.hypot(b.x - p.x, b.y - p.y) < POCKET_R) {
+              b.potted = true;
+              b.vx = 0; b.vy = 0;
+              sinkingBalls.push({ num: b.num, x: b.x, y: b.y, tx: p.x, ty: p.y, t: 1 });
+              AudioSys.playPocket();
+
+              if (b.num === 0) cueScratched = true;
+              else pottedThisTurn.push(b.num);
+              break;
+            }
+          }
+          if (b.potted) continue;
+
+          // Rebond contre les 12 coins arrondis des poches
+          for (const jaw of JAWS) {
+            const dx = b.x - jaw.x;
+            const dy = b.y - jaw.y;
+            const d = Math.hypot(dx, dy);
+            const minD = BALL_R + 4;
+            if (d < minD && d > 0.001) {
+              const nx = dx / d, ny = dy / d;
+              b.x = jaw.x + nx * minD;
+              b.y = jaw.y + ny * minD;
+              const vn = b.vx * nx + b.vy * ny;
+              if (vn < 0) {
+                b.vx -= 1.85 * vn * nx;
+                b.vy -= 1.85 * vn * ny;
+                AudioSys.playRail(Math.abs(vn));
+              }
+            }
+          }
+
+          // Rebond sur les bandes droites (hors bouches des poches)
+          const inCornerY = b.y < T_TOP + MOUTH_HALF || b.y > T_BOTTOM - MOUTH_HALF;
+          const inCornerX = b.x < T_LEFT + MOUTH_HALF || b.x > T_RIGHT - MOUTH_HALF;
+          const inMidX = Math.abs(b.x - T_MID_X) < MOUTH_HALF;
+
+          if (!inCornerY) {
+            if (b.x - BALL_R < T_LEFT) {
+              b.x = T_LEFT + BALL_R;
+              b.vx = Math.abs(b.vx) * 0.86;
+              AudioSys.playRail(Math.abs(b.vx));
+            } else if (b.x + BALL_R > T_RIGHT) {
+              b.x = T_RIGHT - BALL_R;
+              b.vx = -Math.abs(b.vx) * 0.86;
+              AudioSys.playRail(Math.abs(b.vx));
+            }
+          }
+          if (!inCornerX && !inMidX) {
+            if (b.y - BALL_R < T_TOP) {
+              b.y = T_TOP + BALL_R;
+              b.vy = Math.abs(b.vy) * 0.86;
+              AudioSys.playRail(Math.abs(b.vy));
+            } else if (b.y + BALL_R > T_BOTTOM) {
+              b.y = T_BOTTOM - BALL_R;
+              b.vy = -Math.abs(b.vy) * 0.86;
+              AudioSys.playRail(Math.abs(b.vy));
+            }
+          }
+        }
+
+        // Collisions bille contre bille
+        for (let i = 0; i < balls.length; i++) {
+          const a = balls[i];
+          if (a.potted) continue;
+          for (let j = i + 1; j < balls.length; j++) {
+            const b = balls[j];
+            if (b.potted) continue;
+
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const dist = Math.hypot(dx, dy);
+            const minDist = BALL_R * 2;
+
+            if (dist < minDist && dist > 0.0001) {
+              const nx = dx / dist;
+              const ny = dy / dist;
+              const overlap = (minDist - dist) * 0.5;
+              a.x -= nx * overlap; a.y -= ny * overlap;
+              b.x += nx * overlap; b.y += ny * overlap;
+
+              const rvx = b.vx - a.vx;
+              const rvy = b.vy - a.vy;
+              const velAlongNormal = rvx * nx + rvy * ny;
+
+              if (velAlongNormal < 0) {
+                if (firstBallHit === null) {
+                  if (a.num === 0) firstBallHit = b.num;
+                  else if (b.num === 0) firstBallHit = a.num;
+                }
+
+                const restitution = 0.94;
+                const imp = -(1 + restitution) * velAlongNormal * 0.5;
+                a.vx -= imp * nx; a.vy -= imp * ny;
+                b.vx += imp * nx; b.vy += imp * ny;
+                AudioSys.playClack(Math.abs(velAlongNormal));
+              }
+            }
+          }
+        }
+      }
+
+      // Frottement du tapis (appliqué une fois par frame)
+      const frictionFactor = Math.pow(FRICTION, dt * 60);
+      for (const b of balls) {
+        if (b.potted) continue;
+        b.vx *= frictionFactor;
+        b.vy *= frictionFactor;
+        const spd = Math.hypot(b.vx, b.vy);
+        if (spd < 4.5) {
+          b.vx = 0; b.vy = 0;
+        } else {
+          anyMoving = true;
+        }
+      }
+
+      return anyMoving;
+    }
+
+    // ==========================================
+    // VISÉE PRÉDICTIVE (RAYCAST BILLE FANTÔME)
+    // ==========================================
+    function traceAimRay(cue, angle) {
+      const ux = Math.cos(angle);
+      const uy = Math.sin(angle);
+      let minT = 2000;
+      let hitBall = null;
+
+      // Intersection avec les bandes
+      if (ux > 0.0001)  minT = Math.min(minT, (T_RIGHT - BALL_R - cue.x) / ux);
+      if (ux < -0.0001) minT = Math.min(minT, (T_LEFT + BALL_R - cue.x) / ux);
+      if (uy > 0.0001)  minT = Math.min(minT, (T_BOTTOM - BALL_R - cue.y) / uy);
+      if (uy < -0.0001) minT = Math.min(minT, (T_TOP + BALL_R - cue.y) / uy);
+
+      // Intersection avec chaque bille (cercle de rayon 2*BALL_R)
+      const combinedR = BALL_R * 2;
+      const combinedR2 = combinedR * combinedR;
+
+      for (const b of balls) {
+        if (b.potted || b.num === 0) continue;
+        const ocX = cue.x - b.x;
+        const ocY = cue.y - b.y;
+        const proj = -(ocX * ux + ocY * uy);
+        if (proj <= 0) continue;
+
+        const oc2 = ocX * ocX + ocY * ocY;
+        const d2 = oc2 - proj * proj;
+        if (d2 >= combinedR2) continue;
+
+        const tHit = proj - Math.sqrt(combinedR2 - d2);
+        if (tHit > 0 && tHit < minT) {
+          minT = tHit;
+          hitBall = b;
+        }
+      }
+
+      return {
+        gx: cue.x + ux * minT,
+        gy: cue.y + uy * minT,
+        hitBall
+      };
+    }
+
+    // ==========================================
+    // CONTRÔLES SOURIS, TACTILE & JAUGE
+    // ==========================================
+    function toCanvasCoords(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: ((clientX - rect.left) / rect.width) * W,
+        y: ((clientY - rect.top) / rect.height) * H
+      };
+    }
+
+    function isHumanTurn() {
+      return (gameMode === '2p' || currentPlayer === 1) && (phase === 'aim' || phase === 'ballInHand');
+    }
+
+    function handleDown(clientX, clientY) {
+      if (!isHumanTurn()) return;
+      AudioSys.init();
+      const pos = toCanvasCoords(clientX, clientY);
+      pointerPos = pos;
+
+      if (phase === 'ballInHand') {
+        const clampedX = Math.max(T_LEFT + BALL_R + 2, Math.min(T_RIGHT - BALL_R - 2, pos.x));
+        const clampedY = Math.max(T_TOP + BALL_R + 2, Math.min(T_BOTTOM - BALL_R - 2, pos.y));
+        if (isPositionFree(clampedX, clampedY)) {
+          const cue = getCueBall();
+          cue.x = clampedX;
+          cue.y = clampedY;
+          phase = 'aim';
+          updateHUD();
+        }
+        return;
+      }
+
+      if (phase === 'aim') {
+        draggingCue = true;
+        dragStart = pos;
+        shotPower = 0;
+      }
+    }
+
+    function handleMove(clientX, clientY) {
+      if (!isHumanTurn()) return;
+      const pos = toCanvasCoords(clientX, clientY);
+      pointerPos = pos;
+
+      if (phase === 'ballInHand') return;
+
+      const cue = getCueBall();
+      if (!cue) return;
+
+      if (draggingCue) {
+        // Projection du glissement vers l'arrière de la visée (ou distance si tir direct)
+        const dx = dragStart.x - pos.x;
+        const dy = dragStart.y - pos.y;
+        const dragDist = Math.hypot(dx, dy);
+
+        if (dragDist > 12) {
+          const pullProj = dx * Math.cos(aimAngle) + dy * Math.sin(aimAngle);
+          const effectivePull = Math.max(pullProj, dragDist * 0.7);
+          shotPower = Math.min(1, Math.max(0, (effectivePull - 12) / 160));
+          updatePowerUI();
+        } else {
+          shotPower = 0;
+          updatePowerUI();
+        }
+      } else if (!draggingSlider) {
+        aimAngle = Math.atan2(pos.y - cue.y, pos.x - cue.x);
+      }
+    }
+
+    function handleUp() {
+      if (draggingCue) {
+        draggingCue = false;
+        if (shotPower > 0.04) {
+          fireShot(aimAngle, shotPower);
+        } else {
+          // Simple clic sans glissement : orienter la visée vers ce point
+          const cue = getCueBall();
+          if (cue) aimAngle = Math.atan2(pointerPos.y - cue.y, pointerPos.x - cue.x);
+          shotPower = 0;
+          updatePowerUI();
+        }
+      }
+    }
+
+    canvas.addEventListener('mousedown', (e) => handleDown(e.clientX, e.clientY));
+    window.addEventListener('mousemove', (e) => handleMove(e.clientX, e.clientY));
+    window.addEventListener('mouseup', handleUp);
+
+    canvas.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      handleDown(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: false });
+    window.addEventListener('touchmove', (e) => {
+      if (draggingCue) e.preventDefault();
+      if (e.touches.length > 0) handleMove(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: false });
+    window.addEventListener('touchend', handleUp);
+
+    // Contrôle de la jauge TIR à gauche
+    let sliderStartY = 0;
+    function onSliderDown(y) {
+      if (!isHumanTurn() || phase !== 'aim') return;
+      draggingSlider = true;
+      sliderStartY = y;
+    }
+    function onSliderMove(y) {
+      if (!draggingSlider) return;
+      const dy = y - sliderStartY;
+      shotPower = Math.min(1, Math.max(0, dy / 190));
+      updatePowerUI();
+    }
+    function onSliderUp() {
+      if (!draggingSlider) return;
+      draggingSlider = false;
+      if (shotPower > 0.04) fireShot(aimAngle, shotPower);
+      else { shotPower = 0; updatePowerUI(); }
+    }
+
+    powerBarEl.addEventListener('mousedown', (e) => onSliderDown(e.clientY));
+    window.addEventListener('mousemove', (e) => onSliderMove(e.clientY));
+    window.addEventListener('mouseup', onSliderUp);
+
+    powerBarEl.addEventListener('touchstart', (e) => { e.preventDefault(); onSliderDown(e.touches[0].clientY); }, { passive: false });
+    window.addEventListener('touchmove', (e) => { if (draggingSlider && e.touches.length) onSliderMove(e.touches[0].clientY); }, { passive: true });
+    window.addEventListener('touchend', onSliderUp);
+
+    // Boutons Menu
+    document.getElementById('btn-ai-normal').addEventListener('click', () => startNewMatch('ai-normal'));
+    document.getElementById('btn-ai-pro').addEventListener('click', () => startNewMatch('ai-pro'));
+    document.getElementById('btn-2p').addEventListener('click', () => startNewMatch('2p'));
+    document.getElementById('btn-rematch').addEventListener('click', () => startNewMatch(gameMode));
+    document.getElementById('btn-back-menu').addEventListener('click', () => {
+      endOverlay.classList.add('hidden');
+      menuOverlay.classList.remove('hidden');
+      phase = 'menu';
+    });
+    document.getElementById('menu-btn').addEventListener('click', () => {
+      menuOverlay.classList.remove('hidden');
+      phase = 'menu';
+    });
+    muteBtn.addEventListener('click', () => {
+      AudioSys.muted = !AudioSys.muted;
+      muteBtn.textContent = AudioSys.muted ? 'SON : OFF' : 'SON : ON';
+    });
+
+    // ==========================================
+    // RENDU GRAPHIQUE
+    // ==========================================
+    function drawBall(x, y, num, scale = 1, alpha = 1) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      const r = BALL_R * scale;
+
+      // Ombre portée
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+      ctx.beginPath();
+      ctx.arc(x + 2.5, y + 3.5, r, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Base de la bille
+      const col = BALL_COLORS[num];
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fillStyle = isStripe(num) ? '#f4f8ff' : col;
+      ctx.fill();
+
+      // Bande colorée pour les rayées (9-15)
+      if (isStripe(num)) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.fillStyle = col;
+        ctx.fillRect(x - r, y - r * 0.52, r * 2, r * 1.04);
+        ctx.restore();
+      }
+
+      // Pastille blanche & numéro (1-15)
+      if (num > 0) {
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(x, y, r * 0.44, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#090d16';
+        ctx.font = `800 ${Math.round(r * 0.72)}px Orbitron, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(num, x, y + 0.5);
+      }
+
+      // Reflet brillant 3D
+      const grad = ctx.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.05, x, y, r);
+      grad.addColorStop(0, 'rgba(255, 255, 255, 0.55)');
+      grad.addColorStop(0.45, 'rgba(255, 255, 255, 0.05)');
+      grad.addColorStop(1, 'rgba(0, 0, 0, 0.38)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function drawTable() {
+      ctx.clearRect(0, 0, W, H);
+
+      // Cadre extérieur métallique sombre
+      ctx.fillStyle = '#0b1420';
+      ctx.strokeStyle = 'rgba(0, 229, 255, 0.45)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(T_LEFT - 42, T_TOP - 42, T_W + 84, T_H + 84, 24);
+      ctx.fill();
+      ctx.stroke();
+
+      // Bandes intérieures
+      ctx.fillStyle = '#061a17';
+      ctx.fillRect(T_LEFT - 14, T_TOP - 14, T_W + 28, T_H + 28);
+
+      // Tapis émeraude sombre avec dégradé
+      const feltGrad = ctx.createRadialGradient(T_MID_X, T_MID_Y, 40, T_MID_X, T_MID_Y, T_W * 0.6);
+      feltGrad.addColorStop(0, '#0d4035');
+      feltGrad.addColorStop(1, '#06211b');
+      ctx.fillStyle = feltGrad;
+      ctx.fillRect(T_LEFT, T_TOP, T_W, T_H);
+
+      // Bordure néon intérieure du tapis
+      ctx.strokeStyle = 'rgba(0, 255, 153, 0.35)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(T_LEFT, T_TOP, T_W, T_H);
+
+      // Ligne de casse & points de repère
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(T_LEFT + T_W * 0.25, T_TOP);
+      ctx.lineTo(T_LEFT + T_W * 0.25, T_BOTTOM);
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.18)';
+      ctx.beginPath();
+      ctx.arc(T_LEFT + T_W * 0.72, T_MID_Y, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Diamants sur les rails
+      ctx.fillStyle = 'rgba(0, 229, 255, 0.45)';
+      for (let i = 1; i <= 7; i++) {
+        if (i === 4) continue;
+        const dx = T_LEFT + (T_W / 8) * i;
+        ctx.beginPath(); ctx.arc(dx, T_TOP - 24, 2.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(dx, T_BOTTOM + 24, 2.5, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Poches
+      for (const p of POCKETS) {
+        ctx.fillStyle = '#020408';
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.5)';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, POCKET_R, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
+
+    function drawAimAndCue() {
+      const cue = getCueBall();
+      if (!cue || cue.potted) return;
+
+      if (phase === 'ballInHand' && isHumanTurn()) {
+        const cx = Math.max(T_LEFT + BALL_R + 2, Math.min(T_RIGHT - BALL_R - 2, pointerPos.x));
+        const cy = Math.max(T_TOP + BALL_R + 2, Math.min(T_BOTTOM - BALL_R - 2, pointerPos.y));
+        const ok = isPositionFree(cx, cy);
+        ctx.save();
+        ctx.strokeStyle = ok ? '#00ff99' : '#ff1e56';
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.arc(cx, cy, BALL_R + 4, 0, Math.PI * 2);
+        ctx.stroke();
+        drawBall(cx, cy, 0, 1, 0.65);
+        ctx.restore();
+        return;
+      }
+
+      if (phase !== 'aim' && phase !== 'aiThinking') return;
+
+      // Ligne de visée laser (pour joueur humain)
+      if (isHumanTurn()) {
+        const ray = traceAimRay(cue, aimAngle);
+        const legal = !ray.hitBall || isLegalTarget(currentPlayer, ray.hitBall.num);
+        const rayCol = legal ? 'rgba(0, 229, 255, 0.78)' : 'rgba(255, 30, 86, 0.85)';
+
+        ctx.save();
+        ctx.strokeStyle = rayCol;
+        ctx.lineWidth = 2;
+        ctx.setLineDash([7, 7]);
+        ctx.beginPath();
+        ctx.moveTo(cue.x, cue.y);
+        ctx.lineTo(ray.gx, ray.gy);
+        ctx.stroke();
+
+        // Bille fantôme
+        ctx.setLineDash([]);
+        ctx.strokeStyle = rayCol;
+        ctx.beginPath();
+        ctx.arc(ray.gx, ray.gy, BALL_R, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Direction prévue de la bille cible
+        if (ray.hitBall) {
+          if (legal) {
+            const dx = ray.hitBall.x - ray.gx;
+            const dy = ray.hitBall.y - ray.gy;
+            const d = Math.hypot(dx, dy);
+            if (d > 0.01) {
+              ctx.strokeStyle = 'rgba(0, 255, 153, 0.85)';
+              ctx.lineWidth = 2.5;
+              ctx.beginPath();
+              ctx.moveTo(ray.hitBall.x, ray.hitBall.y);
+              ctx.lineTo(ray.hitBall.x + (dx / d) * 75, ray.hitBall.y + (dy / d) * 75);
+              ctx.stroke();
+            }
+          } else {
+            // Croix rouge d'avertissement sur bille interdite
+            ctx.strokeStyle = '#ff1e56';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(ray.gx - 6, ray.gy - 6); ctx.lineTo(ray.gx + 6, ray.gy + 6);
+            ctx.moveTo(ray.gx + 6, ray.gy - 6); ctx.lineTo(ray.gx - 6, ray.gy + 6);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+
+      // Queue de billard animée
+      const pullBack = 20 + shotPower * 95;
+      const cueLen = 280;
+      ctx.save();
+      ctx.translate(cue.x, cue.y);
+      ctx.rotate(aimAngle + Math.PI);
+
+      // Corps de la queue
+      const cueGrad = ctx.createLinearGradient(pullBack, 0, pullBack + cueLen, 0);
+      cueGrad.addColorStop(0, '#00e5ff');
+      cueGrad.addColorStop(0.04, '#e2e8f0');
+      cueGrad.addColorStop(0.35, '#94a3b8');
+      cueGrad.addColorStop(0.36, '#1e293b');
+      cueGrad.addColorStop(1, '#020617');
+
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = cueGrad;
+      ctx.lineWidth = 7.5;
+      ctx.beginPath();
+      ctx.moveTo(pullBack, 0);
+      ctx.lineTo(pullBack + cueLen, 0);
+      ctx.stroke();
+
+      // Procédé bleu/cyan au bout
+      ctx.fillStyle = '#00ff99';
+      ctx.beginPath();
+      ctx.arc(pullBack, 0, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    // ==========================================
+    // BOUCLE PRINCIPALE
+    // ==========================================
+    rackBalls();
+    let lastTime = performance.now();
+
+    function loop(now) {
+      requestAnimationFrame(loop);
+      const dt = Math.min(0.033, (now - lastTime) / 1000);
+      lastTime = now;
+
+      // IA Animation & Tir
+      if (phase === 'aiThinking') {
+        aiState.timer -= dt;
+        // Orienter doucement la queue
+        let diff = aiState.targetAngle - aimAngle;
+        while (diff > Math.PI) diff -= Math.PI * 2;
+        while (diff < -Math.PI) diff += Math.PI * 2;
+        aimAngle += diff * Math.min(1, 8 * dt);
+
+        if (aiState.timer <= 0.45 && aiState.timer > 0) {
+          shotPower = aiState.power * (1 - aiState.timer / 0.45);
+          updatePowerUI();
+        }
+        if (aiState.timer <= 0) {
+          fireShot(aiState.targetAngle, aiState.power);
+        }
+      }
+
+      // Physique des billes en mouvement
+      if (phase === 'shooting') {
+        const moving = stepPhysics(dt);
+        if (!moving) {
+          endTurnEvaluation();
+        }
+      }
+
+      // Animation des billes qui tombent dans les poches
+      for (let i = sinkingBalls.length - 1; i >= 0; i--) {
+        const sb = sinkingBalls[i];
+        sb.t -= dt * 4;
+        sb.x += (sb.tx - sb.x) * 0.25;
+        sb.y += (sb.ty - sb.y) * 0.25;
+        if (sb.t <= 0) sinkingBalls.splice(i, 1);
+      }
+
+      // Dessin complet
+      drawTable();
+      for (const sb of sinkingBalls) drawBall(sb.x, sb.y, sb.num, sb.t, sb.t);
+      for (const b of balls) {
+        if (!b.potted) drawBall(b.x, b.y, b.num);
+      }
+      drawAimAndCue();
+    }
+
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

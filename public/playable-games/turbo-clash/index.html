@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KART CLASH 3D — Arène de Combat Karting</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+    :root {
+      --glass: rgba(11, 15, 28, 0.82);
+      --border: rgba(255, 255, 255, 0.14);
+      --accent: #ff3e6c;
+      --cyan: #00e5ff;
+      --gold: #ffcc00;
+      --green: #22c55e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: #060812; color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+    #glCanvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+    /* HUD en partie */
+    .hud {
+      position: fixed; inset: 0; pointer-events: none;
+      padding: 16px 22px; display: none;
+      flex-direction: column; justify-content: space-between; z-index: 10;
+    }
+    .hud-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .hud-panel {
+      background: var(--glass); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 14px;
+      padding: 10px 16px; display: flex; gap: 18px; align-items: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+    .stat-lbl { font-size: 10px; font-weight: 800; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; }
+    .stat-val { font-size: 20px; font-weight: 900; font-variant-numeric: tabular-nums; }
+
+    .hud-btns { display: flex; gap: 8px; pointer-events: auto; }
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: 11px;
+      background: var(--glass); border: 1px solid var(--border);
+      color: #fff; font-size: 16px; cursor: pointer; display: grid; place-items: center;
+    }
+    .icon-btn:hover { border-color: var(--cyan); }
+
+    .ko-feed {
+      position: fixed; top: 76px; right: 22px;
+      display: flex; flex-direction: column; gap: 6px; align-items: flex-end;
+      pointer-events: none; z-index: 12;
+    }
+    .ko-msg {
+      background: rgba(11, 15, 28, 0.86); border: 1px solid rgba(255, 62, 108, 0.5);
+      padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+      animation: fadeKo 2.6s ease forwards;
+    }
+    @keyframes fadeKo {
+      0% { opacity: 0; transform: translateX(20px); }
+      12% { opacity: 1; transform: translateX(0); }
+      80% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-10px); }
+    }
+
+    .hud-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; }
+    .hp-wrap {
+      background: var(--glass); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px; width: 240px;
+    }
+    .bar-bg { height: 10px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; margin-top: 5px; }
+    .bar-hp { height: 100%; width: 100%; background: linear-gradient(90deg, #22c55e, #84cc16); transition: width 0.12s; }
+    .bar-boost { height: 7px; background: linear-gradient(90deg, #00e5ff, #3b82f6); transition: width 0.08s; }
+
+    .item-slot {
+      background: var(--glass); backdrop-filter: blur(12px);
+      border: 2px solid var(--cyan); border-radius: 18px;
+      width: 112px; height: 96px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 4px;
+      box-shadow: 0 0 25px rgba(0, 229, 255, 0.25);
+    }
+    .item-icon { font-size: 34px; line-height: 1; }
+    .item-name { font-size: 10.5px; font-weight: 800; text-transform: uppercase; color: var(--cyan); text-align: center; }
+
+    #minimap {
+      background: rgba(8, 11, 22, 0.78); border: 1.5px solid rgba(255,255,255,0.2);
+      border-radius: 14px; width: 132px; height: 132px;
+    }
+
+    /* Menu / Garage 3D */
+    .ui-layer {
+      position: fixed; inset: 0; pointer-events: none;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 22px 26px; z-index: 20;
+    }
+    .ui-layer.hidden { display: none; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; pointer-events: auto; }
+    .logo h1 {
+      font-size: clamp(24px, 3.3vw, 38px); font-weight: 900; font-style: italic;
+      letter-spacing: 1.5px; text-shadow: 0 4px 20px rgba(0,0,0,0.85);
+    }
+    .logo h1 span { color: var(--cyan); }
+    .logo p { font-size: 13px; color: #cbd5e1; text-shadow: 0 2px 8px rgba(0,0,0,0.9); }
+
+    .credits-pill {
+      background: var(--glass); border: 1px solid rgba(255,204,0,0.45);
+      color: var(--gold); padding: 9px 16px; border-radius: 999px; font-weight: 900; font-size: 15px;
+    }
+
+    .bottom-dock { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; pointer-events: auto; }
+    .panel {
+      background: var(--glass); backdrop-filter: blur(14px);
+      border: 1px solid var(--border); border-radius: 18px;
+      padding: 16px 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+      display: flex; flex-direction: column; gap: 11px; max-width: 480px; width: 100%;
+    }
+    .sec-lbl { font-size: 10.5px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+
+    .opt-btn {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px; padding: 8px 10px; color: #fff; text-align: left; cursor: pointer; transition: 0.15s;
+    }
+    .opt-btn:hover { background: rgba(255,255,255,0.12); }
+    .opt-btn.active { border-color: var(--cyan); background: rgba(0, 229, 255, 0.16); box-shadow: 0 0 15px rgba(0, 229, 255, 0.22); }
+    .opt-t { font-size: 12.5px; font-weight: 800; display: flex; justify-content: space-between; }
+    .opt-s { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .paint-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .paint-dot {
+      width: 26px; height: 26px; border-radius: 50%; cursor: pointer;
+      border: 2.5px solid transparent; transition: transform 0.14s;
+    }
+    .paint-dot.active { border-color: #fff; transform: scale(1.12); box-shadow: 0 0 10px #fff; }
+
+    .btn-play {
+      flex: 1; background: linear-gradient(90deg, #ff3e6c, #ff8800);
+      border: none; color: #fff; padding: 13px 20px; border-radius: 12px;
+      font-size: 15px; font-weight: 900; letter-spacing: 0.8px; cursor: pointer;
+      box-shadow: 0 10px 25px rgba(255, 62, 108, 0.38); transition: 0.15s;
+    }
+    .btn-play:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn-sec {
+      background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.2);
+      color: #fff; padding: 12px 16px; border-radius: 12px; font-weight: 800; font-size: 13.5px; cursor: pointer;
+    }
+    .btn-sec:hover { border-color: var(--cyan); }
+
+    /* Modales */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(5, 7, 14, 0.8);
+      backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center;
+      padding: 18px; z-index: 30;
+    }
+    .modal-bg.hidden { display: none; }
+    .modal-card {
+      background: rgba(14, 18, 34, 0.95); border: 1px solid var(--border);
+      border-radius: 20px; padding: 24px 28px; max-width: 440px; width: 100%;
+      text-align: center; display: flex; flex-direction: column; gap: 14px;
+    }
+
+    .controls-bar {
+      position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
+      background: rgba(8,10,20,0.75); border: 1px solid rgba(255,255,255,0.1);
+      padding: 5px 14px; border-radius: 999px; font-size: 12px; color: #cbd5e1;
+      pointer-events: none; z-index: 12; white-space: nowrap;
+    }
+
+    .touch-ui {
+      position: fixed; inset: 0; pointer-events: none; display: none;
+      padding: 14px; z-index: 14;
+    }
+    @media (hover: none) and (pointer: coarse) {
+      .touch-ui { display: flex; justify-content: space-between; align-items: flex-end; }
+      .hud-bottom { margin-bottom: 72px; }
+      .controls-bar { display: none; }
+    }
+    .t-group { display: flex; gap: 8px; pointer-events: auto; }
+    .t-btn {
+      width: 54px; height: 54px; border-radius: 14px;
+      background: rgba(12,16,28,0.72); border: 1.5px solid rgba(255,255,255,0.25);
+      color: #fff; font-weight: 900; font-size: 18px; display: grid; place-items: center;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="glCanvas"></canvas>
+
+  <!-- HUD en combat -->
+  <div class="hud" id="hud">
+    <div class="hud-top">
+      <div class="hud-panel">
+        <div><div class="stat-lbl" id="lblModeScore">K.O.</div><div class="stat-val" id="hudScore">0 / 10</div></div>
+        <div><div class="stat-lbl">Rang / État</div><div class="stat-val" id="hudRank" style="color:var(--cyan);">1er</div></div>
+        <div><div class="stat-lbl">Chrono</div><div class="stat-val" id="hudTimer">02:00</div></div>
+      </div>
+
+      <div class="hud-btns">
+        <button class="icon-btn" id="btnMute" title="Son">🔊</button>
+        <button class="icon-btn" id="btnPause" title="Pause (Échap)">⏸</button>
+        <button class="icon-btn" id="btnHome" title="Menu">🏠</button>
+      </div>
+    </div>
+
+    <div class="hud-bottom">
+      <div class="hp-wrap">
+        <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800;">
+          <span>❤️ SANTÉ</span><span id="hudHpTxt">100 / 100</span>
+        </div>
+        <div class="bar-bg"><div class="bar-hp" id="hudHpBar"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:800;margin-top:8px;color:var(--cyan);">
+          <span>⚡ DRIFT BOOST</span><span id="hudVelo">0 km/h</span>
+        </div>
+        <div class="bar-bg" style="height:7px;"><div class="bar-boost" id="hudBoostBar"></div></div>
+      </div>
+
+      <div class="item-slot">
+        <div class="item-icon" id="itemIcon">❔</div>
+        <div class="item-name" id="itemName">VIDE</div>
+      </div>
+
+      <canvas id="minimap" width="132" height="132"></canvas>
+    </div>
+  </div>
+
+  <div class="ko-feed" id="koFeed"></div>
+  <div class="controls-bar">
+    <b>ZQSD / Flèches</b> : Conduire • <b>Espace</b> : Utiliser l'arme • <b>Shift</b> : Drift + Turbo • <b>Échap</b> : Pause
+  </div>
+
+  <!-- Tactile Mobile -->
+  <div class="touch-ui" id="touchUI" style="display:none;">
+    <div class="t-group">
+      <button class="t-btn" id="tLeft">◀</button>
+      <button class="t-btn" id="tRight">▶</button>
+    </div>
+    <div class="t-group">
+      <button class="t-btn" id="tFire" style="border-color:var(--accent);">🚀</button>
+      <button class="t-btn" id="tDrift" style="border-color:var(--cyan);font-size:12px;">DRIFT</button>
+      <button class="t-btn" id="tBrake" style="border-color:#f59e0b;">▼</button>
+      <button class="t-btn" id="tGas" style="border-color:#22c55e;">▲</button>
+    </div>
+  </div>
+
+  <!-- Menu Principal + Garage 3D intégré -->
+  <div class="ui-layer" id="menuLayer">
+    <div class="top-bar">
+      <div class="logo">
+        <h1>KART <span>CLASH 3D</span></h1>
+        <p>Arène de combat motorisé — Missiles, Drift & K.O.</p>
+      </div>
+      <div class="credits-pill">🪙 <span id="menuCoins">0</span> Pièces</div>
+    </div>
+
+    <div class="bottom-dock">
+      <div class="panel">
+        <div>
+          <div class="sec-lbl">Mode de Combat</div>
+          <div class="grid-2" id="modesGrid"></div>
+        </div>
+        <div>
+          <div class="sec-lbl">Arène 3D</div>
+          <div class="grid-3" id="arenasGrid"></div>
+        </div>
+      </div>
+
+      <div class="panel" style="max-width:390px;">
+        <div>
+          <div class="sec-lbl">Choisir ton Kart</div>
+          <div class="grid-2" id="kartsGrid"></div>
+        </div>
+        <div>
+          <div class="sec-lbl">Peinture</div>
+          <div class="paint-row" id="paintRow"></div>
+        </div>
+        <button class="btn-play" id="btnStart">▶ ENTRER DANS L'ARÈNE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pause -->
+  <div class="modal-bg hidden" id="pauseModal">
+    <div class="modal-card">
+      <h2 style="font-size:26px;font-weight:900;">PAUSE</h2>
+      <button class="btn-play" id="btnResume">▶ Reprendre</button>
+      <button class="btn-sec" id="btnPauseMenu">🏠 Retour au Menu</button>
+    </div>
+  </div>
+
+  <!-- Fin de match -->
+  <div class="modal-bg hidden" id="endModal">
+    <div class="modal-card">
+      <h2 id="endTitle" style="font-size:30px;font-weight:900;color:var(--gold);">VICTOIRE !</h2>
+      <p id="endSub" style="color:var(--muted);font-size:13.5px;">Tu as dominé l'arène !</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;background:rgba(255,255,255,0.05);padding:14px;border-radius:12px;">
+        <div><div class="stat-lbl">Tes K.O.</div><div class="stat-val" id="endKos">0</div></div>
+        <div><div class="stat-lbl">Dégâts infligés</div><div class="stat-val" id="endDmg">0</div></div>
+      </div>
+      <div class="credits-pill" id="endReward" style="align-self:center;">+100 Pièces</div>
+      <div style="display:flex;gap:10px;">
+        <button class="btn-play" id="btnRetry">↻ Rejouer</button>
+        <button class="btn-sec" id="btnEndMenu">🏠 Menu</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  if (typeof THREE === 'undefined') {
+    document.body.innerHTML = '<div style="padding:40px;text-align:center;color:#fff;"><h2>Connexion Internet requise</h2><p>Three.js est requis pour afficher l’arène 3D.</p></div>';
+    return;
+  }
+
+  // =========================================================
+  // DONNÉES : MODES, ARÈNES, KARTS, ARMES
+  // =========================================================
+  const MODES = [
+    { id: 'ffa',   name: 'Mêlée Générale', sub: 'Premier à 10 K.O.' },
+    { id: 'team',  name: 'Équipes 3v3',    sub: 'Bleu vs Rouge (15 K.O.)' },
+    { id: 'br',    name: 'Battle Royale',  sub: '2 vies • Zone qui rétrécit' },
+    { id: 'koth',  name: 'Roi de Colline', sub: 'Tiens la zone (100 pts)' }
+  ];
+
+  const ARENAS = [
+    { id: 'neon',   name: 'Cratère Néon',   floor: 0x13172b, grid: 0x00e5ff, wall: 0x252d52, sky: 0x070918, rim: 0xff2a85 },
+    { id: 'speed',  name: 'Turbo Stade',    floor: 0x262933, grid: 0xfacc15, wall: 0x475569, sky: 0x1e3a5f, rim: 0xef4444 },
+    { id: 'frost',  name: 'Canyon Glacé',   floor: 0x93c5fd, grid: 0xffffff, wall: 0x3b82f6, sky: 0x0c1e3d, rim: 0x38bdf8 }
+  ];
+
+  const KARTS = [
+    { id: 'apex',   name: 'Apex Kart',   price: 0,   speed: 35, hp: 100, turn: 2.8, style: 'kart' },
+    { id: 'viper',  name: 'Viper Buggy', price: 250, speed: 39, hp: 90,  turn: 3.1, style: 'buggy' },
+    { id: 'titan',  name: 'Titan Tank',  price: 450, speed: 32, hp: 145, turn: 2.4, style: 'tank' },
+    { id: 'cyber',  name: 'Cyber Hover', price: 750, speed: 42, hp: 110, turn: 3.2, style: 'hover' }
+  ];
+
+  const PAINTS = [
+    { id: 'pink',   hex: 0xff2a6d, css: '#ff2a6d' },
+    { id: 'cyan',   hex: 0x00d8ff, css: '#00d8ff' },
+    { id: 'lime',   hex: 0x22c55e, css: '#22c55e' },
+    { id: 'gold',   hex: 0xf59e0b, css: '#f59e0b' },
+    { id: 'purple', hex: 0xa855f7, css: '#a855f7' },
+    { id: 'white',  hex: 0xf1f5f9, css: '#f1f5f9' }
+  ];
+
+  const ITEMS = [
+    { id: 'missile', name: 'Missile Guidé', icon: '🚀' },
+    { id: 'triple',  name: '3x Roquettes',  icon: '🔥' },
+    { id: 'mine',    name: 'Mine Piège',    icon: '💣' },
+    { id: 'shield',  name: 'Bouclier',      icon: '🛡️' },
+    { id: 'emp',     name: 'Onde EMP',      icon: '⚡' },
+    { id: 'nitro',   name: 'Super Nitro',   icon: '💨' }
+  ];
+
+  const BOT_NAMES = ['TurboMax', 'NéonViper', 'DriftKing', 'BlazeX', 'FrostByte'];
+
+  // =========================================================
+  // SAUVEGARDE
+  // =========================================================
+  const SAVE_KEY = 'kart_clash_3d_v1';
+  let save = {
+    coins: 200,
+    unlocked: ['apex'],
+    kart: 'apex',
+    paint: 'pink',
+    mode: 'ffa',
+    arena: 'neon',
+    muted: false
+  };
+  try {
+    const r = localStorage.getItem(SAVE_KEY);
+    if (r) save = { ...save, ...JSON.parse(r) };
+  } catch (e) {}
+  function writeSave() {
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {}
+  }
+
+  // =========================================================
+  // AUDIO WEB AUDIO API
+  // =========================================================
+  let audioCtx = null;
+  function initAudio() {
+    if (save.muted) return;
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  }
+  function sfx(f1, f2, dur, type = 'sine', vol = 0.09) {
+    if (save.muted || !audioCtx) return;
+    const t = audioCtx.currentTime;
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(f1, t);
+    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(t); o.stop(t + dur);
+  }
+
+  // =========================================================
+  // SCÈNE 3D THREE.JS
+  // =========================================================
+  const canvas = document.getElementById('glCanvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0x070918, 65, 210);
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.2, 260);
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  const hemi = new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 0.85);
+  scene.add(hemi);
+  const dirLight = new THREE.DirectionalLight(0xffffff, 1.25);
+  dirLight.position.set(35, 55, 25);
+  dirLight.castShadow = true;
+  dirLight.shadow.mapSize.set(1024, 1024);
+  dirLight.shadow.camera.near = 5;
+  dirLight.shadow.camera.far = 180;
+  const d = 65;
+  dirLight.shadow.camera.left = -d; dirLight.shadow.camera.right = d;
+  dirLight.shadow.camera.top = d; dirLight.shadow.camera.bottom = -d;
+  scene.add(dirLight);
+
+  // =========================================================
+  // CONSTRUCTION DE L'ARÈNE 3D (SOL, MURS, PILLIERS, RAMPES, PADS)
+  // =========================================================
+  const ARENA_R = 58;
+  const arenaGroup = new THREE.Group();
+  scene.add(arenaGroup);
+
+  let obstacles = []; // { x, z, r }
+  let ramps = [];     // { x, z, w, l, h }
+  let boostPads = []; // { x, z, r }
+  let itemBoxes = []; // { x, z, mesh, activeTimer }
+  let zoneRingMesh = null;
+  let hillMesh = null;
+
+  function makeFloorTexture(floorHex, gridHex) {
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 256;
+    const g = c.getContext('2d');
+    g.fillStyle = '#' + floorHex.toString(16).padStart(6, '0');
+    g.fillRect(0, 0, 256, 256);
+    g.strokeStyle = '#' + gridHex.toString(16).padStart(6, '0');
+    g.globalAlpha = 0.22;
+    g.lineWidth = 4;
+    g.strokeRect(2, 2, 252, 252);
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = THREE.RepeatWrapping; tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(18, 18);
+    return tex;
+  }
+
+  function buildArena() {
+    while (arenaGroup.children.length > 0) arenaGroup.remove(arenaGroup.children[0]);
+    obstacles = []; ramps = []; boostPads = []; itemBoxes = [];
+
+    const a = ARENAS.find(x => x.id === save.arena) || ARENAS[0];
+    scene.background = new THREE.Color(a.sky);
+    scene.fog.color.setHex(a.sky);
+
+    // Sol circulaire
+    const floor = new THREE.Mesh(
+      new THREE.CylinderGeometry(ARENA_R + 1, ARENA_R + 1, 1, 48),
+      new THREE.MeshStandardMaterial({ map: makeFloorTexture(a.floor, a.grid), roughness: save.arena === 'frost' ? 0.25 : 0.72 })
+    );
+    floor.position.y = -0.5;
+    floor.receiveShadow = true;
+    arenaGroup.add(floor);
+
+    // Mur d'enceinte en anneau
+    const wallMat = new THREE.MeshStandardMaterial({ color: a.wall, roughness: 0.5, metalness: 0.3 });
+    const rimMat = new THREE.MeshBasicMaterial({ color: a.rim });
+    const segs = 32;
+    for (let i = 0; i < segs; i++) {
+      const ang = (i / segs) * Math.PI * 2;
+      const segW = (2 * Math.PI * ARENA_R) / segs + 0.6;
+      const wall = new THREE.Mesh(new THREE.BoxGeometry(segW, 4.2, 2.2), wallMat);
+      wall.position.set(Math.sin(ang) * ARENA_R, 2.1, Math.cos(ang) * ARENA_R);
+      wall.rotation.y = ang;
+      wall.castShadow = true;
+      wall.receiveShadow = true;
+      arenaGroup.add(wall);
+
+      const neonTop = new THREE.Mesh(new THREE.BoxGeometry(segW, 0.35, 2.35), rimMat);
+      neonTop.position.set(Math.sin(ang) * ARENA_R, 4.25, Math.cos(ang) * ARENA_R);
+      neonTop.rotation.y = ang;
+      arenaGroup.add(neonTop);
+    }
+
+    // Piliers de couverture dans l'arène
+    const pillarPositions = save.arena === 'speed'
+      ? [[0, 0, 5.5], [-26, 0, 3.0], [26, 0, 3.0]]
+      : [[-22, -22, 3.2], [22, -22, 3.2], [-22, 22, 3.2], [22, 22, 3.2]];
+
+    pillarPositions.forEach(([px, pz, pr]) => {
+      const pil = new THREE.Mesh(new THREE.CylinderGeometry(pr, pr * 1.08, 7.5, 16), wallMat);
+      pil.position.set(px, 3.75, pz);
+      pil.castShadow = true; pil.receiveShadow = true;
+      arenaGroup.add(pil);
+
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(pr + 0.15, 0.2, 8, 24), rimMat);
+      ring.rotation.x = Math.PI / 2;
+      ring.position.set(px, 1.4, pz);
+      arenaGroup.add(ring);
+
+      obstacles.push({ x: px, z: pz, r: pr });
+    });
+
+    // 4 Tremplins de saut
+    const rampMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.4, metalness: 0.3 });
+    [[0, -28, 0], [0, 28, Math.PI], [-32, 0, Math.PI / 2], [32, 0, -Math.PI / 2]].forEach(([rx, rz, rot]) => {
+      const rMesh = new THREE.Mesh(new THREE.BoxGeometry(7, 1.4, 9), rampMat);
+      rMesh.position.set(rx, 0.3, rz);
+      rMesh.rotation.y = rot;
+      rMesh.rotation.x = -0.18;
+      rMesh.receiveShadow = true;
+      arenaGroup.add(rMesh);
+      ramps.push({ x: rx, z: rz, r: 4.5 });
+    });
+
+    // 4 Dalles Turbo Boost au sol
+    const padMat = new THREE.MeshBasicMaterial({ color: 0x00e5ff });
+    [[-16, 0], [16, 0], [0, -16], [0, 16]].forEach(([bx, bz]) => {
+      const pad = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.6, 0.1, 16), padMat);
+      pad.position.set(bx, 0.05, bz);
+      arenaGroup.add(pad);
+      boostPads.push({ x: bx, z: bz, r: 2.8 });
+    });
+
+    // 10 Caisses Mystères 3D rotatives
+    const boxGeo = new THREE.BoxGeometry(1.7, 1.7, 1.7);
+    const boxMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xca8a04, emissiveIntensity: 0.45, roughness: 0.25 });
+    const boxSpots = [
+      [-10, -10], [10, -10], [-10, 10], [10, 10],
+      [0, -40], [0, 40], [-40, 0], [40, 0], [-28, 28], [28, -28]
+    ];
+    boxSpots.forEach(([ix, iz]) => {
+      const m = new THREE.Mesh(boxGeo, boxMat.clone());
+      m.position.set(ix, 1.35, iz);
+      m.castShadow = true;
+      arenaGroup.add(m);
+      itemBoxes.push({ x: ix, z: iz, mesh: m, timer: 0 });
+    });
+
+    // Anneau Zone Battle Royale
+    zoneRingMesh = new THREE.Mesh(
+      new THREE.CylinderGeometry(ARENA_R, ARENA_R, 14, 48, 1, true),
+      new THREE.MeshBasicMaterial({ color: 0xff2a6d, transparent: true, opacity: 0.28, side: THREE.DoubleSide })
+    );
+    zoneRingMesh.position.y = 7;
+    zoneRingMesh.visible = false;
+    arenaGroup.add(zoneRingMesh);
+
+    // Zone Roi de la Colline
+    hillMesh = new THREE.Mesh(
+      new THREE.CylinderGeometry(7.5, 7.5, 0.15, 32),
+      new THREE.MeshBasicMaterial({ color: 0x22c55e, transparent: true, opacity: 0.45 })
+    );
+    hillMesh.position.y = 0.08;
+    hillMesh.visible = false;
+    arenaGroup.add(hillMesh);
+  }
+
+  // =========================================================
+  // MODÈLE 3D DES KARTS
+  // =========================================================
+  function buildKartMesh(kartId, colorHex, teamColorHex = null) {
+    const kInfo = KARTS.find(k => k.id === kartId) || KARTS[0];
+    const g = new THREE.Group();
+
+    const bodyMat = new THREE.MeshStandardMaterial({ color: colorHex, metalness: 0.55, roughness: 0.28 });
+    const darkMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.65 });
+    const trimMat = new THREE.MeshStandardMaterial({ color: teamColorHex || 0xffffff, metalness: 0.4, roughness: 0.3 });
+
+    // Châssis principal
+    const chassisW = kInfo.style === 'tank' ? 1.85 : 1.55;
+    const chassis = new THREE.Mesh(new THREE.BoxGeometry(chassisW, 0.45, 2.7), bodyMat);
+    chassis.position.set(0, 0.42, 0);
+    chassis.castShadow = true;
+    g.add(chassis);
+
+    // Museau avant aérodynamique
+    const nose = new THREE.Mesh(new THREE.BoxGeometry(chassisW * 0.72, 0.34, 0.8), trimMat);
+    nose.position.set(0, 0.38, -1.45);
+    nose.castShadow = true;
+    g.add(nose);
+
+    // Aileron arrière
+    const wing = new THREE.Mesh(new THREE.BoxGeometry(chassisW * 1.05, 0.12, 0.45), trimMat);
+    wing.position.set(0, 1.05, 1.22);
+    wing.castShadow = true;
+    g.add(wing);
+
+    [-0.5, 0.5].forEach(x => {
+      const strut = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.45, 0.2), darkMat);
+      strut.position.set(x, 0.82, 1.2);
+      g.add(strut);
+    });
+
+    // Tourelle / Canon sur le capot (Combat Kart!)
+    const gun = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.85, 8), darkMat);
+    gun.rotation.x = Math.PI / 2;
+    gun.position.set(0, 0.72, -1.1);
+    g.add(gun);
+
+    // Pilote + Casque
+    const torso = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.55, 0.45), darkMat);
+    torso.position.set(0, 0.85, 0.15);
+    g.add(torso);
+    const helm = new THREE.Mesh(new THREE.SphereGeometry(0.28, 14, 14), trimMat);
+    helm.position.set(0, 1.28, 0.12);
+    helm.castShadow = true;
+    g.add(helm);
+
+    // 4 Roues (ou réacteurs néon pour Hover)
+    const wheelGeo = new THREE.CylinderGeometry(0.36, 0.36, 0.32, 14);
+    [[-chassisW / 2 - 0.14, -0.95], [chassisW / 2 + 0.14, -0.95], [-chassisW / 2 - 0.14, 0.95], [chassisW / 2 + 0.14, 0.95]].forEach(([wx, wz]) => {
+      const w = new THREE.Mesh(wheelGeo, kInfo.style === 'hover' ? new THREE.MeshBasicMaterial({ color: 0x00e5ff }) : darkMat);
+      w.rotation.z = Math.PI / 2;
+      w.position.set(wx, 0.36, wz);
+      w.castShadow = true;
+      g.add(w);
+    });
+
+    // Bulle Bouclier 3D (cachée par défaut)
+    const shield = new THREE.Mesh(
+      new THREE.SphereGeometry(2.15, 20, 16),
+      new THREE.MeshBasicMaterial({ color: 0x00e5ff, transparent: true, opacity: 0.26, wireframe: true })
+    );
+    shield.position.y = 0.8;
+    shield.visible = false;
+    g.add(shield);
+
+    return { mesh: g, shield };
+  }
+
+  // =========================================================
+  // ENTITÉS EN ARÈNE : KARTS, PROJECTILES, MINES, EXPLOSIONS
+  // =========================================================
+  let racers = [];
+  let projectiles = [];
+  let mines = [];
+  let particles = [];
+
+  let matchState = 'menu'; // 'menu' | 'playing' | 'paused' | 'ended'
+  let matchTimer = 120;
+  let brRadius = ARENA_R;
+  let hillPos = { x: 0, z: 0 };
+  let hillMoveT = 0;
+  let showroomAng = 0;
+
+  const keys = {};
+  const touch = { left: false, right: false, gas: false, brake: false, drift: false };
+
+  function pushKoMsg(txt) {
+    const f = document.getElementById('koFeed');
+    const el = document.createElement('div');
+    el.className = 'ko-msg';
+    el.textContent = txt;
+    f.appendChild(el);
+    setTimeout(() => el.remove(), 2600);
+  }
+
+  function spawnExplosion(x, y, z, colorHex, count = 20) {
+    const geo = new THREE.BoxGeometry(0.42, 0.42, 0.42);
+    const mat = new THREE.MeshBasicMaterial({ color: colorHex });
+    for (let i = 0; i < count; i++) {
+      const m = new THREE.Mesh(geo, mat);
+      m.position.set(x, y, z);
+      scene.add(m);
+      particles.push({
+        mesh: m,
+        vx: (Math.random() - 0.5) * 26,
+        vy: 6 + Math.random() * 14,
+        vz: (Math.random() - 0.5) * 26,
+        life: 0.65 + Math.random() * 0.4
+      });
+    }
+  }
+
+  function clearEntities() {
+    racers.forEach(r => scene.remove(r.mesh));
+    projectiles.forEach(p => scene.remove(p.mesh));
+    mines.forEach(m => scene.remove(m.mesh));
+    particles.forEach(p => scene.remove(p.mesh));
+    racers = []; projectiles = []; mines = []; particles = [];
+  }
+
+  function createRacer(id, name, isPlayer, kartId, colorHex, team, spawnX, spawnZ) {
+    const kInfo = KARTS.find(k => k.id === kartId) || KARTS[0];
+    const teamHex = team === 'blue' ? 0x3b82f6 : team === 'red' ? 0xef4444 : null;
+    const built = buildKartMesh(kartId, colorHex, teamHex);
+    built.mesh.position.set(spawnX, 0, spawnZ);
+    scene.add(built.mesh);
+
+    return {
+      id, name, isPlayer, team,
+      mesh: built.mesh,
+      shieldMesh: built.shield,
+      x: spawnX, y: 0, z: spawnZ,
+      vy: 0, angle: Math.atan2(spawnX, spawnZ), speed: 0,
+      maxSpeed: kInfo.speed, turnSpeed: kInfo.turn,
+      hp: kInfo.hp, maxHp: kInfo.hp,
+      lives: save.mode === 'br' ? 2 : 999,
+      eliminated: false,
+      item: null,
+      shieldTimer: 0, nitroTimer: 0, stunTimer: 0, respawnTimer: 0,
+      driftBoost: 0,
+      kos: 0, dmgDealt: 0, hillPts: 0,
+      aiTimer: 0, aiTargetAngle: 0
+    };
+  }
+
+  function buildShowroomKart() {
+    clearEntities();
+    buildArena();
+    const p = PAINTS.find(x => x.id === save.paint) || PAINTS[0];
+    const r = createRacer('player', 'Toi', true, save.kart, p.hex, null, 0, 0);
+    racers.push(r);
+  }
+
+  function startMatch() {
+    initAudio();
+    clearEntities();
+    buildArena();
+
+    brRadius = ARENA_R;
+    zoneRingMesh.visible = save.mode === 'br';
+    hillMesh.visible = save.mode === 'koth';
+    hillPos = { x: 0, z: 0 };
+    hillMoveT = 0;
+    matchTimer = save.mode === 'br' ? 150 : 120;
+
+    const pInfo = PAINTS.find(x => x.id === save.paint) || PAINTS[0];
+    const spawnSpots = [
+      [0, 38], [0, -38], [38, 0], [-38, 0], [26, 26], [-26, -26]
+    ];
+
+    // Joueur
+    racers.push(createRacer(
+      'player', 'Toi', true, save.kart, pInfo.hex,
+      save.mode === 'team' ? 'blue' : null,
+      spawnSpots[0][0], spawnSpots[0][1]
+    ));
+
+    // 5 Bots IA intelligents
+    for (let i = 0; i < 5; i++) {
+      const botKart = KARTS[(i + 1) % KARTS.length].id;
+      const botPaint = PAINTS[(i + 2) % PAINTS.length].hex;
+      const team = save.mode === 'team' ? (i < 2 ? 'blue' : 'red') : null;
+      racers.push(createRacer(
+        'bot' + i, BOT_NAMES[i], false, botKart, botPaint, team,
+        spawnSpots[i + 1][0], spawnSpots[i + 1][1]
+      ));
+    }
+
+    matchState = 'playing';
+    document.getElementById('menuLayer').classList.add('hidden');
+    document.getElementById('pauseModal').classList.add('hidden');
+    document.getElementById('endModal').classList.add('hidden');
+    document.getElementById('hud').style.display = 'flex';
+    document.getElementById('touchUI').style.display = '';
+    updateHud();
+  }
+
+  function damageRacer(victim, dmg, attacker) {
+    if (victim.respawnTimer > 0 || victim.eliminated) return;
+    if (victim.shieldTimer > 0) {
+      sfx(620, 420, 0.12, 'sine', 0.06);
+      return;
+    }
+    victim.hp -= dmg;
+    if (attacker && attacker !== victim) attacker.dmgDealt += dmg;
+    if (victim.isPlayer) sfx(160, 80, 0.15, 'sawtooth', 0.1);
+
+    if (victim.hp <= 0) {
+      victim.hp = 0;
+      spawnExplosion(victim.x, 1.2, victim.z, 0xff4522, 24);
+      sfx(120, 28, 0.4, 'sawtooth', 0.14);
+
+      if (attacker && attacker !== victim) {
+        attacker.kos++;
+        pushKoMsg(`${attacker.name} 💥 ${victim.name}`);
+      } else {
+        pushKoMsg(`💀 ${victim.name} détruit !`);
+      }
+
+      if (save.mode === 'br') {
+        victim.lives--;
+        if (victim.lives <= 0) {
+          victim.eliminated = true;
+          victim.mesh.visible = false;
+          if (victim.isPlayer) endMatch(false);
+          return;
+        }
+      }
+      victim.respawnTimer = 2.4;
+      victim.mesh.visible = false;
+    }
+  }
+
+  function useItem(r) {
+    if (!r.item || r.respawnTimer > 0 || r.eliminated) return;
+    const it = r.item;
+    r.item = null;
+
+    if (it === 'nitro') {
+      r.nitroTimer = 2.8;
+      if (r.isPlayer) sfx(240, 720, 0.25, 'triangle', 0.1);
+    } else if (it === 'shield') {
+      r.shieldTimer = 5.5;
+      if (r.isPlayer) sfx(420, 840, 0.2, 'sine', 0.09);
+    } else if (it === 'mine') {
+      const m = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.75, 0.85, 0.35, 12),
+        new THREE.MeshBasicMaterial({ color: 0xff2a4b })
+      );
+      const mx = r.x + Math.sin(r.angle) * 2.8;
+      const mz = r.z + Math.cos(r.angle) * 2.8;
+      m.position.set(mx, 0.2, mz);
+      scene.add(m);
+      mines.push({ mesh: m, x: mx, z: mz, owner: r, life: 22 });
+      if (r.isPlayer) sfx(200, 120, 0.12, 'square', 0.08);
+    } else if (it === 'emp') {
+      spawnExplosion(r.x, 0.8, r.z, 0x00e5ff, 22);
+      if (r.isPlayer) sfx(780, 120, 0.3, 'sawtooth', 0.11);
+      racers.forEach(o => {
+        if (o === r || (r.team && o.team === r.team) || o.respawnTimer > 0) return;
+        const dist = Math.hypot(o.x - r.x, o.z - r.z);
+        if (dist < 14) {
+          o.stunTimer = 1.6;
+          o.item = null;
+          damageRacer(o, 35, r);
+        }
+      });
+    } else if (it === 'missile' || it === 'triple') {
+      const angles = it === 'triple' ? [-0.16, 0, 0.16] : [0];
+      if (r.isPlayer) sfx(520, 180, 0.18, 'sawtooth', 0.09);
+      angles.forEach(off => {
+        const ang = r.angle + off;
+        const proj = new THREE.Mesh(
+          new THREE.ConeGeometry(0.28, 1.35, 8),
+          new THREE.MeshBasicMaterial({ color: it === 'missile' ? 0x00e5ff : 0xff6b00 })
+        );
+        proj.rotation.x = -Math.PI / 2;
+        const wrap = new THREE.Group();
+        wrap.add(proj);
+        wrap.position.set(r.x - Math.sin(ang) * 2.2, 0.85, r.z - Math.cos(ang) * 2.2);
+        wrap.rotation.y = ang;
+        scene.add(wrap);
+        projectiles.push({
+          mesh: wrap, x: wrap.position.x, z: wrap.position.z,
+          angle: ang, speed: 68, homing: it === 'missile', owner: r, life: 3.4
+        });
+      });
+    }
+  }
+
+  function endMatch(playerWon) {
+    matchState = 'ended';
+    const pl = racers[0];
+    const reward = (playerWon ? 120 : 45) + pl.kos * 20;
+    save.coins += reward;
+    writeSave();
+
+    document.getElementById('endTitle').textContent = playerWon ? '🏆 VICTOIRE !' : 'FIN DE PARTIE';
+    document.getElementById('endTitle').style.color = playerWon ? 'var(--gold)' : 'var(--accent)';
+    document.getElementById('endSub').textContent = playerWon ? 'Tu as écrasé la concurrence !' : 'Beau combat dans l’arène !';
+    document.getElementById('endKos').textContent = pl.kos;
+    document.getElementById('endDmg').textContent = Math.floor(pl.dmgDealt);
+    document.getElementById('endReward').textContent = `+${reward} Pièces`;
+    document.getElementById('endModal').classList.remove('hidden');
+  }
+
+  function updateHud() {
+    const pl = racers[0];
+    if (!pl) return;
+    document.getElementById('hudHpTxt').textContent = `${Math.ceil(pl.hp)} / ${pl.maxHp}`;
+    document.getElementById('hudHpBar').style.width = `${(pl.hp / pl.maxHp) * 100}%`;
+    document.getElementById('hudBoostBar').style.width = `${Math.min(100, pl.driftBoost * 100)}%`;
+    document.getElementById('hudVelo').textContent = `${Math.floor(Math.abs(pl.speed) * 4)} km/h`;
+
+    const itObj = ITEMS.find(x => x.id === pl.item);
+    document.getElementById('itemIcon').textContent = itObj ? itObj.icon : '❔';
+    document.getElementById('itemName').textContent = itObj ? itObj.name : 'VIDE';
+
+    const mins = Math.floor(matchTimer / 60);
+    const secs = Math.floor(matchTimer % 60);
+    document.getElementById('hudTimer').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+    if (save.mode === 'ffa') {
+      document.getElementById('lblModeScore').textContent = 'TES K.O.';
+      document.getElementById('hudScore').textContent = `${pl.kos} / 10`;
+      const sorted = [...racers].sort((a, b) => b.kos - a.kos);
+      document.getElementById('hudRank').textContent = `${sorted.indexOf(pl) + 1}e`;
+    } else if (save.mode === 'team') {
+      const blueKos = racers.filter(r => r.team === 'blue').reduce((s, r) => s + r.kos, 0);
+      const redKos = racers.filter(r => r.team === 'red').reduce((s, r) => s + r.kos, 0);
+      document.getElementById('lblModeScore').textContent = 'BLEU VS ROUGE';
+      document.getElementById('hudScore').textContent = `${blueKos} - ${redKos}`;
+      document.getElementById('hudRank').textContent = blueKos >= redKos ? 'En tête' : 'En retard';
+    } else if (save.mode === 'br') {
+      const alive = racers.filter(r => !r.eliminated).length;
+      document.getElementById('lblModeScore').textContent = 'VIES';
+      document.getElementById('hudScore').textContent = `${'❤️'.repeat(Math.max(0, pl.lives))}`;
+      document.getElementById('hudRank').textContent = `${alive} en vie`;
+    } else if (save.mode === 'koth') {
+      document.getElementById('lblModeScore').textContent = 'ZONE';
+      document.getElementById('hudScore').textContent = `${Math.floor(pl.hillPts)} / 100`;
+      const sorted = [...racers].sort((a, b) => b.hillPts - a.hillPts);
+      document.getElementById('hudRank').textContent = `${sorted.indexOf(pl) + 1}e`;
+    }
+  }
+
+  function drawMinimap() {
+    const mm = document.getElementById('minimap');
+    const g = mm.getContext('2d');
+    g.clearRect(0, 0, 132, 132);
+    const scale = 58 / ARENA_R;
+
+    // Bord arène
+    g.strokeStyle = 'rgba(255,255,255,0.28)';
+    g.lineWidth = 2;
+    g.beginPath(); g.arc(66, 66, 58, 0, Math.PI * 2); g.stroke();
+
+    if (save.mode === 'br') {
+      g.strokeStyle = '#ff2a6d';
+      g.beginPath(); g.arc(66, 66, brRadius * scale, 0, Math.PI * 2); g.stroke();
+    } else if (save.mode === 'koth') {
+      g.fillStyle = 'rgba(34, 197, 94, 0.35)';
+      g.beginPath(); g.arc(66 + hillPos.x * scale, 66 + hillPos.z * scale, 7.5 * scale, 0, Math.PI * 2); g.fill();
+    }
+
+    // Caisses
+    g.fillStyle = '#facc15';
+    itemBoxes.forEach(b => {
+      if (b.timer <= 0) g.fillRect(65 + b.x * scale, 65 + b.z * scale, 3, 3);
+    });
+
+    // Karts
+    racers.forEach(r => {
+      if (r.eliminated || r.respawnTimer > 0) return;
+      g.fillStyle = r.isPlayer ? '#00e5ff' : (r.team === 'blue' ? '#60a5fa' : '#ff3e6c');
+      g.beginPath();
+      g.arc(66 + r.x * scale, 66 + r.z * scale, r.isPlayer ? 4.5 : 3.2, 0, Math.PI * 2);
+      g.fill();
+    });
+  }
+
+  // =========================================================
+  // BOUCLE DE SIMULATION & RENDU
+  // =========================================================
+  let prevTime = performance.now();
+  function animate(now) {
+    requestAnimationFrame(animate);
+    const dt = Math.min((now - prevTime) / 1000, 0.05);
+    prevTime = now;
+
+    if (matchState === 'menu') {
+      showroomAng += dt * 0.45;
+      if (racers[0]) {
+        camera.position.set(Math.sin(showroomAng) * 5.2, 2.3, Math.cos(showroomAng) * 5.2);
+        camera.lookAt(0, 0.7, 0);
+      }
+      renderer.render(scene, camera);
+      return;
+    }
+
+    if (matchState === 'playing') {
+      matchTimer -= dt;
+      if (matchTimer <= 0) {
+        matchTimer = 0;
+        const pl = racers[0];
+        const sorted = [...racers].sort((a, b) => save.mode === 'koth' ? b.hillPts - a.hillPts : b.kos - a.kos);
+        endMatch(sorted[0] === pl);
+      }
+
+      // Battle Royale : rétrécissement de la zone
+      if (save.mode === 'br') {
+        brRadius = Math.max(14, brRadius - dt * 0.36);
+        zoneRingMesh.scale.set(brRadius / ARENA_R, 1, brRadius / ARENA_R);
+      }
+
+      // Roi de la Colline : zone qui bouge doucement
+      if (save.mode === 'koth') {
+        hillMoveT += dt * 0.25;
+        hillPos.x = Math.sin(hillMoveT) * 22;
+        hillPos.z = Math.cos(hillMoveT * 0.7) * 22;
+        hillMesh.position.set(hillPos.x, 0.08, hillPos.z);
+      }
+
+      // Caisses mystères
+      itemBoxes.forEach(b => {
+        if (b.timer > 0) {
+          b.timer -= dt;
+          if (b.timer <= 0) b.mesh.visible = true;
+        } else {
+          b.mesh.rotation.y += dt * 2.2;
+          b.mesh.rotation.x += dt * 1.1;
+        }
+      });
+
+      // Mise à jour des Karts (Joueur + Bots)
+      for (const r of racers) {
+        if (r.eliminated) continue;
+        if (r.respawnTimer > 0) {
+          r.respawnTimer -= dt;
+          if (r.respawnTimer <= 0) {
+            const ang = Math.random() * Math.PI * 2;
+            const dist = Math.min(36, brRadius - 6);
+            r.x = Math.sin(ang) * dist;
+            r.z = Math.cos(ang) * dist;
+            r.hp = r.maxHp;
+            r.speed = 0;
+            r.mesh.visible = true;
+          }
+          continue;
+        }
+
+        if (r.shieldTimer > 0) r.shieldTimer = Math.max(0, r.shieldTimer - dt);
+        if (r.nitroTimer > 0) r.nitroTimer = Math.max(0, r.nitroTimer - dt);
+        if (r.stunTimer > 0) r.stunTimer = Math.max(0, r.stunTimer - dt);
+        r.shieldMesh.visible = r.shieldTimer > 0;
+        r.shieldMesh.rotation.y += dt * 2;
+
+        let gas = 0, turn = 0, drifting = false;
+
+        if (r.isPlayer) {
+          if (keys.ArrowUp || keys.KeyW || keys.KeyZ || touch.gas) gas += 1;
+          if (keys.ArrowDown || keys.KeyS || touch.brake) gas -= 0.7;
+          if (keys.ArrowLeft || keys.KeyA || keys.KeyQ || touch.left) turn += 1;
+          if (keys.ArrowRight || keys.KeyD || touch.right) turn -= 1;
+          drifting = !!(keys.ShiftLeft || keys.ShiftRight || touch.drift) && Math.abs(r.speed) > 14 && Math.abs(turn) > 0;
+        } else {
+          // IA : cherche une caisse si vide, sinon cible un ennemi ou la colline
+          r.aiTimer -= dt;
+          let targetX = 0, targetZ = 0;
+          if (save.mode === 'koth' && Math.random() < 0.7) {
+            targetX = hillPos.x; targetZ = hillPos.z;
+          } else if (!r.item) {
+            let bestBox = null, bestD = 9999;
+            itemBoxes.forEach(b => {
+              if (b.timer <= 0) {
+                const d = Math.hypot(b.x - r.x, b.z - r.z);
+                if (d < bestD) { bestD = d; bestBox = b; }
+              }
+            });
+            if (bestBox) { targetX = bestBox.x; targetZ = bestBox.z; }
+          } else {
+            let foe = null, bestD = 9999;
+            racers.forEach(o => {
+              if (o === r || o.eliminated || o.respawnTimer > 0 || (r.team && o.team === r.team)) return;
+              const d = Math.hypot(o.x - r.x, o.z - r.z);
+              if (d < bestD) { bestD = d; foe = o; }
+            });
+            if (foe) {
+              targetX = foe.x; targetZ = foe.z;
+              // Tir IA si aligné
+              const angTo = Math.atan2(r.x - foe.x, r.z - foe.z);
+              let diff = Math.atan2(Math.sin(angTo - r.angle), Math.cos(angTo - r.angle));
+              if (r.item === 'emp' && bestD < 11) useItem(r);
+              else if ((r.item === 'shield' || r.item === 'nitro') && Math.random() < 0.04) useItem(r);
+              else if (r.item === 'mine' && bestD < 12 && Math.random() < 0.05) useItem(r);
+              else if ((r.item === 'missile' || r.item === 'triple') && Math.abs(diff) < 0.35 && bestD < 45 && Math.random() < 0.06) useItem(r);
+            }
+          }
+
+          // Éviter le bord de la zone BR ou l'arène
+          const distCenter = Math.hypot(r.x, r.z);
+          if (distCenter > (save.mode === 'br' ? brRadius - 6 : ARENA_R - 8)) {
+            targetX = 0; targetZ = 0;
+          }
+
+          const desired = Math.atan2(r.x - targetX, r.z - targetZ);
+          const diff = Math.atan2(Math.sin(desired - r.angle), Math.cos(desired - r.angle));
+          turn = Math.max(-1, Math.min(1, diff * 2.5));
+          gas = r.stunTimer > 0 ? 0.2 : 1;
+        }
+
+        if (r.stunTimer > 0) {
+          r.speed *= 0.92;
+          r.angle += dt * 7;
+        } else {
+          const topSpd = r.maxSpeed * (r.nitroTimer > 0 ? 1.48 : 1) + (r.driftBoost >= 1 && !drifting ? 10 : 0);
+          if (gas > 0) r.speed += gas * 46 * dt;
+          else if (gas < 0) r.speed += gas * 55 * dt;
+          else r.speed *= Math.pow(0.25, dt);
+
+          r.speed = Math.max(-14, Math.min(topSpd, r.speed));
+          r.angle += turn * r.turnSpeed * (drifting ? 1.35 : 1) * (r.speed >= 0 ? 1 : -1) * dt;
+
+          if (drifting) {
+            r.driftBoost = Math.min(1, r.driftBoost + dt * 0.75);
+          } else if (r.driftBoost >= 0.99) {
+            r.nitroTimer = Math.max(r.nitroTimer, 0.9);
+            r.driftBoost = 0;
+            if (r.isPlayer) sfx(280, 620, 0.16, 'triangle', 0.08);
+          } else {
+            r.driftBoost = Math.max(0, r.driftBoost - dt * 1.4);
+          }
+        }
+
+        r.x -= Math.sin(r.angle) * r.speed * dt;
+        r.z -= Math.cos(r.angle) * r.speed * dt;
+
+        // Saut & Gravité sur tremplins
+        for (const rm of ramps) {
+          if (Math.hypot(r.x - rm.x, r.z - rm.z) < rm.r && r.y <= 0.1 && Math.abs(r.speed) > 16) {
+            r.vy = 9.5;
+          }
+        }
+        if (r.y > 0 || r.vy > 0) {
+          r.y += r.vy * dt;
+          r.vy -= 24 * dt;
+          if (r.y <= 0) { r.y = 0; r.vy = 0; }
+        }
+
+        // Dalles Boost
+        for (const bp of boostPads) {
+          if (Math.hypot(r.x - bp.x, r.z - bp.z) < bp.r) {
+            r.nitroTimer = Math.max(r.nitroTimer, 1.1);
+          }
+        }
+
+        // Ramassage Caisses Mystères
+        for (const b of itemBoxes) {
+          if (b.timer <= 0 && Math.hypot(r.x - b.x, r.z - b.z) < 2.2) {
+            b.timer = 5.5;
+            b.mesh.visible = false;
+            if (!r.item) {
+              r.item = ITEMS[Math.floor(Math.random() * ITEMS.length)].id;
+              if (r.isPlayer) sfx(520, 880, 0.14, 'triangle', 0.08);
+            }
+          }
+        }
+
+        // Collisions Piliers & Murs de l'arène
+        for (const obs of obstacles) {
+          const dx = r.x - obs.x, dz = r.z - obs.z;
+          const dist = Math.hypot(dx, dz);
+          const minD = obs.r + 1.4;
+          if (dist < minD && dist > 0.001) {
+            r.x = obs.x + (dx / dist) * minD;
+            r.z = obs.z + (dz / dist) * minD;
+            r.speed *= 0.55;
+          }
+        }
+        const dOrig = Math.hypot(r.x, r.z);
+        if (dOrig > ARENA_R - 2.2) {
+          r.x = (r.x / dOrig) * (ARENA_R - 2.2);
+          r.z = (r.z / dOrig) * (ARENA_R - 2.2);
+          r.speed *= 0.65;
+        }
+
+        // Dégâts hors zone Battle Royale
+        if (save.mode === 'br' && dOrig > brRadius) {
+          damageRacer(r, 18 * dt, null);
+        }
+
+        // Points Roi de la Colline
+        if (save.mode === 'koth' && Math.hypot(r.x - hillPos.x, r.z - hillPos.z) < 7.5) {
+          r.hillPts += 10 * dt;
+          if (r.hillPts >= 100) endMatch(r.isPlayer || (r.team && r.team === 'blue'));
+        }
+
+        r.mesh.position.set(r.x, r.y, r.z);
+        r.mesh.rotation.y = r.angle;
+        r.mesh.rotation.z = drifting ? -turn * 0.18 : -turn * 0.07;
+      }
+
+      // Collisions Kart-vs-Kart
+      for (let i = 0; i < racers.length; i++) {
+        for (let j = i + 1; j < racers.length; j++) {
+          const a = racers[i], b = racers[j];
+          if (a.eliminated || b.eliminated || a.respawnTimer > 0 || b.respawnTimer > 0) continue;
+          const dx = b.x - a.x, dz = b.z - a.z;
+          const dist = Math.hypot(dx, dz);
+          if (dist < 2.6 && dist > 0.001) {
+            const nx = dx / dist, nz = dz / dist;
+            const push = (2.6 - dist) * 0.5;
+            a.x -= nx * push; a.z -= nz * push;
+            b.x += nx * push; b.z += nz * push;
+            if (a.nitroTimer > 0 && (!a.team || a.team !== b.team)) damageRacer(b, 18, a);
+            if (b.nitroTimer > 0 && (!a.team || a.team !== b.team)) damageRacer(a, 18, b);
+          }
+        }
+      }
+
+      // Projectiles
+      for (let i = projectiles.length - 1; i >= 0; i--) {
+        const p = projectiles[i];
+        p.life -= dt;
+        if (p.homing) {
+          let target = null, bestD = 38;
+          racers.forEach(o => {
+            if (o === p.owner || o.eliminated || o.respawnTimer > 0 || (p.owner.team && o.team === p.owner.team)) return;
+            const d = Math.hypot(o.x - p.x, o.z - p.z);
+            if (d < bestD) { bestD = d; target = o; }
+          });
+          if (target) {
+            const angTo = Math.atan2(p.x - target.x, p.z - target.z);
+            const diff = Math.atan2(Math.sin(angTo - p.angle), Math.cos(angTo - p.angle));
+            p.angle += Math.max(-3.5, Math.min(3.5, diff * 4)) * dt;
+          }
+        }
+        p.x -= Math.sin(p.angle) * p.speed * dt;
+        p.z -= Math.cos(p.angle) * p.speed * dt;
+        p.mesh.position.set(p.x, 0.85, p.z);
+        p.mesh.rotation.y = p.angle;
+
+        let hit = p.life <= 0 || Math.hypot(p.x, p.z) > ARENA_R - 1;
+        for (const obs of obstacles) {
+          if (Math.hypot(p.x - obs.x, p.z - obs.z) < obs.r + 0.5) hit = true;
+        }
+        if (!hit) {
+          for (const r of racers) {
+            if (r === p.owner || r.eliminated || r.respawnTimer > 0 || (p.owner.team && r.team === p.owner.team)) continue;
+            if (Math.hypot(p.x - r.x, p.z - r.z) < 2.0) {
+              damageRacer(r, 42, p.owner);
+              hit = true;
+              break;
+            }
+          }
+        }
+        if (hit) {
+          spawnExplosion(p.x, 0.9, p.z, 0xffaa00, 12);
+          scene.remove(p.mesh);
+          projectiles.splice(i, 1);
+        }
+      }
+
+      // Mines
+      for (let i = mines.length - 1; i >= 0; i--) {
+        const m = mines[i];
+        m.life -= dt;
+        let boom = m.life <= 0;
+        if (!boom) {
+          for (const r of racers) {
+            if (r === m.owner || r.eliminated || r.respawnTimer > 0 || (m.owner.team && r.team === m.owner.team)) continue;
+            if (Math.hypot(m.x - r.x, m.z - r.z) < 2.2) {
+              damageRacer(r, 48, m.owner);
+              boom = true;
+              break;
+            }
+          }
+        }
+        if (boom) {
+          spawnExplosion(m.x, 0.6, m.z, 0xff2a4b, 16);
+          scene.remove(m.mesh);
+          mines.splice(i, 1);
+        }
+      }
+
+      // Particules d'explosion
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const pt = particles[i];
+        pt.life -= dt;
+        pt.mesh.position.x += pt.vx * dt;
+        pt.mesh.position.y += pt.vy * dt;
+        pt.mesh.position.z += pt.vz * dt;
+        pt.vy -= 28 * dt;
+        if (pt.mesh.position.y < 0.2) pt.mesh.position.y = 0.2;
+        if (pt.life <= 0) {
+          scene.remove(pt.mesh);
+          particles.splice(i, 1);
+        }
+      }
+
+      // Conditions de victoire K.O.
+      if (save.mode === 'ffa') {
+        const winner = racers.find(r => r.kos >= 10);
+        if (winner) endMatch(winner.isPlayer);
+      } else if (save.mode === 'team') {
+        const blueKos = racers.filter(r => r.team === 'blue').reduce((s, r) => s + r.kos, 0);
+        const redKos = racers.filter(r => r.team === 'red').reduce((s, r) => s + r.kos, 0);
+        if (blueKos >= 15) endMatch(true);
+        else if (redKos >= 15) endMatch(false);
+      } else if (save.mode === 'br') {
+        const alive = racers.filter(r => !r.eliminated);
+        if (alive.length <= 1) endMatch(alive[0] && alive[0].isPlayer);
+      }
+
+      // Caméra de suivi fluide derrière le Kart du joueur
+      const pl = racers[0];
+      const camDist = 7.6 + (pl.nitroTimer > 0 ? 1.5 : 0);
+      const targetCamX = pl.x + Math.sin(pl.angle) * camDist;
+      const targetCamZ = pl.z + Math.cos(pl.angle) * camDist;
+      camera.position.x += (targetCamX - camera.position.x) * Math.min(1, dt * 8);
+      camera.position.z += (targetCamZ - camera.position.z) * Math.min(1, dt * 8);
+      camera.position.y += (3.8 + pl.y * 0.5 - camera.position.y) * Math.min(1, dt * 8);
+      camera.lookAt(pl.x - Math.sin(pl.angle) * 6, 1.0 + pl.y * 0.4, pl.z - Math.cos(pl.angle) * 6);
+
+      updateHud();
+      drawMinimap();
+    }
+
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(animate);
+
+  // =========================================================
+  // CONTRÔLES CLAVIER & TACTILE
+  // =========================================================
+  window.addEventListener('keydown', e => {
+    keys[e.code] = true;
+    if (e.code === 'Space' && matchState === 'playing') {
+      e.preventDefault();
+      if (!e.repeat && racers[0]) useItem(racers[0]);
+    }
+    if (e.code === 'Escape' || e.code === 'KeyP') {
+      if (matchState === 'playing') {
+        matchState = 'paused';
+        document.getElementById('pauseModal').classList.remove('hidden');
+      } else if (matchState === 'paused') {
+        matchState = 'playing';
+        document.getElementById('pauseModal').classList.add('hidden');
+      }
+    }
+  });
+  window.addEventListener('keyup', e => { keys[e.code] = false; });
+
+  function bindTouch(id, prop) {
+    const el = document.getElementById(id);
+    el.addEventListener('touchstart', e => { e.preventDefault(); touch[prop] = true; }, { passive: false });
+    el.addEventListener('touchend', () => { touch[prop] = false; });
+  }
+  bindTouch('tLeft', 'left'); bindTouch('tRight', 'right');
+  bindTouch('tGas', 'gas'); bindTouch('tBrake', 'brake'); bindTouch('tDrift', 'drift');
+  document.getElementById('tFire').addEventListener('touchstart', e => {
+    e.preventDefault();
+    if (matchState === 'playing' && racers[0]) useItem(racers[0]);
+  }, { passive: false });
+
+  // =========================================================
+  // INTERFACE MENU
+  // =========================================================
+  function refreshUI() {
+    document.getElementById('menuCoins').textContent = save.coins;
+    document.getElementById('btnMute').textContent = save.muted ? '🔇' : '🔊';
+
+    const mGrid = document.getElementById('modesGrid');
+    mGrid.innerHTML = '';
+    MODES.forEach(m => {
+      const b = document.createElement('button');
+      b.className = 'opt-btn' + (save.mode === m.id ? ' active' : '');
+      b.innerHTML = `<div class="opt-t">${m.name}</div><div class="opt-s">${m.sub}</div>`;
+      b.onclick = () => { save.mode = m.id; writeSave(); refreshUI(); };
+      mGrid.appendChild(b);
+    });
+
+    const aGrid = document.getElementById('arenasGrid');
+    aGrid.innerHTML = '';
+    ARENAS.forEach(a => {
+      const b = document.createElement('button');
+      b.className = 'opt-btn' + (save.arena === a.id ? ' active' : '');
+      b.innerHTML = `<div class="opt-t" style="justify-content:center;font-size:12px;">${a.name}</div>`;
+      b.onclick = () => { save.arena = a.id; writeSave(); buildShowroomKart(); refreshUI(); };
+      aGrid.appendChild(b);
+    });
+
+    const kGrid = document.getElementById('kartsGrid');
+    kGrid.innerHTML = '';
+    KARTS.forEach(k => {
+      const unl = save.unlocked.includes(k.id);
+      const eq = save.kart === k.id;
+      const b = document.createElement('button');
+      b.className = 'opt-btn' + (eq ? ' active' : '');
+      b.innerHTML = `
+        <div class="opt-t"><span>${k.name}</span><span style="color:${eq ? '#00e5ff' : unl ? '#22c55e' : '#ffcc00'}">${eq ? 'OK' : unl ? 'CHOISIR' : k.price}</span></div>
+        <div class="opt-s">Vit.${k.speed} • PV ${k.hp}</div>
+      `;
+      b.onclick = () => {
+        initAudio();
+        if (unl) {
+          save.kart = k.id; writeSave(); buildShowroomKart(); refreshUI();
+          sfx(500, 720, 0.08);
+        } else if (save.coins >= k.price) {
+          save.coins -= k.price; save.unlocked.push(k.id); save.kart = k.id;
+          writeSave(); buildShowroomKart(); refreshUI();
+          sfx(420, 880, 0.14, 'triangle');
+        }
+      };
+      kGrid.appendChild(b);
+    });
+
+    const pRow = document.getElementById('paintRow');
+    pRow.innerHTML = '';
+    PAINTS.forEach(p => {
+      const d = document.createElement('div');
+      d.className = 'paint-dot' + (save.paint === p.id ? ' active' : '');
+      d.style.background = p.css;
+      d.onclick = () => { save.paint = p.id; writeSave(); buildShowroomKart(); refreshUI(); };
+      pRow.appendChild(d);
+    });
+  }
+
+  function backToMenu() {
+    matchState = 'menu';
+    document.getElementById('hud').style.display = 'none';
+    document.getElementById('touchUI').style.display = 'none';
+    document.getElementById('pauseModal').classList.add('hidden');
+    document.getElementById('endModal').classList.add('hidden');
+    document.getElementById('menuLayer').classList.remove('hidden');
+    buildShowroomKart();
+    refreshUI();
+  }
+
+  document.getElementById('btnStart').onclick = startMatch;
+  document.getElementById('btnRetry').onclick = startMatch;
+  document.getElementById('btnPauseMenu').onclick = backToMenu;
+  document.getElementById('btnEndMenu').onclick = backToMenu;
+  document.getElementById('btnHome').onclick = backToMenu;
+  document.getElementById('btnPause').onclick = () => {
+    if (matchState === 'playing') {
+      matchState = 'paused';
+      document.getElementById('pauseModal').classList.remove('hidden');
+    }
+  };
+  document.getElementById('btnResume').onclick = () => {
+    matchState = 'playing';
+    document.getElementById('pauseModal').classList.add('hidden');
+  };
+  document.getElementById('btnMute').onclick = () => {
+    save.muted = !save.muted; writeSave();
+    if (!save.muted) initAudio();
+    refreshUI();
+  };
+
+  buildShowroomKart();
+  refreshUI();
+})();
+</script>
+</body>
+</html>

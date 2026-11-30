@@ -1,0 +1,6 @@
+{
+  "name": "ROBOT FACTORY IDLE : DE L’ATELIER À L’IA",
+  "description": "Jeu Idle Clicker 3D WebGL avec Three.js : évoluez du garage en bois au réseau planétaire IA, débloquez des algorithmes, interceptez des drones dorés et lancez la Singularité V2.0.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Deep Mine Idle : Mine Profonde & Forge",
+  "description": "Jeu Idle Clicker HTML5 Canvas 2D complet avec strates souterraines, assistants animés, forge d'alliages, météorites, succès et prestige.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

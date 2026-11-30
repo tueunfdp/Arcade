@@ -1,0 +1,3324 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ARCHITECTE STELLAIRE : EMPIRE SPATIAL</title>
+  <meta name="description" content="Jeu spatial 3D Idle Clicker en WebGL : bâtissez votre flotte orbitale, érigez une Sphère de Dyson autour de l'étoile et ouvrez le Trou de Ver." />
+  <meta property="og:title" content="ARCHITECTE STELLAIRE : EMPIRE SPATIAL" />
+  <meta property="og:description" content="Construisez un empire galactique en 3D : vaisseaux orbitaux, Sphère de Dyson et arbre de Matière Noire." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-void: #03060c;
+      --panel-bg: rgba(7, 13, 25, 0.80);
+      --panel-bg-solid: rgba(7, 13, 25, 0.94);
+      --card-bg: rgba(13, 22, 40, 0.78);
+      --border-hairline: rgba(56, 189, 248, 0.18);
+      --border-strong: rgba(56, 189, 248, 0.42);
+      --cyan: #06b6d4;
+      --cyan-bright: #38bdf8;
+      --amber: #f59e0b;
+      --amber-bright: #fbbf24;
+      --purple: #a855f7;
+      --purple-bright: #c084fc;
+      --emerald: #10b981;
+      --danger: #ef4444;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --font-display: 'Orbitron', system-ui, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      touch-action: none;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: radial-gradient(circle at 38% 50%, #091326 0%, #03060c 72%);
+    }
+
+    #canvas-container canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      outline: none;
+    }
+
+    .glass-panel {
+      background: var(--panel-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-hairline);
+    }
+
+    body.software-gl .glass-panel {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: var(--panel-bg-solid);
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-mono);
+    }
+
+    /* Floating click feedback texts */
+    #floating-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 15;
+      overflow: hidden;
+    }
+
+    .float-text {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+      animation: floatUp 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translate(-50%, -30%) scale(0.85); }
+      15% { opacity: 1; transform: translate(-50%, -65%) scale(1.06); }
+      100% { opacity: 0; transform: translate(-50%, -175%) scale(0.95); }
+    }
+
+    /* Top HUD Bar */
+    #top-hud {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      right: 432px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .hud-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      pointer-events: auto;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .galaxy-meta {
+      font-size: 0.75rem;
+      color: var(--cyan-bright);
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .resources-strip {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .res-item {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .res-label {
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .res-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+    }
+
+    .res-val {
+      font-size: 1.05rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .res-rate {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .c-energy { color: var(--cyan-bright); }
+    .c-credits { color: var(--amber-bright); }
+    .c-dm { color: var(--purple-bright); }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .hud-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 8px;
+      background: rgba(15, 25, 45, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .hud-btn:hover {
+      background: rgba(6, 182, 212, 0.16);
+      border-color: var(--border-strong);
+    }
+
+    .hud-btn:active {
+      transform: scale(0.97);
+    }
+
+    .hud-btn.active {
+      background: rgba(6, 182, 212, 0.24);
+      border-color: var(--cyan-bright);
+      color: #ffffff;
+    }
+
+    .hud-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Active boost banner */
+    #boost-banner {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      color: #fef3c7;
+      font-size: 0.78rem;
+      font-weight: 600;
+      align-self: flex-start;
+      pointer-events: auto;
+    }
+
+    #boost-banner.visible {
+      display: inline-flex;
+    }
+
+    /* Right Management Panel (Desktop) */
+    #control-panel {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      bottom: 12px;
+      width: 408px;
+      z-index: 25;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #mobile-drawer-handle {
+      display: none;
+    }
+
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      padding: 8px;
+      background: rgba(4, 8, 17, 0.72);
+      border-bottom: 1px solid var(--border-hairline);
+      flex-shrink: 0;
+    }
+
+    .tab-btn {
+      padding: 8px 4px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .tab-btn.active {
+      background: rgba(6, 182, 212, 0.2);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #ffffff;
+    }
+
+    .tab-btn.prestige-tab.active {
+      background: rgba(168, 85, 247, 0.24);
+      border-color: rgba(192, 132, 252, 0.5);
+    }
+
+    /* AdSense Boost Quick Strip */
+    .ad-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: rgba(8, 15, 30, 0.55);
+      flex-shrink: 0;
+    }
+
+    .ad-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      background: rgba(245, 158, 11, 0.1);
+      color: var(--amber-bright);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .ad-btn:hover:not(:disabled) {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: rgba(251, 191, 36, 0.65);
+    }
+
+    .ad-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    /* Panel Scrollable Content */
+    .panel-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      touch-action: pan-y;
+    }
+
+    .panel-body::-webkit-scrollbar {
+      width: 6px;
+    }
+    .panel-body::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 3px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+    }
+
+    .qty-bar {
+      display: flex;
+      gap: 4px;
+      background: rgba(4, 8, 17, 0.7);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .qty-btn {
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .qty-btn.active {
+      background: var(--cyan);
+      color: #03060c;
+    }
+
+    /* Item Cards */
+    .item-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 10px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.15s ease;
+    }
+
+    .item-card.affordable {
+      border-color: rgba(56, 189, 248, 0.36);
+    }
+
+    .item-card.prestige-card {
+      border-color: rgba(192, 132, 252, 0.32);
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .item-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .item-meta {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+
+    .item-count {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--cyan-bright);
+      white-space: nowrap;
+    }
+
+    .item-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .item-prod {
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+    }
+
+    .buy-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(6, 182, 212, 0.18);
+      color: #ffffff;
+      font-family: var(--font-body);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+
+    .buy-btn:hover:not(:disabled) {
+      background: var(--cyan);
+      color: #03060c;
+    }
+
+    .buy-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+      border-color: rgba(148, 163, 184, 0.18);
+      background: rgba(15, 23, 42, 0.5);
+      color: var(--text-muted);
+    }
+
+    .buy-btn.amber {
+      border-color: rgba(251, 191, 36, 0.5);
+      background: rgba(245, 158, 11, 0.18);
+      color: #fef3c7;
+    }
+
+    .buy-btn.amber:hover:not(:disabled) {
+      background: var(--amber);
+      color: #03060c;
+    }
+
+    .buy-btn.purple {
+      border-color: rgba(192, 132, 252, 0.55);
+      background: rgba(168, 85, 247, 0.22);
+      color: #f3e8ff;
+    }
+
+    .buy-btn.purple:hover:not(:disabled) {
+      background: var(--purple);
+      color: #ffffff;
+    }
+
+    /* Dyson Progress Bar */
+    .dyson-hero {
+      background: rgba(13, 22, 40, 0.85);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(2, 6, 14, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--amber-bright));
+      transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Dark Matter Skill Tree SVG + Nodes */
+    .tree-container {
+      position: relative;
+      width: 100%;
+      height: 410px;
+      background: rgba(4, 9, 19, 0.72);
+      border: 1px solid rgba(168, 85, 247, 0.28);
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .tree-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .tree-node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 102px;
+      padding: 7px 6px;
+      border-radius: 9px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: var(--text-primary);
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .tree-node:hover {
+      transform: translate(-50%, -50%) scale(1.04);
+      border-color: var(--purple-bright);
+    }
+
+    .tree-node.unlocked {
+      background: rgba(88, 28, 135, 0.45);
+      border-color: var(--purple-bright);
+    }
+
+    .tree-node.available {
+      border-color: var(--cyan-bright);
+      background: rgba(8, 47, 73, 0.55);
+    }
+
+    .tree-node.locked {
+      opacity: 0.52;
+    }
+
+    .tree-node-title {
+      font-size: 0.67rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .tree-node-cost {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--purple-bright);
+      margin-top: 3px;
+    }
+
+    .node-inspector {
+      background: var(--card-bg);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 10px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Achievements Grid */
+    .ach-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(13, 22, 40, 0.8);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      font-size: 0.8rem;
+    }
+
+    .ach-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: rgba(10, 17, 32, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      opacity: 0.58;
+    }
+
+    .ach-item.done {
+      opacity: 1;
+      border-color: rgba(16, 185, 129, 0.42);
+      background: rgba(6, 78, 59, 0.22);
+    }
+
+    /* Toasts */
+    #toast-stack {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+      max-width: 340px;
+    }
+
+    .toast {
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: rgba(7, 15, 30, 0.94);
+      border: 1px solid var(--cyan-bright);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      animation: toastIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .toast.ach {
+      border-color: var(--emerald);
+    }
+
+    .toast.comet {
+      border-color: var(--amber-bright);
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 5, 12, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .modal-text {
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    textarea.save-box {
+      width: 100%;
+      height: 92px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      background: rgba(3, 6, 12, 0.9);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 8px;
+      resize: none;
+    }
+
+    /* Subtle helper hint at bottom-left */
+    #hint-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 16px;
+      z-index: 12;
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      pointer-events: none;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Mobile Responsive Layout (< 960px): Collapsible Bottom Drawer */
+    @media (max-width: 959px) {
+      #top-hud {
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        gap: 6px;
+      }
+
+      .hud-row {
+        padding: 8px 10px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .brand-title {
+        font-size: 0.78rem;
+      }
+
+      .resources-strip {
+        gap: 12px;
+      }
+
+      .res-val {
+        font-size: 0.9rem;
+      }
+
+      .hud-btn {
+        height: 30px;
+        padding: 0 8px;
+        font-size: 0.7rem;
+      }
+
+      .hud-btn span.btn-label-desktop {
+        display: none;
+      }
+
+      #control-panel {
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 54vh;
+        border-radius: 16px 16px 0 0;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+      }
+
+      #control-panel.collapsed {
+        transform: translateY(calc(54vh - 86px));
+      }
+
+      #mobile-drawer-handle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 7px 14px;
+        background: rgba(4, 8, 17, 0.9);
+        border-bottom: 1px solid var(--border-hairline);
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      #hint-bar {
+        display: none;
+      }
+
+      #toast-stack {
+        bottom: auto;
+        top: 118px;
+        left: 8px;
+        right: 8px;
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-container"></div>
+  <div id="floating-layer"></div>
+
+  <!-- Top HUD -->
+  <header id="top-hud">
+    <div class="hud-row glass-panel">
+      <div class="brand-block">
+        <div class="brand-title">ARCHITECTE STELLAIRE</div>
+        <div class="galaxy-meta" id="galaxy-label">Galaxie I</div>
+      </div>
+
+      <div class="resources-strip">
+        <div class="res-item">
+          <span class="res-label">Énergie Solaire</span>
+          <div class="res-value-row">
+            <span class="res-val tabular-nums c-energy" id="res-energy">0 ⚡</span>
+            <span class="res-rate tabular-nums" id="rate-energy">+0/s</span>
+          </div>
+        </div>
+        <div class="res-item">
+          <span class="res-label">Crédits</span>
+          <div class="res-value-row">
+            <span class="res-val tabular-nums c-credits" id="res-credits">0 ◈</span>
+            <span class="res-rate tabular-nums" id="rate-credits">+0/s</span>
+          </div>
+        </div>
+        <div class="res-item" id="dm-hud-box" style="display:none;">
+          <span class="res-label">Matière Noire</span>
+          <div class="res-value-row">
+            <span class="res-val tabular-nums c-dm" id="res-dm">0 ✦</span>
+            <span class="res-rate tabular-nums" id="dm-bonus">+0%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="hud-btn active" id="cam-planet" title="Centrer sur la planète">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><path d="M3 12a9 4 0 0 0 18 0"/></svg>
+          <span>Planète</span>
+        </button>
+        <button class="hud-btn" id="cam-sun" title="Vue Soleil & Sphère de Dyson">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <span>Dyson</span>
+        </button>
+        <button class="hud-btn" id="cam-system" title="Vue complète du système">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/></svg>
+          <span class="btn-label-desktop">Système</span>
+        </button>
+        <button class="hud-btn" id="cam-auto" title="Rotation automatique">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/></svg>
+          <span class="btn-label-desktop">Auto</span>
+        </button>
+        <button class="hud-btn" id="btn-mute" title="Activer ou couper le son">
+          <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg id="icon-sound-off" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+        <button class="hud-btn" id="btn-settings" title="Sauvegarde & Options">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="boost-banner" class="glass-panel">
+      <span id="boost-text">Hyperpropulsion active</span>
+      <span class="tabular-nums" id="boost-timer">00:00</span>
+    </div>
+  </header>
+
+  <div id="hint-bar">Cliquez sur la planète pour extraire de l'énergie · Faites glisser pour orbiter · Molette pour zoomer</div>
+
+  <!-- Control Panel (Right on Desktop, Collapsible Bottom Drawer on Mobile) -->
+  <aside id="control-panel" class="glass-panel">
+    <div id="mobile-drawer-handle">
+      <span style="font-family: var(--font-display); font-size: 0.75rem; font-weight: 700; color: var(--cyan-bright);">CENTRE DE COMMANDEMENT</span>
+      <span id="mobile-drawer-toggle-label" style="font-size: 0.75rem; color: var(--text-secondary); font-weight: 600;">▾ Réduire</span>
+    </div>
+
+    <nav class="tabs-bar">
+      <button class="tab-btn active" data-tab="empire">Empire</button>
+      <button class="tab-btn" data-tab="flotte">Flotte</button>
+      <button class="tab-btn" data-tab="dyson">Dyson</button>
+      <button class="tab-btn prestige-tab" data-tab="prestige">Prestige</button>
+      <button class="tab-btn" data-tab="succes">Succès</button>
+    </nav>
+
+    <div class="ad-strip">
+      <button class="ad-btn" id="btn-ad-boost">⚡ Hyperpropulsion x2 (3 min)</button>
+      <button class="ad-btn" id="btn-ad-comet">☄ Attirer Comète Dorée</button>
+    </div>
+
+    <div class="panel-body" id="panel-body"></div>
+  </aside>
+
+  <div id="toast-stack"></div>
+
+  <!-- Offline Progress Modal -->
+  <div class="modal-backdrop" id="modal-offline">
+    <div class="modal-card glass-panel">
+      <div class="modal-title">Rapport de Production Hors-Ligne</div>
+      <p class="modal-text" id="offline-message"></p>
+      <div style="display:flex; gap:14px; padding:12px; border-radius:10px; background:rgba(3,8,18,0.8); border:1px solid var(--border-hairline);">
+        <div style="flex:1;">
+          <div class="res-label">Énergie accumulée</div>
+          <div class="res-val tabular-nums c-energy" id="offline-energy">0 ⚡</div>
+        </div>
+        <div style="flex:1;">
+          <div class="res-label">Crédits accumulés</div>
+          <div class="res-val tabular-nums c-credits" id="offline-credits">0 ◈</div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="buy-btn" id="btn-offline-claim">Récupérer</button>
+        <button class="buy-btn amber" id="btn-offline-double">Doubler x2 (Pub)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings / Save Modal -->
+  <div class="modal-backdrop" id="modal-settings">
+    <div class="modal-card glass-panel">
+      <div class="modal-title">Gestion de la Sauvegarde & Statistiques</div>
+      <div class="modal-text" id="stats-summary" style="font-size:0.8rem;"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;">
+        <span class="res-label">Code de sauvegarde (Export / Import)</span>
+        <textarea class="save-box" id="save-textarea" placeholder="Cliquez sur Exporter pour générer votre code, ou collez un code ici pour l'importer..."></textarea>
+      </div>
+      <div class="modal-actions" style="justify-content:space-between;">
+        <div style="display:flex; gap:6px;">
+          <button class="hud-btn" id="btn-export">Exporter</button>
+          <button class="hud-btn" id="btn-import">Importer</button>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="hud-btn" id="btn-reset" style="border-color: rgba(239,68,68,0.5); color:#fca5a5;">Réinitialiser</button>
+          <button class="buy-btn" id="btn-settings-close">Fermer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    // =========================================================================
+    // 1. HOOKS GOOGLE ADSENSE H5 GAMES (PRÊTS POUR INTÉGRATION SDK)
+    // =========================================================================
+    /**
+     * Hook AdSense appelé lors du déclenchement d'un boost temporaire (Hyperpropulsion x2 ou Comète).
+     * Remplacez le corps par window.adBreak({ type: 'reward', ... }) lors du déploiement AdSense.
+     */
+    function onAdRewardBoost(kind, applyRewardCallback) {
+      // Intégration future :
+      // adBreak({ type: 'reward', name: kind, adDismissed: () => {}, adViewed: () => applyRewardCallback() });
+      applyRewardCallback();
+    }
+
+    /**
+     * Hook AdSense appelé lorsque le joueur choisit de doubler ses gains hors-ligne.
+     */
+    function onAdDoubleOffline(applyDoubleCallback) {
+      // Intégration future :
+      // adBreak({ type: 'reward', name: 'double_offline', adViewed: () => applyDoubleCallback() });
+      applyDoubleCallback();
+    }
+
+    /**
+     * Hook AdSense appelé lors de l'ouverture du Trou de Ver (Prestige).
+     */
+    function onPrestige(galaxyIndex, darkMatterGained) {
+      // Intégration future :
+      // adBreak({ type: 'next', name: 'prestige_wormhole_' + galaxyIndex });
+      void galaxyIndex;
+      void darkMatterGained;
+    }
+
+    // =========================================================================
+    // 2. TABLES DE DONNÉES JSON COMPACTES (CAMPAGNE 3H+)
+    // =========================================================================
+    const CLICK_UPGRADES = [
+      { id: 'cu1', name: 'Panneaux Solaires Orbitaux', desc: '+2 ⚡ et +2 ◈ par clic', costRes: 'energy', cost: 25, addE: 2, addC: 2 },
+      { id: 'cu2', name: 'Collecteur de Plasma', desc: '+8 ⚡ et +8 ◈ par clic', costRes: 'credits', cost: 180, addE: 8, addC: 8 },
+      { id: 'cu3', name: 'Surcharge Quantique', desc: '+35 ⚡ et +35 ◈ par clic', costRes: 'energy', cost: 1400, addE: 35, addC: 35 },
+      { id: 'cu4', name: 'Focalisateur Photovoltaïque', desc: '+160 ⚡ et +160 ◈ par clic', costRes: 'credits', cost: 11000, addE: 160, addC: 160 },
+      { id: 'cu5', name: 'Matrice Tachyon', desc: '+850 ⚡ et +850 ◈ par clic', costRes: 'energy', cost: 85000, addE: 850, addC: 850 },
+      { id: 'cu6', name: 'Résonateur Stellaire', desc: '+4.5 K ⚡ et +4.5 K ◈ par clic', costRes: 'credits', cost: 680000, addE: 4500, addC: 4500 },
+      { id: 'cu7', name: 'Injecteur de Fusion', desc: '+28 K ⚡ et +28 K ◈ par clic', costRes: 'energy', cost: 6500000, addE: 28000, addC: 28000 },
+      { id: 'cu8', name: 'Condenseur d’Antimatière', desc: '+180 K ⚡ et +180 K ◈ par clic', costRes: 'credits', cost: 58000000, addE: 180000, addC: 180000 },
+      { id: 'cu9', name: 'Prisme Gravitationnel', desc: '+1.2 M ⚡ et +1.2 M ◈ par clic', costRes: 'energy', cost: 480000000, addE: 1200000, addC: 1200000 },
+      { id: 'cu10', name: 'Cœur Hyper-Dimensionnel', desc: '+9 M ⚡ et +9 M ◈ par clic', costRes: 'credits', cost: 4200000000, addE: 9000000, addC: 9000000 }
+    ];
+
+    const TECH_UPGRADES = [
+      { id: 'tu1', name: 'Cellules Photovoltaïques Mk.II', desc: 'Production des Satellites Solaires ×2', costRes: 'credits', cost: 450, target: 'satellite', mult: 2 },
+      { id: 'tu2', name: 'Foreuses Laser Pulsées', desc: 'Production des Mineurs d’Astéroïdes ×2', costRes: 'energy', cost: 2800, target: 'miner', mult: 2 },
+      { id: 'tu3', name: 'Couloirs Subspatiaux', desc: 'Production des Cargos Commerciaux ×2', costRes: 'credits', cost: 22000, target: 'cargo', mult: 2 },
+      { id: 'tu4', name: 'Anneaux Superconducteurs', desc: 'Production des Stations Orbitales ×2', costRes: 'energy', cost: 240000, target: 'station', mult: 2 },
+      { id: 'tu5', name: 'Réacteurs à Singularité', desc: 'Production des Vaisseaux-Mères ×2', costRes: 'credits', cost: 3500000, target: 'mothership', mult: 2 },
+      { id: 'tu6', name: 'Réseau Logistique Impérial', desc: 'Production globale de l’empire ×1.5', costRes: 'energy', cost: 25000000, target: 'all', mult: 1.5 },
+      { id: 'tu7', name: 'Protocole Hyper-Efficace', desc: 'Production globale de l’empire ×2', costRes: 'credits', cost: 450000000, target: 'all', mult: 2 }
+    ];
+
+    const ASSISTANTS = [
+      { id: 'satellite', name: 'Satellite Solaire', desc: 'Capte le flux stellaire en orbite planétaire', costRes: 'credits', baseCost: 15, eps: 2, cps: 0.5, cap3d: 15, prestige: false },
+      { id: 'miner', name: 'Mineur d’Astéroïdes', desc: 'Extrait les minerais de la ceinture par laser', costRes: 'energy', baseCost: 110, eps: 2, cps: 10, cap3d: 15, prestige: false },
+      { id: 'cargo', name: 'Cargo Commercial', desc: 'Navette entre la planète et les stations', costRes: 'credits', baseCost: 850, eps: 24, cps: 40, cap3d: 15, prestige: false },
+      { id: 'station', name: 'Station Orbitale', desc: 'Anneau industriel et centre de raffinage', costRes: 'energy', baseCost: 9500, eps: 210, cps: 150, cap3d: 15, prestige: false },
+      { id: 'mothership', name: 'Vaisseau-Mère', desc: 'Croiseur lourd commandant le secteur', costRes: 'credits', baseCost: 135000, eps: 1200, cps: 1600, cap3d: 15, prestige: false },
+      { id: 'vonNeumann', name: 'Sonde Von Neumann', desc: 'Unité auto-réplicante de Matière Noire', costRes: 'credits', baseCost: 65000, eps: 9500, cps: 7500, cap3d: 12, prestige: true, reqNode: 'dm_ship_vn' },
+      { id: 'harvester', name: 'Moissonneur d’Étoiles', desc: 'Siphonne la couronne solaire à bout portant', costRes: 'energy', baseCost: 2400000, eps: 165000, cps: 95000, cap3d: 10, prestige: true, reqNode: 'dm_ship_harv' },
+      { id: 'quantumCruiser', name: 'Croiseur Quantique', desc: 'Vaisseau amiral à propulsion dimensionnelle', costRes: 'credits', baseCost: 85000000, eps: 1500000, cps: 1950000, cap3d: 8, prestige: true, reqNode: 'dm_ship_qc' }
+    ];
+
+    const DYSON_STAGES = [
+      { stage: 1, pct: 10, name: 'Anneau Équatorial Primaire', desc: 'Ceinture structurelle captant les éruptions équatoriales', costE: 25000, costC: 25000, eps: 2800, globalMult: 1.25 },
+      { stage: 2, pct: 25, name: 'Ceintures Orbitales Inclinées', desc: 'Double anneau croisé stabilisant le champ gravitationnel', costE: 450000, costC: 450000, eps: 42000, globalMult: 1.5 },
+      { stage: 3, pct: 50, name: 'Coque Hexagonale Médiane', desc: 'Déploiement de centaines de collecteurs hexagonaux', costE: 8500000, costC: 8500000, eps: 720000, globalMult: 2.0 },
+      { stage: 4, pct: 75, name: 'Réseau Géodésique Polaire', desc: 'Encerclement des pôles stellaires et faisceaux de transfert', costE: 160000000, costC: 160000000, eps: 22000000, globalMult: 3.0 },
+      { stage: 5, pct: 100, name: 'Sphère de Dyson Intégrale', desc: 'Capture totale de l’étoile — Ouvre l’accès au Trou de Ver', costE: 3200000000, costC: 3200000000, eps: 520000000, globalMult: 5.0 }
+    ];
+
+    const DARK_MATTER_TREE = [
+      { id: 'dm_core', name: 'Singularité Initiale', desc: 'Chaque Matière Noire donne +50% au lieu de +25% de production', cost: 1, req: [], x: 50, y: 14 },
+      { id: 'dm_start_sat', name: 'Essaim Précurseur', desc: 'Démarre chaque galaxie avec 5 Satellites et 2 Mineurs gratuits', cost: 2, req: ['dm_core'], x: 20, y: 38 },
+      { id: 'dm_dyson_speed', name: 'Nanites Dyson', desc: 'Réduit de 30% le coût de tous les paliers de la Sphère de Dyson', cost: 3, req: ['dm_core'], x: 50, y: 38 },
+      { id: 'dm_ship_vn', name: 'Sonde Von Neumann', desc: 'Débloque le vaisseau exclusif 3D : Sonde Von Neumann', cost: 2, req: ['dm_core'], x: 80, y: 38 },
+      { id: 'dm_click_sync', name: 'Résonance Manuelle', desc: 'Chaque clic ajoute +1.5% de votre production par seconde', cost: 3, req: ['dm_start_sat'], x: 20, y: 63 },
+      { id: 'dm_comets', name: 'Attracteur Stellaire', desc: 'Comètes Dorées 2× plus fréquentes et récompenses doublées', cost: 4, req: ['dm_dyson_speed'], x: 50, y: 63 },
+      { id: 'dm_ship_harv', name: 'Moissonneur d’Étoiles', desc: 'Débloque le vaisseau exclusif 3D : Moissonneur d’Étoiles', cost: 5, req: ['dm_ship_vn'], x: 80, y: 63 },
+      { id: 'dm_offline', name: 'Distorsion Temporelle', desc: 'Gains hors-ligne portés à 100% d’efficacité (au lieu de 50%)', cost: 4, req: ['dm_click_sync'], x: 20, y: 87 },
+      { id: 'dm_dyson_power', name: 'Siphon Coronaire', desc: 'Triple la puissance brute générée par la Sphère de Dyson', cost: 6, req: ['dm_comets'], x: 50, y: 87 },
+      { id: 'dm_ship_qc', name: 'Croiseur Quantique', desc: 'Débloque le vaisseau ultime 3D : Croiseur Quantique', cost: 9, req: ['dm_ship_harv'], x: 80, y: 87 }
+    ];
+
+    const ACHIEVEMENTS = [
+      { id: 'a_c1', name: 'Première Étincelle', desc: 'Effectuer 1 clic sur la planète', check: s => s.stats.clicks >= 1 },
+      { id: 'a_c100', name: 'Main Orbitale', desc: 'Effectuer 100 clics sur la planète', check: s => s.stats.clicks >= 100 },
+      { id: 'a_c1k', name: 'Collecteur Infatigable', desc: 'Effectuer 1 000 clics sur la planète', check: s => s.stats.clicks >= 1000 },
+      { id: 'a_c5k', name: 'Pulsation Planétaire', desc: 'Effectuer 5 000 clics sur la planète', check: s => s.stats.clicks >= 5000 },
+      { id: 'a_sat1', name: 'Premier Regard', desc: 'Déployer 1 Satellite Solaire', check: s => s.counts.satellite >= 1 },
+      { id: 'a_sat10', name: 'Constellation', desc: 'Posséder 10 Satellites Solaires', check: s => s.counts.satellite >= 10 },
+      { id: 'a_sat50', name: 'Anneau Photovoltaïque', desc: 'Posséder 50 Satellites Solaires', check: s => s.counts.satellite >= 50 },
+      { id: 'a_sat100', name: 'Nuée Solaire', desc: 'Posséder 100 Satellites Solaires', check: s => s.counts.satellite >= 100 },
+      { id: 'a_min1', name: 'Prospection Spatiale', desc: 'Déployer 1 Mineur d’Astéroïdes', check: s => s.counts.miner >= 1 },
+      { id: 'a_min25', name: 'Forage Intense', desc: 'Posséder 25 Mineurs d’Astéroïdes', check: s => s.counts.miner >= 25 },
+      { id: 'a_min75', name: 'Maître de la Ceinture', desc: 'Posséder 75 Mineurs d’Astéroïdes', check: s => s.counts.miner >= 75 },
+      { id: 'a_car1', name: 'Route Commerciale', desc: 'Lancer 1 Cargo Commercial', check: s => s.counts.cargo >= 1 },
+      { id: 'a_car25', name: 'Flotte Marchande', desc: 'Posséder 25 Cargos Commerciaux', check: s => s.counts.cargo >= 25 },
+      { id: 'a_sta1', name: 'Avant-Poste Orbital', desc: 'Construire 1 Station Orbitale', check: s => s.counts.station >= 1 },
+      { id: 'a_sta15', name: 'Métropole Spatiale', desc: 'Posséder 15 Stations Orbitales', check: s => s.counts.station >= 15 },
+      { id: 'a_ms1', name: 'Léviathan d’Acier', desc: 'Construire votre 1er Vaisseau-Mère', check: s => s.counts.mothership >= 1 },
+      { id: 'a_ms10', name: 'Armada Impériale', desc: 'Posséder 10 Vaisseaux-Mères', check: s => s.counts.mothership >= 10 },
+      { id: 'a_dy10', name: 'Chantier Stellaire', desc: 'Atteindre 10% de la Sphère de Dyson', check: s => s.dysonStage >= 1 },
+      { id: 'a_dy50', name: 'Voile Solaire', desc: 'Atteindre 50% de la Sphère de Dyson', check: s => s.dysonStage >= 3 },
+      { id: 'a_dy100', name: 'Architecte de l’Étoile', desc: 'Terminer la Sphère de Dyson à 100%', check: s => s.dysonStage >= 5 },
+      { id: 'a_com1', name: 'Chasseur d’Étoiles', desc: 'Intercepter 1 Comète Dorée', check: s => s.stats.comets >= 1 },
+      { id: 'a_com5', name: 'Vœu Exaucé', desc: 'Intercepter 5 Comètes Dorées', check: s => s.stats.comets >= 5 },
+      { id: 'a_com15', name: 'Seigneur des Comètes', desc: 'Intercepter 15 Comètes Dorées', check: s => s.stats.comets >= 15 },
+      { id: 'a_rich1m', name: 'Millionnaire Galactique', desc: 'Cumuler 1 M de ressources totales', check: s => s.stats.lifetimeTotal >= 1e6 },
+      { id: 'a_rich1b', name: 'Magnat Stellaire', desc: 'Cumuler 1 B de ressources totales', check: s => s.stats.lifetimeTotal >= 1e9 },
+      { id: 'a_rich1t', name: 'Empereur Cosmique', desc: 'Cumuler 1 T de ressources totales', check: s => s.stats.lifetimeTotal >= 1e12 },
+      { id: 'a_pres1', name: 'Au-Delà du Vortex', desc: 'Ouvrir 1 Trou de Ver (Prestige)', check: s => s.stats.prestiges >= 1 },
+      { id: 'a_pres3', name: 'Architecte Multivers', desc: 'Ouvrir 3 Trous de Ver', check: s => s.stats.prestiges >= 3 }
+    ];
+
+    // =========================================================================
+    // 3. FORMATAGE DES GRANDS NOMBRES & UTILITAIRES
+    // =========================================================================
+    const SUFFIXES = ['', ' K', ' M', ' B', ' T', ' Qa', ' Qi', ' Sx', ' Sp', ' Oc', ' No', ' Dc'];
+    function fmt(n) {
+      if (!isFinite(n) || isNaN(n)) return '0';
+      if (n < 1000) {
+        return n >= 100 ? Math.floor(n).toString() : (n >= 10 || n === Math.floor(n) ? n.toFixed(n % 1 === 0 ? 0 : 1) : n.toFixed(1));
+      }
+      const tier = Math.min(Math.floor(Math.log10(Math.abs(n)) / 3), SUFFIXES.length - 1);
+      const scaled = n / Math.pow(1000, tier);
+      return scaled.toFixed(2) + SUFFIXES[tier];
+    }
+
+    function romanNum(num) {
+      const map = [[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+      let res = '', n = num;
+      for (const [v, s] of map) { while (n >= v) { res += s; n -= v; } }
+      return res || 'I';
+    }
+
+    // =========================================================================
+    // 4. SYNTHÉTISEUR AUDIO PROCÉDURAL (WEB AUDIO API)
+    // =========================================================================
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
+        this.lastLaserTime = 0;
+      }
+      unlock() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      }
+      setMuted(m) {
+        this.muted = m;
+      }
+      playClick() {
+        if (this.muted) return;
+        this.unlock();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(980, now + 0.08);
+        gain.gain.setValueAtTime(0.11, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.13);
+      }
+      playBuy() {
+        if (this.muted) return;
+        this.unlock();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        [440, 660, 880].forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.035);
+          gain.gain.setValueAtTime(0.08, now + idx * 0.035);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.035 + 0.16);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + idx * 0.035);
+          osc.stop(now + idx * 0.035 + 0.17);
+        });
+      }
+      playLaser() {
+        if (this.muted || !this.ctx || this.ctx.state !== 'running') return;
+        const t = performance.now();
+        if (t - this.lastLaserTime < 1400) return;
+        this.lastLaserTime = t;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(840, now);
+        osc.frequency.exponentialRampToValueAtTime(220, now + 0.14);
+        gain.gain.setValueAtTime(0.025, now);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.15);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.16);
+      }
+      playComet() {
+        if (this.muted) return;
+        this.unlock();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        [784, 1046.5, 1318.5, 1568].forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.055);
+          gain.gain.setValueAtTime(0.11, now + idx * 0.055);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.055 + 0.45);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + idx * 0.055);
+          osc.stop(now + idx * 0.055 + 0.46);
+        });
+      }
+      playWormhole() {
+        if (this.muted) return;
+        this.unlock();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(95, now);
+        osc.frequency.exponentialRampToValueAtTime(38, now + 1.6);
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(420, now);
+        filter.frequency.exponentialRampToValueAtTime(90, now + 1.6);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 1.7);
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 1.75);
+      }
+    }
+    const sfx = new SoundEngine();
+
+    // =========================================================================
+    // 5. ÉTAT DU JEU, CALCULS ÉCONOMIQUES & SAUVEGARDE LOCALSTORAGE
+    // =========================================================================
+    const SAVE_KEY = 'architecte_stellaire_save_v1';
+
+    function createInitialState() {
+      return {
+        energy: 0,
+        credits: 0,
+        darkMatter: 0,
+        galaxy: 1,
+        galaxySeed: 101,
+        dysonStage: 0,
+        buyQty: 1,
+        counts: {
+          satellite: 0, miner: 0, cargo: 0, station: 0, mothership: 0,
+          vonNeumann: 0, harvester: 0, quantumCruiser: 0
+        },
+        clickUpgrades: [],
+        techUpgrades: [],
+        dmNodes: [],
+        achievements: [],
+        boostEndTime: 0,
+        boostMult: 1,
+        boostLabel: '',
+        muted: false,
+        stats: {
+          clicks: 0,
+          comets: 0,
+          prestiges: 0,
+          lifetimeTotal: 0,
+          galaxyEarned: 0
+        },
+        lastSavedAt: Date.now()
+      };
+    }
+
+    let state = createInitialState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        const def = createInitialState();
+        state = {
+          ...def,
+          ...parsed,
+          counts: { ...def.counts, ...(parsed.counts || {}) },
+          stats: { ...def.stats, ...(parsed.stats || {}) }
+        };
+        sfx.setMuted(!!state.muted);
+        return parsed.lastSavedAt || Date.now();
+      } catch {
+        return null;
+      }
+    }
+
+    function saveState() {
+      state.lastSavedAt = Date.now();
+      try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+      } catch {
+        // Ignore storage quota issues
+      }
+    }
+
+    function hasNode(id) {
+      return state.dmNodes.includes(id);
+    }
+
+    function getGlobalMultiplier() {
+      const dmPerUnit = hasNode('dm_core') ? 0.50 : 0.25;
+      const dmMult = 1 + state.darkMatter * dmPerUnit;
+      const achMult = 1 + state.achievements.length * 0.02;
+      let techMult = 1;
+      for (const tu of TECH_UPGRADES) {
+        if (tu.target === 'all' && state.techUpgrades.includes(tu.id)) {
+          techMult *= tu.mult;
+        }
+      }
+      let dysonMult = 1;
+      for (const ds of DYSON_STAGES) {
+        if (state.dysonStage >= ds.stage) dysonMult *= ds.globalMult;
+      }
+      const now = Date.now();
+      const boost = now < state.boostEndTime ? state.boostMult : 1;
+      return dmMult * achMult * techMult * dysonMult * boost;
+    }
+
+    function getAssistantMultiplier(assistantId) {
+      let m = 1;
+      for (const tu of TECH_UPGRADES) {
+        if (tu.target === assistantId && state.techUpgrades.includes(tu.id)) m *= tu.mult;
+      }
+      return m;
+    }
+
+    function getRates() {
+      const globalMult = getGlobalMultiplier();
+      let eps = 0, cps = 0;
+      for (const a of ASSISTANTS) {
+        const count = state.counts[a.id] || 0;
+        if (count > 0) {
+          const am = getAssistantMultiplier(a.id);
+          eps += count * a.eps * am;
+          cps += count * a.cps * am;
+        }
+      }
+      const dysonPowerMult = hasNode('dm_dyson_power') ? 3 : 1;
+      for (const ds of DYSON_STAGES) {
+        if (state.dysonStage >= ds.stage) {
+          eps += ds.eps * dysonPowerMult;
+        }
+      }
+      return {
+        eps: eps * globalMult,
+        cps: cps * globalMult,
+        globalMult
+      };
+    }
+
+    function getClickGain() {
+      let baseE = 1, baseC = 1;
+      for (const cu of CLICK_UPGRADES) {
+        if (state.clickUpgrades.includes(cu.id)) {
+          baseE += cu.addE;
+          baseC += cu.addC;
+        }
+      }
+      const globalMult = getGlobalMultiplier();
+      let e = baseE * globalMult;
+      let c = baseC * globalMult;
+      if (hasNode('dm_click_sync')) {
+        const r = getRates();
+        e += r.eps * 0.015;
+        c += r.cps * 0.015;
+      }
+      return { e, c };
+    }
+
+    function getAssistantCost(assistant, amount) {
+      const owned = state.counts[assistant.id] || 0;
+      const r = 1.15;
+      const first = assistant.baseCost * Math.pow(r, owned);
+      if (amount === 1) return Math.ceil(first);
+      return Math.ceil(first * (Math.pow(r, amount) - 1) / (r - 1));
+    }
+
+    function getMaxAffordable(assistant) {
+      const budget = assistant.costRes === 'energy' ? state.energy : state.credits;
+      const owned = state.counts[assistant.id] || 0;
+      const r = 1.15;
+      const first = assistant.baseCost * Math.pow(r, owned);
+      if (budget < first) return { qty: 1, cost: Math.ceil(first), canAfford: false };
+      const maxN = Math.floor(Math.log(1 + (budget * (r - 1)) / first) / Math.log(r));
+      const qty = Math.max(1, Math.min(maxN, 500));
+      return { qty, cost: getAssistantCost(assistant, qty), canAfford: true };
+    }
+
+    function getDysonStageCost(ds) {
+      const disc = hasNode('dm_dyson_speed') ? 0.7 : 1;
+      return {
+        e: Math.ceil(ds.costE * disc),
+        c: Math.ceil(ds.costC * disc)
+      };
+    }
+
+    function getPrestigeReward() {
+      if (state.dysonStage < 5) return 0;
+      const bonus = Math.max(0, Math.floor(Math.log10(Math.max(1e8, state.stats.galaxyEarned) / 1e8)));
+      return 4 + bonus;
+    }
+
+    // =========================================================================
+    // 6. GÉNÉRATEUR DE TEXTURES PROCÉDURALES CANVAS
+    // =========================================================================
+    function hash2D(x, y, seed) {
+      const n = Math.sin(x * 127.1 + y * 311.7 + seed * 74.7) * 43758.5453123;
+      return n - Math.floor(n);
+    }
+
+    function smoothNoise(x, y, seed) {
+      const ix = Math.floor(x), iy = Math.floor(y);
+      const fx = x - ix, fy = y - iy;
+      const ux = fx * fx * (3 - 2 * fx);
+      const uy = fy * fy * (3 - 2 * fy);
+      const a = hash2D(ix, iy, seed);
+      const b = hash2D(ix + 1, iy, seed);
+      const c = hash2D(ix, iy + 1, seed);
+      const d = hash2D(ix + 1, iy + 1, seed);
+      return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+    }
+
+    function fbm(x, y, seed, octaves = 4) {
+      let v = 0, amp = 0.5, freq = 1;
+      for (let i = 0; i < octaves; i++) {
+        v += amp * smoothNoise(x * freq, y * freq, seed + i * 19);
+        freq *= 2.02;
+        amp *= 0.5;
+      }
+      return v;
+    }
+
+    function getGalaxyPalette(seed) {
+      const palettes = [
+        { star: 0xffd27d, corona: '#ffaa33', ocean: [14, 52, 108], land: [46, 134, 88], highland: [168, 148, 110], atmos: 0x38bdf8, cities: '#ffd166' },
+        { star: 0x7dd3fc, corona: '#38bdf8', ocean: [18, 32, 82], land: [82, 140, 128], highland: [180, 195, 210], atmos: 0x67e8f9, cities: '#7dd3fc' },
+        { star: 0xff8a65, corona: '#ff5722', ocean: [52, 22, 46], land: [164, 88, 62], highland: [215, 165, 118], atmos: 0xfb923c, cities: '#fde047' },
+        { star: 0xa7f3d0, corona: '#34d399', ocean: [12, 62, 68], land: [110, 168, 92], highland: [195, 220, 165], atmos: 0x34d399, cities: '#a5f3fc' },
+        { star: 0xd8b4fe, corona: '#c084fc', ocean: [34, 18, 74], land: [118, 78, 162], highland: [204, 174, 228], atmos: 0xc084fc, cities: '#f0abfc' }
+      ];
+      return palettes[(seed - 1) % palettes.length];
+    }
+
+    function createPlanetTextures(seed, palette, maxAnisotropy) {
+      const w = 512, h = 256;
+      const colorCanvas = document.createElement('canvas');
+      colorCanvas.width = w; colorCanvas.height = h;
+      const cCtx = colorCanvas.getContext('2d');
+      const img = cCtx.createImageData(w, h);
+
+      const cityCanvas = document.createElement('canvas');
+      cityCanvas.width = w; cityCanvas.height = h;
+      const cityCtx = cityCanvas.getContext('2d');
+      cityCtx.fillStyle = '#000000';
+      cityCtx.fillRect(0, 0, w, h);
+
+      for (let y = 0; y < h; y++) {
+        const v = y / h;
+        const lat = Math.abs(v - 0.5) * 2;
+        for (let x = 0; x < w; x++) {
+          const u = x / w;
+          const nx = Math.cos(u * Math.PI * 2) * 2.2 + 4.0;
+          const nz = Math.sin(u * Math.PI * 2) * 2.2 + 4.0;
+          const ny = v * 4.4;
+          const elev = fbm(nx + ny * 0.4, nz + ny * 0.7, seed, 4);
+          const idx = (y * w + x) * 4;
+
+          let r, g, b;
+          if (lat > 0.86 + elev * 0.08) {
+            r = 228; g = 240; b = 250;
+          } else if (elev < 0.49) {
+            const depth = 0.65 + (elev / 0.49) * 0.45;
+            r = palette.ocean[0] * depth;
+            g = palette.ocean[1] * depth;
+            b = palette.ocean[2] * depth;
+          } else if (elev < 0.66) {
+            const t = (elev - 0.49) / 0.17;
+            r = palette.land[0] * (0.85 + t * 0.25);
+            g = palette.land[1] * (0.85 + t * 0.25);
+            b = palette.land[2] * (0.85 + t * 0.25);
+            if (lat < 0.72 && hash2D(x, y, seed + 99) > 0.986) {
+              cityCtx.fillStyle = palette.cities;
+              cityCtx.fillRect(x, y, 2, 2);
+            }
+          } else {
+            r = palette.highland[0];
+            g = palette.highland[1];
+            b = palette.highland[2];
+          }
+          img.data[idx] = Math.min(255, r);
+          img.data[idx + 1] = Math.min(255, g);
+          img.data[idx + 2] = Math.min(255, b);
+          img.data[idx + 3] = 255;
+        }
+      }
+      cCtx.putImageData(img, 0, 0);
+
+      const mapTex = new THREE.CanvasTexture(colorCanvas);
+      mapTex.colorSpace = THREE.SRGBColorSpace;
+      mapTex.wrapS = THREE.RepeatWrapping;
+      mapTex.anisotropy = maxAnisotropy;
+
+      const cityTex = new THREE.CanvasTexture(cityCanvas);
+      cityTex.colorSpace = THREE.SRGBColorSpace;
+      cityTex.wrapS = THREE.RepeatWrapping;
+      cityTex.anisotropy = maxAnisotropy;
+
+      // Clouds canvas
+      const cloudCanvas = document.createElement('canvas');
+      cloudCanvas.width = 512; cloudCanvas.height = 256;
+      const clCtx = cloudCanvas.getContext('2d');
+      const clImg = clCtx.createImageData(512, 256);
+      for (let y = 0; y < 256; y++) {
+        for (let x = 0; x < 512; x++) {
+          const n = fbm((x / 512) * 8, (y / 256) * 4, seed + 303, 4);
+          const alpha = n > 0.54 ? Math.min(210, (n - 0.54) * 520) : 0;
+          const idx = (y * 512 + x) * 4;
+          clImg.data[idx] = 245;
+          clImg.data[idx + 1] = 250;
+          clImg.data[idx + 2] = 255;
+          clImg.data[idx + 3] = alpha;
+        }
+      }
+      clCtx.putImageData(clImg, 0, 0);
+      const cloudTex = new THREE.CanvasTexture(cloudCanvas);
+      cloudTex.colorSpace = THREE.SRGBColorSpace;
+      cloudTex.wrapS = THREE.RepeatWrapping;
+
+      return { mapTex, cityTex, cloudTex };
+    }
+
+    function createSunTexture(palette, maxAnisotropy) {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 256;
+      const ctx = c.getContext('2d');
+      const base = new THREE.Color(palette.star);
+      const img = ctx.createImageData(512, 256);
+      for (let y = 0; y < 256; y++) {
+        for (let x = 0; x < 512; x++) {
+          const n = fbm((x / 512) * 10, (y / 256) * 5, 77, 4);
+          const bright = 0.65 + n * 0.65;
+          const idx = (y * 512 + x) * 4;
+          img.data[idx] = Math.min(255, base.r * 255 * bright);
+          img.data[idx + 1] = Math.min(255, base.g * 255 * bright);
+          img.data[idx + 2] = Math.min(255, base.b * 255 * bright);
+          img.data[idx + 3] = 255;
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.anisotropy = maxAnisotropy;
+      return tex;
+    }
+
+    function createGlowSpriteTexture(hexColor) {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      const grad = ctx.createRadialGradient(128, 128, 6, 128, 128, 128);
+      grad.addColorStop(0, '#ffffff');
+      grad.addColorStop(0.22, hexColor);
+      grad.addColorStop(0.55, hexColor + '44');
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 256, 256);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    // =========================================================================
+    // 7. MOTEUR 3D THREE.JS (SCÈNE, FLOTTES COMPOSITES, DYSON, COMÈTE, VORTEX)
+    // =========================================================================
+    const isSoftwareGl = (() => {
+      const gl = document.createElement('canvas').getContext('webgl2');
+      if (!gl) return true;
+      const ext = gl.getExtension('WEBGL_debug_renderer_info');
+      const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
+      const gpu = String(gl.getParameter(param));
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+      return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+    })();
+
+    if (isSoftwareGl) document.body.classList.add('software-gl');
+
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x03060c);
+
+    const camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 1400);
+    const renderer = new THREE.WebGLRenderer({ antialias: !isSoftwareGl, powerPreference: 'high-performance' });
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
+    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    container.appendChild(renderer.domElement);
+
+    const maxAniso = renderer.capabilities.getMaxAnisotropy();
+
+    // Studio Reflection Environment for Metallic Ships & Dyson Panels
+    const pmremGenerator = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmremGenerator.dispose();
+
+    // OrbitControls
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = !isSoftwareGl;
+    controls.dampingFactor = 0.06;
+    controls.minDistance = 6.5;
+    controls.maxDistance = 160;
+    controls.autoRotate = false;
+    controls.autoRotateSpeed = 0.7;
+
+    // Lighting
+    const sunLight = new THREE.PointLight(0xffe6b3, 3.2, 420, 0.35);
+    scene.add(sunLight);
+    const hemiLight = new THREE.HemisphereLight(0x38bdf8, 0x0f172a, 0.55);
+    scene.add(hemiLight);
+
+    // 2,000 3D Stars
+    (() => {
+      const count = 2000;
+      const pos = new Float32Array(count * 3);
+      const col = new Float32Array(count * 3);
+      const c = new THREE.Color();
+      for (let i = 0; i < count; i++) {
+        const r = 190 + Math.random() * 340;
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+        pos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+        pos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+        pos[i * 3 + 2] = r * Math.cos(phi);
+        const tint = Math.random();
+        c.setHex(tint < 0.25 ? 0xbae6fd : tint < 0.5 ? 0xfef08a : 0xf8fafc);
+        col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      const mat = new THREE.PointsMaterial({ size: 1.35, vertexColors: true, transparent: true, opacity: 0.9 });
+      scene.add(new THREE.Points(geo, mat));
+    })();
+
+    // Asteroid Belt (InstancedMesh - 220 rocky bodies)
+    const ASTEROID_COUNT = 220;
+    const asteroidData = [];
+    let asteroidBeltMesh;
+    (() => {
+      const geo = new THREE.IcosahedronGeometry(0.65, 0);
+      const posAttr = geo.attributes.position;
+      for (let i = 0; i < posAttr.count; i++) {
+        const vx = posAttr.getX(i), vy = posAttr.getY(i), vz = posAttr.getZ(i);
+        const scale = 0.78 + hash2D(vx * 10, vy * 10 + vz * 10, 42) * 0.45;
+        posAttr.setXYZ(i, vx * scale, vy * scale, vz * scale);
+      }
+      geo.computeVertexNormals();
+      const mat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.85, metalness: 0.2 });
+      asteroidBeltMesh = new THREE.InstancedMesh(geo, mat, ASTEROID_COUNT);
+      asteroidBeltMesh.frustumCulled = false;
+
+      const dummy = new THREE.Object3D();
+      const col = new THREE.Color();
+      for (let i = 0; i < ASTEROID_COUNT; i++) {
+        const angle = (i / ASTEROID_COUNT) * Math.PI * 2 + (Math.random() - 0.5) * 0.2;
+        const radius = 44 + Math.random() * 11;
+        const y = (Math.random() - 0.5) * 3.5;
+        const speed = (0.025 + Math.random() * 0.02) * (46 / radius);
+        const s = 0.5 + Math.random() * 1.1;
+        asteroidData.push({ angle, radius, y, speed, s, rx: Math.random() * 3, ry: Math.random() * 3 });
+        dummy.position.set(Math.cos(angle) * radius, y, Math.sin(angle) * radius);
+        dummy.scale.setScalar(s);
+        dummy.updateMatrix();
+        asteroidBeltMesh.setMatrixAt(i, dummy.matrix);
+        col.setHSL(0.08 + Math.random() * 0.05, 0.12, 0.42 + Math.random() * 0.25);
+        asteroidBeltMesh.setColorAt(i, col);
+      }
+      asteroidBeltMesh.instanceMatrix.needsUpdate = true;
+      if (asteroidBeltMesh.instanceColor) asteroidBeltMesh.instanceColor.needsUpdate = true;
+      scene.add(asteroidBeltMesh);
+    })();
+
+    // Central Sun + Corona Halo + Dyson Group
+    const sunGroup = new THREE.Group();
+    scene.add(sunGroup);
+    let sunMesh, sunCoronaA, sunCoronaB;
+    const dysonGroup = new THREE.Group();
+    sunGroup.add(dysonGroup);
+
+    // Planet Group (Orbiting around Sun at R = 28)
+    const PLANET_ORBIT_R = 28;
+    let planetOrbitAngle = 0.65;
+    const planetPivot = new THREE.Group();
+    scene.add(planetPivot);
+
+    let planetMesh, cloudsMesh, atmosMesh;
+    const planetOrbitFleetGroup = new THREE.Group();
+    planetPivot.add(planetOrbitFleetGroup);
+
+    // Orbit Ring Guide around Sun
+    (() => {
+      const pts = [];
+      for (let i = 0; i <= 128; i++) {
+        const a = (i / 128) * Math.PI * 2;
+        pts.push(new THREE.Vector3(Math.cos(a) * PLANET_ORBIT_R, 0, Math.sin(a) * PLANET_ORBIT_R));
+      }
+      const line = new THREE.LineLoop(
+        new THREE.BufferGeometry().setFromPoints(pts),
+        new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.14 })
+      );
+      scene.add(line);
+    })();
+
+    // Click Shockwaves
+    const shockwaves = [];
+    const shockGeo = new THREE.RingGeometry(2.6, 2.95, 48);
+    function spawnShockwave(worldPos) {
+      const mat = new THREE.MeshBasicMaterial({
+        color: 0x38bdf8,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.9,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const mesh = new THREE.Mesh(shockGeo, mat);
+      mesh.position.copy(worldPos);
+      mesh.lookAt(camera.position);
+      scene.add(mesh);
+      shockwaves.push({ mesh, age: 0 });
+    }
+
+    // Build / Rebuild Star & Planet for Current Galaxy
+    let currentTextures = [];
+    function disposeGalaxyTextures() {
+      for (const t of currentTextures) t.dispose();
+      currentTextures = [];
+    }
+
+    function buildSolarAndPlanetVisuals() {
+      disposeGalaxyTextures();
+      const pal = getGalaxyPalette(state.galaxy);
+
+      // Clear sun mesh & coronas
+      if (sunMesh) sunGroup.remove(sunMesh);
+      if (sunCoronaA) sunGroup.remove(sunCoronaA);
+      if (sunCoronaB) sunGroup.remove(sunCoronaB);
+
+      const sunTex = createSunTexture(pal, maxAniso);
+      const coronaTex = createGlowSpriteTexture(pal.corona);
+      currentTextures.push(sunTex, coronaTex);
+
+      sunLight.color.setHex(pal.star);
+
+      sunMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(6.2, 48, 36),
+        new THREE.MeshBasicMaterial({ map: sunTex, color: 0xffffff })
+      );
+      sunGroup.add(sunMesh);
+
+      sunCoronaA = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: coronaTex, color: pal.star, blending: THREE.AdditiveBlending, transparent: true, opacity: 0.85, depthWrite: false
+      }));
+      sunCoronaA.scale.set(22, 22, 1);
+      sunGroup.add(sunCoronaA);
+
+      sunCoronaB = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: coronaTex, color: 0xffffff, blending: THREE.AdditiveBlending, transparent: true, opacity: 0.45, depthWrite: false
+      }));
+      sunCoronaB.scale.set(14, 14, 1);
+      sunGroup.add(sunCoronaB);
+
+      // Clear planet meshes
+      if (planetMesh) planetPivot.remove(planetMesh);
+      if (cloudsMesh) planetPivot.remove(cloudsMesh);
+      if (atmosMesh) planetPivot.remove(atmosMesh);
+
+      const { mapTex, cityTex, cloudTex } = createPlanetTextures(state.galaxySeed, pal, maxAniso);
+      currentTextures.push(mapTex, cityTex, cloudTex);
+
+      planetMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(2.6, 48, 36),
+        new THREE.MeshStandardMaterial({
+          map: mapTex,
+          roughness: 0.65,
+          metalness: 0.08,
+          emissive: new THREE.Color(pal.cities),
+          emissiveMap: cityTex,
+          emissiveIntensity: 0.2
+        })
+      );
+      planetMesh.userData.isPlanet = true;
+      planetPivot.add(planetMesh);
+
+      cloudsMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(2.67, 40, 28),
+        new THREE.MeshStandardMaterial({
+          map: cloudTex,
+          transparent: true,
+          opacity: 0.72,
+          roughness: 0.9,
+          depthWrite: false
+        })
+      );
+      planetPivot.add(cloudsMesh);
+
+      atmosMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(2.86, 36, 24),
+        new THREE.MeshBasicMaterial({
+          color: pal.atmos,
+          transparent: true,
+          opacity: 0.14,
+          side: THREE.BackSide,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        })
+      );
+      planetPivot.add(atmosMesh);
+
+      updatePlanetPosition();
+      rebuildDysonVisuals();
+    }
+
+    function updatePlanetPosition() {
+      planetPivot.position.set(
+        Math.cos(planetOrbitAngle) * PLANET_ORBIT_R,
+        0,
+        Math.sin(planetOrbitAngle) * PLANET_ORBIT_R
+      );
+    }
+
+    // Rebuild 3D Dyson Sphere based on dysonStage (0..5)
+    function rebuildDysonVisuals() {
+      while (dysonGroup.children.length > 0) {
+        dysonGroup.remove(dysonGroup.children[0]);
+      }
+      const stage = state.dysonStage;
+
+      const goldMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.9, roughness: 0.18, emissive: 0x78350f, emissiveIntensity: 0.35 });
+      const cyanBeamMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.6, roughness: 0.2, emissive: 0x06b6d4, emissiveIntensity: 1.4 });
+      const panelMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.92, roughness: 0.15, emissive: 0x0284c7, emissiveIntensity: 0.45, side: THREE.DoubleSide });
+
+      if (stage === 0) {
+        // Scaffolding guide ring
+        const guide = new THREE.Mesh(
+          new THREE.TorusGeometry(8.5, 0.04, 8, 72),
+          new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.2 })
+        );
+        guide.rotation.x = Math.PI / 2;
+        dysonGroup.add(guide);
+        return;
+      }
+
+      // Stage 1 (10%): Primary Equatorial Ring + Nodes
+      if (stage >= 1) {
+        const ring1 = new THREE.Mesh(new THREE.TorusGeometry(8.6, 0.22, 12, 80), goldMat);
+        ring1.rotation.x = Math.PI / 2;
+        dysonGroup.add(ring1);
+        const innerGlow1 = new THREE.Mesh(new THREE.TorusGeometry(8.36, 0.06, 8, 80), cyanBeamMat);
+        innerGlow1.rotation.x = Math.PI / 2;
+        dysonGroup.add(innerGlow1);
+      }
+
+      // Stage 2 (25%): Dual Inclined Rings
+      if (stage >= 2) {
+        for (const tilt of [Math.PI / 3, -Math.PI / 3]) {
+          const r = new THREE.Mesh(new THREE.TorusGeometry(8.8, 0.18, 12, 72), goldMat);
+          r.rotation.x = Math.PI / 2 + tilt;
+          r.rotation.y = tilt * 0.5;
+          dysonGroup.add(r);
+        }
+      }
+
+      // Stage 3..5: Hexagonal Collector Panels distributed on Fibonacci Sphere
+      const panelCount = stage === 3 ? 36 : stage === 4 ? 72 : stage >= 5 ? 116 : 0;
+      if (panelCount > 0) {
+        const hexGeo = new THREE.CylinderGeometry(1.18, 1.18, 0.12, 6);
+        hexGeo.rotateX(Math.PI / 2);
+        const rimGeo = new THREE.TorusGeometry(1.15, 0.05, 6, 6);
+        const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+        const rSphere = 9.0;
+
+        for (let i = 0; i < panelCount; i++) {
+          const y = 1 - (i / (Math.max(1, panelCount - 1))) * 2;
+          const rad = Math.sqrt(Math.max(0, 1 - y * y));
+          const theta = goldenAngle * i;
+          const px = Math.cos(theta) * rad * rSphere;
+          const py = y * rSphere;
+          const pz = Math.sin(theta) * rad * rSphere;
+
+          // Keep a slight scenic viewing window until 100%
+          if (stage < 5 && i % 5 === 0) continue;
+
+          const cell = new THREE.Group();
+          cell.position.set(px, py, pz);
+          cell.lookAt(0, 0, 0);
+          const plate = new THREE.Mesh(hexGeo, panelMat);
+          const rim = new THREE.Mesh(rimGeo, goldMat);
+          rim.position.z = -0.06;
+          cell.add(plate, rim);
+          dysonGroup.add(cell);
+        }
+      }
+
+      // Stage 4 (75%): Polar Rings
+      if (stage >= 4) {
+        const polar1 = new THREE.Mesh(new THREE.TorusGeometry(9.2, 0.16, 10, 72), cyanBeamMat);
+        dysonGroup.add(polar1);
+        const polar2 = new THREE.Mesh(new THREE.TorusGeometry(9.2, 0.16, 10, 72), goldMat);
+        polar2.rotation.y = Math.PI / 2;
+        dysonGroup.add(polar2);
+      }
+
+      // Stage 5 (100%): Outer Energy Cage
+      if (stage >= 5) {
+        const cage = new THREE.Mesh(
+          new THREE.IcosahedronGeometry(9.6, 1),
+          new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.35 })
+        );
+        dysonGroup.add(cage);
+      }
+    }
+
+    // =========================================================================
+    // 8. CONSTRUCTEURS DE VAISSEAUX & STATIONS COMPOSITES (3–8 PIÈCES CHACUN)
+    // =========================================================================
+    const sharedMats = {
+      hullSilver: new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.85, roughness: 0.25 }),
+      hullDark: new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.8, roughness: 0.35 }),
+      solarBlue: new THREE.MeshStandardMaterial({ color: 0x0284c7, metalness: 0.5, roughness: 0.2, emissive: 0x0369a1, emissiveIntensity: 0.35 }),
+      goldTrim: new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.92, roughness: 0.18 }),
+      glowCyan: new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x06b6d4, emissiveIntensity: 1.8 }),
+      glowAmber: new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xf59e0b, emissiveIntensity: 1.6 }),
+      glowPurple: new THREE.MeshStandardMaterial({ color: 0xd8b4fe, emissive: 0xa855f7, emissiveIntensity: 1.8 })
+    };
+
+    function buildSatelliteModel() {
+      const g = new THREE.Group();
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.32, 8), sharedMats.goldTrim);
+      body.rotation.z = Math.PI / 2;
+      const wingL = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.02, 0.65), sharedMats.solarBlue);
+      wingL.position.z = 0.45;
+      const wingR = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.02, 0.65), sharedMats.solarBlue);
+      wingR.position.z = -0.45;
+      const dish = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.12, 10), sharedMats.hullSilver);
+      dish.position.y = 0.18;
+      dish.rotation.x = Math.PI;
+      g.add(body, wingL, wingR, dish);
+      return g;
+    }
+
+    function buildMinerModel() {
+      const g = new THREE.Group();
+      const hull = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.26, 0.72), sharedMats.hullDark);
+      const cab = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), sharedMats.glowAmber);
+      cab.position.set(0, 0.13, 0.2);
+      const prongL = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.05, 0.42, 6), sharedMats.goldTrim);
+      prongL.rotation.x = Math.PI / 2;
+      prongL.position.set(-0.14, 0, 0.5);
+      const prongR = prongL.clone();
+      prongR.position.x = 0.14;
+      const thruster = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.09, 0.18, 8), sharedMats.glowCyan);
+      thruster.rotation.x = Math.PI / 2;
+      thruster.position.z = -0.42;
+      g.add(hull, cab, prongL, prongR, thruster);
+      return g;
+    }
+
+    function buildCargoModel() {
+      const g = new THREE.Group();
+      const spine = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.95, 8), sharedMats.hullSilver);
+      spine.rotation.x = Math.PI / 2;
+      const pod1 = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.22, 0.34), sharedMats.goldTrim);
+      pod1.position.z = 0.12;
+      const pod2 = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.22, 0.34), sharedMats.hullDark);
+      pod2.position.z = -0.22;
+      const bridge = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.26, 6), sharedMats.hullSilver);
+      bridge.rotation.x = Math.PI / 2;
+      bridge.position.z = 0.56;
+      const engine = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 8), sharedMats.glowCyan);
+      engine.position.z = -0.52;
+      g.add(spine, pod1, pod2, bridge, engine);
+      return g;
+    }
+
+    function buildStationModel() {
+      const g = new THREE.Group();
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.09, 10, 28), sharedMats.hullSilver);
+      ring.rotation.x = Math.PI / 2;
+      const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.18, 0.95, 8), sharedMats.hullDark);
+      const core = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 10), sharedMats.glowCyan);
+      const arm1 = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.05, 0.06), sharedMats.goldTrim);
+      const arm2 = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.05, 1.42), sharedMats.goldTrim);
+      g.add(ring, spire, core, arm1, arm2);
+      return g;
+    }
+
+    function buildMothershipModel() {
+      const g = new THREE.Group();
+      const body = new THREE.Mesh(new THREE.ConeGeometry(0.65, 2.2, 3), sharedMats.hullDark);
+      body.rotation.x = Math.PI / 2;
+      body.scale.set(1.2, 1, 0.35);
+      const ridge = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.28, 1.3), sharedMats.hullSilver);
+      ridge.position.set(0, 0.14, -0.1);
+      const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.18, 0.28), sharedMats.glowCyan);
+      bridge.position.set(0, 0.26, -0.25);
+      const wingTrim = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.04, 0.18), sharedMats.goldTrim);
+      wingTrim.position.set(0, 0.02, -0.75);
+      const engL = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.3, 8), sharedMats.glowCyan);
+      engL.rotation.x = Math.PI / 2;
+      engL.position.set(-0.35, 0, -1.1);
+      const engR = engL.clone();
+      engR.position.x = 0.35;
+      g.add(body, ridge, bridge, wingTrim, engL, engR);
+      return g;
+    }
+
+    function buildVonNeumannModel() {
+      const g = new THREE.Group();
+      const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.26, 0), sharedMats.glowPurple);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.04, 8, 20), sharedMats.hullSilver);
+      g.add(core, ring);
+      for (let i = 0; i < 3; i++) {
+        const a = (i / 3) * Math.PI * 2;
+        const claw = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.45, 5), sharedMats.hullDark);
+        claw.position.set(Math.cos(a) * 0.38, Math.sin(a) * 0.38, 0.18);
+        claw.rotation.x = Math.PI / 2;
+        g.add(claw);
+      }
+      return g;
+    }
+
+    function buildHarvesterModel() {
+      const g = new THREE.Group();
+      const arc = new THREE.Mesh(new THREE.TorusGeometry(0.8, 0.11, 8, 20, Math.PI * 1.25), sharedMats.goldTrim);
+      arc.rotation.z = -Math.PI * 0.12;
+      const core = new THREE.Mesh(new THREE.SphereGeometry(0.28, 12, 10), sharedMats.glowAmber);
+      const nacelle = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.1, 0.9, 8), sharedMats.hullDark);
+      nacelle.rotation.x = Math.PI / 2;
+      nacelle.position.z = -0.3;
+      g.add(arc, core, nacelle);
+      return g;
+    }
+
+    function buildQuantumCruiserModel() {
+      const g = new THREE.Group();
+      const hull = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.48, 2.3, 6), sharedMats.hullDark);
+      hull.rotation.x = Math.PI / 2;
+      hull.scale.set(1.3, 1, 0.5);
+      const warpRing1 = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.06, 8, 28), sharedMats.glowPurple);
+      warpRing1.position.z = -0.35;
+      const warpRing2 = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.05, 8, 24), sharedMats.glowCyan);
+      warpRing2.position.z = 0.25;
+      const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.22, 0), sharedMats.glowPurple);
+      core.position.z = 1.1;
+      g.add(hull, warpRing1, warpRing2, core);
+      return g;
+    }
+
+    // Active 3D Fleet Registry
+    const fleetPools = {
+      satellite: [], miner: [], cargo: [], station: [], mothership: [],
+      vonNeumann: [], harvester: [], quantumCruiser: []
+    };
+    const fleetSystemGroup = new THREE.Group();
+    scene.add(fleetSystemGroup);
+
+    // Mining laser lines
+    const laserLines = [];
+    const laserMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.85 });
+
+    function syncFleet3D() {
+      for (const a of ASSISTANTS) {
+        const targetVis = Math.min(a.cap3d, state.counts[a.id] || 0);
+        const pool = fleetPools[a.id];
+
+        while (pool.length < targetVis) {
+          let mesh;
+          const idx = pool.length;
+          if (a.id === 'satellite') {
+            mesh = buildSatelliteModel();
+            mesh.userData = { angle: idx * 1.1, radius: 3.6 + (idx % 3) * 0.45, incl: (idx % 4 - 1.5) * 0.35, speed: 0.7 + (idx % 5) * 0.1 };
+            planetOrbitFleetGroup.add(mesh);
+          } else if (a.id === 'station') {
+            mesh = buildStationModel();
+            mesh.userData = { angle: idx * 1.7, radius: 5.1 + (idx % 3) * 0.65, incl: (idx % 3 - 1) * 0.22, speed: 0.25 + (idx % 3) * 0.04 };
+            planetOrbitFleetGroup.add(mesh);
+          } else if (a.id === 'cargo') {
+            mesh = buildCargoModel();
+            mesh.userData = { phase: idx * 0.7, speed: 0.45 + (idx % 4) * 0.08, laneAngle: idx * 0.9 };
+            planetOrbitFleetGroup.add(mesh);
+          } else if (a.id === 'miner') {
+            mesh = buildMinerModel();
+            mesh.userData = { angle: idx * 0.85, radius: 42 + (idx % 5) * 2.5, y: (idx % 3 - 1) * 1.6, speed: 0.09 + (idx % 3) * 0.015, laserTimer: Math.random() * 3 };
+            const lGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
+            const line = new THREE.Line(lGeo, laserMat);
+            line.visible = false;
+            scene.add(line);
+            mesh.userData.laserLine = line;
+            laserLines.push(line);
+            fleetSystemGroup.add(mesh);
+          } else if (a.id === 'mothership') {
+            mesh = buildMothershipModel();
+            mesh.userData = { angle: idx * 1.4, radius: 20 + (idx % 4) * 4.5, y: (idx % 3 - 1) * 3.2, speed: 0.06 + (idx % 3) * 0.012 };
+            fleetSystemGroup.add(mesh);
+          } else if (a.id === 'vonNeumann') {
+            mesh = buildVonNeumannModel();
+            mesh.userData = { angle: idx * 1.3, radius: 4.5 + (idx % 3) * 0.6, incl: (idx % 5 - 2) * 0.4, speed: 0.9 };
+            planetOrbitFleetGroup.add(mesh);
+          } else if (a.id === 'harvester') {
+            mesh = buildHarvesterModel();
+            mesh.userData = { angle: idx * 1.5, radius: 11.5 + (idx % 3) * 1.2, y: (idx % 3 - 1) * 2.2, speed: 0.22 };
+            fleetSystemGroup.add(mesh);
+          } else if (a.id === 'quantumCruiser') {
+            mesh = buildQuantumCruiserModel();
+            mesh.userData = { angle: idx * 1.6, radius: 34 + (idx % 4) * 3.5, y: (idx % 3 - 1) * 4.2, speed: 0.08 };
+            fleetSystemGroup.add(mesh);
+          }
+          pool.push(mesh);
+        }
+
+        while (pool.length > targetVis) {
+          const rem = pool.pop();
+          if (rem.userData.laserLine) {
+            scene.remove(rem.userData.laserLine);
+          }
+          if (rem.parent) rem.parent.remove(rem);
+        }
+      }
+
+      // Scale Planet Night-Side City Lights based on empire size
+      if (planetMesh) {
+        const totalUnits = Object.values(state.counts).reduce((a, b) => a + b, 0);
+        const targetEmissive = Math.min(2.4, 0.22 + Math.log10(1 + totalUnits) * 0.95 + state.dysonStage * 0.2);
+        planetMesh.material.emissiveIntensity = targetEmissive;
+      }
+    }
+
+    // =========================================================================
+    // 9. COMÈTE DORÉE & TROU DE VER (ÉVÉNEMENTS 3D)
+    // =========================================================================
+    const cometGroup = new THREE.Group();
+    cometGroup.visible = false;
+    scene.add(cometGroup);
+    let cometActive = false;
+    let cometProgress = 0;
+    let cometStart = new THREE.Vector3();
+    let cometEnd = new THREE.Vector3();
+    let nextCometTimer = 50;
+
+    (() => {
+      const core = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(0.95, 1),
+        new THREE.MeshBasicMaterial({ color: 0xfef08a })
+      );
+      core.userData.isComet = true;
+      const hitSphere = new THREE.Mesh(
+        new THREE.SphereGeometry(2.4, 12, 12),
+        new THREE.MeshBasicMaterial({ visible: false })
+      );
+      hitSphere.userData.isComet = true;
+      const halo = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: createGlowSpriteTexture('#fbbf24'),
+        color: 0xfbbf24,
+        blending: THREE.AdditiveBlending,
+        transparent: true,
+        opacity: 0.95,
+        depthWrite: false
+      }));
+      halo.scale.set(6.5, 6.5, 1);
+
+      const tail = new THREE.Mesh(
+        new THREE.ConeGeometry(0.85, 7.5, 12, 1, true),
+        new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.45, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
+      );
+      tail.rotation.x = Math.PI / 2;
+      tail.position.z = -3.8;
+      cometGroup.add(core, hitSphere, halo, tail);
+    })();
+
+    function spawnGoldenComet() {
+      if (cometActive) return;
+      cometActive = true;
+      cometProgress = 0;
+      const basePos = planetPivot.position;
+      const side = Math.random() > 0.5 ? 1 : -1;
+      cometStart.set(basePos.x + side * 32, 12 + Math.random() * 8, basePos.z - 28);
+      cometEnd.set(basePos.x - side * 32, -8 + Math.random() * 6, basePos.z + 28);
+      cometGroup.position.copy(cometStart);
+      cometGroup.visible = true;
+      showToast('Comète Dorée détectée ! Cliquez dessus dans l’espace !', 'comet');
+    }
+
+    // Wormhole Vortex 3D Effect
+    const vortexGroup = new THREE.Group();
+    vortexGroup.visible = false;
+    scene.add(vortexGroup);
+    let vortexTimer = 0;
+    (() => {
+      for (let i = 0; i < 6; i++) {
+        const ring = new THREE.Mesh(
+          new THREE.TorusGeometry(2 + i * 1.4, 0.14, 10, 48),
+          new THREE.MeshBasicMaterial({
+            color: i % 2 === 0 ? 0xa855f7 : 0x38bdf8,
+            transparent: true,
+            opacity: 0.85 - i * 0.1,
+            blending: THREE.AdditiveBlending
+          })
+        );
+        ring.position.z = -i * 1.8;
+        vortexGroup.add(ring);
+      }
+    })();
+
+    // =========================================================================
+    // 10. CAMÉRA FLUIDE & RAYCASTING INTELLIGENT (< 8PX)
+    // =========================================================================
+    let camMode = 'planet'; // 'planet' | 'sun' | 'system'
+    let camDesiredPos = new THREE.Vector3();
+    let camDesiredTarget = new THREE.Vector3();
+    let camTransitioning = false;
+    let prevPlanetPos = new THREE.Vector3();
+
+    function applyDesktopViewportOffset() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      if (w >= 960) {
+        camera.setViewOffset(w, h, 200, 0, w, h);
+      } else {
+        camera.clearViewOffset();
+      }
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+
+    function setCameraPreset(mode) {
+      camMode = mode;
+      document.querySelectorAll('#cam-planet, #cam-sun, #cam-system').forEach(b => b.classList.remove('active'));
+      if (mode === 'planet') document.getElementById('cam-planet').classList.add('active');
+      if (mode === 'sun') document.getElementById('cam-sun').classList.add('active');
+      if (mode === 'system') document.getElementById('cam-system').classList.add('active');
+
+      if (mode === 'planet') {
+        camDesiredTarget.copy(planetPivot.position);
+        const dir = planetPivot.position.clone().normalize();
+        camDesiredPos.copy(planetPivot.position).add(new THREE.Vector3(-dir.z * 7.5 + dir.x * 5, 4.2, dir.x * 7.5 + dir.z * 5));
+      } else if (mode === 'sun') {
+        camDesiredTarget.set(0, 0, 0);
+        camDesiredPos.set(0, 11, 24);
+      } else {
+        camDesiredTarget.set(0, 0, 0);
+        camDesiredPos.set(0, 44, 62);
+      }
+      camTransitioning = true;
+    }
+
+    controls.addEventListener('start', () => {
+      camTransitioning = false;
+    });
+
+    // Pointer click vs Orbit drag (< 8px threshold)
+    const raycaster = new THREE.Raycaster();
+    const pointerNdc = new THREE.Vector2();
+    let pointerDownPos = { x: 0, y: 0 };
+
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      sfx.unlock();
+      pointerDownPos = { x: e.clientX, y: e.clientY };
+    });
+
+    renderer.domElement.addEventListener('pointerup', (e) => {
+      const dx = e.clientX - pointerDownPos.x;
+      const dy = e.clientY - pointerDownPos.y;
+      if (Math.hypot(dx, dy) >= 8) return;
+
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointerNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointerNdc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointerNdc, camera);
+
+      // Check Comet first
+      if (cometActive) {
+        const cometHits = raycaster.intersectObject(cometGroup, true);
+        if (cometHits.length > 0) {
+          handleCometClicked(e.clientX, e.clientY);
+          return;
+        }
+      }
+
+      // Check Planet
+      if (planetMesh) {
+        const planetHits = raycaster.intersectObject(planetMesh, false);
+        if (planetHits.length > 0) {
+          handlePlanetClicked(planetHits[0].point, e.clientX, e.clientY);
+        }
+      }
+    });
+
+    let planetPulse = 0;
+    const floatingLayer = document.getElementById('floating-layer');
+
+    function spawnFloatingText(screenX, screenY, text, color) {
+      if (floatingLayer.children.length > 22) floatingLayer.firstChild.remove();
+      const el = document.createElement('div');
+      el.className = 'float-text';
+      el.style.left = screenX + 'px';
+      el.style.top = screenY + 'px';
+      el.style.color = color;
+      el.textContent = text;
+      floatingLayer.appendChild(el);
+      setTimeout(() => el.remove(), 1050);
+    }
+
+    function handlePlanetClicked(hitWorldPoint, screenX, screenY) {
+      sfx.playClick();
+      const gain = getClickGain();
+      state.energy += gain.e;
+      state.credits += gain.c;
+      state.stats.clicks += 1;
+      state.stats.lifetimeTotal += gain.e + gain.c;
+      state.stats.galaxyEarned += gain.e + gain.c;
+
+      planetPulse = 1.0;
+      spawnShockwave(hitWorldPoint);
+      spawnFloatingText(screenX, screenY - 12, `+${fmt(gain.e)} ⚡  +${fmt(gain.c)} ◈`, '#38bdf8');
+      checkAchievements();
+      updateHudNumbers();
+      refreshAffordableStates();
+    }
+
+    function handleCometClicked(screenX, screenY) {
+      sfx.playComet();
+      cometActive = false;
+      cometGroup.visible = false;
+      state.stats.comets += 1;
+
+      const cometMult = hasNode('dm_comets') ? 2 : 1;
+      const rates = getRates();
+
+      if (Math.random() < 0.55) {
+        const bonusCredits = Math.max(400, (rates.cps + rates.eps * 0.5) * 110) * cometMult;
+        state.credits += bonusCredits;
+        state.stats.lifetimeTotal += bonusCredits;
+        state.stats.galaxyEarned += bonusCredits;
+        spawnFloatingText(screenX, screenY - 16, `+${fmt(bonusCredits)} ◈ COMÈTE !`, '#fbbf24');
+        showToast(`Comète Dorée capturée : +${fmt(bonusCredits)} ◈ !`, 'comet');
+      } else {
+        const dur = 20 * cometMult;
+        state.boostMult = 3;
+        state.boostEndTime = Date.now() + dur * 1000;
+        state.boostLabel = 'Hyperpropulsion Cométaire ×3';
+        spawnFloatingText(screenX, screenY - 16, `HYPERPROPULSION ×3 (${dur}s)`, '#fbbf24');
+        showToast(`Hyperpropulsion ×3 activée pour ${dur} secondes !`, 'comet');
+      }
+      checkAchievements();
+      updateHudNumbers();
+      renderActiveTab();
+    }
+
+    // =========================================================================
+    // 11. INTERFACE UTILISATEUR, ONGLETS, ARBRE MATIÈRE NOIRE & TOASTS
+    // =========================================================================
+    let activeTab = 'empire';
+    let selectedTreeNode = 'dm_core';
+    const panelBody = document.getElementById('panel-body');
+
+    function showToast(message, kind = 'info') {
+      const stack = document.getElementById('toast-stack');
+      const div = document.createElement('div');
+      div.className = `toast ${kind}`;
+      div.innerHTML = `<div style="font-size:0.8rem; font-weight:600; color:#f8fafc;">${message}</div>`;
+      stack.appendChild(div);
+      setTimeout(() => {
+        div.style.opacity = '0';
+        div.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => div.remove(), 260);
+      }, 3600);
+    }
+
+    function checkAchievements() {
+      let unlockedNow = false;
+      for (const a of ACHIEVEMENTS) {
+        if (!state.achievements.includes(a.id) && a.check(state)) {
+          state.achievements.push(a.id);
+          unlockedNow = true;
+          showToast(`Succès débloqué : ${a.name} (+2% prod. permanente)`, 'ach');
+        }
+      }
+      if (unlockedNow && activeTab === 'succes') renderActiveTab();
+    }
+
+    function updateHudNumbers() {
+      const r = getRates();
+      document.getElementById('galaxy-label').textContent = `Galaxie ${romanNum(state.galaxy)}`;
+      document.getElementById('res-energy').textContent = `${fmt(state.energy)} ⚡`;
+      document.getElementById('rate-energy').textContent = `+${fmt(r.eps)}/s`;
+      document.getElementById('res-credits').textContent = `${fmt(state.credits)} ◈`;
+      document.getElementById('rate-credits').textContent = `+${fmt(r.cps)}/s`;
+
+      const dmBox = document.getElementById('dm-hud-box');
+      if (state.darkMatter > 0 || state.stats.prestiges > 0) {
+        dmBox.style.display = 'flex';
+        const dmPct = state.darkMatter * (hasNode('dm_core') ? 50 : 25);
+        document.getElementById('res-dm').textContent = `${fmt(state.darkMatter)} ✦`;
+        document.getElementById('dm-bonus').textContent = `+${fmt(dmPct)}%`;
+      } else {
+        dmBox.style.display = 'none';
+      }
+
+      const now = Date.now();
+      const banner = document.getElementById('boost-banner');
+      if (now < state.boostEndTime) {
+        const rem = Math.ceil((state.boostEndTime - now) / 1000);
+        const m = Math.floor(rem / 60).toString().padStart(2, '0');
+        const s = (rem % 60).toString().padStart(2, '0');
+        document.getElementById('boost-text').textContent = state.boostLabel || `Hyperpropulsion ×${state.boostMult}`;
+        document.getElementById('boost-timer').textContent = `${m}:${s}`;
+        banner.classList.add('visible');
+      } else {
+        banner.classList.remove('visible');
+      }
+    }
+
+    function refreshAffordableStates() {
+      panelBody.querySelectorAll('[data-buy-check]').forEach(btn => {
+        const type = btn.dataset.buyCheck;
+        const id = btn.dataset.id;
+        let can = false;
+        if (type === 'click') {
+          const cu = CLICK_UPGRADES.find(u => u.id === id);
+          can = cu && !state.clickUpgrades.includes(id) && (cu.costRes === 'energy' ? state.energy >= cu.cost : state.credits >= cu.cost);
+        } else if (type === 'tech') {
+          const tu = TECH_UPGRADES.find(u => u.id === id);
+          can = tu && !state.techUpgrades.includes(id) && (tu.costRes === 'energy' ? state.energy >= tu.cost : state.credits >= tu.cost);
+        } else if (type === 'assistant') {
+          const a = ASSISTANTS.find(x => x.id === id);
+          if (a) {
+            if (state.buyQty === 'max') {
+              const m = getMaxAffordable(a);
+              can = m.canAfford;
+              btn.textContent = `Acheter ×${m.qty} · ${fmt(m.cost)} ${a.costRes === 'energy' ? '⚡' : '◈'}`;
+            } else {
+              const cost = getAssistantCost(a, state.buyQty);
+              can = a.costRes === 'energy' ? state.energy >= cost : state.credits >= cost;
+            }
+          }
+        } else if (type === 'dyson') {
+          const ds = DYSON_STAGES.find(d => d.stage === Number(id));
+          if (ds && state.dysonStage === ds.stage - 1) {
+            const c = getDysonStageCost(ds);
+            can = state.energy >= c.e && state.credits >= c.c;
+          }
+        } else if (type === 'wormhole') {
+          can = state.dysonStage >= 5;
+        }
+        btn.disabled = !can;
+      });
+    }
+
+    function renderActiveTab() {
+      if (activeTab === 'empire') renderEmpireTab();
+      else if (activeTab === 'flotte') renderFlotteTab();
+      else if (activeTab === 'dyson') renderDysonTab();
+      else if (activeTab === 'prestige') renderPrestigeTab();
+      else if (activeTab === 'succes') renderSuccesTab();
+    }
+
+    function renderEmpireTab() {
+      const clickGain = getClickGain();
+      let html = `
+        <div class="item-card" style="border-color:rgba(56,189,248,0.3);">
+          <div class="item-top">
+            <div>
+              <div class="item-name">Extraction Planétaire Manuelle</div>
+              <div class="item-meta">Chaque clic sur la planète génère actuellement :</div>
+            </div>
+          </div>
+          <div class="item-bottom">
+            <span class="tabular-nums c-energy" style="font-weight:700;">+${fmt(clickGain.e)} ⚡</span>
+            <span class="tabular-nums c-credits" style="font-weight:700;">+${fmt(clickGain.c)} ◈</span>
+          </div>
+        </div>
+        <div class="section-header"><span class="section-title">Améliorations de Clic</span></div>
+      `;
+
+      const availableClick = CLICK_UPGRADES.filter(u => !state.clickUpgrades.includes(u.id));
+      if (availableClick.length === 0) {
+        html += `<div class="item-card"><div class="item-meta">Toutes les améliorations de clic sont installées !</div></div>`;
+      } else {
+        for (const u of availableClick.slice(0, 4)) {
+          const sym = u.costRes === 'energy' ? '⚡' : '◈';
+          const can = u.costRes === 'energy' ? state.energy >= u.cost : state.credits >= u.cost;
+          html += `
+            <div class="item-card ${can ? 'affordable' : ''}">
+              <div class="item-top">
+                <div>
+                  <div class="item-name">${u.name}</div>
+                  <div class="item-meta">${u.desc}</div>
+                </div>
+              </div>
+              <div class="item-bottom">
+                <span class="item-prod">${u.costRes === 'energy' ? 'Énergie' : 'Crédits'}</span>
+                <button class="buy-btn ${u.costRes === 'credits' ? 'amber' : ''}" data-buy-check="click" data-id="${u.id}" ${can ? '' : 'disabled'}>
+                  ${fmt(u.cost)} ${sym}
+                </button>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      html += `<div class="section-header" style="margin-top:6px;"><span class="section-title">Technologies de Production</span></div>`;
+      const availTech = TECH_UPGRADES.filter(t => !state.techUpgrades.includes(t.id));
+      if (availTech.length === 0) {
+        html += `<div class="item-card"><div class="item-meta">Toutes les technologies impériales sont maîtrisées !</div></div>`;
+      } else {
+        for (const t of availTech) {
+          const sym = t.costRes === 'energy' ? '⚡' : '◈';
+          const can = t.costRes === 'energy' ? state.energy >= t.cost : state.credits >= t.cost;
+          html += `
+            <div class="item-card ${can ? 'affordable' : ''}">
+              <div class="item-top">
+                <div>
+                  <div class="item-name">${t.name}</div>
+                  <div class="item-meta">${t.desc}</div>
+                </div>
+              </div>
+              <div class="item-bottom">
+                <span class="item-prod">Recherche</span>
+                <button class="buy-btn ${t.costRes === 'credits' ? 'amber' : ''}" data-buy-check="tech" data-id="${t.id}" ${can ? '' : 'disabled'}>
+                  ${fmt(t.cost)} ${sym}
+                </button>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      panelBody.innerHTML = html;
+      wirePanelButtons();
+    }
+
+    function renderFlotteTab() {
+      const globalMult = getGlobalMultiplier();
+      let html = `
+        <div class="section-header">
+          <span class="section-title">Unités Orbitales 3D</span>
+          <div class="qty-bar">
+            <button class="qty-btn ${state.buyQty === 1 ? 'active' : ''}" data-qty="1">×1</button>
+            <button class="qty-btn ${state.buyQty === 10 ? 'active' : ''}" data-qty="10">×10</button>
+            <button class="qty-btn ${state.buyQty === 'max' ? 'active' : ''}" data-qty="max">Max</button>
+          </div>
+        </div>
+      `;
+
+      for (const a of ASSISTANTS) {
+        if (a.prestige && !hasNode(a.reqNode)) continue;
+        const owned = state.counts[a.id] || 0;
+        const am = getAssistantMultiplier(a.id) * globalMult;
+        const sym = a.costRes === 'energy' ? '⚡' : '◈';
+        let qty = state.buyQty === 'max' ? 1 : state.buyQty;
+        let cost = 0;
+        let can = false;
+        if (state.buyQty === 'max') {
+          const m = getMaxAffordable(a);
+          qty = m.qty; cost = m.cost; can = m.canAfford;
+        } else {
+          cost = getAssistantCost(a, qty);
+          can = a.costRes === 'energy' ? state.energy >= cost : state.credits >= cost;
+        }
+
+        html += `
+          <div class="item-card ${a.prestige ? 'prestige-card' : ''} ${can ? 'affordable' : ''}">
+            <div class="item-top">
+              <div>
+                <div class="item-name">${a.name}</div>
+                <div class="item-meta">${a.desc}</div>
+              </div>
+              <div class="item-count">${owned}</div>
+            </div>
+            <div class="item-bottom">
+              <span class="item-prod tabular-nums">+${fmt(a.eps * am)} ⚡ · +${fmt(a.cps * am)} ◈ /s</span>
+              <button class="buy-btn ${a.prestige ? 'purple' : a.costRes === 'credits' ? 'amber' : ''}" data-buy-check="assistant" data-id="${a.id}" ${can ? '' : 'disabled'}>
+                Acheter ×${qty} · ${fmt(cost)} ${sym}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+      panelBody.innerHTML = html;
+      wirePanelButtons();
+    }
+
+    function renderDysonTab() {
+      const pct = state.dysonStage === 0 ? 0 : DYSON_STAGES[state.dysonStage - 1].pct;
+      let html = `
+        <div class="dyson-hero">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="section-title" style="color:var(--amber-bright);">SPHÈRE DE DYSON STELLAIRE</span>
+            <span class="tabular-nums" style="font-weight:700; color:var(--amber-bright);">${pct}%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${pct}%;"></div>
+          </div>
+          <div class="item-meta">Chaque palier érige physiquement des anneaux et collecteurs autour de l’étoile centrale.</div>
+        </div>
+      `;
+
+      for (const ds of DYSON_STAGES) {
+        const done = state.dysonStage >= ds.stage;
+        const isNext = state.dysonStage === ds.stage - 1;
+        const c = getDysonStageCost(ds);
+        const can = isNext && state.energy >= c.e && state.credits >= c.c;
+        const pMult = hasNode('dm_dyson_power') ? 3 : 1;
+
+        html += `
+          <div class="item-card ${done ? 'affordable' : ''}" style="${done ? 'border-color:rgba(16,185,129,0.5);' : ''}">
+            <div class="item-top">
+              <div>
+                <div class="item-name">Palier ${ds.stage} (${ds.pct}%) · ${ds.name}</div>
+                <div class="item-meta">${ds.desc}</div>
+              </div>
+              <div class="item-count" style="color:${done ? 'var(--emerald)' : 'var(--amber-bright)'};">${done ? 'Actif' : ds.pct + '%'}</div>
+            </div>
+            <div class="item-bottom">
+              <span class="item-prod tabular-nums">+${fmt(ds.eps * pMult)} ⚡/s · Empire ×${ds.globalMult}</span>
+              ${done ? `<span style="font-size:0.74rem; color:var(--emerald); font-weight:700;">Construit</span>` :
+                isNext ? `<button class="buy-btn amber" data-buy-check="dyson" data-id="${ds.stage}" ${can ? '' : 'disabled'}>${fmt(c.e)} ⚡ + ${fmt(c.c)} ◈</button>` :
+                `<span style="font-size:0.74rem; color:var(--text-muted);">Palier ${ds.stage - 1} requis</span>`}
+            </div>
+          </div>
+        `;
+      }
+      panelBody.innerHTML = html;
+      wirePanelButtons();
+    }
+
+    function renderPrestigeTab() {
+      const reward = getPrestigeReward();
+      const canWormhole = state.dysonStage >= 5;
+      const selNode = DARK_MATTER_TREE.find(n => n.id === selectedTreeNode) || DARK_MATTER_TREE[0];
+      const selUnlocked = hasNode(selNode.id);
+      const selReqMet = selNode.req.every(r => hasNode(r));
+      const canBuyNode = !selUnlocked && selReqMet && state.darkMatter >= selNode.cost;
+
+      let linesSvg = '';
+      for (const n of DARK_MATTER_TREE) {
+        for (const reqId of n.req) {
+          const p = DARK_MATTER_TREE.find(x => x.id === reqId);
+          if (!p) continue;
+          const active = hasNode(n.id) && hasNode(p.id);
+          linesSvg += `<line x1="${p.x}%" y1="${p.y}%" x2="${n.x}%" y2="${n.y}%" stroke="${active ? '#c084fc' : 'rgba(148,163,184,0.28)'}" stroke-width="${active ? 2.5 : 1.5}" />`;
+        }
+      }
+
+      let nodesHtml = '';
+      for (const n of DARK_MATTER_TREE) {
+        const unlocked = hasNode(n.id);
+        const reqMet = n.req.every(r => hasNode(r));
+        const cls = unlocked ? 'unlocked' : reqMet ? 'available' : 'locked';
+        nodesHtml += `
+          <div class="tree-node ${cls}" data-tree-node="${n.id}" style="left:${n.x}%; top:${n.y}%; ${selectedTreeNode === n.id ? 'box-shadow:0 0 0 2px #38bdf8;' : ''}">
+            <div class="tree-node-title">${n.name}</div>
+            <div class="tree-node-cost">${unlocked ? 'Débloqué' : `${n.cost} ✦`}</div>
+          </div>
+        `;
+      }
+
+      const html = `
+        <div class="item-card prestige-card">
+          <div class="item-top">
+            <div>
+              <div class="item-name" style="color:var(--purple-bright);">Ouvrir le Trou de Ver</div>
+              <div class="item-meta">Terminez la Sphère de Dyson (100%) pour migrer vers une nouvelle galaxie et gagner de la Matière Noire permanente.</div>
+            </div>
+          </div>
+          <div class="item-bottom">
+            <span class="item-prod tabular-nums">${canWormhole ? `Gain : +${reward} ✦ Matière Noire` : `Dyson : ${state.dysonStage}/5 paliers`}</span>
+            <button class="buy-btn purple" data-buy-check="wormhole" data-id="1" ${canWormhole ? '' : 'disabled'}>Ouvrir le Trou de Ver</button>
+          </div>
+        </div>
+
+        <div class="section-header" style="margin-top:4px;">
+          <span class="section-title">Arbre de Compétences Galactique</span>
+          <span class="tabular-nums c-dm" style="font-size:0.8rem; font-weight:700;">${fmt(state.darkMatter)} ✦ disponibles</span>
+        </div>
+
+        <div class="tree-container">
+          <svg class="tree-svg">${linesSvg}</svg>
+          ${nodesHtml}
+        </div>
+
+        <div class="node-inspector">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="item-name">${selNode.name}</span>
+            <span class="tabular-nums c-dm" style="font-size:0.78rem; font-weight:700;">${selUnlocked ? 'Acquis' : `${selNode.cost} ✦`}</span>
+          </div>
+          <div class="item-meta">${selNode.desc}</div>
+          <div style="display:flex; justify-content:flex-end; margin-top:4px;">
+            ${selUnlocked ? `<span style="font-size:0.75rem; color:var(--emerald); font-weight:700;">Compétence active</span>` :
+              `<button class="buy-btn purple" id="btn-buy-dm-node" ${canBuyNode ? '' : 'disabled'}>${selReqMet ? `Débloquer (${selNode.cost} ✦)` : 'Prérequis manquant'}</button>`}
+          </div>
+        </div>
+      `;
+
+      panelBody.innerHTML = html;
+      wirePanelButtons();
+    }
+
+    function renderSuccesTab() {
+      const doneCount = state.achievements.length;
+      let html = `
+        <div class="ach-summary">
+          <span>Succès débloqués : <strong class="tabular-nums">${doneCount} / ${ACHIEVEMENTS.length}</strong></span>
+          <span class="tabular-nums" style="color:var(--emerald); font-weight:700;">Bonus : +${doneCount * 2}%</span>
+        </div>
+      `;
+      for (const a of ACHIEVEMENTS) {
+        const done = state.achievements.includes(a.id);
+        html += `
+          <div class="ach-item ${done ? 'done' : ''}">
+            <div>
+              <div class="item-name" style="font-size:0.82rem;">${a.name}</div>
+              <div class="item-meta">${a.desc}</div>
+            </div>
+            <span class="tabular-nums" style="font-size:0.74rem; font-weight:700; color:${done ? 'var(--emerald)' : 'var(--text-muted)'}; white-space:nowrap;">
+              ${done ? '+2% Actif' : 'Verrouillé'}
+            </span>
+          </div>
+        `;
+      }
+      panelBody.innerHTML = html;
+    }
+
+    function wirePanelButtons() {
+      panelBody.querySelectorAll('[data-qty]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.qty;
+          state.buyQty = val === 'max' ? 'max' : Number(val);
+          renderActiveTab();
+        });
+      });
+
+      panelBody.querySelectorAll('[data-buy-check]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const type = btn.dataset.buyCheck;
+          const id = btn.dataset.id;
+          if (type === 'click') {
+            const u = CLICK_UPGRADES.find(x => x.id === id);
+            if (!u || state.clickUpgrades.includes(id)) return;
+            if (u.costRes === 'energy' && state.energy >= u.cost) state.energy -= u.cost;
+            else if (u.costRes === 'credits' && state.credits >= u.cost) state.credits -= u.cost;
+            else return;
+            state.clickUpgrades.push(id);
+            sfx.playBuy();
+          } else if (type === 'tech') {
+            const u = TECH_UPGRADES.find(x => x.id === id);
+            if (!u || state.techUpgrades.includes(id)) return;
+            if (u.costRes === 'energy' && state.energy >= u.cost) state.energy -= u.cost;
+            else if (u.costRes === 'credits' && state.credits >= u.cost) state.credits -= u.cost;
+            else return;
+            state.techUpgrades.push(id);
+            sfx.playBuy();
+          } else if (type === 'assistant') {
+            const a = ASSISTANTS.find(x => x.id === id);
+            if (!a) return;
+            let qty = state.buyQty === 'max' ? getMaxAffordable(a).qty : state.buyQty;
+            const cost = getAssistantCost(a, qty);
+            if (a.costRes === 'energy' && state.energy >= cost) state.energy -= cost;
+            else if (a.costRes === 'credits' && state.credits >= cost) state.credits -= cost;
+            else return;
+            state.counts[a.id] = (state.counts[a.id] || 0) + qty;
+            sfx.playBuy();
+            syncFleet3D();
+          } else if (type === 'dyson') {
+            const ds = DYSON_STAGES.find(d => d.stage === Number(id));
+            if (!ds || state.dysonStage !== ds.stage - 1) return;
+            const c = getDysonStageCost(ds);
+            if (state.energy < c.e || state.credits < c.c) return;
+            state.energy -= c.e;
+            state.credits -= c.c;
+            state.dysonStage = ds.stage;
+            sfx.playComet();
+            rebuildDysonVisuals();
+            showToast(`Sphère de Dyson : Palier ${ds.pct}% achevé !`, 'comet');
+          } else if (type === 'wormhole') {
+            triggerPrestigeWormhole();
+            return;
+          }
+          checkAchievements();
+          updateHudNumbers();
+          renderActiveTab();
+        });
+      });
+
+      panelBody.querySelectorAll('[data-tree-node]').forEach(el => {
+        el.addEventListener('click', () => {
+          selectedTreeNode = el.dataset.treeNode;
+          renderPrestigeTab();
+        });
+      });
+
+      const buyNodeBtn = document.getElementById('btn-buy-dm-node');
+      if (buyNodeBtn) {
+        buyNodeBtn.addEventListener('click', () => {
+          const n = DARK_MATTER_TREE.find(x => x.id === selectedTreeNode);
+          if (!n || hasNode(n.id)) return;
+          if (!n.req.every(r => hasNode(r)) || state.darkMatter < n.cost) return;
+          state.darkMatter -= n.cost;
+          state.dmNodes.push(n.id);
+          sfx.playComet();
+          showToast(`Compétence débloquée : ${n.name} !`, 'ach');
+          updateHudNumbers();
+          renderPrestigeTab();
+        });
+      }
+    }
+
+    function triggerPrestigeWormhole() {
+      const gained = getPrestigeReward();
+      if (gained <= 0) return;
+
+      onPrestige(state.galaxy + 1, gained);
+      sfx.playWormhole();
+
+      // Animate 3D Vortex at Sun/System center
+      vortexGroup.position.copy(camMode === 'planet' ? planetPivot.position : new THREE.Vector3(0, 0, 0));
+      vortexGroup.lookAt(camera.position);
+      vortexGroup.visible = true;
+      vortexTimer = 2.0;
+
+      state.darkMatter += gained;
+      state.galaxy += 1;
+      state.galaxySeed = 101 + state.galaxy * 37;
+      state.stats.prestiges += 1;
+      state.energy = 0;
+      state.credits = 0;
+      state.dysonStage = 0;
+      state.clickUpgrades = [];
+      state.techUpgrades = [];
+      state.stats.galaxyEarned = 0;
+
+      for (const k of Object.keys(state.counts)) state.counts[k] = 0;
+      if (hasNode('dm_start_sat')) {
+        state.counts.satellite = 5;
+        state.counts.miner = 2;
+      }
+
+      buildSolarAndPlanetVisuals();
+      syncFleet3D();
+      checkAchievements();
+      saveState();
+      updateHudNumbers();
+      renderActiveTab();
+      showToast(`Trou de Ver traversé ! Bienvenue dans la Galaxie ${romanNum(state.galaxy)} (+${gained} ✦)`, 'ach');
+    }
+
+    // Tabs switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeTab = btn.dataset.tab;
+        // Expand drawer automatically on mobile if collapsed
+        document.getElementById('control-panel').classList.remove('collapsed');
+        document.getElementById('mobile-drawer-toggle-label').textContent = '▾ Réduire';
+        renderActiveTab();
+      });
+    });
+
+    // Mobile drawer toggle
+    document.getElementById('mobile-drawer-handle').addEventListener('click', () => {
+      const cp = document.getElementById('control-panel');
+      cp.classList.toggle('collapsed');
+      document.getElementById('mobile-drawer-toggle-label').textContent =
+        cp.classList.contains('collapsed') ? '▴ Ouvrir' : '▾ Réduire';
+    });
+
+    // Camera & Audio buttons
+    document.getElementById('cam-planet').addEventListener('click', () => setCameraPreset('planet'));
+    document.getElementById('cam-sun').addEventListener('click', () => setCameraPreset('sun'));
+    document.getElementById('cam-system').addEventListener('click', () => setCameraPreset('system'));
+    document.getElementById('cam-auto').addEventListener('click', (e) => {
+      controls.autoRotate = !controls.autoRotate;
+      e.currentTarget.classList.toggle('active', controls.autoRotate);
+    });
+
+    function syncMuteIcon() {
+      document.getElementById('icon-sound-on').style.display = state.muted ? 'none' : 'block';
+      document.getElementById('icon-sound-off').style.display = state.muted ? 'block' : 'none';
+    }
+    document.getElementById('btn-mute').addEventListener('click', () => {
+      state.muted = !state.muted;
+      sfx.setMuted(state.muted);
+      if (!state.muted) sfx.unlock();
+      syncMuteIcon();
+      saveState();
+    });
+
+    // AdSense Boost Buttons
+    document.getElementById('btn-ad-boost').addEventListener('click', () => {
+      onAdRewardBoost('hyperpropulsion_x2', () => {
+        sfx.playComet();
+        state.boostMult = 2;
+        state.boostEndTime = Date.now() + 180 * 1000;
+        state.boostLabel = 'Hyperpropulsion ×2';
+        showToast('Hyperpropulsion ×2 activée pendant 3 minutes !', 'comet');
+        updateHudNumbers();
+      });
+    });
+
+    document.getElementById('btn-ad-comet').addEventListener('click', () => {
+      if (cometActive) {
+        showToast('Une Comète Dorée traverse déjà le secteur !', 'comet');
+        return;
+      }
+      onAdRewardBoost('attract_comet', () => {
+        sfx.playBuy();
+        spawnGoldenComet();
+      });
+    });
+
+    // Settings Modal (Export / Import / Reset)
+    const modalSettings = document.getElementById('modal-settings');
+    document.getElementById('btn-settings').addEventListener('click', () => {
+      const r = getRates();
+      document.getElementById('stats-summary').innerHTML =
+        `Galaxie actuelle : <strong>${romanNum(state.galaxy)}</strong> · Clics : <strong class="tabular-nums">${fmt(state.stats.clicks)}</strong> · Comètes : <strong class="tabular-nums">${state.stats.comets}</strong><br/>` +
+        `Multiplicateur global : <strong class="tabular-nums">×${r.globalMult.toFixed(2)}</strong> · Cumul total : <strong class="tabular-nums">${fmt(state.stats.lifetimeTotal)}</strong>`;
+      modalSettings.classList.add('open');
+    });
+    document.getElementById('btn-settings-close').addEventListener('click', () => modalSettings.classList.remove('open'));
+
+    document.getElementById('btn-export').addEventListener('click', () => {
+      saveState();
+      const box = document.getElementById('save-textarea');
+      box.value = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+      box.select();
+      showToast('Code de sauvegarde généré dans la zone de texte !');
+    });
+
+    document.getElementById('btn-import').addEventListener('click', () => {
+      try {
+        const raw = document.getElementById('save-textarea').value.trim();
+        if (!raw) return;
+        const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
+        const def = createInitialState();
+        state = { ...def, ...parsed, counts: { ...def.counts, ...(parsed.counts || {}) }, stats: { ...def.stats, ...(parsed.stats || {}) } };
+        saveState();
+        buildSolarAndPlanetVisuals();
+        syncFleet3D();
+        updateHudNumbers();
+        renderActiveTab();
+        modalSettings.classList.remove('open');
+        showToast('Sauvegarde importée avec succès !', 'ach');
+      } catch {
+        showToast('Code de sauvegarde invalide.', 'comet');
+      }
+    });
+
+    let resetConfirmPending = false;
+    document.getElementById('btn-reset').addEventListener('click', (e) => {
+      if (!resetConfirmPending) {
+        resetConfirmPending = true;
+        e.currentTarget.textContent = 'Confirmer Reset ?';
+        setTimeout(() => {
+          resetConfirmPending = false;
+          const btn = document.getElementById('btn-reset');
+          if (btn) btn.textContent = 'Réinitialiser';
+        }, 3500);
+        return;
+      }
+      resetConfirmPending = false;
+      localStorage.removeItem(SAVE_KEY);
+      state = createInitialState();
+      buildSolarAndPlanetVisuals();
+      syncFleet3D();
+      updateHudNumbers();
+      renderActiveTab();
+      modalSettings.classList.remove('open');
+      showToast('Nouvelle partie démarrée.');
+    });
+
+    // Offline Progress Handling
+    function checkOfflineProgress(prevSavedAt) {
+      if (!prevSavedAt) return;
+      const elapsedSec = Math.min(43200, Math.floor((Date.now() - prevSavedAt) / 1000)); // Cap at 12h
+      if (elapsedSec < 60) return;
+
+      const rates = getRates();
+      if (rates.eps <= 0 && rates.cps <= 0) return;
+
+      const eff = hasNode('dm_offline') ? 1.0 : 0.5;
+      let offE = rates.eps * elapsedSec * eff;
+      let offC = rates.cps * elapsedSec * eff;
+
+      const hrs = Math.floor(elapsedSec / 3600);
+      const mins = Math.floor((elapsedSec % 3600) / 60);
+      const timeStr = hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m`;
+
+      document.getElementById('offline-message').textContent =
+        `Pendant votre absence (${timeStr}), votre empire a produit ${fmt(offC)} Crédits & ${fmt(offE)} Énergie !`;
+      document.getElementById('offline-energy').textContent = `${fmt(offE)} ⚡`;
+      document.getElementById('offline-credits').textContent = `${fmt(offC)} ◈`;
+
+      const modalOff = document.getElementById('modal-offline');
+      modalOff.classList.add('open');
+
+      const finalize = (mult) => {
+        state.energy += offE * mult;
+        state.credits += offC * mult;
+        state.stats.lifetimeTotal += (offE + offC) * mult;
+        state.stats.galaxyEarned += (offE + offC) * mult;
+        modalOff.classList.remove('open');
+        sfx.playBuy();
+        checkAchievements();
+        updateHudNumbers();
+        renderActiveTab();
+      };
+
+      document.getElementById('btn-offline-claim').onclick = () => finalize(1);
+      document.getElementById('btn-offline-double').onclick = () => onAdDoubleOffline(() => finalize(2));
+    }
+
+    // =========================================================================
+    // 12. INITIALISATION & BOUCLE PRINCIPALE 60 FPS
+    // =========================================================================
+    const prevSavedTime = loadState();
+    syncMuteIcon();
+    applyDesktopViewportOffset();
+    buildSolarAndPlanetVisuals();
+    syncFleet3D();
+    prevPlanetPos.copy(planetPivot.position);
+    setCameraPreset('planet');
+    camera.position.copy(camDesiredPos);
+    controls.target.copy(camDesiredTarget);
+    controls.update();
+    camTransitioning = false;
+
+    updateHudNumbers();
+    renderActiveTab();
+    checkOfflineProgress(prevSavedTime);
+
+    window.addEventListener('resize', () => {
+      applyDesktopViewportOffset();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
+    });
+
+    window.addEventListener('beforeunload', saveState);
+    setInterval(saveState, 5000);
+
+    // WebGL Context Loss Safety
+    renderer.domElement.addEventListener('webglcontextlost', (e) => e.preventDefault());
+
+    // Pre-allocated helpers to prevent GC in animation loop
+    const _deltaVec = new THREE.Vector3();
+    const _dummy = new THREE.Object3D();
+    const _tmpVec = new THREE.Vector3();
+    const clock = new THREE.Clock();
+    let uiTickAccum = 0;
+
+    let frameId = 0;
+    function afterDraw(cb) {
+      const gl = renderer.getContext();
+      const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+      gl.flush();
+      const poll = () => {
+        const st = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
+        if (st === gl.UNSIGNALED) {
+          frameId = window.setTimeout(poll, 5);
+        } else {
+          if (sync) gl.deleteSync(sync);
+          frameId = window.setTimeout(cb, 80);
+        }
+      };
+      frameId = window.setTimeout(poll, 5);
+    }
+
+    function animate() {
+      const dt = Math.min(0.1, clock.getDelta());
+      const elapsed = clock.elapsedTime;
+
+      // 1. Economic Simulation
+      const rates = getRates();
+      const dE = rates.eps * dt;
+      const dC = rates.cps * dt;
+      if (dE > 0 || dC > 0) {
+        state.energy += dE;
+        state.credits += dC;
+        state.stats.lifetimeTotal += dE + dC;
+        state.stats.galaxyEarned += dE + dC;
+      }
+
+      // 2. Planet Orbit & Spin
+      prevPlanetPos.copy(planetPivot.position);
+      planetOrbitAngle += dt * 0.016;
+      updatePlanetPosition();
+      _deltaVec.subVectors(planetPivot.position, prevPlanetPos);
+
+      if (camMode === 'planet') {
+        camera.position.add(_deltaVec);
+        controls.target.add(_deltaVec);
+        if (camTransitioning) {
+          camDesiredPos.add(_deltaVec);
+          camDesiredTarget.add(_deltaVec);
+        }
+      }
+
+      if (planetMesh) {
+        planetMesh.rotation.y += dt * 0.14;
+        if (planetPulse > 0) {
+          planetPulse = Math.max(0, planetPulse - dt * 4.5);
+          const s = 1 + Math.sin(planetPulse * Math.PI) * 0.055;
+          planetMesh.scale.setScalar(s);
+        }
+      }
+      if (cloudsMesh) cloudsMesh.rotation.y += dt * 0.19;
+
+      // 3. Sun & Dyson Rotation
+      if (sunMesh) sunMesh.rotation.y += dt * 0.08;
+      if (sunCoronaA) sunCoronaA.material.rotation += dt * 0.12;
+      if (sunCoronaB) sunCoronaB.material.rotation -= dt * 0.18;
+      dysonGroup.rotation.y += dt * 0.09;
+
+      // 4. Asteroid Belt Instanced Update
+      for (let i = 0; i < ASTEROID_COUNT; i++) {
+        const ad = asteroidData[i];
+        ad.angle += ad.speed * dt;
+        _dummy.position.set(Math.cos(ad.angle) * ad.radius, ad.y, Math.sin(ad.angle) * ad.radius);
+        _dummy.rotation.set(ad.rx + elapsed * 0.4, ad.ry + elapsed * 0.3, 0);
+        _dummy.scale.setScalar(ad.s);
+        _dummy.updateMatrix();
+        asteroidBeltMesh.setMatrixAt(i, _dummy.matrix);
+      }
+      asteroidBeltMesh.instanceMatrix.needsUpdate = true;
+
+      // 5. Animate 3D Fleet Models
+      for (const sat of fleetPools.satellite) {
+        const d = sat.userData;
+        d.angle += d.speed * dt;
+        sat.position.set(Math.cos(d.angle) * d.radius, Math.sin(d.angle) * d.radius * Math.sin(d.incl), Math.sin(d.angle) * d.radius * Math.cos(d.incl));
+        sat.lookAt(0, 0, 0);
+      }
+      for (const sta of fleetPools.station) {
+        const d = sta.userData;
+        d.angle += d.speed * dt;
+        sta.position.set(Math.cos(d.angle) * d.radius, Math.sin(d.angle) * d.radius * Math.sin(d.incl), Math.sin(d.angle) * d.radius);
+        sta.rotation.y += dt * 0.45;
+      }
+      for (const car of fleetPools.cargo) {
+        const d = car.userData;
+        d.phase += d.speed * dt;
+        const r = 3.3 + (Math.sin(d.phase) * 0.5 + 0.5) * 2.1;
+        const a = d.laneAngle + d.phase * 0.35;
+        car.position.set(Math.cos(a) * r, Math.sin(d.phase * 2) * 0.5, Math.sin(a) * r);
+        car.lookAt(Math.cos(a + 0.1) * r, 0, Math.sin(a + 0.1) * r);
+      }
+      for (const min of fleetPools.miner) {
+        const d = min.userData;
+        d.angle += d.speed * dt;
+        min.position.set(Math.cos(d.angle) * d.radius, d.y + Math.sin(elapsed + d.angle) * 0.4, Math.sin(d.angle) * d.radius);
+        min.lookAt(Math.cos(d.angle + 0.1) * d.radius, d.y, Math.sin(d.angle + 0.1) * d.radius);
+
+        d.laserTimer -= dt;
+        if (d.laserTimer <= 0) {
+          d.laserTimer = 1.6 + Math.random() * 2.2;
+        }
+        if (d.laserTimer < 0.45) {
+          const ad = asteroidData[Math.floor(d.angle * 30) % ASTEROID_COUNT];
+          _tmpVec.set(Math.cos(ad.angle) * ad.radius, ad.y, Math.sin(ad.angle) * ad.radius);
+          const posAttr = d.laserLine.geometry.attributes.position;
+          posAttr.setXYZ(0, min.position.x, min.position.y, min.position.z);
+          posAttr.setXYZ(1, _tmpVec.x, _tmpVec.y, _tmpVec.z);
+          posAttr.needsUpdate = true;
+          d.laserLine.visible = true;
+          sfx.playLaser();
+        } else {
+          d.laserLine.visible = false;
+        }
+      }
+      for (const ms of fleetPools.mothership) {
+        const d = ms.userData;
+        d.angle += d.speed * dt;
+        ms.position.set(Math.cos(d.angle) * d.radius, d.y, Math.sin(d.angle) * d.radius);
+        ms.lookAt(Math.cos(d.angle + 0.1) * d.radius, d.y, Math.sin(d.angle + 0.1) * d.radius);
+      }
+      for (const vn of fleetPools.vonNeumann) {
+        const d = vn.userData;
+        d.angle += d.speed * dt;
+        vn.position.set(Math.cos(d.angle) * d.radius, Math.sin(d.angle) * d.radius * Math.sin(d.incl), Math.sin(d.angle) * d.radius);
+        vn.rotation.z += dt * 1.4;
+      }
+      for (const hv of fleetPools.harvester) {
+        const d = hv.userData;
+        d.angle += d.speed * dt;
+        hv.position.set(Math.cos(d.angle) * d.radius, d.y, Math.sin(d.angle) * d.radius);
+        hv.lookAt(0, 0, 0);
+      }
+      for (const qc of fleetPools.quantumCruiser) {
+        const d = qc.userData;
+        d.angle += d.speed * dt;
+        qc.position.set(Math.cos(d.angle) * d.radius, d.y, Math.sin(d.angle) * d.radius);
+        qc.lookAt(Math.cos(d.angle + 0.1) * d.radius, d.y, Math.sin(d.angle + 0.1) * d.radius);
+      }
+
+      // 6. Shockwaves
+      for (let i = shockwaves.length - 1; i >= 0; i--) {
+        const sw = shockwaves[i];
+        sw.age += dt;
+        const p = sw.age / 0.55;
+        if (p >= 1) {
+          scene.remove(sw.mesh);
+          sw.mesh.material.dispose();
+          shockwaves.splice(i, 1);
+        } else {
+          sw.mesh.scale.setScalar(1 + p * 1.6);
+          sw.mesh.material.opacity = (1 - p) * 0.85;
+          sw.mesh.lookAt(camera.position);
+        }
+      }
+
+      // 7. Golden Comet Spawner & Flight
+      if (cometActive) {
+        cometProgress += dt / 13.5;
+        if (cometProgress >= 1) {
+          cometActive = false;
+          cometGroup.visible = false;
+        } else {
+          cometGroup.position.lerpVectors(cometStart, cometEnd, cometProgress);
+          cometGroup.lookAt(cometEnd);
+        }
+      } else {
+        const rateMul = hasNode('dm_comets') ? 0.5 : 1;
+        nextCometTimer -= dt;
+        if (nextCometTimer <= 0) {
+          nextCometTimer = (45 + Math.random() * 45) * rateMul;
+          spawnGoldenComet();
+        }
+      }
+
+      // 8. Wormhole Vortex
+      if (vortexTimer > 0) {
+        vortexTimer -= dt;
+        vortexGroup.rotation.z += dt * 3.8;
+        const s = 1 + (2.0 - vortexTimer) * 0.5;
+        vortexGroup.scale.setScalar(s);
+        if (vortexTimer <= 0) vortexGroup.visible = false;
+      }
+
+      // 9. Smooth Camera Preset Damping
+      if (camTransitioning) {
+        camera.position.x = THREE.MathUtils.damp(camera.position.x, camDesiredPos.x, 5.5, dt);
+        camera.position.y = THREE.MathUtils.damp(camera.position.y, camDesiredPos.y, 5.5, dt);
+        camera.position.z = THREE.MathUtils.damp(camera.position.z, camDesiredPos.z, 5.5, dt);
+        controls.target.x = THREE.MathUtils.damp(controls.target.x, camDesiredTarget.x, 5.5, dt);
+        controls.target.y = THREE.MathUtils.damp(controls.target.y, camDesiredTarget.y, 5.5, dt);
+        controls.target.z = THREE.MathUtils.damp(controls.target.z, camDesiredTarget.z, 5.5, dt);
+        if (camera.position.distanceTo(camDesiredPos) < 0.08) camTransitioning = false;
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+
+      // 10. Periodic HUD & Affordability Sync (~6 Hz)
+      uiTickAccum += dt;
+      if (uiTickAccum >= 0.16) {
+        uiTickAccum = 0;
+        checkAchievements();
+        updateHudNumbers();
+        refreshAffordableStates();
+      }
+
+      if (isSoftwareGl) afterDraw(animate);
+      else frameId = requestAnimationFrame(animate);
+    }
+
+    if (!isSoftwareGl) renderer.compile(scene, camera);
+    animate();
+  </script>
+</body>
+</html>

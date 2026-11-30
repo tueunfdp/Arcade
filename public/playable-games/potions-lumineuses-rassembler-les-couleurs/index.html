@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Potions Lumineuses — Tri des Couleurs pour Enfants</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Comic Sans MS', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+      background: radial-gradient(circle at 20% 15%, #fffbeb 0%, #fef3c7 25%, #e0f2fe 65%, #fce7f3 100%);
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Halo de soleil lumineux en fond */
+    .sun-glow {
+      position: fixed;
+      top: -120px;
+      left: -120px;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(253, 224, 71, 0.55), rgba(253, 224, 71, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 900px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(14px);
+      border: 4px solid #ffffff;
+      border-radius: 32px;
+      padding: 20px 24px;
+      box-shadow: 0 22px 60px rgba(56, 189, 248, 0.22), 0 0 40px rgba(253, 224, 71, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* En-tête */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      box-shadow: 0 5px 0 #4f46e5, 0 0 20px rgba(56, 189, 248, 0.5);
+      animation: floatLogo 2.8s ease-in-out infinite;
+    }
+
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-5px) rotate(4deg); }
+    }
+
+    h1 {
+      font-size: clamp(22px, 3.8vw, 31px);
+      font-weight: 900;
+      background: linear-gradient(90deg, #0284c7, #ec4899, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #64748b;
+      font-weight: 700;
+    }
+
+    .top-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .star-pill {
+      background: #fef9c3;
+      border: 2.5px solid #facc15;
+      color: #a16207;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 14.5px;
+      box-shadow: 0 4px 0 #eab308;
+    }
+
+    .sound-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2.5px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 19px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 0 #cbd5e1;
+    }
+
+    /* Niveaux & Outils */
+    .controls-bar {
+      background: linear-gradient(135deg, #f8fafc, #f0f9ff);
+      border: 2.5px solid #bae6fd;
+      border-radius: 22px;
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .chip {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #334155;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 3px 0 #cbd5e1;
+      transition: all 0.13s;
+    }
+
+    .chip.active {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: #ffffff;
+      border-color: #0284c7;
+      box-shadow: 0 3px 0 #3730a3;
+    }
+
+    .tool-btn {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 900;
+      color: #334155;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 3px 0 #cbd5e1;
+      transition: transform 0.12s;
+    }
+    .tool-btn:hover:not(:disabled) { transform: translateY(-2px); border-color: #38bdf8; }
+    .tool-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .tool-btn.bonus {
+      background: linear-gradient(135deg, #fef08a, #fde047);
+      border-color: #eab308;
+      color: #854d0e;
+      box-shadow: 0 3px 0 #ca8a04;
+    }
+
+    /* Info manche */
+    .info-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0 4px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #475569;
+    }
+
+    .hint-pill {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+
+    /* Scène des Tubes en Verre Lumineux */
+    .tubes-stage {
+      background: linear-gradient(180deg, rgba(255,255,255,0.72), rgba(224,242,254,0.65));
+      border: 3px solid #ffffff;
+      border-radius: 26px;
+      padding: 38px 16px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 22px 20px;
+      min-height: 290px;
+      box-shadow: inset 0 4px 18px rgba(56, 189, 248, 0.12);
+    }
+
+    .tube-slot {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.24s cubic-bezier(0.34, 1.5, 0.64, 1);
+    }
+
+    .tube-slot:hover {
+      transform: translateY(-5px);
+    }
+
+    .tube-slot.selected {
+      transform: translateY(-20px) scale(1.04);
+    }
+
+    .tube-crown {
+      position: absolute;
+      top: -30px;
+      font-size: 24px;
+      animation: popCrown 0.45s ease;
+      filter: drop-shadow(0 3px 5px rgba(245, 158, 11, 0.5));
+    }
+
+    @keyframes popCrown {
+      0% { transform: scale(0) translateY(10px); }
+      70% { transform: scale(1.25) translateY(-2px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    /* Rebord supérieur du tube en verre */
+    .tube-rim {
+      width: 72px;
+      height: 11px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ffffff, #e2e8f0);
+      border: 2.5px solid #94a3b8;
+      z-index: 3;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    }
+
+    .tube-slot.selected .tube-rim {
+      border-color: #f59e0b;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.8);
+    }
+
+    /* Corps du tube transparent */
+    .tube-glass {
+      position: relative;
+      width: 64px;
+      height: 196px;
+      margin-top: -3px;
+      border-left: 3px solid rgba(148, 163, 184, 0.75);
+      border-right: 3px solid rgba(148, 163, 184, 0.75);
+      border-bottom: 4px solid rgba(148, 163, 184, 0.85);
+      border-radius: 0 0 32px 32px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0.22) 50%, rgba(255,255,255,0.45) 100%);
+      padding: 5px 4px 6px;
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 3px;
+      overflow: hidden;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.1), inset 0 0 12px rgba(255, 255, 255, 0.75);
+    }
+
+    .tube-slot.selected .tube-glass {
+      border-color: #f59e0b;
+      box-shadow: 0 14px 28px rgba(245, 158, 11, 0.35), 0 0 22px rgba(253, 224, 71, 0.65);
+    }
+
+    .tube-slot.completed .tube-glass {
+      border-color: #10b981;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.28), 0 0 18px rgba(52, 211, 153, 0.5);
+    }
+
+    /* Reflet de lumière vertical sur le verre */
+    .tube-glass::after {
+      content: '';
+      position: absolute;
+      top: 8px;
+      bottom: 14px;
+      left: 6px;
+      width: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.55);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* Couche de potion lumineuse */
+    .liquid-layer {
+      width: 100%;
+      height: 43px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      position: relative;
+      box-shadow: inset 0 4px 8px rgba(255, 255, 255, 0.45), 0 0 10px var(--glow);
+      animation: liquidDrop 0.24s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+
+    .liquid-layer:first-child {
+      border-radius: 8px 8px 24px 24px;
+    }
+
+    @keyframes liquidDrop {
+      0% { transform: translateY(-14px) scaleY(0.7); opacity: 0.4; }
+      100% { transform: translateY(0) scaleY(1); opacity: 1; }
+    }
+
+    .tube-slot.shake {
+      animation: tubeShake 0.35s ease;
+    }
+
+    @keyframes tubeShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px) rotate(-3deg); }
+      75% { transform: translateX(6px) rotate(3deg); }
+    }
+
+    /* Modal Victoire */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 40;
+      transition: opacity 0.2s;
+    }
+    .modal-bg.hidden { opacity: 0; pointer-events: none; }
+
+    .modal-card {
+      background: #ffffff;
+      border: 5px solid #fbbf24;
+      border-radius: 30px;
+      padding: 28px 30px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    }
+
+    .btn-next {
+      width: 100%;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: #ffffff;
+      border: none;
+      padding: 14px 20px;
+      border-radius: 18px;
+      font-size: 17px;
+      font-weight: 900;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 6px 0 #3730a3;
+    }
+
+    @media (max-width: 540px) {
+      .shell { padding: 14px; }
+      .tubes-stage { gap: 18px 12px; padding: 34px 10px 20px; }
+      .tube-rim { width: 60px; }
+      .tube-glass { width: 54px; height: 168px; }
+      .liquid-layer { height: 36px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sun-glow"></div>
+  <canvas id="fxCanvas"></canvas>
+
+  <div class="shell">
+    <div class="header">
+      <div class="brand">
+        <div class="brand-icon">🧪</div>
+        <div>
+          <h1>Potions Lumineuses</h1>
+          <div class="subtitle">Rassemble la même couleur brillante dans chaque tube !</div>
+        </div>
+      </div>
+
+      <div class="top-pills">
+        <div class="star-pill">⭐ <span id="totalStars">0</span></div>
+        <button class="sound-btn" id="btnSound" title="Son">🔊</button>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <div class="btn-wrap" id="lvlBtns"></div>
+      <div class="btn-wrap">
+        <button class="tool-btn" id="btnUndo" disabled>↩️ Annuler</button>
+        <button class="tool-btn bonus" id="btnAddTube">🧪 +1 Tube</button>
+        <button class="tool-btn" id="btnRestart">↻ Recommencer</button>
+      </div>
+    </div>
+
+    <div class="info-strip">
+      <div>✨ Niveau : <span id="stageNum">1</span> • Coups : <span id="movesNum">0</span></div>
+      <div class="hint-pill" id="hintText">Clique sur un tube pour prendre la couleur du haut !</div>
+    </div>
+
+    <div class="tubes-stage" id="tubesStage"></div>
+  </div>
+
+  <!-- Victoire -->
+  <div class="modal-bg hidden" id="winModal">
+    <div class="modal-card">
+      <div style="font-size:50px;">⭐⭐⭐</div>
+      <h2 style="font-size:28px;font-weight:900;color:#0284c7;">Potions Réussies ! ✨</h2>
+      <p style="font-size:15px;color:#475569;font-weight:700;" id="winMsg">Tu as trié toutes les couleurs en 14 coups !</p>
+      <button class="btn-next" id="btnNextLevel">▶ Niveau Suivant</button>
+    </div>
+  </div>
+
+<script>
+(() => {
+  // Couleurs lumineuses + petits symboles pour les enfants
+  const PALETTE = [
+    { id: 'pink',   bg: 'linear-gradient(180deg, #ff7eb3, #ff2e7a)', glow: 'rgba(255, 46, 122, 0.5)',  icon: '🌸' },
+    { id: 'cyan',   bg: 'linear-gradient(180deg, #5eead4, #06b6d4)', glow: 'rgba(6, 182, 212, 0.5)',   icon: '💧' },
+    { id: 'gold',   bg: 'linear-gradient(180deg, #fef08a, #f59e0b)', glow: 'rgba(245, 158, 11, 0.55)', icon: '⭐' },
+    { id: 'lime',   bg: 'linear-gradient(180deg, #86efac, #10b981)', glow: 'rgba(16, 185, 129, 0.5)',  icon: '🍀' },
+    { id: 'purple', bg: 'linear-gradient(180deg, #d8b4fe, #9333ea)', glow: 'rgba(147, 51, 234, 0.5)',  icon: '🔮' },
+    { id: 'orange', bg: 'linear-gradient(180deg, #fed7aa, #f97316)', glow: 'rgba(249, 115, 22, 0.5)',  icon: '🍊' },
+    { id: 'blue',   bg: 'linear-gradient(180deg, #93c5fd, #2563eb)', glow: 'rgba(37, 99, 235, 0.5)',   icon: '🦋' },
+    { id: 'ruby',   bg: 'linear-gradient(180deg, #fca5a5, #ef4444)', glow: 'rgba(239, 68, 68, 0.5)',   icon: '❤️' }
+  ];
+
+  const LEVELS = [
+    { id: 'easy',   label: '4-6 ans (3)',   colors: 3 },
+    { id: 'medium', label: '6-8 ans (5)',   colors: 5 },
+    { id: 'hard',   label: '8-11 ans (7)',  colors: 7 },
+    { id: 'pro',    label: 'Expert (8)',    colors: 8 }
+  ];
+
+  const CAP = 4;
+
+  // Sauvegarde
+  const SAVE_KEY = 'potions_lumineuses_v1';
+  let save = { stars: 0, stage: 1, level: 'easy', muted: false };
+  try {
+    const r = localStorage.getItem(SAVE_KEY);
+    if (r) save = { ...save, ...JSON.parse(r) };
+  } catch (e) {}
+  function writeSave() {
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {}
+  }
+
+  // Audio doux & cristallin
+  let audioCtx = null;
+  function initAudio() {
+    if (save.muted) return;
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  }
+  function tone(f, d, t = 'sine', v = 0.1, delay = 0) {
+    if (save.muted || !audioCtx) return;
+    const now = audioCtx.currentTime + delay;
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = t; o.frequency.setValueAtTime(f, now);
+    g.gain.setValueAtTime(v, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + d);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(now); o.stop(now + d);
+  }
+  function sfxSelect() { tone(620, 0.08, 'triangle', 0.08); }
+  function sfxPour(count) {
+    for (let i = 0; i < count; i++) tone(480 + i * 95, 0.11, 'sine', 0.09, i * 0.055);
+  }
+  function sfxTubeDone() {
+    tone(587, 0.12, 'triangle', 0.1, 0);
+    tone(880, 0.18, 'sine', 0.11, 0.08);
+    tone(1174, 0.24, 'sine', 0.1, 0.16);
+  }
+  function sfxBad() { tone(220, 0.14, 'sine', 0.08); }
+  function sfxWin() {
+    [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, 0.22, 'triangle', 0.11, i * 0.09));
+  }
+
+  // Particules lumineuses & Confettis
+  const fxCanvas = document.getElementById('fxCanvas');
+  const fxCtx = fxCanvas.getContext('2d');
+  let particles = [];
+  function resizeFx() { fxCanvas.width = window.innerWidth; fxCanvas.height = window.innerHeight; }
+  resizeFx();
+  window.addEventListener('resize', resizeFx);
+
+  function burstAt(x, y, count = 20) {
+    const cols = ['#fde047', '#38bdf8', '#f472b6', '#4ade80', '#a855f7'];
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const spd = 2 + Math.random() * 5.5;
+      particles.push({
+        x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 2,
+        s: 6 + Math.random() * 6, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.2,
+        c: cols[i % cols.length], life: 1.0
+      });
+    }
+  }
+  function launchConfetti() {
+    const cols = ['#fde047', '#38bdf8', '#f472b6', '#4ade80', '#a855f7'];
+    for (let i = 0; i < 95; i++) {
+      particles.push({
+        x: Math.random() * fxCanvas.width, y: -20 - Math.random() * 180,
+        vx: (Math.random() - 0.5) * 4, vy: 2.5 + Math.random() * 4.5,
+        s: 7 + Math.random() * 7, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.15,
+        c: cols[i % cols.length], life: 2.5
+      });
+    }
+  }
+  function animFx() {
+    requestAnimationFrame(animFx);
+    if (!particles.length) { fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height); return; }
+    fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx; p.y += p.vy; p.vy += 0.08; p.rot += p.vr; p.life -= 0.016;
+      fxCtx.save();
+      fxCtx.globalAlpha = Math.max(0, Math.min(1, p.life));
+      fxCtx.translate(p.x, p.y); fxCtx.rotate(p.rot);
+      fxCtx.fillStyle = p.c;
+      fxCtx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+      fxCtx.restore();
+      if (p.life <= 0 || p.y > fxCanvas.height + 40) particles.splice(i, 1);
+    }
+  }
+  animFx();
+
+  // =========================================================
+  // LOGIQUE DU TRI DE TUBES (SOLVABILITÉ GARANTIE)
+  // =========================================================
+  let initialTubes = [];
+  let tubes = [];
+  let history = [];
+  let selectedIdx = null;
+  let moves = 0;
+  let bonusTubeUsed = false;
+
+  function cloneTubes(arr) { return arr.map(t => [...t]); }
+
+  function isTubeComplete(t) {
+    return t.length === CAP && t.every(c => c === t[0]);
+  }
+
+  function isGameWon(state) {
+    return state.every(t => t.length === 0 || isTubeComplete(t));
+  }
+
+  function canPour(state, from, to) {
+    if (from === to) return false;
+    const src = state[from], dst = state[to];
+    if (src.length === 0 || dst.length >= CAP) return false;
+    return dst.length === 0 || dst[dst.length - 1] === src[src.length - 1];
+  }
+
+  // Petit solveur rapide pour garantir à 100% que la grille générée est faisable
+  function isSolvable(startState) {
+    const seen = new Set();
+    let steps = 0;
+    function dfs(st) {
+      if (steps++ > 1800) return false;
+      if (isGameWon(st)) return true;
+      const key = st.map(t => t.join(',')).sort().join('|');
+      if (seen.has(key)) return false;
+      seen.add(key);
+
+      for (let i = 0; i < st.length; i++) {
+        if (st[i].length === 0 || isTubeComplete(st[i])) continue;
+        const mono = st[i].every(c => c === st[i][0]);
+        for (let j = 0; j < st.length; j++) {
+          if (!canPour(st, i, j)) continue;
+          if (mono && st[j].length === 0) continue; // inutile de déplacer un tube monochrome vers du vide
+          const next = cloneTubes(st);
+          const col = next[i][next[i].length - 1];
+          while (next[i].length > 0 && next[i][next[i].length - 1] === col && next[j].length < CAP) {
+            next[j].push(next[i].pop());
+          }
+          if (dfs(next)) return true;
+        }
+      }
+      return false;
+    }
+    return dfs(startState);
+  }
+
+  function generatePuzzle(numColors) {
+    for (let attempt = 0; attempt < 40; attempt++) {
+      const pool = [];
+      for (let c = 0; c < numColors; c++) {
+        for (let k = 0; k < CAP; k++) pool.push(c);
+      }
+      // Mélange Fisher-Yates
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      const res = [];
+      for (let t = 0; t < numColors; t++) {
+        res.push(pool.slice(t * CAP, (t + 1) * CAP));
+      }
+      res.push([], []); // 2 tubes vides
+
+      // Éviter qu'un tube démarre déjà résolu
+      if (res.some(t => isTubeComplete(t))) continue;
+      if (isSolvable(res)) return res;
+    }
+    // Secours garanti
+    const fallback = [];
+    for (let c = 0; c < numColors; c++) fallback.push([c, (c + 1) % numColors, c, (c + 1) % numColors]);
+    fallback.push([], []);
+    return fallback;
+  }
+
+  function startNewPuzzle() {
+    particles = [];
+    const lvl = LEVELS.find(l => l.id === save.level) || LEVELS[0];
+    initialTubes = generatePuzzle(lvl.colors);
+    restartCurrentPuzzle();
+  }
+
+  function restartCurrentPuzzle() {
+    tubes = cloneTubes(initialTubes);
+    history = [];
+    selectedIdx = null;
+    moves = 0;
+    bonusTubeUsed = false;
+    document.getElementById('winModal').classList.add('hidden');
+    document.getElementById('hintText').textContent = 'Clique sur un tube pour prendre la couleur du haut !';
+    renderStage();
+  }
+
+  function renderStage() {
+    document.getElementById('stageNum').textContent = save.stage;
+    document.getElementById('movesNum').textContent = moves;
+    document.getElementById('btnUndo').disabled = history.length === 0;
+    document.getElementById('btnAddTube').disabled = bonusTubeUsed;
+    document.getElementById('btnAddTube').textContent = bonusTubeUsed ? '🧪 Utilisé' : '🧪 +1 Tube';
+
+    const stage = document.getElementById('tubesStage');
+    stage.innerHTML = '';
+
+    tubes.forEach((t, idx) => {
+      const done = isTubeComplete(t);
+      const slot = document.createElement('div');
+      slot.className = 'tube-slot' + (selectedIdx === idx ? ' selected' : '') + (done ? ' completed' : '');
+      slot.id = 'tube_' + idx;
+
+      if (done) {
+        const crown = document.createElement('div');
+        crown.className = 'tube-crown';
+        crown.textContent = '👑';
+        slot.appendChild(crown);
+      }
+
+      const rim = document.createElement('div');
+      rim.className = 'tube-rim';
+      slot.appendChild(rim);
+
+      const glass = document.createElement('div');
+      glass.className = 'tube-glass';
+
+      t.forEach(colorIdx => {
+        const col = PALETTE[colorIdx];
+        const layer = document.createElement('div');
+        layer.className = 'liquid-layer';
+        layer.style.background = col.bg;
+        layer.style.setProperty('--glow', col.glow);
+        layer.textContent = col.icon;
+        glass.appendChild(layer);
+      });
+
+      slot.appendChild(glass);
+      slot.onclick = () => onTubeClick(idx);
+      stage.appendChild(slot);
+    });
+  }
+
+  function onTubeClick(idx) {
+    initAudio();
+
+    if (selectedIdx === null) {
+      if (tubes[idx].length === 0) return;
+      selectedIdx = idx;
+      sfxSelect();
+      document.getElementById('hintText').textContent = 'Maintenant clique sur un autre tube pour verser la couleur !';
+      renderStage();
+      return;
+    }
+
+    if (selectedIdx === idx) {
+      selectedIdx = null;
+      document.getElementById('hintText').textContent = 'Clique sur un tube pour prendre la couleur du haut !';
+      renderStage();
+      return;
+    }
+
+    if (canPour(tubes, selectedIdx, idx)) {
+      history.push({ tubes: cloneTubes(tubes), moves });
+
+      const src = tubes[selectedIdx];
+      const dst = tubes[idx];
+      const color = src[src.length - 1];
+      let poured = 0;
+      while (src.length > 0 && src[src.length - 1] === color && dst.length < CAP) {
+        dst.push(src.pop());
+        poured++;
+      }
+
+      moves++;
+      const targetIdx = idx;
+      selectedIdx = null;
+      sfxPour(poured);
+      renderStage();
+
+      if (isTubeComplete(tubes[targetIdx])) {
+        sfxTubeDone();
+        const el = document.getElementById('tube_' + targetIdx);
+        if (el) {
+          const r = el.getBoundingClientRect();
+          burstAt(r.left + r.width / 2, r.top + 30, 22);
+        }
+        document.getElementById('hintText').textContent = 'Super ! Un tube complet ! 🌟';
+      } else {
+        document.getElementById('hintText').textContent = 'Bien joué ! Continue à trier les couleurs.';
+      }
+
+      if (isGameWon(tubes)) {
+        handleWin();
+      }
+    } else {
+      // Coup impossible -> secoue le tube
+      sfxBad();
+      const prevSel = selectedIdx;
+      selectedIdx = null;
+      renderStage();
+      const el = document.getElementById('tube_' + idx);
+      if (el) {
+        el.classList.add('shake');
+        setTimeout(() => el.classList.remove('shake'), 380);
+      }
+      document.getElementById('hintText').textContent = 'On ne peut verser que sur la même couleur ou dans un tube vide !';
+    }
+  }
+
+  function handleWin() {
+    sfxWin();
+    launchConfetti();
+    save.stars += 2;
+    save.stage += 1;
+    writeSave();
+    document.getElementById('totalStars').textContent = save.stars;
+
+    document.getElementById('winMsg').textContent = `Tu as trié toutes les potions lumineuses en ${moves} coups ! (+2 ⭐)`;
+    setTimeout(() => {
+      document.getElementById('winModal').classList.remove('hidden');
+    }, 450);
+  }
+
+  // Boutons d'outils
+  document.getElementById('btnUndo').onclick = () => {
+    if (history.length === 0) return;
+    initAudio();
+    const prev = history.pop();
+    tubes = prev.tubes;
+    moves = prev.moves;
+    selectedIdx = null;
+    sfxSelect();
+    renderStage();
+  };
+
+  document.getElementById('btnAddTube').onclick = () => {
+    if (bonusTubeUsed) return;
+    initAudio();
+    history.push({ tubes: cloneTubes(tubes), moves });
+    tubes.push([]);
+    bonusTubeUsed = true;
+    sfxTubeDone();
+    renderStage();
+  };
+
+  document.getElementById('btnRestart').onclick = restartCurrentPuzzle;
+  document.getElementById('btnNextLevel').onclick = startNewPuzzle;
+
+  function renderTopSettings() {
+    document.getElementById('totalStars').textContent = save.stars;
+    document.getElementById('btnSound').textContent = save.muted ? '🔇' : '🔊';
+
+    const w = document.getElementById('lvlBtns');
+    w.innerHTML = '';
+    LEVELS.forEach(l => {
+      const b = document.createElement('button');
+      b.className = 'chip' + (save.level === l.id ? ' active' : '');
+      b.textContent = l.label;
+      b.onclick = () => {
+        save.level = l.id;
+        writeSave();
+        renderTopSettings();
+        startNewPuzzle();
+      };
+      w.appendChild(b);
+    });
+  }
+
+  document.getElementById('btnSound').onclick = () => {
+    save.muted = !save.muted;
+    writeSave();
+    if (!save.muted) initAudio();
+    renderTopSettings();
+  };
+
+  renderTopSettings();
+  startNewPuzzle();
+})();
+</script>
+</body>
+</html>

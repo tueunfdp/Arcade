@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sky Ball Trip - Stages Edition</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #090d1a; font-family: 'Segoe UI', Roboto, Arial, sans-serif; color: #fff; }
+    canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+    canvas:active { cursor: grabbing; }
+
+    /* HUD */
+    #hud {
+      position: fixed; top: 0; left: 0; right: 0; padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center; pointer-events: none; z-index: 10; gap: 10px;
+    }
+    .hud-left, .hud-right { display: flex; align-items: center; gap: 8px; }
+    .pill {
+      background: rgba(10, 14, 28, 0.76); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.16); border-radius: 99px;
+      padding: 7px 14px; font-weight: 800; font-size: 14px; display: flex; align-items: center; gap: 6px;
+    }
+    .btn-icon { pointer-events: auto; cursor: pointer; transition: transform 0.1s; }
+    .btn-icon:active { transform: scale(0.92); }
+    .hud-center { flex: 1; max-width: 360px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .progress-wrap {
+      width: 100%; background: rgba(255,255,255,0.14);
+      height: 12px; border-radius: 99px; overflow: hidden; position: relative;
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #a855f7, #ec4899); transition: width 0.08s linear; }
+    .cp-mark {
+      position: absolute; top: 0; bottom: 0; width: 2px; background: rgba(255,255,255,0.75); z-index: 2;
+    }
+    .progress-txt {
+      font-size: 12px; font-weight: 800; color: #e2e8f0; text-shadow: 0 2px 6px #000; letter-spacing: 0.3px;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed; top: 72px; left: 50%; transform: translateX(-50%) translateY(-10px);
+      background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(56, 189, 248, 0.55);
+      color: #f8fafc; padding: 8px 18px; border-radius: 99px; font-weight: 900; font-size: 13px;
+      letter-spacing: 0.8px; pointer-events: none; z-index: 15; opacity: 0; transition: all 0.25s ease;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Overlays */
+    .overlay {
+      position: fixed; inset: 0; background: rgba(7, 10, 22, 0.78); backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center; z-index: 20; padding: 16px;
+    }
+    .hidden { display: none !important; }
+    .card {
+      background: linear-gradient(160deg, #161e35, #0f1526);
+      border: 1px solid rgba(255,255,255,0.16); border-radius: 20px;
+      padding: 24px; max-width: 500px; width: 100%; text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.75); max-height: 92vh; overflow-y: auto;
+    }
+    .title {
+      font-size: 30px; font-weight: 900; letter-spacing: 1px;
+      background: linear-gradient(135deg, #38bdf8, #c084fc, #f472b6);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .sub { color: #94a3b8; font-size: 13px; margin: 6px 0 16px; line-height: 1.4; }
+
+    .levels { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; text-align: left; }
+    .lvl-btn {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: rgba(255,255,255,0.06); border: 2px solid rgba(255,255,255,0.11);
+      border-radius: 12px; padding: 11px 14px; color: #fff; cursor: pointer; transition: 0.15s;
+    }
+    .lvl-btn:hover:not(.locked) { background: rgba(255,255,255,0.11); transform: translateY(-1px); }
+    .lvl-btn.active { border-color: #38bdf8; background: rgba(56, 189, 248, 0.15); }
+    .lvl-btn.locked { opacity: 0.5; cursor: not-allowed; }
+    .lvl-name { font-weight: 800; font-size: 14px; display: flex; align-items: center; gap: 6px; }
+    .lvl-meta { font-size: 11.5px; color: #94a3b8; margin-top: 2px; }
+    .lvl-right { text-align: right; flex-shrink: 0; }
+    .lvl-pct { font-weight: 900; font-size: 14px; color: #38bdf8; }
+    .lvl-stars { font-size: 12px; letter-spacing: 1px; margin-top: 2px; }
+
+    .btn-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+    button.btn {
+      border: none; border-radius: 12px; padding: 12px 22px; font-size: 15px;
+      font-weight: 800; color: #fff; cursor: pointer; transition: transform 0.1s, opacity 0.15s;
+    }
+    button.btn:active { transform: scale(0.96); }
+    .btn-play { background: linear-gradient(135deg, #3b82f6, #8b5cf6); box-shadow: 0 6px 22px rgba(99,102,241,0.45); }
+    .btn-next { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 6px 22px rgba(16,185,129,0.4); }
+    .btn-cp { background: linear-gradient(135deg, #f59e0b, #d97706); }
+    .btn-shop { background: linear-gradient(135deg, #ec4899, #db2777); }
+    .btn-gray { background: #334155; }
+
+    .skins-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+    .skin-card {
+      background: rgba(0,0,0,0.28); border: 2px solid rgba(255,255,255,0.1);
+      border-radius: 12px; padding: 12px; cursor: pointer;
+    }
+    .skin-card.selected { border-color: #22c55e; background: rgba(34,197,94,0.12); }
+    .skin-ball { width: 32px; height: 32px; border-radius: 50%; margin: 0 auto 8px; }
+    .hint { font-size: 12px; color: #94a3b8; margin-top: 14px; line-height: 1.5; }
+    kbd {
+      background: rgba(255,255,255,0.14); padding: 2px 6px; border-radius: 5px;
+      font-size: 11px; border: 1px solid rgba(255,255,255,0.2);
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="game"></canvas>
+
+<!-- HUD -->
+<div id="hud">
+  <div class="hud-left">
+    <div class="pill">💎 <span id="uiGems">0</span></div>
+  </div>
+  <div class="hud-center">
+    <div class="progress-wrap" id="progWrap">
+      <div class="cp-mark" id="cpMark1" style="left:33%"></div>
+      <div class="cp-mark" id="cpMark2" style="left:66%"></div>
+      <div class="progress-fill" id="uiProg"></div>
+    </div>
+    <div class="progress-txt" id="uiProgTxt">Stage 1 • 0%</div>
+  </div>
+  <div class="hud-right">
+    <div class="pill btn-icon hidden" id="pauseBtn" title="Pause (Échap)">⏸</div>
+    <div class="pill btn-icon" id="muteBtn" title="Son">🔊</div>
+  </div>
+</div>
+
+<div id="toast">ZONE 2 / 3 • CHECKPOINT</div>
+
+<!-- Menu Principal -->
+<div id="menuOverlay" class="overlay">
+  <div class="card">
+    <div class="title">SKY BALL TRIP</div>
+    <div class="sub">Terminez chaque stage (3 zones) pour débloquer le suivant !</div>
+    <div class="levels" id="levelList"></div>
+    <div class="btn-row">
+      <button class="btn btn-play" id="playBtn">▶ JOUER</button>
+      <button class="btn btn-shop" id="shopBtn">🎨 SKINS (<span id="menuGems">0</span> 💎)</button>
+    </div>
+    <div class="hint">
+      <b>PC :</b> Glissez la souris ou <kbd>←</kbd> <kbd>→</kbd> / <kbd>Q</kbd> <kbd>D</kbd> • <kbd>P</kbd> Pause<br>
+      <b>Mobile :</b> Glissez le doigt sur l'écran
+    </div>
+  </div>
+</div>
+
+<!-- Boutique Skins -->
+<div id="shopOverlay" class="overlay hidden">
+  <div class="card">
+    <div class="title" style="font-size:26px;">SKINS DE BALLE</div>
+    <div class="sub">Vos diamants : <b style="color:#38bdf8"><span id="shopGems">0</span> 💎</b></div>
+    <div class="skins-grid" id="skinsGrid"></div>
+    <button class="btn btn-gray" id="closeShopBtn">RETOUR</button>
+  </div>
+</div>
+
+<!-- Pause -->
+<div id="pauseOverlay" class="overlay hidden">
+  <div class="card">
+    <div class="title" style="font-size:28px;">PAUSE</div>
+    <div class="sub" id="pauseSub">Stage 1 • Zone 1/3</div>
+    <div class="btn-row">
+      <button class="btn btn-play" id="resumeBtn">▶ REPRENDRE</button>
+      <button class="btn btn-gray" id="pauseRestartBtn">↻ RECOMMENCER</button>
+      <button class="btn btn-gray" id="pauseMenuBtn">MENU</button>
+    </div>
+  </div>
+</div>
+
+<!-- Fin de partie -->
+<div id="endOverlay" class="overlay hidden">
+  <div class="card">
+    <div class="title" id="endTitle" style="font-size:28px;">PERDU !</div>
+    <div id="endStars" style="font-size:24px; margin-top:6px;"></div>
+    <div class="sub" id="endSub">Vous avez percuté un obstacle.</div>
+    <div style="font-size:20px; font-weight:900; margin:10px 0; color:#38bdf8;" id="endStats">0% • +0 💎</div>
+    <div class="btn-row" id="endButtons">
+      <button class="btn btn-next hidden" id="nextStageBtn">STAGE SUIVANT ▶</button>
+      <button class="btn btn-cp hidden" id="cpContinueBtn">🚩 CHECKPOINT</button>
+      <button class="btn btn-play" id="retryBtn">↻ REJOUER</button>
+      <button class="btn btn-gray" id="menuBtn">MENU</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const canvas = document.getElementById('game');
+  const ctx = canvas.getContext('2d');
+
+  // --- CONFIGURATION DES STAGES ---
+  const LEVELS = [
+    {
+      id: 0, name: 'Stage 1 : Sky Horizon', desc: 'Initiation • Trous, pyramides & tremplins',
+      length: 150, speed: 8.8, beatMs: 310, scale: [110, 130.8, 146.8, 164.8],
+      skyTop: '#0b1026', skyBot: '#1d2b64', tile: '#3b82f6', tileSide: '#1d4ed8', tileEdge: '#93c5fd',
+      obs: '#ec4899', obsTop: '#f9a8d4', obsSide: '#9d174d', endless: false,
+      mech: { movingObs: false, movingTiles: false, speedPads: false }
+    },
+    {
+      id: 1, name: 'Stage 2 : Cyber Neon', desc: 'Rythme • Blocs mobiles & ponts étroits',
+      length: 185, speed: 9.9, beatMs: 280, scale: [123.5, 146.8, 164.8, 185],
+      skyTop: '#090514', skyBot: '#3b0764', tile: '#8b5cf6', tileSide: '#5b21b6', tileEdge: '#ddd6fe',
+      obs: '#06b6d4', obsTop: '#67e8f9', obsSide: '#0e7490', endless: false,
+      mech: { movingObs: true, movingTiles: false, speedPads: false }
+    },
+    {
+      id: 2, name: 'Stage 3 : Solar Temple', desc: 'Précision • Plateformes coulissantes',
+      length: 215, speed: 10.8, beatMs: 260, scale: [130.8, 155.6, 174.6, 196],
+      skyTop: '#1c0f04', skyBot: '#5c2408', tile: '#f59e0b', tileSide: '#b45309', tileEdge: '#fde68a',
+      obs: '#ef4444', obsTop: '#fca5a5', obsSide: '#991b1b', endless: false,
+      mech: { movingObs: true, movingTiles: true, speedPads: false }
+    },
+    {
+      id: 3, name: 'Stage 4 : Inferno Core', desc: 'Vitesse • Dalles Turbo & réflexes',
+      length: 245, speed: 11.7, beatMs: 240, scale: [98, 116.5, 130.8, 146.8],
+      skyTop: '#160505', skyBot: '#450a0a', tile: '#f97316', tileSide: '#9a3412', tileEdge: '#fed7aa',
+      obs: '#e11d48', obsTop: '#fda4af', obsSide: '#881337', endless: false,
+      mech: { movingObs: true, movingTiles: true, speedPads: true }
+    },
+    {
+      id: 4, name: 'Stage 5 : Astral Finale', desc: 'Maîtrise totale • Tous les pièges',
+      length: 275, speed: 12.5, beatMs: 225, scale: [146.8, 174.6, 196, 220],
+      skyTop: '#03071e', skyBot: '#1e1b4b', tile: '#ec4899', tileSide: '#9d174d', tileEdge: '#fbcfe8',
+      obs: '#22d3ee', obsTop: '#a5f3fc', obsSide: '#0e7490', endless: false,
+      mech: { movingObs: true, movingTiles: true, speedPads: true }
+    },
+    {
+      id: 5, name: '∞ Hyper Espace', desc: 'Mode Infini • Accélération par paliers',
+      length: 999999, speed: 9.6, beatMs: 265, scale: [110, 146.8, 164.8, 196],
+      skyTop: '#041218', skyBot: '#0f3443', tile: '#10b981', tileSide: '#047857', tileEdge: '#a7f3d0',
+      obs: '#f59e0b', obsTop: '#fde68a', obsSide: '#b45309', endless: true,
+      mech: { movingObs: true, movingTiles: true, speedPads: true }
+    }
+  ];
+
+  const SKINS = [
+    { id: 'cyan', name: 'Néon Bleu', price: 0, c1: '#e0f2fe', c2: '#0284c7', glow: '#38bdf8' },
+    { id: 'gold', name: 'Soleil Or', price: 15, c1: '#fef08a', c2: '#d97706', glow: '#facc15' },
+    { id: 'pink', name: 'Plasma Rose', price: 30, c1: '#fbcfe8', c2: '#db2777', glow: '#f472b6' },
+    { id: 'matrix', name: 'Émeraude', price: 50, c1: '#bbf7d0', c2: '#059669', glow: '#34d399' }
+  ];
+
+  // --- SAUVEGARDE ---
+  let save = {
+    gems: 0,
+    best: [0, 0, 0, 0, 0, 0],
+    stars: [0, 0, 0, 0, 0, 0],
+    unlockedStage: 0,
+    owned: ['cyan'],
+    skin: 'cyan',
+    selLevel: 0
+  };
+  try {
+    const rawV2 = localStorage.getItem('sky_ball_trip_v2');
+    if (rawV2) {
+      save = { ...save, ...JSON.parse(rawV2) };
+    } else {
+      const rawV1 = localStorage.getItem('sky_ball_trip_v1');
+      if (rawV1) {
+        const old = JSON.parse(rawV1);
+        save.gems = old.gems || 0;
+        save.owned = old.owned || ['cyan'];
+        save.skin = old.skin || 'cyan';
+      }
+    }
+  } catch (e) {}
+  while (save.best.length < LEVELS.length) save.best.push(0);
+  while (save.stars.length < LEVELS.length) save.stars.push(0);
+  save.selLevel = Math.max(0, Math.min(LEVELS.length - 1, save.selLevel || 0));
+  if (save.selLevel !== 5 && save.selLevel > save.unlockedStage) save.selLevel = save.unlockedStage;
+
+  function persist() {
+    try { localStorage.setItem('sky_ball_trip_v2', JSON.stringify(save)); } catch (e) {}
+  }
+
+  function isStageUnlocked(lvl) {
+    return lvl.endless || lvl.id <= save.unlockedStage;
+  }
+
+  // --- PRNG DÉTERMINISTE (POUR DES STAGES FIXES & MÉMORISABLES) ---
+  function createRNG(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // --- AUDIO ---
+  let audioCtx = null, muted = false, beatTimer = 0, beatStep = 0;
+  function initAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  }
+  function tone(f1, f2, dur, type = 'sine', vol = 0.12) {
+    if (muted || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(f1, now);
+    osc.frequency.exponentialRampToValueAtTime(Math.max(25, f2), now + dur);
+    g.gain.setValueAtTime(vol, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    osc.connect(g); g.connect(audioCtx.destination);
+    osc.start(now); osc.stop(now + dur);
+  }
+  function playBeatStep() {
+    if (muted || !audioCtx || state !== 'play') return;
+    const scale = currentLvl.scale;
+    const n = scale[beatStep % scale.length];
+    if (beatStep % 2 === 0) tone(95, 38, 0.11, 'sine', 0.12);
+    tone(n, n * 0.985, 0.13, 'triangle', 0.055);
+    beatStep++;
+  }
+  document.getElementById('muteBtn').onclick = () => {
+    muted = !muted;
+    document.getElementById('muteBtn').textContent = muted ? '🔇' : '🔊';
+  };
+
+  // --- GÉNÉRATION LOGIQUE DES STAGES ---
+  // Types de dalles : 0 = vide, 1 = normal, 2 = tremplin, 3 = cube, 4 = pyramide, 5 = turbo
+  let rows = [];
+  let movingObs = [];
+  let movingTiles = [];
+  let gems = [];
+  let checkpoints = [];
+  let rng = Math.random;
+
+  function appendPattern(lvl, difficulty, isEndless) {
+    const start = rows.length;
+    const pick = rng();
+
+    // Piste de départ sécurisée
+    if (start < 12) {
+      for (let i = 0; i < 12; i++) rows.push([1, 1, 1, 1, 1]);
+      return;
+    }
+
+    // 1. Saut par-dessus le vide (calibré pour atterrir exactement 4 rangées plus loin)
+    if (pick < 0.18) {
+      const safeCol = Math.floor(rng() * 5);
+      const padRow = [1, 1, 1, 1, 1];
+      padRow[safeCol] = 2; // Tremplin en start
+      rows.push(padRow);
+      rows.push([0, 0, 0, 0, 0]); // start + 1 (vide)
+      rows.push([0, 0, 0, 0, 0]); // start + 2 (vide)
+      rows.push([1, 1, 1, 1, 1]); // start + 3 (zone d'atterrissage large)
+      rows.push([1, 1, 1, 1, 1]); // start + 4 (atterrissage exact)
+      rows.push([1, 1, 1, 1, 1]); // start + 5 (marge de sécurité)
+      gems.push({ row: start + 2, col: safeCol, y: 1.55, taken: false });
+      return;
+    }
+
+    // 2. Saut par-dessus un mur d'obstacles
+    if (pick < 0.34) {
+      const padCol = 1 + Math.floor(rng() * 3);
+      const r0 = [1, 1, 1, 1, 1]; r0[padCol] = 2;
+      rows.push(r0);              // start
+      rows.push([1, 1, 1, 1, 1]); // start + 1
+      rows.push([3, 3, 3, 3, 3]); // start + 2 (mur à survoler)
+      rows.push([1, 1, 1, 1, 1]); // start + 3 (atterrissage)
+      rows.push([1, 1, 1, 1, 1]); // start + 4
+      rows.push([1, 1, 1, 1, 1]); // start + 5
+      gems.push({ row: start + 2, col: padCol, y: 1.65, taken: false });
+      return;
+    }
+
+    // 3. Plateforme coulissante au-dessus du vide (Stage 3+)
+    if (lvl.mech.movingTiles && pick < 0.48) {
+      rows.push([1, 1, 1, 1, 1]);
+      rows.push([0, 0, 0, 0, 0]);
+      rows.push([0, 0, 0, 0, 0]);
+      rows.push([0, 0, 0, 0, 0]);
+      const spd = 1.4 + difficulty * 0.5;
+      const ph = rng() * Math.PI * 2;
+      movingTiles.push({ row: start + 1, speed: spd, phase: ph, hw: 0.78 });
+      movingTiles.push({ row: start + 2, speed: spd, phase: ph + 0.35, hw: 0.78 });
+      movingTiles.push({ row: start + 3, speed: spd, phase: ph + 0.7, hw: 0.78 });
+      rows.push([1, 1, 1, 1, 1]);
+      rows.push([1, 1, 1, 1, 1]);
+      gems.push({ row: start + 2, col: 2, y: 0.5, taken: false });
+      return;
+    }
+
+    // 4. Dalle Turbo + couloir dégagé (Stage 4+)
+    if (lvl.mech.speedPads && pick < 0.58) {
+      const turboCol = 1 + Math.floor(rng() * 3);
+      const r0 = [1, 1, 1, 1, 1];
+      r0[turboCol] = 5;
+      rows.push(r0);
+      for (let i = 0; i < 6; i++) {
+        const line = [1, 1, 1, 1, 1];
+        if (i >= 2 && i <= 4) {
+          const blockCol = (turboCol + 2) % 5;
+          line[blockCol] = 4;
+        }
+        rows.push(line);
+      }
+      gems.push({ row: start + 3, col: turboCol, y: 0.45, taken: false });
+      return;
+    }
+
+    // 5. Bloc mobile latéral (Stage 2+)
+    if (lvl.mech.movingObs && pick < 0.72) {
+      rows.push([1, 1, 1, 1, 1]);
+      rows.push([1, 1, 1, 1, 1]);
+      movingObs.push({
+        row: start + 1,
+        speed: 1.7 + difficulty * 0.7 + lvl.id * 0.18,
+        phase: rng() * Math.PI * 2
+      });
+      gems.push({ row: start + 2, col: 2, y: 0.45, taken: false });
+      rows.push([1, 1, 1, 1, 1]);
+      rows.push([1, 1, 1, 1, 1]);
+      return;
+    }
+
+    // 6. Pont étroit en S garanti 100% continu
+    if (pick < 0.85) {
+      let c0 = 1 + Math.floor(rng() * 2);
+      for (let i = 0; i < 6; i++) {
+        const line = [0, 0, 0, 0, 0];
+        line[c0] = 1;
+        if (c0 + 1 < 5) line[c0 + 1] = 1;
+        rows.push(line);
+        if (i % 2 === 1) {
+          const nextC = Math.max(0, Math.min(3, c0 + (rng() < 0.5 ? -1 : 1)));
+          // L'intersection entre 2 largeurs garantit un passage sans saut diagonal forcé
+          c0 = nextC;
+        }
+      }
+      gems.push({ row: start + 3, col: c0, y: 0.45, taken: false });
+      rows.push([1, 1, 1, 1, 1]);
+      return;
+    }
+
+    // 7. Slalom d'obstacles avec chemin continu garanti (aucun coin bloquant)
+    let path = Math.floor(rng() * 5);
+    for (let i = 0; i < 7; i++) {
+      const nextPath = rng() < 0.6
+        ? Math.max(0, Math.min(4, path + (rng() < 0.5 ? -1 : 1)))
+        : path;
+
+      const line = [1, 1, 1, 1, 1];
+      for (let c = 0; c < 5; c++) {
+        // On laisse path ET nextPath libres sur cette ligne pour un virage 100% propre
+        if (c === path || c === nextPath) continue;
+        if (rng() < 0.42 + difficulty * 0.16) {
+          line[c] = rng() < 0.28 ? 0 : (rng() < 0.55 ? 3 : 4);
+        }
+      }
+      if (i === 3) gems.push({ row: start + i, col: path, y: 0.45, taken: false });
+      rows.push(line);
+      path = nextPath;
+    }
+    rows.push([1, 1, 1, 1, 1]);
+  }
+
+  function insertCheckpoint(zoneNum) {
+    const rStart = rows.length;
+    for (let i = 0; i < 4; i++) rows.push([1, 1, 1, 1, 1]);
+    checkpoints.push({ row: rStart + 1, zone: zoneNum, reached: false });
+  }
+
+  function buildLevel(lvlIdx) {
+    rows = []; movingObs = []; movingTiles = []; gems = []; checkpoints = [];
+    const lvl = LEVELS[lvlIdx];
+    rng = lvl.endless ? Math.random : createRNG(2026 + lvl.id * 919);
+
+    if (lvl.endless) {
+      while (rows.length < 95) appendPattern(lvl, Math.min(1, rows.length / 220), true);
+      return;
+    }
+
+    const cp1Target = Math.floor(lvl.length * 0.33);
+    const cp2Target = Math.floor(lvl.length * 0.66);
+    let cp1Placed = false, cp2Placed = false;
+
+    while (rows.length < lvl.length) {
+      const prog = rows.length / lvl.length;
+      if (!cp1Placed && rows.length >= cp1Target) {
+        insertCheckpoint(2);
+        cp1Placed = true;
+      } else if (!cp2Placed && rows.length >= cp2Target) {
+        insertCheckpoint(3);
+        cp2Placed = true;
+      } else {
+        appendPattern(lvl, Math.min(1, prog * 0.85 + lvl.id * 0.08), false);
+      }
+    }
+
+    // Ligne d'arrivée dégagée
+    for (let i = 0; i < 10; i++) rows.push([1, 1, 1, 1, 1]);
+  }
+
+  // --- ÉTAT DU JEU ---
+  let state = 'menu'; // 'menu' | 'play' | 'pause' | 'end'
+  let ball = null, particles = [], trail = [], runGems = 0, currentLvl = LEVELS[0];
+  let cam = { x: 0, y: 3.3, z: -4.2 };
+  let activeCheckpoint = null;
+  let cpContinueUsed = false;
+  let freeCpAvailable = true;
+  let totalStageGems = 1;
+  let toastTimer = 0;
+  let lastEndlessMilestone = 0;
+
+  const keys = {};
+  let dragActive = false, lastPointerX = 0;
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    toastTimer = 2.0;
+  }
+
+  window.addEventListener('keydown', e => {
+    keys[e.code] = true;
+    if ((e.code === 'Escape' || e.code === 'KeyP') && (state === 'play' || state === 'pause')) {
+      togglePause();
+    }
+  });
+  window.addEventListener('keyup', e => { keys[e.code] = false; });
+
+  canvas.addEventListener('pointerdown', e => {
+    if (state !== 'play' || !ball) return;
+    initAudio();
+    dragActive = true;
+    lastPointerX = e.clientX;
+  });
+  window.addEventListener('pointermove', e => {
+    if (!dragActive || state !== 'play' || !ball) return;
+    const dx = e.clientX - lastPointerX;
+    lastPointerX = e.clientX;
+    const sens = 5.4 / Math.min(window.innerWidth, 650);
+    ball.targetX = Math.max(-2.35, Math.min(2.35, ball.targetX + dx * sens));
+  });
+  window.addEventListener('pointerup', () => { dragActive = false; });
+  window.addEventListener('pointercancel', () => { dragActive = false; });
+
+  function togglePause() {
+    if (state === 'play') {
+      state = 'pause';
+      const zTxt = currentLvl.endless ? `${Math.floor(ball.z)} m` : `Zone ${activeCheckpoint ? activeCheckpoint.zone : 1}/3`;
+      document.getElementById('pauseSub').textContent = `${currentLvl.name} • ${zTxt}`;
+      document.getElementById('pauseOverlay').classList.remove('hidden');
+    } else if (state === 'pause') {
+      state = 'play';
+      document.getElementById('pauseOverlay').classList.add('hidden');
+    }
+  }
+
+  function startGame(fromCheckpoint = false) {
+    initAudio();
+    currentLvl = LEVELS[save.selLevel];
+
+    if (!fromCheckpoint) {
+      buildLevel(save.selLevel);
+      totalStageGems = Math.max(1, gems.length);
+      activeCheckpoint = null;
+      cpContinueUsed = false;
+      freeCpAvailable = true;
+      runGems = 0;
+      lastEndlessMilestone = 0;
+    }
+
+    const startZ = fromCheckpoint && activeCheckpoint ? activeCheckpoint.row : 1.5;
+    ball = {
+      x: 0, targetX: 0, y: 0, prevY: 0, vy: 0, z: startZ,
+      baseSpeed: currentLvl.speed, speed: currentLvl.speed,
+      boostTimer: 0, jumpG: 54, rot: 0, grace: fromCheckpoint ? 1.0 : 0
+    };
+    cam.x = 0; cam.y = 3.2; cam.z = ball.z - 4.2;
+    particles = []; trail = [];
+    beatTimer = 0; beatStep = 0;
+    state = 'play';
+
+    document.getElementById('menuOverlay').classList.add('hidden');
+    document.getElementById('shopOverlay').classList.add('hidden');
+    document.getElementById('pauseOverlay').classList.add('hidden');
+    document.getElementById('endOverlay').classList.add('hidden');
+    document.getElementById('pauseBtn').classList.remove('hidden');
+
+    const cp1 = document.getElementById('cpMark1');
+    const cp2 = document.getElementById('cpMark2');
+    cp1.style.display = currentLvl.endless ? 'none' : 'block';
+    cp2.style.display = currentLvl.endless ? 'none' : 'block';
+
+    showToast(fromCheckpoint ? `REPRISE • ZONE ${activeCheckpoint.zone}/3` : `${currentLvl.name.toUpperCase()}`);
+    updateHUD();
+  }
+
+  function finishRun(won, reason) {
+    state = 'end';
+    document.getElementById('pauseBtn').classList.add('hidden');
+
+    save.gems += runGems;
+    const pct = currentLvl.endless
+      ? Math.floor(ball.z)
+      : Math.min(100, Math.floor((ball.z / currentLvl.length) * 100));
+
+    if (pct > (save.best[currentLvl.id] || 0)) save.best[currentLvl.id] = pct;
+
+    let earnedStars = 0;
+    let bonusGems = 0;
+    if (won) {
+      bonusGems = 10;
+      earnedStars = 1;
+      if (!cpContinueUsed) earnedStars = 2;
+      if (!cpContinueUsed && runGems >= Math.ceil(totalStageGems * 0.5)) earnedStars = 3;
+      if (earnedStars > (save.stars[currentLvl.id] || 0)) save.stars[currentLvl.id] = earnedStars;
+      if (!currentLvl.endless && currentLvl.id + 1 < LEVELS.length - 1 && save.unlockedStage < currentLvl.id + 1) {
+        save.unlockedStage = currentLvl.id + 1;
+      }
+      save.gems += bonusGems;
+    }
+    persist();
+
+    // Sauvegarder les gemmes déjà gagnées si reprise checkpoint ensuite
+    const collectedThisAttempt = runGems;
+    if (won) runGems = 0;
+
+    document.getElementById('endTitle').textContent = won ? 'STAGE TERMINÉ !' : 'PERDU !';
+    document.getElementById('endStars').textContent = won
+      ? '⭐'.repeat(earnedStars) + '☆'.repeat(3 - earnedStars)
+      : '';
+    document.getElementById('endSub').textContent = won
+      ? `Bravo ! Bonus victoire : +${bonusGems} 💎${cpContinueUsed ? ' (Avec checkpoint)' : ''}`
+      : reason;
+    document.getElementById('endStats').textContent =
+      (currentLvl.endless ? `${pct} m` : `${pct}%`) + `  •  +${collectedThisAttempt + bonusGems} 💎`;
+
+    // Boutons contextuels
+    const nextBtn = document.getElementById('nextStageBtn');
+    const hasNext = won && !currentLvl.endless && currentLvl.id + 1 < LEVELS.length - 1;
+    nextBtn.classList.toggle('hidden', !hasNext);
+
+    const cpBtn = document.getElementById('cpContinueBtn');
+    const canCp = !won && !currentLvl.endless && activeCheckpoint !== null;
+    if (canCp) {
+      cpBtn.classList.remove('hidden');
+      if (freeCpAvailable) {
+        cpBtn.textContent = `🚩 REPRENDRE ZONE ${activeCheckpoint.zone} (GRATUIT)`;
+        cpBtn.disabled = false; cpBtn.style.opacity = 1;
+      } else {
+        cpBtn.textContent = `🚩 REPRENDRE ZONE ${activeCheckpoint.zone} (5 💎)`;
+        const afford = save.gems >= 5;
+        cpBtn.disabled = !afford; cpBtn.style.opacity = afford ? 1 : 0.45;
+      }
+    } else {
+      cpBtn.classList.add('hidden');
+    }
+
+    runGems = 0;
+    document.getElementById('endOverlay').classList.remove('hidden');
+    renderMenu();
+  }
+
+  function spawnParticles(x, y, z, color, count = 24) {
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x, y, z,
+        vx: (Math.random() - 0.5) * 9,
+        vy: Math.random() * 7 + 2,
+        vz: (Math.random() - 0.5) * 9,
+        color, size: 0.08 + Math.random() * 0.11, life: 0.68
+      });
+    }
+  }
+
+  // --- PHYSIQUE & COLLISIONS ---
+  function sphereBoxHit(bx, by, bz, r, minX, maxX, minY, maxY, minZ, maxZ) {
+    const cx = Math.max(minX, Math.min(bx, maxX));
+    const cy = Math.max(minY, Math.min(by, maxY));
+    const cz = Math.max(minZ, Math.min(bz, maxZ));
+    const dx = bx - cx, dy = by - cy, dz = bz - cz;
+    return (dx * dx + dy * dy + dz * dz) < (r * r);
+  }
+
+  function update(dt) {
+    if (toastTimer > 0) {
+      toastTimer -= dt;
+      if (toastTimer <= 0) document.getElementById('toast').classList.remove('show');
+    }
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt;
+      p.vy -= 22 * dt;
+      p.life -= dt;
+      if (p.life <= 0) particles.splice(i, 1);
+    }
+
+    if (state !== 'play' || !ball) return;
+
+    const now = performance.now() / 1000;
+
+    // Rythme musical adapté au stage
+    beatTimer += dt * 1000;
+    if (beatTimer >= currentLvl.beatMs) {
+      beatTimer -= currentLvl.beatMs;
+      playBeatStep();
+    }
+
+    // Progression infinie
+    if (currentLvl.endless) {
+      ball.baseSpeed = currentLvl.speed + Math.min(6.5, ball.z * 0.015);
+      while (rows.length < ball.z + 80) appendPattern(currentLvl, Math.min(1, ball.z / 300), true);
+      const milestone = Math.floor(ball.z / 100) * 100;
+      if (milestone >= 100 && milestone > lastEndlessMilestone) {
+        lastEndlessMilestone = milestone;
+        showToast(`PALIER ${milestone} M • VITESSE +`);
+        tone(520, 880, 0.2, 'triangle', 0.12);
+      }
+    }
+
+    if (ball.grace > 0) ball.grace = Math.max(0, ball.grace - dt);
+    if (ball.boostTimer > 0) ball.boostTimer = Math.max(0, ball.boostTimer - dt);
+    ball.speed = ball.baseSpeed * (ball.boostTimer > 0 ? 1.28 : 1.0);
+
+    // Contrôle latéral
+    const moveSpd = 7.8;
+    if (keys['ArrowLeft'] || keys['KeyA'] || keys['KeyQ']) ball.targetX -= moveSpd * dt;
+    if (keys['ArrowRight'] || keys['KeyD']) ball.targetX += moveSpd * dt;
+    ball.targetX = Math.max(-2.35, Math.min(2.35, ball.targetX));
+
+    ball.x += (ball.targetX - ball.x) * Math.min(1, 22 * dt);
+    ball.z += ball.speed * dt;
+    ball.rot += ball.speed * dt * 2.2;
+
+    // Physique verticale (anti-tunneling avec prevY)
+    ball.prevY = ball.y;
+    ball.vy -= ball.jumpG * dt;
+    ball.y += ball.vy * dt;
+
+    // Traînée
+    trail.push({ x: ball.x, y: ball.y + 0.25, z: ball.z, life: 0.24 });
+    for (let i = trail.length - 1; i >= 0; i--) {
+      trail[i].life -= dt;
+      if (trail[i].life <= 0) trail.splice(i, 1);
+    }
+
+    const rIdx = Math.floor(ball.z + 0.5);
+    const row = rows[rIdx];
+
+    // Checkpoints
+    for (let cp of checkpoints) {
+      if (!cp.reached && ball.z >= cp.row) {
+        cp.reached = true;
+        activeCheckpoint = cp;
+        tone(587, 987, 0.22, 'triangle', 0.14);
+        showToast(`CHECKPOINT • ZONE ${cp.zone} / 3`);
+        spawnParticles(ball.x, 0.4, cp.row, '#22c55e', 18);
+      }
+    }
+
+    // Détection du sol (dalles fixes + plateformes coulissantes)
+    if (ball.prevY >= -0.18 && ball.y <= 0.02 && ball.vy <= 0.5) {
+      let groundType = 0;
+      if (row) {
+        for (let c = 0; c < 5; c++) {
+          const tileX = c - 2;
+          if (Math.abs(ball.x - tileX) <= 0.55 && row[c] !== 0) {
+            groundType = row[c];
+            if (row[c] === 2 || row[c] === 5) break;
+          }
+        }
+      }
+      if (groundType === 0) {
+        for (let mt of movingTiles) {
+          if (mt.row === rIdx) {
+            const mx = Math.sin(now * mt.speed + mt.phase) * 1.45;
+            if (Math.abs(ball.x - mx) <= mt.hw + 0.14) {
+              groundType = 1;
+              break;
+            }
+          }
+        }
+      }
+
+      if (groundType === 2) {
+        // Saut calibré pour parcourir exactement 4 rangées
+        ball.y = 0.04;
+        const airT = 4.0 / ball.speed;
+        const peakH = 1.44;
+        ball.vy = (4 * peakH) / airT;
+        ball.jumpG = (8 * peakH) / (airT * airT);
+        tone(340, 820, 0.18, 'triangle', 0.16);
+        spawnParticles(ball.x, 0.1, ball.z, '#facc15', 16);
+      } else if (groundType === 5) {
+        ball.y = 0; ball.vy = 0; ball.jumpG = 54;
+        if (ball.boostTimer <= 0.2) {
+          tone(440, 1100, 0.16, 'sine', 0.13);
+          showToast('⚡ TURBO !');
+        }
+        ball.boostTimer = 1.5;
+      } else if (groundType !== 0) {
+        ball.y = 0;
+        ball.vy = 0;
+        ball.jumpG = 54;
+      }
+    }
+
+    // Chute dans le vide
+    if (ball.y < -2.6) {
+      tone(280, 70, 0.35, 'sawtooth', 0.15);
+      finishRun(false, 'Vous êtes tombé dans le vide !');
+      return;
+    }
+
+    // Collision 3D avec obstacles (vérification sur rIdx-1..rIdx+1)
+    if (ball.grace <= 0) {
+      const bCenterY = ball.y + 0.32;
+      const bRad = 0.27;
+
+      for (let rr = Math.max(0, rIdx - 1); rr <= Math.min(rows.length - 1, rIdx + 1); rr++) {
+        const rCheck = rows[rr];
+        if (!rCheck) continue;
+        for (let c = 0; c < 5; c++) {
+          const t = rCheck[c];
+          if (t === 3) {
+            const ox = c - 2;
+            if (sphereBoxHit(ball.x, bCenterY, ball.z, bRad, ox - 0.41, ox + 0.41, 0, 0.93, rr - 0.41, rr + 0.41)) {
+              tone(140, 35, 0.3, 'sawtooth', 0.22);
+              spawnParticles(ball.x, bCenterY, ball.z, currentLvl.obs, 28);
+              finishRun(false, 'Vous avez percuté un bloc !');
+              return;
+            }
+          } else if (t === 4) {
+            const ox = c - 2;
+            if (bCenterY < 1.05) {
+              const hRatio = Math.max(0, 1 - Math.max(0, bCenterY) / 1.02);
+              const hw = 0.39 * hRatio + 0.04;
+              if (sphereBoxHit(ball.x, bCenterY, ball.z, bRad, ox - hw, ox + hw, 0, 1.0, rr - hw, rr + hw)) {
+                tone(140, 35, 0.3, 'sawtooth', 0.22);
+                spawnParticles(ball.x, bCenterY, ball.z, currentLvl.obsTop, 28);
+                finishRun(false, 'Vous avez touché une pyramide !');
+                return;
+              }
+            }
+          }
+        }
+      }
+
+      // Blocs mobiles
+      for (let m of movingObs) {
+        if (Math.abs(m.row - ball.z) < 0.72) {
+          const mx = Math.sin(now * m.speed + m.phase) * 1.95;
+          if (sphereBoxHit(ball.x, bCenterY, ball.z, bRad, mx - 0.42, mx + 0.42, 0, 0.96, m.row - 0.42, m.row + 0.42)) {
+            tone(140, 35, 0.3, 'sawtooth', 0.22);
+            spawnParticles(ball.x, bCenterY, ball.z, '#ef4444', 28);
+            finishRun(false, 'Écrasé par un bloc mobile !');
+            return;
+          }
+        }
+      }
+    }
+
+    // Diamants
+    for (let g of gems) {
+      if (!g.taken && Math.abs(g.row - ball.z) < 0.62 && Math.abs((g.col - 2) - ball.x) < 0.68 && Math.abs(g.y - (ball.y + 0.32)) < 0.95) {
+        g.taken = true;
+        runGems++;
+        tone(880, 1480, 0.12, 'sine', 0.14);
+        spawnParticles(g.col - 2, g.y, g.row, '#38bdf8', 12);
+      }
+    }
+
+    // Arrivée
+    if (!currentLvl.endless && ball.z >= currentLvl.length) {
+      tone(523, 1046, 0.35, 'triangle', 0.18);
+      spawnParticles(ball.x, 0.5, ball.z, '#22c55e', 34);
+      finishRun(true, '');
+      return;
+    }
+
+    // Caméra fluide
+    cam.x += (ball.x * 0.38 - cam.x) * Math.min(1, 8 * dt);
+    cam.y += ((3.15 + Math.max(0, ball.y) * 0.35) - cam.y) * Math.min(1, 8 * dt);
+    cam.z = ball.z - (ball.boostTimer > 0 ? 4.55 : 4.2);
+
+    updateHUD();
+  }
+
+  // --- RENDU 3D ---
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const cosP = Math.cos(0.24), sinP = Math.sin(0.24);
+  function project(wx, wy, wz) {
+    const W = window.innerWidth, H = window.innerHeight;
+    const fov = Math.min(W, H) * 0.85;
+    const dx = wx - cam.x, dy = wy - cam.y, dz = wz - cam.z;
+    const ry = dy * cosP + dz * sinP;
+    const rz = -dy * sinP + dz * cosP;
+    if (rz <= 0.25) return null;
+    const s = fov / rz;
+    return { x: W * 0.5 + dx * s, y: H * 0.5 - ry * s, s, rz };
+  }
+
+  function poly(pts, fill, stroke) {
+    if (pts.some(p => !p)) return;
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+    ctx.closePath();
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); }
+  }
+
+  function drawBox3D(cx, cy, cz, hw, h, hd, topCol, frontCol, sideCol, edgeCol) {
+    const x0 = cx - hw, x1 = cx + hw;
+    const y0 = cy, y1 = cy + h;
+    const z0 = cz - hd, z1 = cz + hd;
+
+    const t0 = project(x0, y1, z0), t1 = project(x1, y1, z0);
+    const t2 = project(x1, y1, z1), t3 = project(x0, y1, z1);
+    const b0 = project(x0, y0, z0), b1 = project(x1, y0, z0);
+    const b2 = project(x1, y0, z1), b3 = project(x0, y0, z1);
+
+    if (cx > cam.x + hw) poly([t0, t3, b3, b0], sideCol, edgeCol);
+    else if (cx < cam.x - hw) poly([t1, t2, b2, b1], sideCol, edgeCol);
+
+    poly([t0, t1, b1, b0], frontCol, edgeCol);
+    poly([t0, t1, t2, t3], topCol, edgeCol);
+  }
+
+  function drawPyramid3D(cx, cy, cz, hw, h, hd, c1, c2) {
+    const apex = project(cx, cy + h, cz);
+    const b0 = project(cx - hw, cy, cz - hd), b1 = project(cx + hw, cy, cz - hd);
+    const b2 = project(cx + hw, cy, cz + hd), b3 = project(cx - hw, cy, cz + hd);
+    if (cx > cam.x) poly([apex, b3, b0], c2, 'rgba(255,255,255,0.2)');
+    if (cx < cam.x) poly([apex, b1, b2], c2, 'rgba(255,255,255,0.2)');
+    poly([apex, b0, b1], c1, 'rgba(255,255,255,0.35)');
+  }
+
+  function render() {
+    const W = window.innerWidth, H = window.innerHeight;
+    const lvl = currentLvl || LEVELS[save.selLevel];
+    const now = performance.now() / 1000;
+
+    const grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, lvl.skyTop);
+    grad.addColorStop(1, lvl.skyBot);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.fillStyle = 'rgba(255,255,255,0.45)';
+    for (let i = 0; i < 38; i++) {
+      const sx = ((i * 197 + 50) % W);
+      const sy = ((i * 89 + 20) % (H * 0.55));
+      ctx.fillRect(sx, sy, 2, 2);
+    }
+
+    if (!rows.length) return;
+
+    const minR = Math.max(0, Math.floor(cam.z + 0.5));
+    const maxR = Math.min(rows.length - 1, minR + 34);
+    const ballRow = ball ? Math.floor(ball.z + 0.5) : -1;
+
+    // Passe 1 : Sol, plateformes coulissantes & portiques
+    for (let r = maxR; r >= minR; r--) {
+      const row = rows[r];
+      const order = [0, 4, 1, 3, 2];
+      for (let c of order) {
+        const type = row[c];
+        if (type === 0) continue;
+        const cx = c - 2;
+        if (type === 2) {
+          drawBox3D(cx, -0.22, r, 0.48, 0.25, 0.48, '#facc15', '#eab308', '#ca8a04', '#fef9c3');
+        } else if (type === 5) {
+          drawBox3D(cx, -0.23, r, 0.48, 0.25, 0.48, '#22d3ee', '#0891b2', '#0e7490', '#cffafe');
+        } else {
+          const isFinish = !lvl.endless && r >= lvl.length;
+          drawBox3D(
+            cx, -0.25, r, 0.48, 0.25, 0.48,
+            isFinish ? '#22c55e' : lvl.tile,
+            isFinish ? '#15803d' : lvl.tileSide,
+            isFinish ? '#15803d' : lvl.tileSide,
+            isFinish ? '#bbf7d0' : lvl.tileEdge
+          );
+        }
+      }
+
+      // Plateformes coulissantes
+      for (let mt of movingTiles) {
+        if (mt.row === r) {
+          const mx = Math.sin(now * mt.speed + mt.phase) * 1.45;
+          drawBox3D(mx, -0.23, r, mt.hw, 0.24, 0.48, '#fde047', '#ca8a04', '#a16207', '#fef9c3');
+        }
+      }
+
+      // Portiques Checkpoint
+      for (let cp of checkpoints) {
+        if (cp.row === r) {
+          const col = cp.reached ? '#22c55e' : '#38bdf8';
+          const side = cp.reached ? '#15803d' : '#0369a1';
+          drawBox3D(-2.58, 0, r, 0.14, 1.85, 0.14, '#fff', col, side, '#fff');
+          drawBox3D(2.58, 0, r, 0.14, 1.85, 0.14, '#fff', col, side, '#fff');
+        }
+      }
+
+      // Portique Arrivée
+      if (!lvl.endless && r === lvl.length) {
+        drawBox3D(-2.58, 0, r, 0.16, 2.2, 0.16, '#bbf7d0', '#22c55e', '#15803d', '#fff');
+        drawBox3D(2.58, 0, r, 0.16, 2.2, 0.16, '#bbf7d0', '#22c55e', '#15803d', '#fff');
+      }
+    }
+
+    const skin = SKINS.find(s => s.id === save.skin) || SKINS[0];
+
+    // Passe 2 : Obstacles, diamants & balle
+    for (let r = maxR; r >= minR; r--) {
+      const row = rows[r];
+      const order = [0, 4, 1, 3, 2];
+
+      for (let c of order) {
+        const t = row[c];
+        const cx = c - 2;
+        const dist = r - cam.z;
+        const rise = Math.max(0.05, Math.min(1, (26 - dist) / 7));
+
+        if (t === 3) {
+          drawBox3D(cx, 0, r, 0.43, 0.95 * rise, 0.43, lvl.obsTop, lvl.obs, lvl.obsSide, 'rgba(255,255,255,0.28)');
+        } else if (t === 4) {
+          drawPyramid3D(cx, 0, r, 0.42, 1.05 * rise, 0.42, lvl.obsTop, lvl.obsSide);
+        }
+      }
+
+      for (let m of movingObs) {
+        if (m.row === r) {
+          const mx = Math.sin(now * m.speed + m.phase) * 1.95;
+          drawBox3D(mx, 0, r, 0.44, 0.98, 0.44, '#fca5a5', '#ef4444', '#991b1b', '#fff');
+        }
+      }
+
+      for (let g of gems) {
+        if (!g.taken && Math.round(g.row) === r) {
+          const bob = Math.sin(now * 5 + r) * 0.1;
+          const p = project(g.col - 2, g.y + bob, g.row);
+          if (p) {
+            const sz = 0.24 * p.s;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.fillStyle = '#38bdf8';
+            ctx.strokeStyle = '#e0f2fe';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0, -sz); ctx.lineTo(sz * 0.75, 0); ctx.lineTo(0, sz); ctx.lineTo(-sz * 0.75, 0);
+            ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.restore();
+          }
+        }
+      }
+
+      if (ball && ballRow === r) {
+        for (let tr of trail) {
+          const tp = project(tr.x, tr.y, tr.z);
+          if (tp && tp.s > 0) {
+            ctx.globalAlpha = (tr.life / 0.24) * 0.45;
+            ctx.fillStyle = ball.boostTimer > 0 ? '#22d3ee' : skin.glow;
+            ctx.beginPath();
+            ctx.arc(tp.x, tp.y, Math.max(0.5, 0.25 * tp.s * (tr.life / 0.24)), 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.globalAlpha = 1;
+
+        const sh = project(ball.x, 0.02, ball.z);
+        if (sh && ball.y >= -0.2) {
+          const rSh = Math.max(0.1, 0.34 - ball.y * 0.08) * sh.s;
+          ctx.fillStyle = 'rgba(0,0,0,0.45)';
+          ctx.beginPath();
+          ctx.ellipse(sh.x, sh.y, rSh, rSh * 0.45, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        const bp = project(ball.x, ball.y + 0.34, ball.z);
+        if (bp && bp.s > 0) {
+          if (ball.grace > 0 && Math.floor(now * 14) % 2 === 0) ctx.globalAlpha = 0.55;
+          const rad = Math.max(1, 0.34 * bp.s);
+          const rg = ctx.createRadialGradient(
+            bp.x - rad * 0.32, bp.y - rad * 0.32, rad * 0.1,
+            bp.x, bp.y, rad
+          );
+          rg.addColorStop(0, skin.c1);
+          rg.addColorStop(0.6, skin.c2);
+          rg.addColorStop(1, '#090d1a');
+
+          ctx.shadowColor = ball.boostTimer > 0 ? '#22d3ee' : skin.glow;
+          ctx.shadowBlur = 16;
+          ctx.fillStyle = rg;
+          ctx.beginPath();
+          ctx.arc(bp.x, bp.y, rad, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.shadowBlur = 0;
+          ctx.globalAlpha = 1;
+
+          ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+          ctx.lineWidth = 2;
+          const bandY = Math.sin(ball.rot) * rad * 0.65;
+          ctx.beginPath();
+          ctx.ellipse(bp.x, bp.y + bandY * 0.35, rad * 0.85, Math.max(0.5, Math.abs(rad * 0.25)), 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+    }
+
+    for (let p of particles) {
+      const pp = project(p.x, p.y, p.z);
+      if (pp && pp.s > 0) {
+        ctx.globalAlpha = Math.max(0, p.life / 0.68);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(pp.x, pp.y, p.size * pp.s, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // --- UI & MENUS ---
+  function updateHUD() {
+    document.getElementById('uiGems').textContent = save.gems + runGems;
+    if (!currentLvl || !ball) return;
+    if (currentLvl.endless) {
+      document.getElementById('uiProg').style.width = ((ball.z % 100)) + '%';
+      document.getElementById('uiProgTxt').textContent = `Infini • ${Math.floor(ball.z)} m`;
+    } else {
+      const pct = Math.min(100, Math.floor((ball.z / currentLvl.length) * 100));
+      const zone = activeCheckpoint ? activeCheckpoint.zone : 1;
+      document.getElementById('uiProg').style.width = pct + '%';
+      document.getElementById('uiProgTxt').textContent = `Stage ${currentLvl.id + 1} • Zone ${zone}/3 • ${pct}%`;
+    }
+  }
+
+  function renderMenu() {
+    document.getElementById('menuGems').textContent = save.gems;
+    document.getElementById('uiGems').textContent = save.gems;
+    const list = document.getElementById('levelList');
+    list.innerHTML = '';
+    for (let l of LEVELS) {
+      const unlocked = isStageUnlocked(l);
+      const div = document.createElement('div');
+      div.className = 'lvl-btn' + (save.selLevel === l.id ? ' active' : '') + (!unlocked ? ' locked' : '');
+      const best = save.best[l.id] || 0;
+      const st = save.stars[l.id] || 0;
+      const starsHtml = l.endless ? '' : `<div class="lvl-stars">${'⭐'.repeat(st)}${'☆'.repeat(3 - st)}</div>`;
+
+      div.innerHTML = `
+        <div>
+          <div class="lvl-name">${unlocked ? '' : '🔒 '}${l.name}</div>
+          <div class="lvl-meta">${unlocked ? l.desc : 'Terminez le stage précédent pour débloquer'}</div>
+        </div>
+        <div class="lvl-right">
+          <div class="lvl-pct">${l.endless ? best + ' m' : best + '%'}</div>
+          ${starsHtml}
+        </div>
+      `;
+      if (unlocked) {
+        div.onclick = () => {
+          save.selLevel = l.id;
+          currentLvl = LEVELS[l.id];
+          persist();
+          renderMenu();
+          buildLevel(l.id);
+        };
+      }
+      list.appendChild(div);
+    }
+  }
+
+  function renderShop() {
+    document.getElementById('shopGems').textContent = save.gems;
+    const grid = document.getElementById('skinsGrid');
+    grid.innerHTML = '';
+    for (let s of SKINS) {
+      const owned = save.owned.includes(s.id);
+      const sel = save.skin === s.id;
+      const div = document.createElement('div');
+      div.className = 'skin-card' + (sel ? ' selected' : '');
+      div.innerHTML = `
+        <div class="skin-ball" style="background:radial-gradient(circle at 30% 30%, ${s.c1}, ${s.c2}); box-shadow:0 0 14px ${s.glow};"></div>
+        <div style="font-weight:800;font-size:14px;">${s.name}</div>
+        <div style="font-size:12px;color:#94a3b8;margin-top:4px;">${sel ? '✓ Équipé' : owned ? 'Cliquer pour choisir' : s.price + ' 💎'}</div>
+      `;
+      div.onclick = () => {
+        if (owned) { save.skin = s.id; persist(); renderShop(); }
+        else if (save.gems >= s.price) {
+          save.gems -= s.price; save.owned.push(s.id); save.skin = s.id;
+          persist(); tone(600, 1200, 0.2, 'triangle', 0.15); renderShop(); renderMenu();
+        }
+      };
+      grid.appendChild(div);
+    }
+  }
+
+  function backToMenu() {
+    state = 'menu';
+    ball = null;
+    cam = { x: 0, y: 3.3, z: -4.2 };
+    document.getElementById('pauseBtn').classList.add('hidden');
+    document.getElementById('pauseOverlay').classList.add('hidden');
+    document.getElementById('endOverlay').classList.add('hidden');
+    document.getElementById('menuOverlay').classList.remove('hidden');
+    buildLevel(save.selLevel);
+    renderMenu();
+  }
+
+  document.getElementById('playBtn').onclick = () => startGame(false);
+  document.getElementById('retryBtn').onclick = () => startGame(false);
+  document.getElementById('nextStageBtn').onclick = () => {
+    if (save.selLevel + 1 < LEVELS.length - 1) {
+      save.selLevel++;
+      persist();
+      startGame(false);
+    }
+  };
+  document.getElementById('cpContinueBtn').onclick = () => {
+    if (!activeCheckpoint) return;
+    if (freeCpAvailable) {
+      freeCpAvailable = false;
+      cpContinueUsed = true;
+      startGame(true);
+    } else if (save.gems >= 5) {
+      save.gems -= 5;
+      cpContinueUsed = true;
+      persist();
+      startGame(true);
+    }
+  };
+
+  document.getElementById('pauseBtn').onclick = togglePause;
+  document.getElementById('resumeBtn').onclick = togglePause;
+  document.getElementById('pauseRestartBtn').onclick = () => startGame(false);
+  document.getElementById('pauseMenuBtn').onclick = backToMenu;
+  document.getElementById('menuBtn').onclick = backToMenu;
+
+  document.getElementById('shopBtn').onclick = () => { renderShop(); document.getElementById('shopOverlay').classList.remove('hidden'); };
+  document.getElementById('closeShopBtn').onclick = () => { document.getElementById('shopOverlay').classList.add('hidden'); };
+
+  currentLvl = LEVELS[save.selLevel];
+  renderMenu();
+  buildLevel(save.selLevel);
+
+  let last = performance.now();
+  function loop(now) {
+    requestAnimationFrame(loop);
+    const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
+    last = now;
+    update(dt);
+    render();
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

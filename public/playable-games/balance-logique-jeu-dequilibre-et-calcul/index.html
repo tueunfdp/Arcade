@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NEON BALANCE — Logique & Équilibre Moderne</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg-dark: #050816;
+      --glass: rgba(13, 19, 38, 0.84);
+      --border: rgba(0, 242, 254, 0.25);
+      --cyan: #00f2fe;
+      --pink: #ff2a85;
+      --lime: #00f5a0;
+      --purple: #a855f7;
+      --gold: #fde047;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(0, 242, 254, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(255, 42, 133, 0.14), transparent 45%),
+        linear-gradient(160deg, #040714 0%, #0b1126 55%, #120926 100%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-x: hidden;
+    }
+
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 880px;
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      border: 1.5px solid var(--border);
+      border-radius: 26px;
+      padding: 20px 24px;
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.75), 0 0 40px rgba(0, 242, 254, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* En-tête */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(0, 242, 254, 0.2), rgba(168, 85, 247, 0.25));
+      border: 1.5px solid var(--cyan);
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+      box-shadow: 0 0 20px rgba(0, 242, 254, 0.35);
+    }
+
+    h1 {
+      font-size: clamp(21px, 3.6vw, 30px);
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      background: linear-gradient(90deg, var(--cyan), var(--purple), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .top-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .star-pill {
+      background: rgba(253, 224, 71, 0.1);
+      border: 1px solid rgba(253, 224, 71, 0.45);
+      color: var(--gold);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 14px;
+      box-shadow: 0 0 15px rgba(253, 224, 71, 0.15);
+    }
+
+    .sound-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .sound-btn:hover { border-color: var(--cyan); transform: scale(1.06); }
+
+    /* Réglages */
+    .controls-box {
+      background: rgba(7, 11, 26, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 11px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .row-lbl {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      min-width: 72px;
+    }
+
+    .btn-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      flex: 1;
+    }
+
+    .chip {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 11px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #cbd5e1;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .chip:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(0, 242, 254, 0.45);
+    }
+
+    .chip.active {
+      background: linear-gradient(135deg, rgba(0, 242, 254, 0.2), rgba(168, 85, 247, 0.25));
+      border-color: var(--cyan);
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(0, 242, 254, 0.28);
+    }
+
+    /* Progression */
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .badge {
+      background: rgba(7, 11, 26, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 6px 14px;
+      color: #e2e8f0;
+    }
+
+    .prog-track {
+      flex: 1;
+      min-width: 120px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--purple), var(--pink));
+      border-radius: 999px;
+      box-shadow: 0 0 12px var(--cyan);
+      transition: width 0.35s ease;
+    }
+
+    /* Zone Balance SVG Néon */
+    .stage {
+      background: radial-gradient(circle at top, rgba(16, 25, 56, 0.85), rgba(6, 10, 24, 0.92));
+      border: 1px solid rgba(0, 242, 254, 0.22);
+      border-radius: 22px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      box-shadow: inset 0 0 35px rgba(0, 0, 0, 0.65);
+    }
+
+    .prompt-title {
+      font-size: clamp(17px, 3vw, 22px);
+      font-weight: 800;
+      text-align: center;
+      color: #ffffff;
+      letter-spacing: 0.3px;
+    }
+
+    .scale-svg {
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+      overflow: visible;
+    }
+
+    .beam-group, .pan-group {
+      transition: transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+
+    .weight-badge {
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .weight-badge:hover {
+      transform: scale(1.16);
+    }
+
+    /* Cartes Indices Mode Mystère */
+    .clues-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .clue-card {
+      background: rgba(15, 23, 48, 0.9);
+      border: 1.5px solid rgba(168, 85, 247, 0.5);
+      border-radius: 16px;
+      padding: 11px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: clamp(20px, 3.6vw, 26px);
+      font-weight: 900;
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.2);
+    }
+
+    .eq-sign {
+      color: var(--cyan);
+      text-shadow: 0 0 10px var(--cyan);
+    }
+
+    /* Boutons Poids / Réponses Néon */
+    .weights-tray {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .w-btn {
+      background: rgba(15, 23, 46, 0.9);
+      border: 1.5px solid var(--neon-col, rgba(0, 242, 254, 0.4));
+      border-radius: 16px;
+      padding: 11px 16px;
+      min-width: 96px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      color: #ffffff;
+      box-shadow: 0 0 14px color-mix(in srgb, var(--neon-col, #00f2fe) 22%, transparent);
+      transition: transform 0.14s, box-shadow 0.14s, background 0.14s;
+    }
+
+    .w-btn:hover:not(:disabled) {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 24px color-mix(in srgb, var(--neon-col, #00f2fe) 55%, transparent);
+    }
+
+    .w-btn:active:not(:disabled) { transform: scale(0.96); }
+
+    .w-btn.good {
+      background: rgba(0, 245, 160, 0.2);
+      border-color: var(--lime);
+      box-shadow: 0 0 24px rgba(0, 245, 160, 0.5);
+    }
+    .w-btn.bad {
+      background: rgba(255, 42, 133, 0.16);
+      border-color: var(--pink);
+      opacity: 0.55;
+    }
+
+    .w-emoji { font-size: 30px; line-height: 1; }
+    .w-val { font-size: 13px; font-weight: 800; color: #cbd5e1; }
+
+    .status-banner {
+      min-height: 38px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .status-banner.ok {
+      background: rgba(0, 245, 160, 0.15);
+      border-color: var(--lime);
+      color: var(--lime);
+      box-shadow: 0 0 18px rgba(0, 245, 160, 0.25);
+    }
+    .status-banner.warn {
+      background: rgba(255, 42, 133, 0.14);
+      border-color: var(--pink);
+      color: #ff7eb3;
+    }
+
+    /* Modal Victoire */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 20, 0.8);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 40;
+      transition: opacity 0.2s;
+    }
+    .modal-bg.hidden { opacity: 0; pointer-events: none; }
+
+    .modal-card {
+      background: rgba(13, 19, 38, 0.96);
+      border: 1.5px solid var(--cyan);
+      border-radius: 26px;
+      padding: 28px 30px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.75), 0 0 40px rgba(0, 242, 254, 0.25);
+    }
+
+    .btn-next {
+      width: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      color: #040714;
+      border: none;
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-size: 16.5px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 0 22px rgba(0, 242, 254, 0.4);
+    }
+    .btn-next:hover { filter: brightness(1.1); }
+  </style>
+</head>
+<body>
+
+  <canvas id="fxCanvas"></canvas>
+
+  <div class="shell">
+    <div class="header">
+      <div class="brand">
+        <div class="brand-icon">⚖️</div>
+        <div>
+          <h1>NEON BALANCE</h1>
+          <div class="subtitle">Équilibre holographique & énigmes de logique lumineuses</div>
+        </div>
+      </div>
+
+      <div class="top-pills">
+        <div class="star-pill">⭐ <span id="totalStars">0</span></div>
+        <button class="sound-btn" id="btnSound" title="Son">🔊</button>
+      </div>
+    </div>
+
+    <div class="controls-box">
+      <div class="setting-row">
+        <span class="row-lbl">Mode</span>
+        <div class="btn-wrap" id="modeBtns"></div>
+      </div>
+      <div class="setting-row">
+        <span class="row-lbl">Niveau</span>
+        <div class="btn-wrap" id="lvlBtns"></div>
+      </div>
+    </div>
+
+    <div class="progress-row">
+      <div class="badge">⚡ Défi : <span id="stepTxt">1 / 8</span></div>
+      <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+      <button class="chip" id="btnClearPan">🧹 Vider plateau</button>
+    </div>
+
+    <div class="stage">
+      <div class="prompt-title" id="promptTitle">Équilibre la balance en posant des poids à droite !</div>
+
+      <!-- Indices Mode Mystère -->
+      <div class="clues-grid" id="cluesGrid" style="display:none;"></div>
+
+      <!-- Balance SVG Néon Moderne -->
+      <svg class="scale-svg" id="scaleSvg" viewBox="0 0 560 250">
+        <defs>
+          <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="4" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+          <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#00f2fe"/>
+            <stop offset="50%" stop-color="#a855f7"/>
+            <stop offset="100%" stop-color="#ff2a85"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Socle & Pilier cyber -->
+        <rect x="192" y="226" width="176" height="16" rx="8" fill="#0f172a" stroke="#00f2fe" stroke-width="2" filter="url(#neonGlow)"/>
+        <rect x="271" y="75" width="18" height="151" rx="5" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+        <circle cx="280" cy="75" r="13" fill="#090d24" stroke="#00f2fe" stroke-width="3" filter="url(#neonGlow)"/>
+        <circle cx="280" cy="75" r="5" fill="#ffffff"/>
+
+        <!-- Fléau pivotant -->
+        <g class="beam-group" id="beamGroup" transform="rotate(0 280 75)">
+          <rect id="beamBar" x="105" y="70" width="350" height="10" rx="5" fill="url(#beamGrad)" filter="url(#neonGlow)"/>
+          <polygon id="beamNeedle" points="280,44 273,68 287,68" fill="#ff2a85" filter="url(#neonGlow)"/>
+
+          <!-- Plateau Gauche -->
+          <g class="pan-group" id="panLeft" transform="rotate(0 115 75)">
+            <line x1="115" y1="75" x2="66" y2="148" stroke="rgba(0,242,254,0.65)" stroke-width="2"/>
+            <line x1="115" y1="75" x2="164" y2="148" stroke="rgba(0,242,254,0.65)" stroke-width="2"/>
+            <path d="M54 148 Q115 174 176 148 Z" fill="rgba(0, 242, 254, 0.18)" stroke="#00f2fe" stroke-width="2.5" filter="url(#neonGlow)"/>
+            <g id="leftItemsSvg"></g>
+          </g>
+
+          <!-- Plateau Droit -->
+          <g class="pan-group" id="panRight" transform="rotate(0 445 75)">
+            <line x1="445" y1="75" x2="396" y2="148" stroke="rgba(255,42,133,0.65)" stroke-width="2"/>
+            <line x1="445" y1="75" x2="494" y2="148" stroke="rgba(255,42,133,0.65)" stroke-width="2"/>
+            <path id="rightPanShape" d="M384 148 Q445 174 506 148 Z" fill="rgba(255, 42, 133, 0.18)" stroke="#ff2a85" stroke-width="2.5" filter="url(#neonGlow)"/>
+            <g id="rightItemsSvg"></g>
+          </g>
+        </g>
+      </svg>
+
+      <div class="status-banner" id="statusBanner">Sélectionne des modules lumineux pour équilibrer le fléau</div>
+
+      <div class="weights-tray" id="weightsTray"></div>
+    </div>
+  </div>
+
+  <!-- Victoire -->
+  <div class="modal-bg hidden" id="winModal">
+    <div class="modal-card">
+      <div style="font-size:48px;" id="winStars">⭐⭐⭐</div>
+      <h2 style="font-size:27px;font-weight:900;color:var(--cyan);">Équilibre Parfait ! ⚡</h2>
+      <p style="font-size:14.5px;color:#cbd5e1;" id="winMsg">Tu as validé tous les défis néon !</p>
+      <button class="btn-next" id="btnNext">▶ NOUVELLE SÉRIE</button>
+    </div>
+  </div>
+
+<script>
+(() => {
+  const MODES = [
+    { id: 'balance', label: '⚖️ Équilibrer la Balance' },
+    { id: 'mystery', label: '🧠 Poids Mystères' }
+  ];
+
+  const LEVELS = [
+    { id: 'easy',   label: '4-6 ans (Facile)' },
+    { id: 'medium', label: '6-8 ans (Malin)' },
+    { id: 'hard',   label: '8-11 ans (Expert)' }
+  ];
+
+  const FRUITS = [
+    { emoji: '🍓', w: 1, col: '#ff2a85' },
+    { emoji: '🍊', w: 2, col: '#ff9f1c' },
+    { emoji: '🍌', w: 3, col: '#fde047' },
+    { emoji: '🍍', w: 5, col: '#00f5a0' },
+    { emoji: '🍉', w: 8, col: '#00f2fe' }
+  ];
+
+  const TOTAL_CHALLENGES = 8;
+
+  // Sauvegarde
+  const SAVE_KEY = 'neon_balance_v1';
+  let save = { stars: 0, mode: 'balance', level: 'easy', muted: false };
+  try {
+    const r = localStorage.getItem(SAVE_KEY);
+    if (r) save = { ...save, ...JSON.parse(r) };
+  } catch (e) {}
+  function writeSave() {
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {}
+  }
+
+  // Audio synthé moderne
+  let audioCtx = null;
+  function initAudio() {
+    if (save.muted) return;
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  }
+  function tone(f, d, t = 'sine', v = 0.08, delay = 0) {
+    if (save.muted || !audioCtx) return;
+    const now = audioCtx.currentTime + delay;
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = t; o.frequency.setValueAtTime(f, now);
+    g.gain.setValueAtTime(v, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + d);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(now); o.stop(now + d);
+  }
+  function sfxPlace() { tone(520, 0.07, 'triangle', 0.08); }
+  function sfxBalanced() { tone(587, 0.12, 'triangle', 0.1, 0); tone(880, 0.2, 'sine', 0.11, 0.07); }
+  function sfxWrong() { tone(190, 0.14, 'sawtooth', 0.06); }
+  function sfxWin() { [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, 0.22, 'triangle', 0.11, i * 0.09)); }
+
+  // Confettis néon
+  const fxCanvas = document.getElementById('fxCanvas');
+  const fxCtx = fxCanvas.getContext('2d');
+  let confetti = [];
+  function resizeFx() { fxCanvas.width = window.innerWidth; fxCanvas.height = window.innerHeight; }
+  resizeFx();
+  window.addEventListener('resize', resizeFx);
+  function launchConfetti() {
+    const cols = ['#00f2fe', '#ff2a85', '#00f5a0', '#a855f7', '#fde047'];
+    confetti = [];
+    for (let i = 0; i < 95; i++) {
+      confetti.push({
+        x: Math.random() * fxCanvas.width, y: -20 - Math.random() * 180,
+        vx: (Math.random() - 0.5) * 4, vy: 2.5 + Math.random() * 4.5,
+        s: 6 + Math.random() * 7, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.15,
+        c: cols[i % cols.length], life: 2.4
+      });
+    }
+  }
+  function animFx() {
+    requestAnimationFrame(animFx);
+    if (!confetti.length) { fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height); return; }
+    fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+    for (let i = confetti.length - 1; i >= 0; i--) {
+      const p = confetti[i];
+      p.x += p.vx; p.y += p.vy; p.vy += 0.08; p.rot += p.vr; p.life -= 0.016;
+      fxCtx.save();
+      fxCtx.globalAlpha = Math.max(0, Math.min(1, p.life));
+      fxCtx.translate(p.x, p.y); fxCtx.rotate(p.rot);
+      fxCtx.fillStyle = p.c; fxCtx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+      fxCtx.restore();
+      if (p.life <= 0 || p.y > fxCanvas.height + 40) confetti.splice(i, 1);
+    }
+  }
+  animFx();
+
+  function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+
+  // =========================================================
+  // ÉTAT DU JEU
+  // =========================================================
+  let step = 0;
+  let errors = 0;
+  let locked = false;
+
+  let leftItems = [];
+  let rightBase = [];
+  let rightAdded = [];
+  let mysteryAnswer = 0;
+
+  function setTilt(leftW, rightW) {
+    const diff = rightW - leftW;
+    const angle = Math.max(-17, Math.min(17, diff * 2.6));
+    document.getElementById('beamGroup').setAttribute('transform', `rotate(${angle} 280 75)`);
+    document.getElementById('panLeft').setAttribute('transform', `rotate(${-angle} 115 75)`);
+    document.getElementById('panRight').setAttribute('transform', `rotate(${-angle} 445 75)`);
+
+    const balanced = leftW === rightW;
+    document.getElementById('beamNeedle').setAttribute('fill', balanced ? '#00f5a0' : '#ff2a85');
+    document.getElementById('rightPanShape').setAttribute('stroke', balanced ? '#00f5a0' : '#ff2a85');
+  }
+
+  function renderPanItems() {
+    const lG = document.getElementById('leftItemsSvg');
+    const rG = document.getElementById('rightItemsSvg');
+    lG.innerHTML = '';
+    rG.innerHTML = '';
+
+    leftItems.forEach((it, i) => {
+      const col = i % 3, row = Math.floor(i / 3);
+      const x = 85 + col * 30;
+      const y = 140 - row * 28;
+      const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      txt.setAttribute('x', x);
+      txt.setAttribute('y', y);
+      txt.setAttribute('text-anchor', 'middle');
+      txt.setAttribute('font-size', '26');
+      txt.setAttribute('fill', '#ffffff');
+      txt.textContent = it.emoji || it.label;
+      lG.appendChild(txt);
+    });
+
+    const allRight = [...rightBase.map(x => ({ ...x, fixed: true })), ...rightAdded.map((x, idx) => ({ ...x, fixed: false, addIdx: idx }))];
+    allRight.forEach((it, i) => {
+      const col = i % 3, row = Math.floor(i / 3);
+      const x = 415 + col * 30;
+      const y = 140 - row * 28;
+      const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      txt.setAttribute('x', x);
+      txt.setAttribute('y', y);
+      txt.setAttribute('text-anchor', 'middle');
+      txt.setAttribute('font-size', '26');
+      txt.setAttribute('fill', '#ffffff');
+      txt.textContent = it.emoji || it.label;
+      if (!it.fixed) {
+        txt.classList.add('weight-badge');
+        txt.onclick = () => {
+          if (locked) return;
+          initAudio();
+          rightAdded.splice(it.addIdx, 1);
+          sfxPlace();
+          refreshBalanceMode();
+        };
+      }
+      rG.appendChild(txt);
+    });
+  }
+
+  function buildBalanceChallenge() {
+    document.getElementById('cluesGrid').style.display = 'none';
+    document.getElementById('btnClearPan').style.display = 'inline-block';
+    document.getElementById('promptTitle').textContent = '⚖️ Équilibre la balance néon en posant des poids à droite';
+
+    leftItems = [];
+    rightBase = [];
+    rightAdded = [];
+
+    const lvl = save.level;
+    const maxFruitIdx = lvl === 'easy' ? 2 : (lvl === 'medium' ? 3 : 4);
+    const pool = FRUITS.slice(0, maxFruitIdx + 1);
+
+    const leftCount = lvl === 'easy' ? randInt(1, 2) : randInt(2, 3);
+    for (let i = 0; i < leftCount; i++) leftItems.push(pick(pool));
+    const leftSum = leftItems.reduce((s, x) => s + x.w, 0);
+
+    if (lvl !== 'easy' && leftSum >= 5 && Math.random() > 0.45) {
+      const f = pick(FRUITS.slice(0, 2));
+      if (f.w < leftSum) rightBase.push(f);
+    }
+
+    const tray = document.getElementById('weightsTray');
+    tray.innerHTML = '';
+    pool.forEach(f => {
+      const btn = document.createElement('button');
+      btn.className = 'w-btn';
+      btn.style.setProperty('--neon-col', f.col);
+      btn.innerHTML = `<span class="w-emoji">${f.emoji}</span><span class="w-val">Poids : ${f.w}</span>`;
+      btn.onclick = () => {
+        if (locked || rightAdded.length >= 6) return;
+        initAudio();
+        rightAdded.push(f);
+        sfxPlace();
+        refreshBalanceMode();
+      };
+      tray.appendChild(btn);
+    });
+
+    refreshBalanceMode();
+  }
+
+  function refreshBalanceMode() {
+    const leftW = leftItems.reduce((s, x) => s + x.w, 0);
+    const rightW = rightBase.reduce((s, x) => s + x.w, 0) + rightAdded.reduce((s, x) => s + x.w, 0);
+
+    renderPanItems();
+    setTilt(leftW, rightW);
+
+    const banner = document.getElementById('statusBanner');
+    const showSum = save.level === 'easy';
+
+    if (rightW === leftW) {
+      locked = true;
+      sfxBalanced();
+      banner.className = 'status-banner ok';
+      banner.textContent = `⚡ Équilibre parfait (${leftW} = ${rightW}) !`;
+      step++;
+      updateProgress();
+      setTimeout(() => {
+        if (step >= TOTAL_CHALLENGES) finishSeries();
+        else loadChallenge();
+      }, 1150);
+    } else if (rightW > leftW) {
+      banner.className = 'status-banner warn';
+      banner.textContent = showSum
+        ? `Droite trop lourde (${rightW} > ${leftW}) — clique sur un élément posé pour le retirer`
+        : 'Droite trop lourde ! Retire un élément du plateau droit.';
+    } else {
+      banner.className = 'status-banner';
+      banner.textContent = showSum
+        ? `Gauche : ${leftW}  •  Droite : ${rightW}  —  Manque encore ${leftW - rightW}`
+        : 'Gauche plus lourde — ajoute des poids à droite.';
+    }
+  }
+
+  function buildMysteryChallenge() {
+    document.getElementById('cluesGrid').style.display = 'flex';
+    document.getElementById('btnClearPan').style.display = 'none';
+
+    const lvl = save.level;
+    const pool = [...FRUITS].sort(() => Math.random() - 0.5);
+    const fA = pool[0].emoji, fB = pool[1].emoji;
+    const valA = randInt(2, lvl === 'easy' ? 5 : 8);
+    const valB = randInt(1, lvl === 'easy' ? 4 : 9);
+
+    const cluesEl = document.getElementById('cluesGrid');
+    cluesEl.innerHTML = '';
+
+    if (lvl === 'easy' || Math.random() < 0.4) {
+      cluesEl.innerHTML = `<div class="clue-card"><span>${fA} + ${fA}</span><span class="eq-sign">=</span><span>${valA * 2}</span></div>`;
+      mysteryAnswer = valA;
+      document.getElementById('promptTitle').textContent = `🧠 Combien pèse un seul ${fA} ?`;
+      leftItems = [{ emoji: fA }];
+      rightBase = [{ label: '?' }];
+    } else {
+      cluesEl.innerHTML = `
+        <div class="clue-card"><span>${fA} + ${fA}</span><span class="eq-sign">=</span><span>${valA * 2}</span></div>
+        <div class="clue-card"><span>${fA} + ${fB}</span><span class="eq-sign">=</span><span>${valA + valB}</span></div>
+      `;
+      mysteryAnswer = valB;
+      document.getElementById('promptTitle').textContent = `🧠 Déduis la valeur : combien pèse ${fB} ?`;
+      leftItems = [{ emoji: fB }];
+      rightBase = [{ label: '?' }];
+    }
+
+    rightAdded = [];
+    renderPanItems();
+    setTilt(2, 0);
+
+    const banner = document.getElementById('statusBanner');
+    banner.className = 'status-banner';
+    banner.textContent = 'Analyse les égalités ci-dessus et sélectionne la bonne valeur';
+
+    const set = new Set([mysteryAnswer]);
+    while (set.size < 4) {
+      const cand = mysteryAnswer + pick([-3, -2, -1, 1, 2, 3, 4]);
+      if (cand > 0) set.add(cand);
+    }
+    const choices = Array.from(set).sort((a, b) => a - b);
+
+    const tray = document.getElementById('weightsTray');
+    tray.innerHTML = '';
+    choices.forEach((val, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'w-btn';
+      btn.style.setProperty('--neon-col', FRUITS[idx % FRUITS.length].col);
+      btn.innerHTML = `<span class="w-emoji" style="font-size:28px;font-weight:900;color:#00f2fe;">${val}</span><span class="w-val">Poids</span>`;
+      btn.onclick = () => {
+        if (locked) return;
+        initAudio();
+        if (val === mysteryAnswer) {
+          locked = true;
+          btn.classList.add('good');
+          sfxBalanced();
+          rightBase = [{ label: String(mysteryAnswer) }];
+          renderPanItems();
+          setTilt(5, 5);
+          banner.className = 'status-banner ok';
+          banner.textContent = `⚡ Exact ! La valeur est bien ${mysteryAnswer} !`;
+          step++;
+          updateProgress();
+          setTimeout(() => {
+            if (step >= TOTAL_CHALLENGES) finishSeries();
+            else loadChallenge();
+          }, 1150);
+        } else {
+          errors++;
+          btn.classList.add('bad');
+          btn.disabled = true;
+          sfxWrong();
+          banner.className = 'status-banner warn';
+          banner.textContent = 'Erreur — vérifie la première équation !';
+        }
+      };
+      tray.appendChild(btn);
+    });
+  }
+
+  function updateProgress() {
+    document.getElementById('stepTxt').textContent = `${Math.min(TOTAL_CHALLENGES, step + 1)} / ${TOTAL_CHALLENGES}`;
+    document.getElementById('progFill').style.width = `${(step / TOTAL_CHALLENGES) * 100}%`;
+  }
+
+  function loadChallenge() {
+    locked = false;
+    updateProgress();
+    if (save.mode === 'balance') buildBalanceChallenge();
+    else buildMysteryChallenge();
+  }
+
+  function finishSeries() {
+    sfxWin();
+    launchConfetti();
+    const earned = errors === 0 ? 3 : (errors <= 2 ? 2 : 1);
+    save.stars += earned;
+    writeSave();
+    document.getElementById('totalStars').textContent = save.stars;
+    document.getElementById('winStars').textContent = '⭐'.repeat(earned);
+    document.getElementById('winMsg').textContent = `Série de ${TOTAL_CHALLENGES} défis complétée ! (+${earned} ⭐)`;
+    document.getElementById('winModal').classList.remove('hidden');
+  }
+
+  function startSeries() {
+    confetti = [];
+    step = 0;
+    errors = 0;
+    document.getElementById('winModal').classList.add('hidden');
+    loadChallenge();
+  }
+
+  document.getElementById('btnClearPan').onclick = () => {
+    if (locked || save.mode !== 'balance') return;
+    initAudio();
+    rightAdded = [];
+    sfxPlace();
+    refreshBalanceMode();
+  };
+
+  function renderSettings() {
+    document.getElementById('totalStars').textContent = save.stars;
+    document.getElementById('btnSound').textContent = save.muted ? '🔇' : '🔊';
+
+    const mW = document.getElementById('modeBtns');
+    mW.innerHTML = '';
+    MODES.forEach(m => {
+      const b = document.createElement('button');
+      b.className = 'chip' + (save.mode === m.id ? ' active' : '');
+      b.textContent = m.label;
+      b.onclick = () => { save.mode = m.id; writeSave(); renderSettings(); startSeries(); };
+      mW.appendChild(b);
+    });
+
+    const lW = document.getElementById('lvlBtns');
+    lW.innerHTML = '';
+    LEVELS.forEach(l => {
+      const b = document.createElement('button');
+      b.className = 'chip' + (save.level === l.id ? ' active' : '');
+      b.textContent = l.label;
+      b.onclick = () => { save.level = l.id; writeSave(); renderSettings(); startSeries(); };
+      lW.appendChild(b);
+    });
+  }
+
+  document.getElementById('btnNext').onclick = startSeries;
+  document.getElementById('btnSound').onclick = () => {
+    save.muted = !save.muted;
+    writeSave();
+    if (!save.muted) initAudio();
+    renderSettings();
+  };
+
+  renderSettings();
+  startSeries();
+})();
+</script>
+</body>
+</html>

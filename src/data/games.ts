@@ -2,83 +2,1656 @@ import { GameItem } from '@/types/game';
 
 export const INITIAL_GAMES: GameItem[] = [
   {
-    id: 'rents-due-idle-billionaire',
-    title: "Rent's Due: Idle Billionaire",
-    creator: 'Degenerate Studio',
-    engine: 'HTML5 Canvas',
-    category: 'Idle / RPG',
-    rating: 4.98,
-    plays: 54120,
-    isNew: true,
-    has3DPreview: false,
-    controls: 'Mouse Click / Tap • Buy Properties, Collect Rent, Scale Empire',
-    thumb: '/games/rents-due-idle-billionaire.jpg',
-    playableUrl: '/playable-games/rents-due-idle-billionaire/index.html',
-    desc: "Start from poverty and rise to real-estate dominance. Slum-lord your way up through duplexes, luxury high-rises, and offshore trusts before rent day strikes.",
-    scores: [
-      { player: 'BaronVonRent', score: '$4.2B Net Worth' },
-      { player: 'LandlordChad', score: '$1.8B Net Worth' },
-      { player: 'SlumTycoon', score: '$850M Net Worth' },
-    ],
+    "id": "rents-due-idle-billionaire",
+    "title": "Rent's Due: Idle Billionaire",
+    "creator": "Degenerate Studio",
+    "engine": "HTML5 Canvas",
+    "category": "Idle / RPG",
+    "rating": 4.92,
+    "plays": 66402,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/rents-due-idle-billionaire.jpg",
+    "playableUrl": "/playable-games/rents-due-idle-billionaire/index.html",
+    "desc": "Start from poverty and rise to real-estate dominance. Slum-lord your way up through duplexes, luxury high-rises, and offshore trusts before rent day strikes.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "432 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "372 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "164 pts"
+      }
+    ]
   },
   {
-    id: 'degenerate-coast-idle',
-    title: 'Degenerate Coast Idle',
-    creator: 'Degenerate Labs',
-    engine: 'HTML5 Canvas',
-    category: 'Idle / RPG',
-    rating: 4.95,
-    plays: 38240,
-    isNew: true,
-    has3DPreview: false,
-    controls: 'Click & Tap • Inventory, Skills, Woodcutting, Fishing & Combat',
-    thumb: '/games/degenerate-coast-idle.jpg',
-    playableUrl: '/playable-games/degenerate-coast-idle/index.html',
-    desc: 'Retro Windows 98 aesthetic idle RPG. Level woodcutting, fishing, cooking, and combat skills along the coast while hoarding rare loot in your bank vault.',
-    scores: [
-      { player: 'IronIdler', score: 'Level 99 Total' },
-      { player: 'RetroMax', score: 'Level 87 Total' },
-      { player: 'ClickLord', score: 'Level 74 Total' },
-    ],
+    "id": "degenerate-coast-idle",
+    "title": "Degenerate Coast Idle",
+    "creator": "Degenerate Labs",
+    "engine": "HTML5 Canvas",
+    "category": "Idle / RPG",
+    "rating": 4.8,
+    "plays": 20567,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/degenerate-coast-idle.jpg",
+    "playableUrl": "/playable-games/degenerate-coast-idle/index.html",
+    "desc": "Retro Windows 98 aesthetic idle RPG. Level woodcutting, fishing, cooking, and combat skills along the coast while hoarding rare loot in your bank vault.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "106 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "84 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "61 pts"
+      }
+    ]
   },
   {
-    id: 'flappy-bird-html5',
-    title: 'Flappy Bird HTML5',
-    creator: 'Arcade Classics',
-    engine: 'HTML5 Canvas',
-    category: 'Arcade',
-    rating: 4.92,
-    plays: 62450,
-    isNew: true,
-    has3DPreview: false,
-    controls: 'Space / Click / Tap to Flap • Avoid Green Pipes & Reach High Scores',
-    thumb: '/games/flappy-bird-html5.jpg',
-    playableUrl: '/playable-games/flappy-bird-html5/index.html',
-    desc: 'The legendary retro tap-to-fly arcade game revived in smooth HTML5 Canvas. Navigate through pipe obstacles with precision physics, score tracking, and instant restarts.',
-    scores: [
-      { player: 'PipeMaster99', score: '184 Score' },
-      { player: 'WingFlapper', score: '142 Score' },
-      { player: 'PixelGlider', score: '98 Score' },
-    ],
+    "id": "flappy-bird-html5",
+    "title": "Flappy Bird HTML5",
+    "creator": "Arcade Classics",
+    "engine": "HTML5 Canvas",
+    "category": "Arcade",
+    "rating": 4.89,
+    "plays": 58260,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/flappy-bird-html5.jpg",
+    "playableUrl": "/playable-games/flappy-bird-html5/index.html",
+    "desc": "The legendary retro tap-to-fly arcade game revived in smooth HTML5 Canvas. Navigate through pipe obstacles with precision physics, score tracking, and instant restarts.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "658 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "230 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "230 pts"
+      }
+    ]
   },
   {
-    id: 'brick-breaker-html5',
-    title: 'Neon Brick Breaker',
-    creator: 'RetroForge',
-    engine: 'HTML5 Canvas',
-    category: 'Arcade',
-    rating: 4.96,
-    plays: 47890,
-    isNew: true,
-    has3DPreview: false,
-    controls: 'Mouse / Touch / Arrow Keys to Move Paddle • Space to Launch Ball',
-    thumb: '/games/brick-breaker-html5.jpg',
-    playableUrl: '/playable-games/brick-breaker-html5/index.html',
-    desc: 'High-octane neon breakout arcade action. Smash through color-coded prism bricks, collect power-ups, maintain multi-ball chaos, and rack up combo multipliers.',
-    scores: [
-      { player: 'SmashKing', score: '94,200 Pts' },
-      { player: 'LaserPaddle', score: '78,500 Pts' },
-      { player: 'NeonBreaker', score: '61,350 Pts' },
-    ],
+    "id": "brick-breaker-html5",
+    "title": "Neon Brick Breaker",
+    "creator": "RetroForge",
+    "engine": "HTML5 Canvas",
+    "category": "Arcade",
+    "rating": 4.75,
+    "plays": 42601,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/brick-breaker-html5.jpg",
+    "playableUrl": "/playable-games/brick-breaker-html5/index.html",
+    "desc": "High-octane neon breakout arcade action. Smash through color-coded prism bricks, collect power-ups, maintain multi-ball chaos, and rack up combo multipliers.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "437 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "180 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "215 pts"
+      }
+    ]
   },
+  {
+    "id": "8-ball-pool",
+    "title": "Neon 8 Ball Pool",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Arcade Sports",
+    "rating": 4.78,
+    "plays": 23563,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/8-ball-pool.jpg",
+    "playableUrl": "/playable-games/8-ball-pool/index.html",
+    "desc": "Jouez gratuitement \u00e0 Neon 8 Ball Pool en ligne ! Affrontez l",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "546 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "137 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "142 pts"
+      }
+    ]
+  },
+  {
+    "id": "architecte-stellaire-empire-spatial",
+    "title": "ARCHITECTE STELLAIRE",
+    "creator": "PlayForge Studios",
+    "engine": "Three.js",
+    "category": "Idle / RPG",
+    "rating": 4.92,
+    "plays": 94938,
+    "isNew": true,
+    "has3DPreview": true,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/architecte-stellaire-empire-spatial.jpg",
+    "playableUrl": "/playable-games/architecte-stellaire-empire-spatial/index.html",
+    "desc": "Jeu spatial 3D Idle Clicker en WebGL : b\u00e2tissez votre flotte orbitale, \u00e9rigez une Sph\u00e8re de Dyson autour de l",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "884 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "243 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "35 pts"
+      }
+    ]
+  },
+  {
+    "id": "arene-duo",
+    "title": "Arene Duo",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Arcade Sports",
+    "rating": 4.78,
+    "plays": 57145,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/arene-duo.jpg",
+    "playableUrl": "/playable-games/arene-duo/index.html",
+    "desc": "High-performance HTML5 browser arcade game.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "266 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "192 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "223 pts"
+      }
+    ]
+  },
+  {
+    "id": "astroroll",
+    "title": "Sky Ball Trip",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Arcade",
+    "rating": 4.79,
+    "plays": 52921,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/astroroll.jpg",
+    "playableUrl": "/playable-games/astroroll/index.html",
+    "desc": "High-performance HTML5 browser arcade game.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "64 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "108 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "96 pts"
+      }
+    ]
+  },
+  {
+    "id": "balance-logique-jeu-dequilibre-et-calcul",
+    "title": "NEON BALANCE",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Arcade",
+    "rating": 4.89,
+    "plays": 80383,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/balance-logique-jeu-dequilibre-et-calcul.jpg",
+    "playableUrl": "/playable-games/balance-logique-jeu-dequilibre-et-calcul/index.html",
+    "desc": "High-performance HTML5 browser arcade game.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "875 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "48 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "280 pts"
+      }
+    ]
+  },
+  {
+    "id": "bella-napoli",
+    "title": "bella",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Arcade",
+    "rating": 4.78,
+    "plays": 50869,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/bella-napoli.jpg",
+    "playableUrl": "/playable-games/bella-napoli/index.html",
+    "desc": "High-performance HTML5 browser arcade game.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "451 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "155 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "280 pts"
+      }
+    ]
+  },
+  {
+    "id": "cafe-evolutif",
+    "title": "Caf\u00e9 \u00c9volutif",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Idle / RPG",
+    "rating": 4.81,
+    "plays": 48918,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/cafe-evolutif.jpg",
+    "playableUrl": "/playable-games/cafe-evolutif/index.html",
+    "desc": "Jeu Idle Clicker HTML5 Canvas 2D complet en fran\u00e7ais : d\u00e9veloppez votre charrette \u00e0 caf\u00e9 en salon cosy, empire urbain et station galactique.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "262 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "223 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "150 pts"
+      }
+    ]
+  },
+  {
+    "id": "deep-mine-idle",
+    "title": "Deep Mine Idle",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Idle / RPG",
+    "rating": 4.88,
+    "plays": 20754,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/deep-mine-idle.jpg",
+    "playableUrl": "/playable-games/deep-mine-idle/index.html",
+    "desc": "Jeu Idle Clicker HTML5 Canvas 2D complet : creusez des strates souterraines, automatisez avec des machines, forgez des alliages rares et colonisez de nouveaux ast\u00e9ro\u00efdes.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "892 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "333 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "58 pts"
+      }
+    ]
+  },
+  {
+    "id": "flow-libre",
+    "title": "flow",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Arcade",
+    "rating": 4.96,
+    "plays": 60846,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/flow-libre.jpg",
+    "playableUrl": "/playable-games/flow-libre/index.html",
+    "desc": "High-performance HTML5 browser arcade game.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "866 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "470 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "187 pts"
+      }
+    ]
+  },
+  {
+    "id": "fusee-des-maths",
+    "title": "La Fus\u00e9e des Maths",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Educational",
+    "rating": 4.77,
+    "plays": 87324,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/fusee-des-maths.jpg",
+    "playableUrl": "/playable-games/fusee-des-maths/index.html",
+    "desc": "High-performance HTML5 browser arcade game.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "63 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "180 pts"
+      }
+    ]
+  },
+  {
+    "id": "ignis-aqua-neon",
+    "title": "Ignis &amp; Aqua",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Arcade",
+    "rating": 4.81,
+    "plays": 31940,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/ignis-aqua-neon.jpg",
+    "playableUrl": "/playable-games/ignis-aqua-neon/index.html",
+    "desc": "Jeu de plateforme coop\u00e9ratif n\u00e9on : tremplins, lasers, scies et pics, 50 niveaux.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "203 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "41 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "105 pts"
+      }
+    ]
+  },
+  {
+    "id": "ignis-aqua-temples-lumineux",
+    "title": "Ignis &amp; Aqua",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Arcade",
+    "rating": 4.84,
+    "plays": 56437,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/ignis-aqua-temples-lumineux.jpg",
+    "playableUrl": "/playable-games/ignis-aqua-temples-lumineux/index.html",
+    "desc": "Jeu de plateforme-\u00e9nigme coop\u00e9ratif 2D HTML5 Canvas inspir\u00e9 des classiques feu et eau, avec \u00e9clairage dynamique, courte-\u00e9chelle, pouvoirs \u00e9l\u00e9mentaires et 24 niveaux.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "360 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "172 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "132 pts"
+      }
+    ]
+  },
+  {
+    "id": "jeu-7-differences",
+    "title": "Le Jeu des 7 Diff\u00e9rences",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Arcade",
+    "rating": 4.75,
+    "plays": 54743,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/jeu-7-differences.jpg",
+    "playableUrl": "/playable-games/jeu-7-differences/index.html",
+    "desc": "High-performance HTML5 browser arcade game.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "803 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "346 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "25 pts"
+      }
+    ]
+  },
+  {
+    "id": "kingdom-fall-stick-defense",
+    "title": "Kingdom Fall",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Arcade",
+    "rating": 4.9,
+    "plays": 55187,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/kingdom-fall-stick-defense.jpg",
+    "playableUrl": "/playable-games/kingdom-fall-stick-defense/index.html",
+    "desc": "Jeu de d\u00e9fense de ch\u00e2teau en HTML5 Canvas 2D inspir\u00e9 de Defend Your Castle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "930 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "279 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "107 pts"
+      }
+    ]
+  },
+  {
+    "id": "la-fuite-du-temple",
+    "title": "La Fuite du Temple",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Arcade",
+    "rating": 4.85,
+    "plays": 35471,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/la-fuite-du-temple.jpg",
+    "playableUrl": "/playable-games/la-fuite-du-temple/index.html",
+    "desc": "High-performance HTML5 browser arcade game.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "285 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "132 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "245 pts"
+      }
+    ]
+  },
+  {
+    "id": "le-potager-malicieux",
+    "title": "le",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Arcade",
+    "rating": 4.76,
+    "plays": 32073,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/le-potager-malicieux.jpg",
+    "playableUrl": "/playable-games/le-potager-malicieux/index.html",
+    "desc": "High-performance HTML5 browser arcade game.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "117 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "131 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "53 pts"
+      }
+    ]
+  },
+  {
+    "id": "les-tuyaux-magiques",
+    "title": "Les Tuyaux Magiques",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Puzzle / Logic",
+    "rating": 4.81,
+    "plays": 60689,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/les-tuyaux-magiques.jpg",
+    "playableUrl": "/playable-games/les-tuyaux-magiques/index.html",
+    "desc": "High-performance HTML5 browser arcade game.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "226 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "386 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "12 pts"
+      }
+    ]
+  },
+  {
+    "id": "lhorloge-rigolote",
+    "title": "Neon Clock",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Arcade",
+    "rating": 4.86,
+    "plays": 52692,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/lhorloge-rigolote.jpg",
+    "playableUrl": "/playable-games/lhorloge-rigolote/index.html",
+    "desc": "Apprends \u00e0 lire et r\u00e9gler l",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "192 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "326 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "217 pts"
+      }
+    ]
+  },
+  {
+    "id": "lumi-chemins",
+    "title": "Chemins Lumineux",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Idle / RPG",
+    "rating": 4.82,
+    "plays": 58260,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/lumi-chemins.jpg",
+    "playableUrl": "/playable-games/lumi-chemins/index.html",
+    "desc": "High-performance HTML5 browser arcade game.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "718 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "357 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "288 pts"
+      }
+    ]
+  },
+  {
+    "id": "memo-coloriage",
+    "title": "M\u00e9mo Coloriage",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Educational",
+    "rating": 4.96,
+    "plays": 72816,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/memo-coloriage.jpg",
+    "playableUrl": "/playable-games/memo-coloriage/index.html",
+    "desc": "High-performance HTML5 browser arcade game.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "476 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "149 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "27 pts"
+      }
+    ]
+  },
+  {
+    "id": "memory-magique",
+    "title": "TURBO CLASH",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "3D Action",
+    "rating": 4.77,
+    "plays": 61038,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/memory-magique.jpg",
+    "playableUrl": "/playable-games/memory-magique/index.html",
+    "desc": "High-performance HTML5 browser arcade game.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "390 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "68 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "150 pts"
+      }
+    ]
+  },
+  {
+    "id": "mots-coupes",
+    "title": "Mots Coup\u00e9s",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Educational",
+    "rating": 4.83,
+    "plays": 22106,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/mots-coupes.jpg",
+    "playableUrl": "/playable-games/mots-coupes/index.html",
+    "desc": "High-performance HTML5 browser arcade game.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "308 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "180 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "95 pts"
+      }
+    ]
+  },
+  {
+    "id": "mots-meles-tactiles",
+    "title": "Mots M\u00eal\u00e9s Tactiles",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Educational",
+    "rating": 4.76,
+    "plays": 68048,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/mots-meles-tactiles.jpg",
+    "playableUrl": "/playable-games/mots-meles-tactiles/index.html",
+    "desc": "High-performance HTML5 browser arcade game.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "381 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "167 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "142 pts"
+      }
+    ]
+  },
+  {
+    "id": "neon-citadel-overdrive",
+    "title": "neon",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Arcade",
+    "rating": 4.88,
+    "plays": 84350,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/neon-citadel-overdrive.jpg",
+    "playableUrl": "/playable-games/neon-citadel-overdrive/index.html",
+    "desc": "High-performance HTML5 browser arcade game.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "231 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "464 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "194 pts"
+      }
+    ]
+  },
+  {
+    "id": "neon-climb",
+    "title": "Neon Climb",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Arcade",
+    "rating": 4.96,
+    "plays": 71148,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/neon-climb.jpg",
+    "playableUrl": "/playable-games/neon-climb/index.html",
+    "desc": "High-performance HTML5 browser arcade game.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "718 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "307 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "124 pts"
+      }
+    ]
+  },
+  {
+    "id": "neon-head-foot",
+    "title": "Neon Head Foot",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Arcade Sports",
+    "rating": 4.98,
+    "plays": 42814,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/neon-head-foot.jpg",
+    "playableUrl": "/playable-games/neon-head-foot/index.html",
+    "desc": "High-performance HTML5 browser arcade game.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "584 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "58 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "167 pts"
+      }
+    ]
+  },
+  {
+    "id": "neon-mots-coupes",
+    "title": "Neon Mots Coup\u00e9s",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Educational",
+    "rating": 4.94,
+    "plays": 29078,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/neon-mots-coupes.jpg",
+    "playableUrl": "/playable-games/neon-mots-coupes/index.html",
+    "desc": "Jouez gratuitement \u00e0 Neon Mots Coup\u00e9s en ligne ! Reconstituez des mots coup\u00e9s en deux moiti\u00e9s, testez votre vocabulaire par th\u00e8mes ou en mode Chrono.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "440 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "81 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "79 pts"
+      }
+    ]
+  },
+  {
+    "id": "neon-prism-3d-cyber-match",
+    "title": "NEON PRISM 3D",
+    "creator": "PlayForge Studios",
+    "engine": "Three.js",
+    "category": "3D Action",
+    "rating": 4.8,
+    "plays": 93257,
+    "isNew": true,
+    "has3DPreview": true,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/neon-prism-3d-cyber-match.jpg",
+    "playableUrl": "/playable-games/neon-prism-3d-cyber-match/index.html",
+    "desc": "Jeu de puzzle Match-3 en 3D WebGL cyber-synthwave avec 6 cristaux n\u00e9on, pi\u00e8ces sp\u00e9ciales, campagne de 50 niveaux et audio synth\u00e9tique.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "918 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "294 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "149 pts"
+      }
+    ]
+  },
+  {
+    "id": "neon-rush",
+    "title": "Neon Rush",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "3D Action",
+    "rating": 4.81,
+    "plays": 92180,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/neon-rush.jpg",
+    "playableUrl": "/playable-games/neon-rush/index.html",
+    "desc": "High-performance HTML5 browser arcade game.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "927 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "451 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "275 pts"
+      }
+    ]
+  },
+  {
+    "id": "neon-slope-3d",
+    "title": "Neon Slope 3D",
+    "creator": "PlayForge Studios",
+    "engine": "Three.js",
+    "category": "3D Action",
+    "rating": 4.85,
+    "plays": 94144,
+    "isNew": true,
+    "has3DPreview": true,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/neon-slope-3d.jpg",
+    "playableUrl": "/playable-games/neon-slope-3d/index.html",
+    "desc": "Jouez gratuitement \u00e0 Neon Slope 3D en ligne sans t\u00e9l\u00e9chargement. Contr\u00f4lez la balle n\u00e9on, sautez par-dessus les pi\u00e8ges, \u00e9vitez les blocs rouges et battez le record de vitesse !",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "425 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "167 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "252 pts"
+      }
+    ]
+  },
+  {
+    "id": "neon-zigzag",
+    "title": "PRISM DRIFT",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "3D Action",
+    "rating": 4.76,
+    "plays": 72496,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/neon-zigzag.jpg",
+    "playableUrl": "/playable-games/neon-zigzag/index.html",
+    "desc": "High-performance HTML5 browser arcade game.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "79 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "107 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "121 pts"
+      }
+    ]
+  },
+  {
+    "id": "nitro-moto",
+    "title": "APEX MOTO 3D",
+    "creator": "PlayForge Studios",
+    "engine": "Three.js",
+    "category": "3D Action",
+    "rating": 4.79,
+    "plays": 58319,
+    "isNew": true,
+    "has3DPreview": true,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/nitro-moto.jpg",
+    "playableUrl": "/playable-games/nitro-moto/index.html",
+    "desc": "High-performance HTML5 browser arcade game.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "834 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "395 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "92 pts"
+      }
+    ]
+  },
+  {
+    "id": "orbit-strike-billard",
+    "title": "ORBIT STRIKE",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Arcade Sports",
+    "rating": 4.78,
+    "plays": 45982,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/orbit-strike-billard.jpg",
+    "playableUrl": "/playable-games/orbit-strike-billard/index.html",
+    "desc": "Jeu de billard circulaire sur table ronde \u00e0 physique 2D de pr\u00e9cision, 6 poches, IA tactique, 12 villes et boutique de personnalisation.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "406 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "469 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "26 pts"
+      }
+    ]
+  },
+  {
+    "id": "potions-lumineuses-rassembler-les-couleurs",
+    "title": "Potions Lumineuses",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Idle / RPG",
+    "rating": 4.86,
+    "plays": 64361,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/potions-lumineuses-rassembler-les-couleurs.jpg",
+    "playableUrl": "/playable-games/potions-lumineuses-rassembler-les-couleurs/index.html",
+    "desc": "High-performance HTML5 browser arcade game.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "333 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "176 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "261 pts"
+      }
+    ]
+  },
+  {
+    "id": "puzzle-2048",
+    "title": "Neon 2048",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Puzzle / Logic",
+    "rating": 4.93,
+    "plays": 21933,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/puzzle-2048.jpg",
+    "playableUrl": "/playable-games/puzzle-2048/index.html",
+    "desc": "Jouez gratuitement \u00e0 Neon 2048 en ligne ! Fusionnez les tuiles n\u00e9on, d\u00e9bloquez le bloc 2048 et battez votre record en mode 3x3, 4x4 ou 5x5.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "952 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "224 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "188 pts"
+      }
+    ]
+  },
+  {
+    "id": "robot-factory-idle",
+    "title": "ROBOT FACTORY IDLE",
+    "creator": "PlayForge Studios",
+    "engine": "Three.js",
+    "category": "Idle / RPG",
+    "rating": 4.8,
+    "plays": 75235,
+    "isNew": true,
+    "has3DPreview": true,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/robot-factory-idle.jpg",
+    "playableUrl": "/playable-games/robot-factory-idle/index.html",
+    "desc": "Jeu Idle Clicker 3D WebGL avec Three.js : \u00e9voluez du garage en bois au r\u00e9seau plan\u00e9taire IA, d\u00e9bloquez des algorithmes, interceptez des drones dor\u00e9s et lancez la Singularit\u00e9 V2.0.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "987 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "63 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "266 pts"
+      }
+    ]
+  },
+  {
+    "id": "simon-des-couleurs",
+    "title": "Simon des Couleurs",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Educational",
+    "rating": 4.89,
+    "plays": 81165,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/simon-des-couleurs.jpg",
+    "playableUrl": "/playable-games/simon-des-couleurs/index.html",
+    "desc": "High-performance HTML5 browser arcade game.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "745 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "165 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "150 pts"
+      }
+    ]
+  },
+  {
+    "id": "skyline-dash",
+    "title": "Skyline Dash",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Arcade",
+    "rating": 4.81,
+    "plays": 76236,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/skyline-dash.jpg",
+    "playableUrl": "/playable-games/skyline-dash/index.html",
+    "desc": "High-performance HTML5 browser arcade game.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "351 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "141 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "140 pts"
+      }
+    ]
+  },
+  {
+    "id": "skyline-rush",
+    "title": "skyline",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Arcade",
+    "rating": 4.92,
+    "plays": 51492,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/skyline-rush.jpg",
+    "playableUrl": "/playable-games/skyline-rush/index.html",
+    "desc": "High-performance HTML5 browser arcade game.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "197 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "277 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "146 pts"
+      }
+    ]
+  },
+  {
+    "id": "slope_neon_endless_runner",
+    "title": "SLOPE // Neon Endless Runner",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "3D Action",
+    "rating": 4.96,
+    "plays": 69046,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/slope_neon_endless_runner.jpg",
+    "playableUrl": "/playable-games/slope_neon_endless_runner/index.html",
+    "desc": "High-performance HTML5 browser arcade game.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "102 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "348 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "134 pts"
+      }
+    ]
+  },
+  {
+    "id": "snake-io",
+    "title": "Neon Snake.io",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Arcade",
+    "rating": 4.97,
+    "plays": 40493,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/snake-io.jpg",
+    "playableUrl": "/playable-games/snake-io/index.html",
+    "desc": "Jouez gratuitement \u00e0 Neon Snake.io en ligne ! Absorbez l",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "940 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "33 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "143 pts"
+      }
+    ]
+  },
+  {
+    "id": "stickman-fight",
+    "title": "Stickman Fight",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Arcade Sports",
+    "rating": 4.98,
+    "plays": 30169,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/stickman-fight.jpg",
+    "playableUrl": "/playable-games/stickman-fight/index.html",
+    "desc": "High-performance HTML5 browser arcade game.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "176 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "299 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "51 pts"
+      }
+    ]
+  },
+  {
+    "id": "sudoku-etoile",
+    "title": "Sudoku \u00c9toil\u00e9",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Puzzle / Logic",
+    "rating": 4.8,
+    "plays": 32577,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/sudoku-etoile.jpg",
+    "playableUrl": "/playable-games/sudoku-etoile/index.html",
+    "desc": "High-performance HTML5 browser arcade game.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "841 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "162 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "187 pts"
+      }
+    ]
+  },
+  {
+    "id": "sugar-gems-3d",
+    "title": "SUGAR GEMS 3D",
+    "creator": "PlayForge Studios",
+    "engine": "Three.js",
+    "category": "3D Action",
+    "rating": 4.98,
+    "plays": 58893,
+    "isNew": true,
+    "has3DPreview": true,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/sugar-gems-3d.jpg",
+    "playableUrl": "/playable-games/sugar-gems-3d/index.html",
+    "desc": "Jeu de Match-3 en 3D WebGL avec Three.js : 6 gemmes sucr\u00e9es composites, pi\u00e8ces sp\u00e9ciales laser et bombe, 50 niveaux progressifs sur carte sinueuse, boosters et audio proc\u00e9dural.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "338 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "234 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "206 pts"
+      }
+    ]
+  },
+  {
+    "id": "tactical-castle-grand-siege",
+    "title": "TACTICAL CASTLE",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Arcade",
+    "rating": 4.83,
+    "plays": 83613,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/tactical-castle-grand-siege.jpg",
+    "playableUrl": "/playable-games/tactical-castle-grand-siege/index.html",
+    "desc": "Jeu de Tower Defense tactique complet avec 5 cartes de campagne, Mode Infini, 5 tours \u00e9volutives, 4 pi\u00e8ges routiers et un grand arbre technologique permanent.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "142 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "32 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "139 pts"
+      }
+    ]
+  },
+  {
+    "id": "tangram-magique",
+    "title": "Tangram Magique",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Puzzle / Logic",
+    "rating": 4.83,
+    "plays": 49102,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/tangram-magique.jpg",
+    "playableUrl": "/playable-games/tangram-magique/index.html",
+    "desc": "High-performance HTML5 browser arcade game.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "832 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "459 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "182 pts"
+      }
+    ]
+  },
+  {
+    "id": "trace-labyrinthe",
+    "title": "Trace",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Arcade",
+    "rating": 4.83,
+    "plays": 44226,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/trace-labyrinthe.jpg",
+    "playableUrl": "/playable-games/trace-labyrinthe/index.html",
+    "desc": "High-performance HTML5 browser arcade game.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "456 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "250 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "208 pts"
+      }
+    ]
+  },
+  {
+    "id": "trouve-lintrus-suites-logiques",
+    "title": "La For\u00eat Enchant\u00e9e",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Arcade",
+    "rating": 4.82,
+    "plays": 91784,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/trouve-lintrus-suites-logiques.jpg",
+    "playableUrl": "/playable-games/trouve-lintrus-suites-logiques/index.html",
+    "desc": "High-performance HTML5 browser arcade game.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "858 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "195 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "283 pts"
+      }
+    ]
+  },
+  {
+    "id": "turbo-clash",
+    "title": "KART CLASH 3D",
+    "creator": "PlayForge Studios",
+    "engine": "Three.js",
+    "category": "3D Action",
+    "rating": 4.86,
+    "plays": 82124,
+    "isNew": true,
+    "has3DPreview": true,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/turbo-clash.jpg",
+    "playableUrl": "/playable-games/turbo-clash/index.html",
+    "desc": "High-performance HTML5 browser arcade game.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "804 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "173 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "150 pts"
+      }
+    ]
+  },
+  {
+    "id": "turbo-parkour-3d",
+    "title": "TURBO PARKOUR 3D",
+    "creator": "PlayForge Studios",
+    "engine": "Three.js",
+    "category": "3D Action",
+    "rating": 4.91,
+    "plays": 25624,
+    "isNew": true,
+    "has3DPreview": true,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/turbo-parkour-3d.jpg",
+    "playableUrl": "/playable-games/turbo-parkour-3d/index.html",
+    "desc": "Jeu de course d",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "179 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "368 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "18 pts"
+      }
+    ]
+  },
+  {
+    "id": "voie-libre-parking-jam",
+    "title": "voie",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Arcade",
+    "rating": 4.96,
+    "plays": 61868,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/voie-libre-parking-jam.jpg",
+    "playableUrl": "/playable-games/voie-libre-parking-jam/index.html",
+    "desc": "High-performance HTML5 browser arcade game.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "791 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "88 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "171 pts"
+      }
+    ]
+  },
+  {
+    "id": "vol-de-luciole",
+    "title": "Vol de Luciole",
+    "creator": "PlayForge Studios",
+    "engine": "HTML5 Canvas",
+    "category": "Arcade",
+    "rating": 4.77,
+    "plays": 60806,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/vol-de-luciole.jpg",
+    "playableUrl": "/playable-games/vol-de-luciole/index.html",
+    "desc": "High-performance HTML5 browser arcade game.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "57 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "127 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "156 pts"
+      }
+    ]
+  },
+  {
+    "id": "x-stunt-3d-extreme-trials",
+    "title": "X",
+    "creator": "PlayForge Studios",
+    "engine": "Three.js",
+    "category": "3D Action",
+    "rating": 4.89,
+    "plays": 77797,
+    "isNew": true,
+    "has3DPreview": true,
+    "controls": "Mouse Click / Keyboard / Touch Controls",
+    "thumb": "/games/x-stunt-3d-extreme-trials.jpg",
+    "playableUrl": "/playable-games/x-stunt-3d-extreme-trials/index.html",
+    "desc": "Jeu de moto cascadeur 2.5D nerveux en Three.js et Matter.js avec 15 niveaux, 3 biomes, 4 motos d\u00e9blocables, garage et figures extr\u00eames.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "443 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "346 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "197 pts"
+      }
+    ]
+  }
 ];

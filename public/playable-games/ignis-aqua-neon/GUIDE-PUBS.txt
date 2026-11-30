@@ -1,0 +1,21 @@
+ACTIVER LES PUBLICITÉS
+
+1. Mettez le site en ligne sur votre propre nom de domaine (jeu + pages À propos, Contact, Politique de confidentialité).
+2. Créez un compte AdSense et faites approuver le site. Ajoutez le code de vérification fourni par AdSense dans le <head> de vos pages.
+3. Demandez l'accès à H5 Games Ads (programme sur candidature, approbation non garantie) :
+   https://adsense.google.com/start/h5-games-ads/
+4. Dans ads.js, mettez votre identifiant dans "client". Laissez test: true et vérifiez avec les fausses pubs.
+5. À la mise en ligne, passez test: false.
+6. Renommez ads.txt.exemple en ads.txt, mettez votre numéro pub-..., placez-le à la racine du domaine.
+7. Europe, Royaume-Uni, Suisse : activez un outil de consentement certifié par Google
+   (AdSense > Confidentialité et messages).
+
+RÈGLES
+- Ne cliquez jamais sur vos propres pubs et ne demandez à personne de cliquer.
+- Pub plein écran uniquement entre deux niveaux, jamais pendant le jeu.
+- Si vos jeux visent les enfants, des réglages spéciaux sont obligatoires
+  (data-tag-for-child-directed-treatment) : à régler avant la mise en ligne.
+
+POUR VOS AUTRES JEUX
+Copiez ads.js, ajoutez <script src="ads.js"></script> dans le <head>, puis appelez
+GameAds.between(...) entre les niveaux et GameAds.reward(...) pour les récompenses.

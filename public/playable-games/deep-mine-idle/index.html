@@ -1,0 +1,3269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Deep Mine Idle : Mine Profonde &amp; Forge</title>
+  <meta name="description" content="Jeu Idle Clicker HTML5 Canvas 2D complet : creusez des strates souterraines, automatisez avec des machines, forgez des alliages rares et colonisez de nouveaux astéroïdes." />
+  <meta property="og:title" content="Deep Mine Idle : Mine Profonde &amp; Forge" />
+  <meta property="og:description" content="Creusez jusqu'au noyau de magma, forgez des reliques et débloquez le prestige dans Deep Mine Idle." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #0b0d12;
+      --bg-iron: #141821;
+      --bg-panel: #1a202c;
+      --bg-card: #202736;
+      --bg-card-hover: #262f42;
+      --border-hair: rgba(255, 255, 255, 0.08);
+      --border-warm: rgba(245, 158, 11, 0.35);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --text-dim: #6b7280;
+      --amber: #f59e0b;
+      --amber-bright: #fbbf24;
+      --ember: #ea580c;
+      --emerald: #10b981;
+      --sky: #38bdf8;
+      --rose: #f43f5e;
+      --violet: #a855f7;
+      --font-display: 'Barlow Condensed', system-ui, -apple-system, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.4;
+      user-select: none;
+    }
+
+    .tabular {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: transform 0.14s var(--ease-out), background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* SHELL LAYOUT */
+    .game-shell {
+      display: grid;
+      grid-template-columns: 54% 46%;
+      grid-template-rows: 100dvh;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg-void);
+    }
+
+    /* LEFT: CANVAS MINE STAGE */
+    .mine-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #090b10;
+      border-right: 1px solid var(--border-hair);
+    }
+
+    #mineCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+
+    /* HUD OVERLAY (LOW OCCLUSION, NO BACKDROP-FILTER OVER CANVAS) */
+    .mine-hud-top {
+      position: absolute;
+      top: 12px;
+      left: 68px;
+      right: 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .hud-cluster {
+      background: rgba(13, 16, 23, 0.88);
+      border: 1px solid var(--border-hair);
+      border-radius: 10px;
+      padding: 8px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      pointer-events: auto;
+    }
+
+    .hud-gold-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .hud-gold-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--amber-bright);
+      letter-spacing: -0.02em;
+    }
+
+    .hud-gold-unit {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--amber);
+    }
+
+    .hud-sub-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .hud-sub-line strong {
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    .hud-actions-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: auto;
+    }
+
+    .icon-btn {
+      min-width: 40px;
+      height: 40px;
+      padding: 0 10px;
+      border-radius: 8px;
+      background: rgba(17, 21, 30, 0.9);
+      border: 1px solid var(--border-hair);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    .icon-btn:hover {
+      background: #232a3a;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .icon-btn.muted {
+      color: var(--rose);
+      border-color: rgba(244, 63, 94, 0.35);
+    }
+
+    /* ACTIVE BOOST BANNER ON STAGE */
+    .boost-stack {
+      position: absolute;
+      top: 78px;
+      right: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .boost-banner {
+      background: rgba(234, 88, 12, 0.92);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .boost-banner.laser {
+      background: rgba(14, 116, 144, 0.92);
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+
+    /* ORE INVENTORY STRIP AT BOTTOM OF STAGE */
+    .ore-bar {
+      position: absolute;
+      left: 68px;
+      right: 12px;
+      bottom: 10px;
+      background: rgba(13, 16, 23, 0.9);
+      border: 1px solid var(--border-hair);
+      border-radius: 10px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      z-index: 4;
+    }
+    .ore-bar::-webkit-scrollbar { display: none; }
+
+    .ore-slot {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      padding-right: 10px;
+      border-right: 1px solid var(--border-hair);
+    }
+    .ore-slot:last-child { border-right: none; padding-right: 0; }
+
+    .ore-gem {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    .ore-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .ore-name {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .ore-qty {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .ore-slot.locked {
+      opacity: 0.4;
+    }
+
+    /* STRATUM DISCOVERY ALERT */
+    .milestone-alert {
+      position: absolute;
+      left: 50%;
+      bottom: 72px;
+      transform: translate(-50%, 16px);
+      background: rgba(17, 21, 30, 0.95);
+      border: 1px solid var(--amber);
+      border-radius: 10px;
+      padding: 10px 18px;
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: transform 0.25s var(--ease-out), opacity 0.25s ease;
+      z-index: 6;
+    }
+    .milestone-alert.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+    .milestone-alert-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--amber-bright);
+      letter-spacing: 0.02em;
+    }
+    .milestone-alert-sub {
+      font-size: 12px;
+      color: var(--text-main);
+    }
+
+    /* RIGHT: MANAGEMENT PANEL */
+    .manage-panel {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background: var(--bg-iron);
+      overflow: hidden;
+    }
+
+    /* ADSENSE BOOST BAR + BRAND STRIP */
+    .panel-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      background: var(--bg-void);
+      border-bottom: 1px solid var(--border-hair);
+      flex-shrink: 0;
+    }
+
+    .panel-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    .ad-boost-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ad-btn {
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 7px;
+      background: #232938;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--amber-bright);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .ad-btn:hover:not(:disabled) {
+      background: #2c3448;
+      border-color: var(--amber);
+    }
+    .ad-btn.sky {
+      border-color: rgba(56, 189, 248, 0.35);
+      color: var(--sky);
+    }
+    .ad-btn.sky:hover:not(:disabled) {
+      border-color: var(--sky);
+    }
+
+    /* TABS */
+    .tab-nav {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      padding: 8px 12px;
+      background: var(--bg-iron);
+      border-bottom: 1px solid var(--border-hair);
+      flex-shrink: 0;
+    }
+
+    .tab-btn {
+      min-height: 40px;
+      padding: 6px 4px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .tab-btn.active {
+      background: var(--bg-card);
+      color: var(--amber-bright);
+      border-color: var(--border-warm);
+    }
+
+    .tab-btn .tab-notif {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+      flex-shrink: 0;
+    }
+
+    /* TAB CONTENT SCROLL AREA */
+    .tab-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      scrollbar-width: thin;
+      scrollbar-color: #374151 transparent;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-hair);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text-main);
+    }
+
+    .section-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* BUY MULTIPLIER BAR */
+    .qty-selector {
+      display: inline-flex;
+      background: var(--bg-void);
+      border: 1px solid var(--border-hair);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .qty-btn {
+      min-width: 42px;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .qty-btn.active {
+      background: var(--amber);
+      color: #0b0d12;
+    }
+
+    /* CARDS (SINGLE-ELEVATION DEPTH) */
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .item-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hair);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .item-card.owned-highlight {
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .item-card.completed {
+      background: rgba(16, 185, 129, 0.08);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .item-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 9px;
+      background: var(--bg-void);
+      border: 1px solid var(--border-hair);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--amber-bright);
+    }
+
+    .item-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .item-title-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .item-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .item-count {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--amber);
+    }
+
+    .item-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .item-stats {
+      font-size: 11px;
+      color: var(--emerald);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .buy-btn {
+      min-width: 112px;
+      min-height: 42px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+      color: #0b0d12;
+      font-weight: 700;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .buy-btn:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+
+    .buy-btn:disabled {
+      background: #2a3142;
+      color: #9ca3af;
+      opacity: 0.7;
+    }
+
+    .buy-btn.secondary {
+      background: #283144;
+      color: var(--text-main);
+      border: 1px solid var(--border-hair);
+    }
+
+    .buy-btn .cost-line {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+    }
+
+    /* FORGE HEARTH PANEL */
+    .forge-hearth {
+      position: relative;
+      background: linear-gradient(180deg, #1b110d 0%, #161922 100%);
+      border: 1px solid rgba(234, 88, 12, 0.35);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      overflow: hidden;
+    }
+
+    #forgeCanvas {
+      width: 92px;
+      height: 76px;
+      border-radius: 8px;
+      background: #0d0907;
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      flex-shrink: 0;
+    }
+
+    .forge-hearth-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .forge-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .forge-btn {
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 7px;
+      background: var(--ember);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .forge-btn.alt {
+      background: #272f40;
+      color: var(--amber-bright);
+      border: 1px solid var(--border-warm);
+    }
+
+    .recipe-ores {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .recipe-req-ok { color: var(--emerald); }
+    .recipe-req-no { color: var(--rose); }
+
+    /* ACHIEVEMENTS GRID */
+    .ach-summary {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hair);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .ach-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .ach-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hair);
+      border-radius: 9px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      opacity: 0.52;
+    }
+
+    .ach-card.unlocked {
+      opacity: 1;
+      background: rgba(245, 158, 11, 0.08);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .ach-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .ach-card.unlocked .ach-name {
+      color: var(--amber-bright);
+    }
+
+    .ach-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* PRESTIGE HERO BOX */
+    .prestige-hero {
+      background: linear-gradient(135deg, #1b182d 0%, #171d2c 100%);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .prestige-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .p-metric {
+      background: rgba(11, 13, 18, 0.6);
+      border: 1px solid var(--border-hair);
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .p-metric-label {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .p-metric-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 15px;
+      font-weight: 700;
+      color: #d8b4fe;
+    }
+
+    .prestige-launch-btn {
+      width: 100%;
+      min-height: 44px;
+      border-radius: 9px;
+      background: linear-gradient(90deg, #9333ea 0%, #c026d3 100%);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    /* TOASTS */
+    .toast-container {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: #141822;
+      border: 1px solid var(--amber);
+      border-radius: 10px;
+      padding: 10px 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: toastIn 0.25s var(--ease-out);
+      max-width: 90vw;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-12px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* TITLE SCREEN OVERLAY */
+    .title-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 42%, rgba(20, 24, 34, 0.82) 0%, rgba(8, 10, 14, 0.96) 72%);
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.3s ease;
+    }
+    .title-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .title-card {
+      max-width: 520px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+    }
+
+    .title-cta {
+      min-width: 240px;
+      min-height: 48px;
+      padding: 0 28px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+      color: #0b0d12;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      box-shadow: 0 8px 28px rgba(245, 158, 11, 0.32);
+    }
+    .title-cta:hover {
+      filter: brightness(1.08);
+    }
+
+    .title-hint {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* MODALS (OFFLINE GAINS, SETTINGS/SAVE, RESET CONFIRM) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 8, 12, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 70;
+    }
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-panel);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--amber-bright);
+    }
+
+    .modal-text {
+      font-size: 14px;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .modal-btn {
+      min-height: 42px;
+      padding: 0 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      background: #2a3244;
+      color: var(--text-main);
+    }
+
+    .modal-btn.primary {
+      background: var(--amber);
+      color: #0b0d12;
+    }
+
+    .modal-btn.emerald {
+      background: var(--emerald);
+      color: #052e16;
+    }
+
+    .modal-btn.danger {
+      background: var(--rose);
+      color: #fff;
+    }
+
+    .save-textarea {
+      width: 100%;
+      height: 88px;
+      background: var(--bg-void);
+      border: 1px solid var(--border-hair);
+      border-radius: 8px;
+      padding: 10px;
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      resize: none;
+    }
+
+    /* MOBILE RESPONSIVE: TOP 40% MINE / BOTTOM 60% MANAGEMENT */
+    @media (max-width: 899px) {
+      .game-shell {
+        grid-template-columns: 1fr;
+        grid-template-rows: 40dvh 60dvh;
+      }
+      .mine-stage {
+        border-right: none;
+        border-bottom: 1px solid var(--border-hair);
+      }
+      .mine-hud-top {
+        top: 8px;
+        left: 52px;
+        right: 8px;
+      }
+      .hud-cluster {
+        padding: 6px 10px;
+      }
+      .hud-gold-val {
+        font-size: 18px;
+      }
+      .hud-sub-line {
+        font-size: 11px;
+      }
+      .boost-stack {
+        top: 64px;
+        right: 8px;
+      }
+      .ore-bar {
+        left: 52px;
+        right: 8px;
+        bottom: 6px;
+        padding: 4px 8px;
+      }
+      .panel-topbar {
+        padding: 8px 12px;
+      }
+      .panel-brand {
+        font-size: 16px;
+      }
+      .ad-btn {
+        height: 32px;
+        padding: 0 8px;
+        font-size: 11px;
+      }
+      .tab-nav {
+        padding: 6px 8px;
+      }
+      .tab-btn {
+        min-height: 44px;
+        font-size: 11px;
+        padding: 4px 2px;
+      }
+      .tab-body {
+        padding: 10px 12px 20px;
+      }
+      .ach-grid {
+        grid-template-columns: 1fr;
+      }
+      .prestige-metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="game-shell">
+    <!-- LEFT / TOP: CANVAS 2D MINE SCENE -->
+    <section class="mine-stage" aria-label="Puits de mine interactif">
+      <canvas id="mineCanvas"></canvas>
+
+      <div class="mine-hud-top">
+        <div class="hud-cluster">
+          <div class="hud-gold-row">
+            <span class="hud-gold-val" id="hudGold">0</span>
+            <span class="hud-gold-unit">Or</span>
+          </div>
+          <div class="hud-sub-line">
+            <span><strong id="hudGps">0</strong> /s</span>
+            <span aria-hidden="true">·</span>
+            <span><strong id="hudDepthRate">0</strong> m/s</span>
+            <span aria-hidden="true">·</span>
+            <span id="hudStratumName">Terre &amp; Roche</span>
+          </div>
+        </div>
+
+        <div class="hud-actions-top">
+          <button class="icon-btn" id="btnMute" type="button" title="Activer ou couper le son (M)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="iconMute">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <span id="lblMute">Son</span>
+          </button>
+          <button class="icon-btn" id="btnSettings" type="button" title="Sauvegarde et Options">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+              <polyline points="17 21 17 13 7 13 7 21"></polyline>
+              <polyline points="7 3 7 8 15 8"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="boost-stack" id="boostStack"></div>
+
+      <div class="milestone-alert" id="milestoneAlert">
+        <div class="milestone-alert-title" id="milestoneTitle">Nouveau Palier</div>
+        <div class="milestone-alert-sub" id="milestoneSub">Minerai débloqué</div>
+      </div>
+
+      <div class="ore-bar" id="oreBar" aria-label="Stock de minerais extraits"></div>
+    </section>
+
+    <!-- RIGHT / BOTTOM: MANAGEMENT TABS -->
+    <aside class="manage-panel">
+      <div class="panel-topbar">
+        <div class="panel-brand">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.5 5.5L18.5 9.5L9.5 18.5L5.5 14.5Z"></path>
+            <path d="M16 4l4 4"></path>
+            <path d="M4 20l3-3"></path>
+          </svg>
+          <span>DEEP MINE IDLE</span>
+        </div>
+        <div class="ad-boost-group">
+          <button class="ad-btn sky" id="btnAdLaser" type="button" title="Regarder une courte pub pour doubler la production pendant 3 minutes">
+            <span>Surcharge Laser x2 (3m)</span>
+          </button>
+          <button class="ad-btn" id="btnAdMeteor" type="button" title="Faire tomber une météorite immédiatement">
+            <span>+ Météorite</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="tab-nav" aria-label="Onglets de gestion">
+        <button class="tab-btn active" data-tab="machines" type="button">Assistants</button>
+        <button class="tab-btn" data-tab="forge" type="button">La Forge</button>
+        <button class="tab-btn" data-tab="pickaxe" type="button">Pioche</button>
+        <button class="tab-btn" data-tab="achievements" type="button">Succès</button>
+        <button class="tab-btn" data-tab="prestige" type="button">Prestige</button>
+      </nav>
+
+      <div class="tab-body" id="tabBody"></div>
+    </aside>
+  </div>
+
+  <!-- TITLE SCREEN OVERLAY -->
+  <div class="title-overlay" id="titleOverlay">
+    <div class="title-card">
+      <svg width="320" height="118" viewBox="0 0 320 118" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Deep Mine Idle : Mine Profonde & Forge">
+        <path d="M160 6L184 26L160 46L136 26L160 6Z" fill="#f59e0b" fill-opacity="0.18" stroke="#fbbf24" stroke-width="2" />
+        <path d="M150 24L168 16L172 20L156 36L150 24Z" fill="#fbbf24" />
+        <path d="M145 34L162 24" stroke="#f3f4f6" stroke-width="2.5" stroke-linecap="round" />
+        <text x="160" y="78" text-anchor="middle" fill="#f3f4f6" font-family="Barlow Condensed, sans-serif" font-size="40" font-weight="800" letter-spacing="2">DEEP MINE IDLE</text>
+        <text x="160" y="102" text-anchor="middle" fill="#fbbf24" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" letter-spacing="3">MINE PROFONDE &amp; FORGE</text>
+      </svg>
+      <p style="color: var(--text-muted); max-width: 400px; font-size: 14px; line-height: 1.55;">
+        Creusez à travers cinq strates géologiques jusqu'au Noyau de Magma, automatisez votre puits et forgez des alliages légendaires.
+      </p>
+      <button class="title-cta" id="btnStartGame" type="button">Démarrer l'Excavation</button>
+      <div class="title-hint">Clic ou Espace pour miner · Touches 1–5 pour les onglets · M pour le son</div>
+    </div>
+  </div>
+
+  <!-- OFFLINE GAINS MODAL -->
+  <div class="modal-backdrop hidden" id="offlineModal">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="offlineTitle">
+      <div class="modal-title" id="offlineTitle">Rapport de Forage Hors-Ligne</div>
+      <p class="modal-text" id="offlineText"></p>
+      <div class="modal-actions">
+        <button class="modal-btn primary" id="btnCollectOffline" type="button">Récupérer</button>
+        <button class="modal-btn emerald" id="btnDoubleOffline" type="button">Doubler x2 (Pub)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS / SAVE MODAL -->
+  <div class="modal-backdrop hidden" id="settingsModal">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-title" id="settingsTitle">Sauvegarde &amp; Options</div>
+      <p class="modal-text">La progression est sauvegardée automatiquement toutes les 5 secondes dans votre navigateur.</p>
+      <textarea class="save-textarea" id="saveCodeBox" placeholder="Collez ici un code de sauvegarde pour l'importer..." aria-label="Code de sauvegarde"></textarea>
+      <div class="modal-actions" style="justify-content: space-between;">
+        <button class="modal-btn danger" id="btnOpenReset" type="button">Réinitialiser</button>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="modal-btn" id="btnExportSave" type="button">Exporter</button>
+          <button class="modal-btn" id="btnImportSave" type="button">Importer</button>
+          <button class="modal-btn primary" id="btnCloseSettings" type="button">Fermer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESET CONFIRMATION MODAL -->
+  <div class="modal-backdrop hidden" id="resetModal">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+      <div class="modal-title" id="resetTitle" style="color: var(--rose);">Effacer toute la progression ?</div>
+      <p class="modal-text">Cette action supprimera définitivement votre mine, vos alliages, vos succès et vos Noyaux d'Étoile.</p>
+      <div class="modal-actions">
+        <button class="modal-btn" id="btnCancelReset" type="button">Annuler</button>
+        <button class="modal-btn danger" id="btnConfirmReset" type="button">Tout effacer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOASTS -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         1. COMPACT JSON GAME TABLES (DATA-DRIVEN)
+         ========================================================= */
+      const SAVE_KEY = 'deep_mine_idle_save_v1';
+
+      const STRATA = [
+        { min: 0,    name: 'Terre & Roche Grise',      bgTop: '#24201c', bgBot: '#1b1d24', rockA: '#5c554e', rockB: '#3f3a36', vein: '#94a3b8', accent: '#d97706' },
+        { min: 100,  name: 'Strate Aurifère Sombre',   bgTop: '#191b22', bgBot: '#121319', rockA: '#3b3d48', rockB: '#252730', vein: '#fbbf24', accent: '#f59e0b' },
+        { min: 500,  name: 'Cavernes Cristallines',    bgTop: '#23142d', bgBot: '#160d1f', rockA: '#4a2559', rockB: '#2d1638', vein: '#f43f5e', accent: '#ec4899' },
+        { min: 1500, name: 'Grotte Luminescente Bleue',bgTop: '#0d1e33', bgBot: '#081322', rockA: '#1d4068', rockB: '#102642', vein: '#38bdf8', accent: '#22d3ee' },
+        { min: 5000, name: 'Noyau de Magma & Obsidienne', bgTop: '#2b0d0a', bgBot: '#451208', rockA: '#231c2b', rockB: '#120d18', vein: '#fb923c', accent: '#ef4444' }
+      ];
+
+      const ORES = [
+        { id: 'coal',     name: 'Charbon',    unlock: 0,    color: '#64748b', val: 1,    rate: 1.0 },
+        { id: 'copper',   name: 'Cuivre',     unlock: 25,   color: '#ea580c', val: 4,    rate: 0.65 },
+        { id: 'goldOre',  name: 'Or Natif',   unlock: 100,  color: '#fbbf24', val: 18,   rate: 0.42 },
+        { id: 'ruby',     name: 'Rubis',      unlock: 500,  color: '#f43f5e', val: 85,   rate: 0.28 },
+        { id: 'emerald',  name: 'Émeraude',   unlock: 1200, color: '#10b981', val: 380,  rate: 0.18 },
+        { id: 'diamond',  name: 'Diamant',    unlock: 2000, color: '#38bdf8', val: 1800, rate: 0.11 },
+        { id: 'obsidian', name: 'Obsidienne', unlock: 5000, color: '#a855f7', val: 9500, rate: 0.06 }
+      ];
+
+      const PICKAXE_TIERS = [
+        { name: 'Pioche en Bois',          cost: 0,          mult: 1,     depthPerHit: 0.35, color: '#a16207' },
+        { name: 'Pioche en Fer',           cost: 150,        mult: 4,     depthPerHit: 0.6,  color: '#94a3b8' },
+        { name: 'Pioche en Acier',         cost: 2500,       mult: 16,    depthPerHit: 1.1,  color: '#cbd5e1' },
+        { name: 'Pioche en Titane',        cost: 35000,      mult: 65,    depthPerHit: 2.2,  color: '#60a5fa' },
+        { name: 'Pioche Diamant',          cost: 600000,     mult: 280,   depthPerHit: 4.5,  color: '#38bdf8' },
+        { name: 'Marteau-Piqueur Sonique', cost: 12000000,   mult: 1200,  depthPerHit: 10,   color: '#f59e0b' },
+        { name: 'Foreuse à Plasma',        cost: 350000000,  mult: 6000,  depthPerHit: 24,   color: '#ec4899' },
+        { name: 'Brise-Noyau Stellaire',   cost: 15000000000,mult: 35000, depthPerHit: 60,   color: '#a855f7' }
+      ];
+
+      const MACHINES = [
+        { id: 'miner',    name: 'Mineur à la Pioche',   baseCost: 15,      gps: 1.2,   dps: 0.20, group: 'miners', desc: 'Un mineur infatigable qui attaque le bloc.' },
+        { id: 'cart',     name: 'Wagonnet sur Rails',   baseCost: 140,     gps: 9,     dps: 0.70, group: 'miners', desc: 'Achemine le minerai hors du puits en continu.' },
+        { id: 'drill',    name: 'Foreuse à Vapeur',     baseCost: 1350,    gps: 68,    dps: 2.5,  group: 'heavy',  desc: 'Foreuse mécanique sous pression à haut couple.' },
+        { id: 'dynamite', name: 'Dynamite Automatique', baseCost: 15000,   gps: 520,   dps: 9.5,  group: 'heavy',  desc: 'Explosions cadencées qui fracturent la roche.' },
+        { id: 'laser',    name: 'Laser de Forage',      baseCost: 185000,  gps: 4200,  dps: 34,   group: 'heavy',  desc: 'Faisceau thermique continu à haute précision.' },
+        { id: 'quantum',  name: 'Excavateur Quantique', baseCost: 2600000, gps: 38000, dps: 130,  group: 'quantum',desc: 'Désintègre la matière rocheuse à l’échelle atomique.' }
+      ];
+
+      const FORGE_RECIPES = [
+        { id: 'tempered_steel', name: 'Acier Trempé',       gold: 500,       ores: { coal: 150, copper: 60 },            effect: 'Pioche x3',                type: 'click',  mult: 3 },
+        { id: 'imperial_ingot', name: 'Lingot Impérial',    gold: 8000,      ores: { copper: 250, goldOre: 120 },        effect: 'Mineurs & Wagonnets x2',   type: 'miners', mult: 2 },
+        { id: 'solar_amulet',   name: 'Amulette Solaire',   gold: 90000,     ores: { goldOre: 300, ruby: 120 },          effect: 'Foreuses & Lasers x2.5',   type: 'heavy',  mult: 2.5 },
+        { id: 'earth_heart',    name: 'Cœur de la Terre',   gold: 2500000,   ores: { emerald: 220, diamond: 120 },       effect: 'Production globale x3',    type: 'global', mult: 3 },
+        { id: 'royal_crown',    name: 'Couronne Royale',    gold: 25000000,  ores: { goldOre: 1200, diamond: 350 },      effect: 'Production globale x4',    type: 'global', mult: 4 },
+        { id: 'obsidian_armor', name: 'Armure d’Obsidienne',gold: 400000000, ores: { obsidian: 180, ruby: 800 },         effect: 'Production globale x5',    type: 'global', mult: 5 }
+      ];
+
+      const PRESTIGE_UPGRADES = [
+        { id: 'startDepth', name: 'Forage Initial',       baseCost: 1, max: 6,  desc: 'Démarrez chaque nouvelle planète plus profond (+100 m / niv).' },
+        { id: 'meteorFreq', name: 'Aimant à Météorites',  baseCost: 2, max: 5,  desc: 'Apparition des météorites et filons +20% plus rapide / niv.' },
+        { id: 'offlineEff', name: 'Foreuses Autonomes',   baseCost: 2, max: 5,  desc: 'Efficacité du forage hors-ligne +10% par niveau (base 50%).' },
+        { id: 'corePower',  name: 'Alliage Primordial',   baseCost: 3, max: 10, desc: 'Puissance de clic et critique x1.5 par niveau.' },
+        { id: 'oreValue',   name: 'Raffinage Stellaire',  baseCost: 3, max: 10, desc: 'Valeur de tous les minerais +35% par niveau.' },
+        { id: 'startKit',   name: 'Cargaison de Départ',  baseCost: 4, max: 5,  desc: 'Commencez la partie avec un capital d’Or croissant.' }
+      ];
+
+      const ACHIEVEMENTS = [
+        { id: 'clk_1',     name: 'Premier Coup',         desc: 'Frapper la roche 1 fois.',                     check: s => s.stats.clicks >= 1 },
+        { id: 'clk_100',   name: 'Bras d’Acier',         desc: 'Effectuer 100 coups de pioche.',               check: s => s.stats.clicks >= 100 },
+        { id: 'clk_1000',  name: 'Frénésie Minière',     desc: 'Effectuer 1 000 coups de pioche.',             check: s => s.stats.clicks >= 1000 },
+        { id: 'clk_5000',  name: 'Marteau Vivant',       desc: 'Effectuer 5 000 coups de pioche.',             check: s => s.stats.clicks >= 5000 },
+        { id: 'd_25',      name: 'Veines de Cuivre',     desc: 'Atteindre 25 m de profondeur.',                check: s => s.maxDepth >= 25 },
+        { id: 'd_100',     name: 'Fièvre de l’Or',       desc: 'Atteindre 100 m de profondeur.',               check: s => s.maxDepth >= 100 },
+        { id: 'd_500',     name: 'Éclat de Rubis',       desc: 'Atteindre 500 m de profondeur.',               check: s => s.maxDepth >= 500 },
+        { id: 'd_1200',    name: 'Profondeur Émeraude',  desc: 'Atteindre 1 200 m de profondeur.',             check: s => s.maxDepth >= 1200 },
+        { id: 'd_2000',    name: 'Grotte aux Diamants',  desc: 'Atteindre 2 000 m de profondeur.',             check: s => s.maxDepth >= 2000 },
+        { id: 'd_5000',    name: 'Au Cœur du Magma',     desc: 'Atteindre 5 000 m de profondeur.',             check: s => s.maxDepth >= 5000 },
+        { id: 'd_10000',   name: 'Seigneur du Noyau',    desc: 'Atteindre 10 000 m de profondeur.',            check: s => s.maxDepth >= 10000 },
+        { id: 'g_1k',      name: 'Première Pépite',      desc: 'Cumuler 1 000 Or au total.',                   check: s => s.totalGold >= 1000 },
+        { id: 'g_100k',    name: 'Coffre Plein',         desc: 'Cumuler 100 K Or au total.',                   check: s => s.totalGold >= 100000 },
+        { id: 'g_10m',     name: 'Baron Minier',         desc: 'Cumuler 10 M Or au total.',                    check: s => s.totalGold >= 10000000 },
+        { id: 'g_1b',      name: 'Magnat Souterrain',    desc: 'Cumuler 1 B Or au total.',                     check: s => s.totalGold >= 1000000000 },
+        { id: 'g_100b',    name: 'Trésor Planétaire',    desc: 'Cumuler 100 B Or au total.',                   check: s => s.totalGold >= 100000000000 },
+        { id: 'm_miner1',  name: 'Première Recrue',      desc: 'Embaucher 1 Mineur à la Pioche.',              check: s => s.machines.miner >= 1 },
+        { id: 'm_miner25', name: 'Équipe de Choc',       desc: 'Posséder 25 Mineurs à la Pioche.',             check: s => s.machines.miner >= 25 },
+        { id: 'm_cart1',   name: 'En Voiture !',         desc: 'Déployer 1 Wagonnet sur Rails.',               check: s => s.machines.cart >= 1 },
+        { id: 'm_drill1',  name: 'Pression Maximale',    desc: 'Installer 1 Foreuse à Vapeur.',                check: s => s.machines.drill >= 1 },
+        { id: 'm_dyn1',    name: 'Boums Contrôlés',      desc: 'Activer 1 Dynamite Automatique.',              check: s => s.machines.dynamite >= 1 },
+        { id: 'm_laser1',  name: 'Optique Industrielle', desc: 'Déployer 1 Laser de Forage.',                  check: s => s.machines.laser >= 1 },
+        { id: 'm_quant1',  name: 'Singularité',          desc: 'Construire 1 Excavateur Quantique.',           check: s => s.machines.quantum >= 1 },
+        { id: 'm_all100',  name: 'Complexe Industriel',  desc: 'Posséder 100 machines au total.',              check: s => totalMachines(s) >= 100 },
+        { id: 'f_1',       name: 'Apprenti Forgeron',    desc: 'Forger votre 1er alliage dans la Forge.',      check: s => Object.keys(s.forged).length >= 1 },
+        { id: 'f_crown',   name: 'Souverain de la Mine', desc: 'Forger la Couronne Royale.',                   check: s => !!s.forged.royal_crown },
+        { id: 'f_all',     name: 'Maître de l’Enclume',  desc: 'Forger les 6 alliages et reliques.',           check: s => Object.keys(s.forged).length >= FORGE_RECIPES.length },
+        { id: 'met_1',     name: 'Chasseur d’Étoiles',   desc: 'Briser 1 Filon Scintillant ou Météorite.',     check: s => s.stats.meteorsBroken >= 1 },
+        { id: 'met_5',     name: 'Pluie de Trésors',     desc: 'Briser 5 Météorites ou Filons.',               check: s => s.stats.meteorsBroken >= 5 },
+        { id: 'pres_1',    name: 'Nouvelle Planète',     desc: 'Accomplir votre 1er Prestige.',                check: s => s.prestigeCount >= 1 }
+      ];
+
+      /* =========================================================
+         2. NUMBER FORMATTING & STATE INITIALIZATION
+         ========================================================= */
+      const SUFFIXES = ['', 'K', 'M', 'B', 'T', 'Qa', 'Qi', 'Sx', 'Sp', 'Oc', 'No', 'Dc'];
+      function fmt(n) {
+        if (!isFinite(n) || isNaN(n)) return '0';
+        if (n < 0) return '-' + fmt(-n);
+        if (n < 1000) return n < 10 && n % 1 !== 0 ? n.toFixed(1) : Math.floor(n).toString();
+        const tier = Math.min(SUFFIXES.length - 1, Math.floor(Math.log10(n) / 3));
+        const scaled = n / Math.pow(1000, tier);
+        return scaled.toFixed(2) + ' ' + SUFFIXES[tier];
+      }
+
+      function fmtMeters(m) {
+        if (m < 1000) return Math.floor(m) + ' m';
+        if (m < 100000) return Math.floor(m).toLocaleString('fr-FR') + ' m';
+        return fmt(m) + ' m';
+      }
+
+      function defaultState() {
+        return {
+          gold: 0,
+          totalGold: 0,
+          runGold: 0,
+          depth: 0,
+          maxDepth: 0,
+          pickaxeTier: 0,
+          pickaxeSharp: 0,
+          critLevel: 0,
+          foundryLevel: 0,
+          machines: { miner: 0, cart: 0, drill: 0, dynamite: 0, laser: 0, quantum: 0 },
+          ores: { coal: 0, copper: 0, goldOre: 0, ruby: 0, emerald: 0, diamond: 0, obsidian: 0 },
+          forged: {},
+          achievements: {},
+          starCores: 0,
+          prestigeCount: 0,
+          prestigeUpgrades: { startDepth: 0, meteorFreq: 0, offlineEff: 0, corePower: 0, oreValue: 0, startKit: 0 },
+          boosts: { meteorEnd: 0, laserAdEnd: 0 },
+          stats: { clicks: 0, meteorsBroken: 0 },
+          muted: false,
+          lastSaveTime: Date.now()
+        };
+      }
+
+      let state = defaultState();
+      let activeTab = 'machines';
+      let buyMode = 1; // 1 | 10 | 'MAX'
+      let isPlaying = false;
+      let pendingOfflineGold = 0;
+
+      function totalMachines(s) {
+        return Object.values(s.machines).reduce((a, b) => a + b, 0);
+      }
+
+      /* =========================================================
+         3. ADSENSE H5 GAMES HOOKS (READY FOR INTEGRATION)
+         ========================================================= */
+      function onAdRewardBoost(onGranted) {
+        // Hook prêt pour Google AdSense H5 Games Ads (adBreak type: 'reward')
+        // Exemple : adBreak({ type: 'reward', name: 'laser_boost', adViewed: () => onGranted() });
+        onGranted();
+      }
+
+      function onAdDoubleOffline(onGranted) {
+        // Hook prêt pour Google AdSense H5 Games Ads (adBreak type: 'reward')
+        // Exemple : adBreak({ type: 'reward', name: 'double_offline', adViewed: () => onGranted() });
+        onGranted();
+      }
+
+      function onPrestige() {
+        // Hook prêt pour Google AdSense H5 Games Ads (adBreak type: 'next')
+        // Exemple : adBreak({ type: 'next', name: 'prestige_planet' });
+      }
+
+      /* =========================================================
+         4. PROCEDURAL WEB AUDIO ENGINE (NO EXTERNAL ASSETS)
+         ========================================================= */
+      const AudioFX = {
+        ctx: null,
+        init() {
+          if (!this.ctx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) this.ctx = new Ctx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+        },
+        canPlay() {
+          return !state.muted && this.ctx && this.ctx.state === 'running';
+        },
+        pickaxe(isCrit) {
+          if (!this.canPlay()) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = isCrit ? 'sawtooth' : 'triangle';
+          const base = isCrit ? 980 : 620 + Math.random() * 180;
+          osc.frequency.setValueAtTime(base, now);
+          osc.frequency.exponentialRampToValueAtTime(160, now + 0.08);
+          gain.gain.setValueAtTime(isCrit ? 0.14 : 0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.095);
+
+          // Metallic ping harmonic
+          const ping = this.ctx.createOscillator();
+          const pGain = this.ctx.createGain();
+          ping.type = 'sine';
+          ping.frequency.setValueAtTime(base * 2.1, now);
+          pGain.gain.setValueAtTime(0.045, now);
+          pGain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          ping.connect(pGain);
+          pGain.connect(this.ctx.destination);
+          ping.start(now);
+          ping.stop(now + 0.12);
+        },
+        drillPulse() {
+          if (!this.canPlay()) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(68 + Math.random() * 14, now);
+          gain.gain.setValueAtTime(0.028, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        },
+        explosion() {
+          if (!this.canPlay()) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(140, now);
+          osc.frequency.exponentialRampToValueAtTime(36, now + 0.24);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        },
+        anvil() {
+          if (!this.canPlay()) return;
+          const now = this.ctx.currentTime;
+          [880, 1320, 1980].forEach((freq, i) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.09 / (i + 1), now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.4);
+          });
+        },
+        fanfare() {
+          if (!this.canPlay()) return;
+          const now = this.ctx.currentTime;
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'triangle';
+            const t = now + idx * 0.08;
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.1, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.3);
+          });
+        }
+      };
+
+      /* =========================================================
+         5. ECONOMY & MULTIPLIER CALCULATIONS
+         ========================================================= */
+      function getAchCount() {
+        return Object.keys(state.achievements).length;
+      }
+
+      function getGlobalMultiplier() {
+        let mult = 1;
+        // Star Cores: +25% each
+        mult *= (1 + state.starCores * 0.25);
+        // Achievements: +2% each
+        mult *= (1 + getAchCount() * 0.02);
+        // Foundry value boost (+30% compounding per level) + Prestige oreValue (+35% per level)
+        mult *= Math.pow(1.3, state.foundryLevel);
+        mult *= (1 + state.prestigeUpgrades.oreValue * 0.35);
+        // Forge global alloys
+        for (const r of FORGE_RECIPES) {
+          if (state.forged[r.id] && r.type === 'global') mult *= r.mult;
+        }
+        // Active temporary boosts
+        const now = Date.now();
+        if (state.boosts.meteorEnd > now) mult *= 3;
+        if (state.boosts.laserAdEnd > now) mult *= 2;
+        return mult;
+      }
+
+      function getPickaxeClickStats() {
+        const tier = PICKAXE_TIERS[state.pickaxeTier];
+        let mult = tier.mult * Math.pow(1.25, state.pickaxeSharp);
+        mult *= Math.pow(1.5, state.prestigeUpgrades.corePower);
+        if (state.forged.tempered_steel) mult *= 3;
+        const critChance = Math.min(0.45, 0.05 + state.critLevel * 0.03);
+        const critMult = 3 + state.critLevel * 0.5;
+        const globalM = getGlobalMultiplier();
+        return {
+          baseGold: 1 * mult * globalM,
+          depthPerHit: tier.depthPerHit * (1 + state.pickaxeSharp * 0.08),
+          critChance,
+          critMult
+        };
+      }
+
+      function getMachineUnitGps(m) {
+        let mult = getGlobalMultiplier();
+        if (m.group === 'miners' && state.forged.imperial_ingot) mult *= 2;
+        if (m.group === 'heavy' && state.forged.solar_amulet) mult *= 2.5;
+        return m.gps * mult;
+      }
+
+      function getTotalGps() {
+        let total = 0;
+        for (const m of MACHINES) {
+          total += state.machines[m.id] * getMachineUnitGps(m);
+        }
+        return total;
+      }
+
+      function getRawDrillPower() {
+        let raw = 0;
+        for (const m of MACHINES) {
+          let grp = 1;
+          if (m.group === 'miners' && state.forged.imperial_ingot) grp = 2;
+          if (m.group === 'heavy' && state.forged.solar_amulet) grp = 2.5;
+          raw += state.machines[m.id] * m.dps * grp;
+        }
+        const now = Date.now();
+        if (state.boosts.meteorEnd > now) raw *= 3;
+        if (state.boosts.laserAdEnd > now) raw *= 2;
+        raw *= (1 + state.starCores * 0.1);
+        return raw;
+      }
+
+      function getDepthHardnessDivisor(d) {
+        return 1 + Math.pow(d / 120, 1.35);
+      }
+
+      function getActualDepthPerSec() {
+        return getRawDrillPower() / getDepthHardnessDivisor(state.depth);
+      }
+
+      function getMachineCost(m, qty) {
+        const owned = state.machines[m.id];
+        if (qty === 1) return Math.floor(m.baseCost * Math.pow(1.15, owned));
+        let sum = 0;
+        for (let i = 0; i < qty; i++) {
+          sum += Math.floor(m.baseCost * Math.pow(1.15, owned + i));
+        }
+        return sum;
+      }
+
+      function getMaxAffordableMachine(m) {
+        let owned = state.machines[m.id];
+        let budget = state.gold;
+        let count = 0;
+        let totalCost = 0;
+        while (count < 250) {
+          const next = Math.floor(m.baseCost * Math.pow(1.15, owned + count));
+          if (totalCost + next > budget) break;
+          totalCost += next;
+          count++;
+        }
+        return { count: Math.max(1, count), cost: count > 0 ? totalCost : getMachineCost(m, 1), canBuy: count > 0 };
+      }
+
+      function getFoundryCost() {
+        return Math.floor(500 * Math.pow(2.15, state.foundryLevel));
+      }
+
+      function getSharpCost() {
+        return Math.floor(30 * Math.pow(1.38, state.pickaxeSharp));
+      }
+
+      function getCritCost() {
+        return Math.floor(250 * Math.pow(2.4, state.critLevel));
+      }
+
+      function getPendingPrestigeCores() {
+        if (state.depth < 1500) return 0;
+        const depthFactor = Math.floor(Math.pow(state.depth / 500, 1.25));
+        const goldFactor = Math.floor(Math.pow(Math.max(0, state.runGold) / 1e6, 0.28));
+        return Math.max(1, depthFactor + goldFactor);
+      }
+
+      function getCurrentStratum() {
+        let s = STRATA[0];
+        for (const st of STRATA) {
+          if (state.depth >= st.min) s = st;
+        }
+        return s;
+      }
+
+      function getUnlockedOres() {
+        return ORES.filter(o => state.depth >= o.unlock);
+      }
+
+      function grantGold(amount) {
+        state.gold += amount;
+        state.totalGold += amount;
+        state.runGold += amount;
+      }
+
+      function extractOres(powerFactor) {
+        const unlocked = getUnlockedOres();
+        for (const o of unlocked) {
+          state.ores[o.id] += o.rate * powerFactor;
+        }
+      }
+
+      /* =========================================================
+         6. CANVAS 2D SCENE & VISUAL EFFECTS
+         ========================================================= */
+      const canvas = document.getElementById('mineCanvas');
+      const ctx = canvas.getContext('2d');
+      const forgeCanvas = document.createElement('canvas');
+
+      let viewW = 600, viewH = 600, dpr = 1;
+      let shakeIntensity = 0;
+      let rockSquash = 0;
+      let hitFlash = 0;
+      let scrollOffset = 0;
+      let pickaxeAnim = { active: false, t: 0, x: 0, y: 0, isCrit: false };
+      let dynamiteAnim = { timer: 0, blastT: 0 };
+      let drillAudioTimer = 0;
+
+      // Pooled particles & floating texts
+      const particles = [];
+      const floatTexts = [];
+      const magmaEmbers = Array.from({ length: 28 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 1.5 + Math.random() * 2.5,
+        vy: 0.04 + Math.random() * 0.08,
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      // Special Meteorite / Vein Event
+      const meteor = {
+        active: false,
+        x: 0.5,
+        y: 0.35,
+        hits: 0,
+        maxHits: 10,
+        timeLeft: 5.0,
+        maxTime: 5.0,
+        nextSpawn: 42 + Math.random() * 35,
+        kind: 'Météorite',
+        shake: 0
+      };
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        viewW = Math.max(300, rect.width);
+        viewH = Math.max(240, rect.height);
+        canvas.width = Math.floor(viewW * dpr);
+        canvas.height = Math.floor(viewH * dpr);
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function getRockCenter() {
+        return { x: viewW * 0.53, y: viewH * 0.54, r: Math.min(viewW, viewH) * 0.165 };
+      }
+
+      function spawnParticles(x, y, color, count, speedScale = 1) {
+        for (let i = 0; i < count; i++) {
+          if (particles.length > 160) particles.shift();
+          const ang = Math.random() * Math.PI * 2;
+          const spd = (60 + Math.random() * 190) * speedScale;
+          particles.push({
+            x, y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 65,
+            size: 2.5 + Math.random() * 4.5,
+            color,
+            life: 0.45 + Math.random() * 0.35,
+            maxLife: 0.8
+          });
+        }
+      }
+
+      function spawnFloatText(x, y, text, color = '#fbbf24', big = false) {
+        if (floatTexts.length > 28) floatTexts.shift();
+        floatTexts.push({
+          x: x + (Math.random() - 0.5) * 28,
+          y: y - 10,
+          text,
+          color,
+          big,
+          life: 0.95,
+          maxLife: 0.95
+        });
+      }
+
+      function triggerManualHit(clientX, clientY) {
+        AudioFX.init();
+        const rc = getRockCenter();
+        const rect = canvas.getBoundingClientRect();
+        const cx = clientX !== undefined ? (clientX - rect.left) : rc.x;
+        const cy = clientY !== undefined ? (clientY - rect.top) : rc.y;
+
+        // Check Meteorite click first!
+        if (meteor.active) {
+          const mx = meteor.x * viewW;
+          const my = meteor.y * viewH;
+          const dist = Math.hypot(cx - mx, cy - my);
+          if (dist <= 46) {
+            hitMeteorite(mx, my);
+            return;
+          }
+        }
+
+        const stats = getPickaxeClickStats();
+        const isCrit = Math.random() < stats.critChance;
+        const goldGain = stats.baseGold * (isCrit ? stats.critMult : 1);
+        grantGold(goldGain);
+
+        const dGain = stats.depthPerHit / getDepthHardnessDivisor(state.depth);
+        advanceDepth(dGain);
+        extractOres(0.35 * (1 + state.pickaxeTier * 0.6));
+
+        state.stats.clicks++;
+        hitFlash = 1;
+        rockSquash = isCrit ? 0.14 : 0.08;
+        shakeIntensity = Math.min(10, shakeIntensity + (isCrit ? 6 : 2.5));
+
+        const targetX = clientX !== undefined ? cx : rc.x + (Math.random() - 0.5) * rc.r;
+        const targetY = clientY !== undefined ? cy : rc.y + (Math.random() - 0.5) * rc.r * 0.7;
+        pickaxeAnim = { active: true, t: 0, x: targetX, y: targetY, isCrit };
+
+        const stratum = getCurrentStratum();
+        spawnParticles(targetX, targetY, stratum.rockA, isCrit ? 12 : 6, isCrit ? 1.3 : 1);
+        spawnParticles(targetX, targetY, stratum.vein, isCrit ? 6 : 3, 1.1);
+        spawnFloatText(targetX, targetY - 12, (isCrit ? 'CRIT! +' : '+') + fmt(goldGain) + ' Or', isCrit ? '#fb7185' : '#fbbf24', isCrit);
+
+        AudioFX.pickaxe(isCrit);
+        checkAchievements();
+        updateHud();
+      }
+
+      function spawnMeteorite() {
+        meteor.active = true;
+        meteor.x = 0.25 + Math.random() * 0.55;
+        meteor.y = 0.24 + Math.random() * 0.28;
+        meteor.hits = 0;
+        meteor.maxHits = 10;
+        meteor.timeLeft = 5.0;
+        meteor.maxTime = 5.0;
+        meteor.kind = Math.random() < 0.5 ? 'Rocher Météorite' : 'Filon Scintillant';
+        meteor.shake = 0;
+      }
+
+      function hitMeteorite(mx, my) {
+        meteor.hits++;
+        meteor.shake = 6;
+        AudioFX.pickaxe(true);
+        spawnParticles(mx, my, '#38bdf8', 7, 1.2);
+        spawnFloatText(mx, my - 18, meteor.hits + ' / ' + meteor.maxHits, '#38bdf8', false);
+
+        if (meteor.hits >= meteor.maxHits) {
+          meteor.active = false;
+          state.stats.meteorsBroken++;
+          // Treasure chest reward!
+          const burstGold = Math.max(250, getTotalGps() * 45 + getPickaxeClickStats().baseGold * 40);
+          grantGold(burstGold);
+          const unlocked = getUnlockedOres();
+          const rareOre = unlocked[unlocked.length - 1];
+          const oreBonus = Math.max(25, Math.floor(18 + state.depth * 0.08));
+          state.ores[rareOre.id] += oreBonus;
+          state.boosts.meteorEnd = Date.now() + 20000;
+
+          shakeIntensity = 9;
+          spawnParticles(mx, my, '#fbbf24', 28, 1.6);
+          spawnParticles(mx, my, '#a855f7', 16, 1.4);
+          spawnFloatText(mx, my - 24, 'COFFRE ! +' + fmt(burstGold) + ' Or', '#fbbf24', true);
+          AudioFX.fanfare();
+          showToast('Coffre au Trésor ouvert !', '+' + fmt(burstGold) + ' Or · +' + oreBonus + ' ' + rareOre.name + ' · Forage x3 (20s)');
+          checkAchievements();
+          renderActiveTab();
+        }
+      }
+
+      function advanceDepth(deltaMeters) {
+        if (deltaMeters <= 0) return;
+        const prevDepth = state.depth;
+        state.depth += deltaMeters;
+        if (state.depth > state.maxDepth) state.maxDepth = state.depth;
+        scrollOffset += deltaMeters * 14;
+
+        // Check ore unlocks
+        for (const o of ORES) {
+          if (prevDepth < o.unlock && state.depth >= o.unlock) {
+            showMilestoneAlert('Nouveau Minerai Découvert : ' + o.name + ' !', 'Profondeur ' + fmtMeters(o.unlock) + ' atteinte');
+            AudioFX.fanfare();
+          }
+        }
+        // Check stratum shifts
+        for (const st of STRATA) {
+          if (st.min > 0 && prevDepth < st.min && state.depth >= st.min) {
+            showMilestoneAlert('Nouvelle Strate : ' + st.name, 'L’environnement souterrain évolue !');
+          }
+        }
+      }
+
+      /* =========================================================
+         7. CANVAS RENDERING LOOP (60FPS, CLAMPED DT)
+         ========================================================= */
+      function renderMineCanvas(nowSec, dt) {
+        const stratum = getCurrentStratum();
+        ctx.save();
+        ctx.scale(dpr, dpr);
+
+        // Camera shake
+        if (shakeIntensity > 0.1) {
+          const sx = (Math.random() - 0.5) * shakeIntensity * 2;
+          const sy = (Math.random() - 0.5) * shakeIntensity * 2;
+          ctx.translate(sx, sy);
+          shakeIntensity *= Math.pow(0.02, dt);
+        } else {
+          shakeIntensity = 0;
+        }
+
+        // 1. Stratum Background Gradient
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, viewH);
+        bgGrad.addColorStop(0, stratum.bgTop);
+        bgGrad.addColorStop(1, stratum.bgBot);
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, viewW, viewH);
+
+        // Strata horizontal geological bands (parallax scroll)
+        ctx.fillStyle = 'rgba(255,255,255,0.025)';
+        const bandH = 68;
+        const offsetMod = scrollOffset % (bandH * 2);
+        for (let y = -bandH * 2 + offsetMod; y < viewH + bandH; y += bandH * 2) {
+          ctx.fillRect(0, y, viewW, bandH * 0.55);
+        }
+
+        // Magma Core ambient glow & lava pool at 5000m+
+        if (state.depth >= 5000) {
+          const lavaGrad = ctx.createLinearGradient(0, viewH * 0.72, 0, viewH);
+          lavaGrad.addColorStop(0, 'rgba(234, 88, 12, 0)');
+          lavaGrad.addColorStop(1, 'rgba(239, 68, 68, 0.42)');
+          ctx.fillStyle = lavaGrad;
+          ctx.fillRect(0, viewH * 0.72, viewW, viewH * 0.28);
+
+          for (const em of magmaEmbers) {
+            em.y -= em.vy * dt;
+            if (em.y < 0) { em.y = 1.05; em.x = Math.random(); }
+            const ex = em.x * viewW + Math.sin(nowSec * 2 + em.phase) * 8;
+            const ey = em.y * viewH;
+            ctx.fillStyle = 'rgba(251, 146, 60, 0.75)';
+            ctx.beginPath();
+            ctx.arc(ex, ey, em.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Crystal stalactites in 500m-5000m zones
+        if (state.depth >= 500 && state.depth < 5000) {
+          ctx.fillStyle = stratum.vein + '26';
+          for (let i = 0; i < 9; i++) {
+            const cx = viewW * (0.14 + i * 0.1);
+            const ch = 22 + (i % 3) * 16;
+            ctx.beginPath();
+            ctx.moveTo(cx - 10, 0);
+            ctx.lineTo(cx, ch);
+            ctx.lineTo(cx + 10, 0);
+            ctx.fill();
+          }
+        }
+
+        // 2. Mine Shaft Wooden/Steel Side Beams
+        const beamScroll = scrollOffset % 90;
+        ctx.fillStyle = '#1f1813';
+        ctx.fillRect(viewW - 22, 0, 22, viewH);
+        ctx.fillStyle = '#2d231b';
+        for (let y = -90 + beamScroll; y < viewH; y += 90) {
+          ctx.fillRect(viewW - 26, y, 26, 10);
+        }
+
+        // 3. Floor Rail Track (for Wagonnets)
+        const floorY = viewH * 0.80;
+        ctx.fillStyle = '#111319';
+        ctx.fillRect(52, floorY, viewW - 52, viewH - floorY);
+        ctx.strokeStyle = '#64748b';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(54, floorY + 8);
+        ctx.lineTo(viewW, floorY + 8);
+        ctx.stroke();
+
+        // 4. Central Cracked Rock Block
+        const rc = getRockCenter();
+        if (rockSquash > 0) rockSquash = Math.max(0, rockSquash - dt * 0.9);
+        if (hitFlash > 0) hitFlash = Math.max(0, hitFlash - dt * 6);
+
+        ctx.save();
+        ctx.translate(rc.x, rc.y);
+        const sx = 1 + rockSquash;
+        const sy = 1 - rockSquash * 0.7;
+        ctx.scale(sx, sy);
+
+        // Soft ambient glow behind rock
+        const glow = ctx.createRadialGradient(0, 0, rc.r * 0.3, 0, 0, rc.r * 1.45);
+        glow.addColorStop(0, stratum.accent + '35');
+        glow.addColorStop(1, 'transparent');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(0, 0, rc.r * 1.45, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Multi-faceted boulder polygon
+        const pts = [
+          [-0.85, -0.35], [-0.45, -0.90], [0.25, -0.95], [0.85, -0.45],
+          [0.98, 0.22], [0.65, 0.85], [-0.15, 0.95], [-0.82, 0.58]
+        ];
+        ctx.beginPath();
+        pts.forEach((p, idx) => {
+          if (idx === 0) ctx.moveTo(p[0] * rc.r, p[1] * rc.r);
+          else ctx.lineTo(p[0] * rc.r, p[1] * rc.r);
+        });
+        ctx.closePath();
+        const rGrad = ctx.createLinearGradient(-rc.r, -rc.r, rc.r, rc.r);
+        rGrad.addColorStop(0, stratum.rockA);
+        rGrad.addColorStop(1, stratum.rockB);
+        ctx.fillStyle = rGrad;
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = hitFlash > 0.2 ? '#fbbf24' : 'rgba(255,255,255,0.14)';
+        ctx.stroke();
+
+        // Glowing ore veins inside the rock
+        ctx.strokeStyle = stratum.vein;
+        ctx.lineWidth = 3.2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-rc.r * 0.45, -rc.r * 0.25);
+        ctx.lineTo(-rc.r * 0.1, -rc.r * 0.05);
+        ctx.lineTo(rc.r * 0.25, -rc.r * 0.4);
+        ctx.moveTo(rc.r * 0.05, rc.r * 0.2);
+        ctx.lineTo(rc.r * 0.45, rc.r * 0.35);
+        ctx.moveTo(-rc.r * 0.3, rc.r * 0.45);
+        ctx.lineTo(-rc.r * 0.05, rc.r * 0.25);
+        ctx.stroke();
+
+        // Surface cracks
+        ctx.strokeStyle = 'rgba(0,0,0,0.45)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-rc.r * 0.2, -rc.r * 0.65);
+        ctx.lineTo(0, -rc.r * 0.2);
+        ctx.lineTo(-rc.r * 0.25, rc.r * 0.1);
+        ctx.moveTo(0, -rc.r * 0.2);
+        ctx.lineTo(rc.r * 0.35, rc.r * 0.05);
+        ctx.stroke();
+
+        if (hitFlash > 0.05) {
+          ctx.fillStyle = `rgba(255, 240, 180, ${hitFlash * 0.28})`;
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // 5. Animated Assistants & Machines inside the Mine
+        renderMachinesOnCanvas(nowSec, dt, rc, floorY, stratum);
+
+        // 6. Manual Pickaxe Strike Animation
+        if (pickaxeAnim.active) {
+          pickaxeAnim.t += dt * 5.2;
+          if (pickaxeAnim.t >= 1) {
+            pickaxeAnim.active = false;
+          } else {
+            const swing = Math.sin(pickaxeAnim.t * Math.PI);
+            const tierColor = PICKAXE_TIERS[state.pickaxeTier].color;
+            ctx.save();
+            ctx.translate(pickaxeAnim.x + 14, pickaxeAnim.y - 10);
+            ctx.rotate(-0.8 + swing * 1.15);
+            // Handle
+            ctx.strokeStyle = '#d97706';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(-26, 26);
+            ctx.stroke();
+            // Pickaxe head
+            ctx.strokeStyle = tierColor;
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.moveTo(-12, -12);
+            ctx.quadraticCurveTo(6, -6, 12, 12);
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        // 7. Special Event: Meteorite / Sparkling Vein
+        if (meteor.active) {
+          const mx = meteor.x * viewW + (meteor.shake > 0 ? (Math.random() - 0.5) * meteor.shake : 0);
+          const my = meteor.y * viewH + (meteor.shake > 0 ? (Math.random() - 0.5) * meteor.shake : 0);
+          meteor.shake = Math.max(0, meteor.shake - dt * 25);
+
+          // Aura
+          const mGlow = ctx.createRadialGradient(mx, my, 8, mx, my, 46);
+          mGlow.addColorStop(0, 'rgba(56, 189, 248, 0.7)');
+          mGlow.addColorStop(1, 'transparent');
+          ctx.fillStyle = mGlow;
+          ctx.beginPath();
+          ctx.arc(mx, my, 46, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Rock body
+          ctx.save();
+          ctx.translate(mx, my);
+          ctx.rotate(nowSec * 0.7);
+          ctx.fillStyle = '#0284c7';
+          ctx.strokeStyle = '#bae6fd';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          for (let i = 0; i < 7; i++) {
+            const a = (i / 7) * Math.PI * 2;
+            const rad = i % 2 === 0 ? 26 : 19;
+            if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+            else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+          }
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+
+          // Countdown Bar & Hit Counter 0/10
+          const barW = 76;
+          const pct = Math.max(0, meteor.timeLeft / meteor.maxTime);
+          ctx.fillStyle = 'rgba(11, 13, 18, 0.9)';
+          ctx.fillRect(mx - barW / 2, my + 34, barW, 8);
+          ctx.fillStyle = pct > 0.35 ? '#38bdf8' : '#f43f5e';
+          ctx.fillRect(mx - barW / 2 + 1, my + 35, (barW - 2) * pct, 6);
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '700 12px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(meteor.hits + ' / ' + meteor.maxHits, mx, my - 34);
+        }
+
+        // 8. Pooled Particles & Floating Texts
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.life -= dt;
+          if (p.life <= 0) { particles.splice(i, 1); continue; }
+          p.vy += 320 * dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+        }
+        ctx.globalAlpha = 1;
+
+        for (let i = floatTexts.length - 1; i >= 0; i--) {
+          const ft = floatTexts[i];
+          ft.life -= dt;
+          if (ft.life <= 0) { floatTexts.splice(i, 1); continue; }
+          ft.y -= 42 * dt;
+          ctx.globalAlpha = Math.min(1, ft.life * 1.4);
+          ctx.font = (ft.big ? '700 16px ' : '700 13px ') + '"JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#000000';
+          ctx.fillText(ft.text, ft.x + 1, ft.y + 1);
+          ctx.fillStyle = ft.color;
+          ctx.fillText(ft.text, ft.x, ft.y);
+        }
+        ctx.globalAlpha = 1;
+
+        // 9. Vertical Depth Gauge on Left Edge
+        renderDepthGauge(stratum);
+
+        ctx.restore();
+      }
+
+      function renderMachinesOnCanvas(nowSec, dt, rc, floorY, stratum) {
+        // A. Mineurs à la pioche (up to 6 visible animated characters)
+        const minerCount = Math.min(6, state.machines.miner);
+        for (let i = 0; i < minerCount; i++) {
+          const side = i % 2 === 0 ? -1 : 1;
+          const row = Math.floor(i / 2);
+          const mx = rc.x + side * (rc.r + 30 + row * 24);
+          const my = floorY - 2;
+          const swing = Math.sin(nowSec * 5.2 + i * 1.3);
+
+          // Body
+          ctx.fillStyle = '#334155';
+          ctx.fillRect(mx - 6, my - 20, 12, 16);
+          // Legs
+          ctx.fillStyle = '#1e293b';
+          ctx.fillRect(mx - 5, my - 4, 4, 6);
+          ctx.fillRect(mx + 1, my - 4, 4, 6);
+          // Helmet + Headlamp
+          ctx.fillStyle = '#f59e0b';
+          ctx.beginPath();
+          ctx.arc(mx, my - 24, 7, Math.PI, 0);
+          ctx.fill();
+          ctx.fillStyle = '#fef08a';
+          ctx.fillRect(mx + side * 4, my - 27, 4, 3);
+          // Swinging arm & pickaxe
+          ctx.save();
+          ctx.translate(mx, my - 16);
+          ctx.rotate(side * (-0.5 + swing * 0.55));
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(-side * 16, -10);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // B. Wagonnet sur Rails
+        if (state.machines.cart > 0) {
+          const span = Math.max(120, viewW - 140);
+          const cartX = 80 + ((Math.sin(nowSec * 0.85) + 1) * 0.5) * (span - 40);
+          const cartY = floorY + 2;
+          // Cart tub
+          ctx.fillStyle = '#475569';
+          ctx.beginPath();
+          ctx.moveTo(cartX - 20, cartY - 16);
+          ctx.lineTo(cartX + 20, cartY - 16);
+          ctx.lineTo(cartX + 15, cartY - 2);
+          ctx.lineTo(cartX - 15, cartY - 2);
+          ctx.closePath();
+          ctx.fill();
+          // Ore pile in cart
+          ctx.fillStyle = stratum.vein;
+          ctx.beginPath();
+          ctx.arc(cartX, cartY - 16, 10, Math.PI, 0);
+          ctx.fill();
+          // Wheels
+          ctx.fillStyle = '#94a3b8';
+          ctx.beginPath();
+          ctx.arc(cartX - 10, cartY + 2, 4, 0, Math.PI * 2);
+          ctx.arc(cartX + 10, cartY + 2, 4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // C. Foreuse à Vapeur (left platform)
+        if (state.machines.drill > 0) {
+          const dx = rc.x - rc.r - 42;
+          const dy = rc.y - 12 + Math.sin(nowSec * 38) * 1.8;
+          ctx.fillStyle = '#78350f';
+          ctx.fillRect(dx - 24, dy - 16, 26, 32);
+          ctx.fillStyle = '#d97706';
+          ctx.fillRect(dx - 20, dy - 12, 10, 12);
+          // Drill cone
+          ctx.fillStyle = '#cbd5e1';
+          ctx.beginPath();
+          ctx.moveTo(dx + 2, dy - 12);
+          ctx.lineTo(dx + 28, dy);
+          ctx.lineTo(dx + 2, dy + 12);
+          ctx.closePath();
+          ctx.fill();
+          // Steam puff
+          const puff = (nowSec * 1.4) % 1;
+          ctx.fillStyle = `rgba(226, 232, 240, ${0.45 * (1 - puff)})`;
+          ctx.beginPath();
+          ctx.arc(dx - 14, dy - 20 - puff * 26, 5 + puff * 8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // D. Dynamite Automatique (periodic blast)
+        if (state.machines.dynamite > 0) {
+          dynamiteAnim.timer += dt;
+          if (dynamiteAnim.timer >= 3.2) {
+            dynamiteAnim.timer = 0;
+            dynamiteAnim.blastT = 1;
+            shakeIntensity = Math.max(shakeIntensity, 4.5);
+            spawnParticles(rc.x, rc.y - rc.r * 0.4, '#fb923c', 10, 1.2);
+            AudioFX.explosion();
+          }
+          if (dynamiteAnim.blastT > 0) {
+            dynamiteAnim.blastT = Math.max(0, dynamiteAnim.blastT - dt * 2.5);
+            const rBlast = (1 - dynamiteAnim.blastT) * rc.r * 1.3;
+            ctx.strokeStyle = `rgba(251, 146, 60, ${dynamiteAnim.blastT})`;
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.arc(rc.x, rc.y - rc.r * 0.3, rBlast, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        }
+
+        // E. Laser de Forage (continuous beam from upper right)
+        if (state.machines.laser > 0) {
+          const lx = Math.min(viewW - 44, rc.x + rc.r + 58);
+          const ly = rc.y - rc.r - 34;
+          // Emitter
+          ctx.fillStyle = '#1e293b';
+          ctx.fillRect(lx - 10, ly - 10, 20, 20);
+          ctx.fillStyle = '#38bdf8';
+          ctx.beginPath();
+          ctx.arc(lx, ly, 5, 0, Math.PI * 2);
+          ctx.fill();
+          // Laser beam
+          const pulse = 2.5 + Math.sin(nowSec * 18) * 1.2;
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+          ctx.lineWidth = pulse * 3;
+          ctx.beginPath();
+          ctx.moveTo(lx, ly);
+          ctx.lineTo(rc.x + rc.r * 0.35, rc.y - rc.r * 0.3);
+          ctx.stroke();
+
+          ctx.strokeStyle = '#e0f2fe';
+          ctx.lineWidth = pulse;
+          ctx.beginPath();
+          ctx.moveTo(lx, ly);
+          ctx.lineTo(rc.x + rc.r * 0.35, rc.y - rc.r * 0.3);
+          ctx.stroke();
+        }
+
+        // F. Excavateur Quantique (orbiting rings above rock)
+        if (state.machines.quantum > 0) {
+          const qx = rc.x;
+          const qy = rc.y - rc.r - 44;
+          ctx.save();
+          ctx.translate(qx, qy);
+          ctx.rotate(nowSec * 1.6);
+          ctx.strokeStyle = '#a855f7';
+          ctx.lineWidth = 2.5;
+          ctx.strokeRect(-16, -16, 32, 32);
+          ctx.rotate(nowSec * -3.1);
+          ctx.strokeStyle = '#22d3ee';
+          ctx.strokeRect(-11, -11, 22, 22);
+          ctx.restore();
+
+          ctx.strokeStyle = 'rgba(168, 85, 247, 0.45)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(qx, qy + 18);
+          ctx.lineTo(rc.x, rc.y - rc.r * 0.65);
+          ctx.stroke();
+        }
+      }
+
+      function renderDepthGauge(stratum) {
+        const x = 10;
+        const w = viewW < 520 ? 36 : 48;
+        const top = 12;
+        const h = viewH - 24;
+
+        ctx.fillStyle = 'rgba(11, 13, 18, 0.88)';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        if (typeof ctx.roundRect === 'function') {
+          ctx.roundRect(x, top, w, h, 8);
+        } else {
+          ctx.rect(x, top, w, h);
+        }
+        ctx.fill();
+        ctx.stroke();
+
+        // Scale markers (log-like progress toward 5000m+)
+        const maxScale = Math.max(5000, Math.ceil((state.depth + 500) / 1000) * 1000);
+        const ratio = Math.min(1, Math.pow(state.depth / maxScale, 0.55));
+        const fillH = Math.max(8, (h - 40) * ratio);
+
+        const barGrad = ctx.createLinearGradient(0, top + 28, 0, top + h - 12);
+        barGrad.addColorStop(0, '#64748b');
+        barGrad.addColorStop(0.35, '#f59e0b');
+        barGrad.addColorStop(0.7, '#38bdf8');
+        barGrad.addColorStop(1, '#ef4444');
+        ctx.fillStyle = barGrad;
+        ctx.fillRect(x + w * 0.35, top + 28, w * 0.3, fillH);
+
+        // Current depth needle
+        const needleY = top + 28 + fillH;
+        ctx.fillStyle = '#fbbf24';
+        ctx.fillRect(x + 4, needleY - 2, w - 8, 4);
+
+        // Label at top
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '700 10px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(state.depth >= 1000 ? fmt(state.depth) + 'm' : Math.floor(state.depth) + 'm', x + w / 2, top + 17);
+      }
+
+      /* =========================================================
+         8. FORGE HEARTH MINI-CANVAS ANIMATION
+         ========================================================= */
+      function renderForgeHearth(nowSec) {
+        const fc = document.getElementById('forgeCanvas');
+        if (!fc) return;
+        const fctx = fc.getContext('2d');
+        const w = fc.width = 184;
+        const h = fc.height = 152;
+        fctx.clearRect(0, 0, w, h);
+
+        // Glowing coals
+        const fire = fctx.createRadialGradient(w * 0.5, h * 0.85, 10, w * 0.5, h * 0.85, 86);
+        fire.addColorStop(0, '#fef08a');
+        fire.addColorStop(0.45, '#ea580c');
+        fire.addColorStop(1, 'transparent');
+        fctx.fillStyle = fire;
+        fctx.fillRect(0, 0, w, h);
+
+        // Flickering flames
+        for (let i = 0; i < 6; i++) {
+          const fx = w * (0.25 + i * 0.1) + Math.sin(nowSec * 6 + i) * 5;
+          const fh = 32 + Math.sin(nowSec * 8 + i * 2) * 12;
+          fctx.fillStyle = i % 2 === 0 ? 'rgba(251, 191, 36, 0.7)' : 'rgba(234, 88, 12, 0.8)';
+          fctx.beginPath();
+          fctx.moveTo(fx - 10, h - 18);
+          fctx.quadraticCurveTo(fx, h - 18 - fh, fx + 10, h - 18);
+          fctx.fill();
+        }
+
+        // Anvil silhouette
+        fctx.fillStyle = '#1e293b';
+        fctx.strokeStyle = '#64748b';
+        fctx.lineWidth = 2;
+        fctx.beginPath();
+        fctx.moveTo(46, 84);
+        fctx.lineTo(138, 84);
+        fctx.lineTo(154, 98);
+        fctx.lineTo(122, 104);
+        fctx.lineTo(116, 128);
+        fctx.lineTo(132, 138);
+        fctx.lineTo(52, 138);
+        fctx.lineTo(68, 128);
+        fctx.lineTo(66, 104);
+        fctx.lineTo(36, 94);
+        fctx.closePath();
+        fctx.fill();
+        fctx.stroke();
+
+        // Hammer strike pulse
+        const hAng = Math.sin(nowSec * 5) * 0.35 - 0.25;
+        fctx.save();
+        fctx.translate(106, 56);
+        fctx.rotate(hAng);
+        fctx.fillStyle = '#94a3b8';
+        fctx.fillRect(-14, -10, 28, 16);
+        fctx.fillStyle = '#b45309';
+        fctx.fillRect(-4, 6, 8, 28);
+        fctx.restore();
+      }
+
+      /* =========================================================
+         9. UI RENDERING (TABS, HUD, ORE BAR, TOASTS)
+         ========================================================= */
+      function updateHud() {
+        document.getElementById('hudGold').textContent = fmt(state.gold);
+        document.getElementById('hudGps').textContent = fmt(getTotalGps());
+        document.getElementById('hudDepthRate').textContent = getActualDepthPerSec().toFixed(2);
+        document.getElementById('hudStratumName').textContent = getCurrentStratum().name;
+
+        // Boost stack
+        const boostStack = document.getElementById('boostStack');
+        const now = Date.now();
+        let bHtml = '';
+        if (state.boosts.meteorEnd > now) {
+          const s = Math.ceil((state.boosts.meteorEnd - now) / 1000);
+          bHtml += `<div class="boost-banner">Forage Coffre x3 · ${s}s</div>`;
+        }
+        if (state.boosts.laserAdEnd > now) {
+          const s = Math.ceil((state.boosts.laserAdEnd - now) / 1000);
+          const m = Math.floor(s / 60);
+          const r = String(s % 60).padStart(2, '0');
+          bHtml += `<div class="boost-banner laser">Surcharge Laser x2 · ${m}:${r}</div>`;
+        }
+        boostStack.innerHTML = bHtml;
+
+        // Ore Bar
+        const oreBar = document.getElementById('oreBar');
+        let oHtml = '';
+        for (const o of ORES) {
+          const unlocked = state.depth >= o.unlock;
+          oHtml += `
+            <div class="ore-slot ${unlocked ? '' : 'locked'}" title="${unlocked ? o.name : o.name + ' (débloqué à ' + o.unlock + ' m)'}">
+              <span class="ore-gem" style="background:${o.color};"></span>
+              <div class="ore-info">
+                <span class="ore-name">${o.name}</span>
+                <span class="ore-qty">${unlocked ? fmt(state.ores[o.id]) : o.unlock + ' m'}</span>
+              </div>
+            </div>`;
+        }
+        oreBar.innerHTML = oHtml;
+
+        // Live-update affordable states in active tab without full re-render flicker
+        document.querySelectorAll('[data-buy-check]').forEach(btn => {
+          const need = Number(btn.getAttribute('data-need'));
+          btn.disabled = state.gold < need;
+        });
+
+        const adMeteorBtn = document.getElementById('btnAdMeteor');
+        if (adMeteorBtn) adMeteorBtn.disabled = meteor.active;
+
+        if (activeTab === 'machines' && buyMode === 'MAX') {
+          document.querySelectorAll('[data-machine]').forEach(btn => {
+            const id = btn.getAttribute('data-machine');
+            const m = MACHINES.find(x => x.id === id);
+            if (!m) return;
+            const info = getMaxAffordableMachine(m);
+            btn.disabled = !info.canBuy;
+            const spans = btn.querySelectorAll('span');
+            if (spans[0]) spans[0].textContent = 'Acheter x' + info.count;
+            if (spans[1]) spans[1].textContent = fmt(info.cost) + ' Or';
+          });
+        } else if (activeTab === 'forge') {
+          document.querySelectorAll('[data-forge]').forEach(btn => {
+            const id = btn.getAttribute('data-forge');
+            const r = FORGE_RECIPES.find(x => x.id === id);
+            if (!r) return;
+            const isForged = !!state.forged[id];
+            let canForge = !isForged && state.gold >= r.gold;
+            for (const [oid, qty] of Object.entries(r.ores)) {
+              if (state.ores[oid] < qty) canForge = false;
+            }
+            btn.disabled = isForged || !canForge;
+          });
+          const sellBtn = document.getElementById('btnSellHalfOres');
+          if (sellBtn) {
+            const fMult = Math.pow(1.3, state.foundryLevel);
+            let totalOreSellVal = 0;
+            for (const o of ORES) {
+              totalOreSellVal += Math.floor(state.ores[o.id] * 0.5) * o.val * fMult;
+            }
+            sellBtn.disabled = totalOreSellVal < 1;
+            sellBtn.textContent = `Fondre 50% Minerais (+${fmt(totalOreSellVal)} Or)`;
+          }
+        } else if (activeTab === 'prestige') {
+          const pBtn = document.getElementById('btnDoPrestige');
+          if (pBtn) {
+            const pendingCores = getPendingPrestigeCores();
+            const canPrestige = state.depth >= 1500 && pendingCores > 0;
+            pBtn.disabled = !canPrestige;
+            pBtn.textContent = canPrestige
+              ? `Coloniser (+ ${fmt(pendingCores)} Noyaux d’Étoile)`
+              : `Atteignez 1 500 m pour débloquer (${Math.floor(state.depth)} / 1 500 m)`;
+          }
+        }
+      }
+
+      function renderActiveTab() {
+        const body = document.getElementById('tabBody');
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.tab === activeTab);
+        });
+
+        if (activeTab === 'machines') {
+          let html = `
+            <div class="section-header">
+              <div>
+                <div class="section-title">Assistants &amp; Machines</div>
+                <div class="section-meta">${totalMachines(state)} unités actives dans le puits</div>
+              </div>
+              <div class="qty-selector" role="group" aria-label="Quantité d'achat">
+                <button class="qty-btn ${buyMode === 1 ? 'active' : ''}" data-qty="1" type="button">x1</button>
+                <button class="qty-btn ${buyMode === 10 ? 'active' : ''}" data-qty="10" type="button">x10</button>
+                <button class="qty-btn ${buyMode === 'MAX' ? 'active' : ''}" data-qty="MAX" type="button">Max</button>
+              </div>
+            </div>
+            <div class="item-list">`;
+
+          for (const m of MACHINES) {
+            const owned = state.machines[m.id];
+            const info = buyMode === 'MAX'
+              ? getMaxAffordableMachine(m)
+              : { count: buyMode, cost: getMachineCost(m, buyMode), canBuy: state.gold >= getMachineCost(m, buyMode) };
+            const unitGps = getMachineUnitGps(m);
+
+            html += `
+              <div class="item-card ${owned > 0 ? 'owned-highlight' : ''}">
+                <div class="item-left">
+                  <div class="item-icon">${getMachineSvg(m.id)}</div>
+                  <div class="item-text">
+                    <div class="item-title-row">
+                      <span class="item-title">${m.name}</span>
+                      <span class="item-count">${owned}</span>
+                    </div>
+                    <div class="item-desc">${m.desc}</div>
+                    <div class="item-stats">+${fmt(unitGps)} Or/s · total ${fmt(unitGps * owned)} Or/s</div>
+                  </div>
+                </div>
+                <button class="buy-btn" data-machine="${m.id}" data-buy-check="1" data-need="${info.cost}" ${info.canBuy ? '' : 'disabled'} type="button">
+                  <span>Acheter x${info.count}</span>
+                  <span class="cost-line">${fmt(info.cost)} Or</span>
+                </button>
+              </div>`;
+          }
+          html += `</div>`;
+          body.innerHTML = html;
+        }
+        else if (activeTab === 'forge') {
+          const fCost = getFoundryCost();
+          const fMult = Math.pow(1.3, state.foundryLevel);
+          let totalOreSellVal = 0;
+          for (const o of ORES) {
+            totalOreSellVal += Math.floor(state.ores[o.id] * 0.5) * o.val * fMult;
+          }
+
+          let html = `
+            <div class="section-header">
+              <div>
+                <div class="section-title">La Forge &amp; Fonderie</div>
+                <div class="section-meta">Alliages forgés : ${Object.keys(state.forged).length} / ${FORGE_RECIPES.length}</div>
+              </div>
+            </div>
+            <div class="forge-hearth">
+              <canvas id="forgeCanvas"></canvas>
+              <div class="forge-hearth-info">
+                <div class="item-title-row">
+                  <span class="item-title">Fonderie Industrielle</span>
+                  <span class="item-count">Niv. ${state.foundryLevel}</span>
+                </div>
+                <div class="item-desc">Multiplie la valeur de tous les minerais (actuel : x${fMult.toFixed(2)}).</div>
+                <div class="forge-actions-row">
+                  <button class="forge-btn" id="btnUpgradeFoundry" data-buy-check="1" data-need="${fCost}" ${state.gold >= fCost ? '' : 'disabled'} type="button">
+                    Améliorer (${fmt(fCost)} Or)
+                  </button>
+                  <button class="forge-btn alt" id="btnSellHalfOres" ${totalOreSellVal < 1 ? 'disabled' : ''} type="button">
+                    Fondre 50% Minerais (+${fmt(totalOreSellVal)} Or)
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="item-list">`;
+
+          for (const r of FORGE_RECIPES) {
+            const isForged = !!state.forged[r.id];
+            let canForge = !isForged && state.gold >= r.gold;
+            let reqHtml = `<span class="${state.gold >= r.gold ? 'recipe-req-ok' : 'recipe-req-no'}">${fmt(r.gold)} Or</span>`;
+            for (const [oid, reqQty] of Object.entries(r.ores)) {
+              const oreDef = ORES.find(o => o.id === oid);
+              const have = state.ores[oid];
+              const ok = have >= reqQty;
+              if (!ok) canForge = false;
+              reqHtml += `<span class="${ok ? 'recipe-req-ok' : 'recipe-req-no'}">${fmt(have)}/${fmt(reqQty)} ${oreDef.name}</span>`;
+            }
+
+            html += `
+              <div class="item-card ${isForged ? 'completed' : ''}">
+                <div class="item-left">
+                  <div class="item-icon" style="color:${isForged ? 'var(--emerald)' : 'var(--ember)'}">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 2l7 6-7 14L5 8l7-6z"></path>
+                    </svg>
+                  </div>
+                  <div class="item-text">
+                    <div class="item-title-row">
+                      <span class="item-title">${r.name}</span>
+                      <span class="item-stats">${r.effect}</span>
+                    </div>
+                    <div class="recipe-ores">${reqHtml}</div>
+                  </div>
+                </div>
+                <button class="buy-btn ${isForged ? 'secondary' : ''}" data-forge="${r.id}" ${isForged || !canForge ? 'disabled' : ''} type="button">
+                  <span>${isForged ? 'Forgé' : 'Forger'}</span>
+                </button>
+              </div>`;
+          }
+          html += `</div>`;
+          body.innerHTML = html;
+        }
+        else if (activeTab === 'pickaxe') {
+          const stats = getPickaxeClickStats();
+          const sharpCost = getSharpCost();
+          const critCost = getCritCost();
+          let html = `
+            <div class="section-header">
+              <div>
+                <div class="section-title">Pioche &amp; Frappe Manuelle</div>
+                <div class="section-meta">${fmt(stats.baseGold)} Or/clic · Critique ${(stats.critChance * 100).toFixed(0)}% (x${stats.critMult.toFixed(1)})</div>
+              </div>
+            </div>
+            <div class="item-list">
+              <div class="item-card owned-highlight">
+                <div class="item-left">
+                  <div class="item-icon">+</div>
+                  <div class="item-text">
+                    <div class="item-title-row">
+                      <span class="item-title">Affûtage de Lame</span>
+                      <span class="item-count">Niv. ${state.pickaxeSharp}</span>
+                    </div>
+                    <div class="item-desc">Augmente les dégâts de clic de +25% multiplicatif par niveau.</div>
+                  </div>
+                </div>
+                <button class="buy-btn" id="btnBuySharp" data-buy-check="1" data-need="${sharpCost}" ${state.gold >= sharpCost ? '' : 'disabled'} type="button">
+                  <span>Affûter</span>
+                  <span class="cost-line">${fmt(sharpCost)} Or</span>
+                </button>
+              </div>
+
+              <div class="item-card owned-highlight">
+                <div class="item-left">
+                  <div class="item-icon" style="color:var(--rose)">!</div>
+                  <div class="item-text">
+                    <div class="item-title-row">
+                      <span class="item-title">Frappe Critique</span>
+                      <span class="item-count">Niv. ${state.critLevel}</span>
+                    </div>
+                    <div class="item-desc">+3% de chance critique et +0.5x multiplicateur critique.</div>
+                  </div>
+                </div>
+                <button class="buy-btn" id="btnBuyCrit" data-buy-check="1" data-need="${critCost}" ${state.gold >= critCost ? '' : 'disabled'} type="button">
+                  <span>Améliorer</span>
+                  <span class="cost-line">${fmt(critCost)} Or</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="section-header" style="margin-top:6px;">
+              <div class="section-title">Paliers d’Équipement</div>
+            </div>
+            <div class="item-list">`;
+
+          PICKAXE_TIERS.forEach((tier, idx) => {
+            const owned = state.pickaxeTier >= idx;
+            const isNext = state.pickaxeTier + 1 === idx;
+            html += `
+              <div class="item-card ${owned ? 'completed' : ''}">
+                <div class="item-left">
+                  <div class="item-icon" style="color:${tier.color}">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path d="M14.5 5.5L18.5 9.5L9.5 18.5L5.5 14.5Z"></path>
+                      <path d="M4 20l3-3"></path>
+                    </svg>
+                  </div>
+                  <div class="item-text">
+                    <div class="item-title-row">
+                      <span class="item-title">${tier.name}</span>
+                      <span class="item-stats">Puissance x${fmt(tier.mult)}</span>
+                    </div>
+                    <div class="item-desc">Avancement base : +${tier.depthPerHit} m par coup</div>
+                  </div>
+                </div>
+                <button class="buy-btn ${owned ? 'secondary' : ''}" data-pickaxe-tier="${idx}" ${isNext ? `data-buy-check="1" data-need="${tier.cost}"` : ''} ${!isNext || state.gold < tier.cost ? 'disabled' : ''} type="button">
+                  <span>${owned ? 'Équipée' : (isNext ? 'Acheter' : 'Verrouillée')}</span>
+                  ${!owned ? `<span class="cost-line">${fmt(tier.cost)} Or</span>` : ''}
+                </button>
+              </div>`;
+          });
+          html += `</div>`;
+          body.innerHTML = html;
+        }
+        else if (activeTab === 'achievements') {
+          const count = getAchCount();
+          const bonusPct = count * 2;
+          let html = `
+            <div class="section-header">
+              <div>
+                <div class="section-title">Tableau de Succès</div>
+                <div class="section-meta">${count} / ${ACHIEVEMENTS.length} débloqués · Bonus permanent : +${bonusPct}% production</div>
+              </div>
+            </div>
+            <div class="ach-summary">
+              <div>
+                <div class="item-title">Bonus Global de Succès</div>
+                <div class="item-desc">Chaque succès débloqué octroie +2% de production permanente.</div>
+              </div>
+              <div class="hud-gold-val" style="font-size:20px;color:var(--emerald);">+${bonusPct}%</div>
+            </div>
+            <div class="ach-grid">`;
+
+          for (const a of ACHIEVEMENTS) {
+            const unlocked = !!state.achievements[a.id];
+            html += `
+              <div class="ach-card ${unlocked ? 'unlocked' : ''}">
+                <div class="ach-name">${a.name}</div>
+                <div class="ach-desc">${a.desc}</div>
+              </div>`;
+          }
+          html += `</div>`;
+          body.innerHTML = html;
+        }
+        else if (activeTab === 'prestige') {
+          const pendingCores = getPendingPrestigeCores();
+          const canPrestige = state.depth >= 1500 && pendingCores > 0;
+          let html = `
+            <div class="section-header">
+              <div>
+                <div class="section-title">Prestige : Nouvelle Planète</div>
+                <div class="section-meta">Expéditions accomplies : ${state.prestigeCount}</div>
+              </div>
+            </div>
+            <div class="prestige-hero">
+              <div class="item-title" style="font-size:16px;color:#e9d5ff;">Coloniser un Astéroïde Géant</div>
+              <p class="item-desc" style="color:#d1d5db;">
+                À partir de 1 500 m de profondeur, convertissez votre avancée en Noyaux d’Étoile permanents (+25% de production à vie par Noyau). La profondeur, l’Or, les machines et la Forge sont réinitialisés pour le nouvel astéroïde.
+              </p>
+              <div class="prestige-metrics">
+                <div class="p-metric">
+                  <span class="p-metric-label">Noyaux Actuels</span>
+                  <span class="p-metric-val">${fmt(state.starCores)}</span>
+                </div>
+                <div class="p-metric">
+                  <span class="p-metric-label">Bonus Actif</span>
+                  <span class="p-metric-val">+${fmt(state.starCores * 25)}%</span>
+                </div>
+                <div class="p-metric">
+                  <span class="p-metric-label">Gain au Prestige</span>
+                  <span class="p-metric-val">+${fmt(pendingCores)}</span>
+                </div>
+              </div>
+              <button class="prestige-launch-btn" id="btnDoPrestige" ${canPrestige ? '' : 'disabled'} type="button">
+                ${canPrestige ? 'Coloniser (+ ' + fmt(pendingCores) + ' Noyaux d’Étoile)' : 'Atteignez 1 500 m pour débloquer (' + Math.floor(state.depth) + ' / 1 500 m)'}
+              </button>
+            </div>
+
+            <div class="section-header" style="margin-top:4px;">
+              <div class="section-title">Boutique Stellaire Permanente</div>
+            </div>
+            <div class="item-list">`;
+
+          for (const u of PRESTIGE_UPGRADES) {
+            const lvl = state.prestigeUpgrades[u.id] || 0;
+            const maxed = lvl >= u.max;
+            const cost = Math.floor(u.baseCost * Math.pow(2, lvl));
+            html += `
+              <div class="item-card ${maxed ? 'completed' : ''}">
+                <div class="item-left">
+                  <div class="item-icon" style="color:#d8b4fe;">★</div>
+                  <div class="item-text">
+                    <div class="item-title-row">
+                      <span class="item-title">${u.name}</span>
+                      <span class="item-count" style="color:#d8b4fe;">Niv. ${lvl} / ${u.max}</span>
+                    </div>
+                    <div class="item-desc">${u.desc}</div>
+                  </div>
+                </div>
+                <button class="buy-btn ${maxed ? 'secondary' : ''}" data-prestige-up="${u.id}" ${maxed || state.starCores < cost ? 'disabled' : ''} type="button">
+                  <span>${maxed ? 'Maximum' : 'Améliorer'}</span>
+                  ${!maxed ? `<span class="cost-line">${cost} Noyaux</span>` : ''}
+                </button>
+              </div>`;
+          }
+          html += `</div>`;
+          body.innerHTML = html;
+        }
+      }
+
+      function getMachineSvg(id) {
+        switch (id) {
+          case 'miner': return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>';
+          case 'cart': return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18l-2 9H5L3 7z"/><circle cx="7" cy="19" r="2"/><circle cx="17" cy="19" r="2"/></svg>';
+          case 'drill': return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 7 15 7 21 12 15 17 3 17 3 7"/><line x1="8" y1="7" x2="8" y2="17"/></svg>';
+          case 'dynamite': return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="8" width="10" height="12" rx="2"/><path d="M12 8V4l3-2"/></svg>';
+          case 'laser': return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18"/><circle cx="12" cy="12" r="4"/></svg>';
+          default: return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 22 12 12 22 2 12 12 2"/></svg>';
+        }
+      }
+
+      function showToast(title, subtitle) {
+        const container = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.innerHTML = `
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+          <div>
+            <div style="font-weight:700;font-size:13px;color:var(--amber-bright);">${title}</div>
+            <div style="font-size:12px;color:var(--text-muted);">${subtitle}</div>
+          </div>`;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 3200);
+      }
+
+      let milestoneTimer = null;
+      function showMilestoneAlert(title, sub) {
+        const box = document.getElementById('milestoneAlert');
+        document.getElementById('milestoneTitle').textContent = title;
+        document.getElementById('milestoneSub').textContent = sub;
+        box.classList.add('show');
+        clearTimeout(milestoneTimer);
+        milestoneTimer = setTimeout(() => box.classList.remove('show'), 3600);
+      }
+
+      function checkAchievements() {
+        let newlyUnlocked = false;
+        for (const a of ACHIEVEMENTS) {
+          if (!state.achievements[a.id] && a.check(state)) {
+            state.achievements[a.id] = true;
+            newlyUnlocked = true;
+            showToast('Succès Débloqué : ' + a.name, a.desc + ' (+2% prod.)');
+            AudioFX.fanfare();
+          }
+        }
+        if (newlyUnlocked && activeTab === 'achievements') {
+          renderActiveTab();
+        }
+      }
+
+      /* =========================================================
+         10. INTERACTION HANDLERS
+         ========================================================= */
+      canvas.addEventListener('pointerdown', e => {
+        if (!isPlaying) return;
+        triggerManualHit(e.clientX, e.clientY);
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          AudioFX.init();
+          activeTab = btn.dataset.tab;
+          renderActiveTab();
+        });
+      });
+
+      document.getElementById('tabBody').addEventListener('click', e => {
+        AudioFX.init();
+        const qtyBtn = e.target.closest('[data-qty]');
+        if (qtyBtn) {
+          const val = qtyBtn.getAttribute('data-qty');
+          buyMode = val === 'MAX' ? 'MAX' : Number(val);
+          renderActiveTab();
+          return;
+        }
+
+        const mBtn = e.target.closest('[data-machine]');
+        if (mBtn && !mBtn.disabled) {
+          const id = mBtn.getAttribute('data-machine');
+          const m = MACHINES.find(x => x.id === id);
+          if (!m) return;
+          const info = buyMode === 'MAX'
+            ? getMaxAffordableMachine(m)
+            : { count: buyMode, cost: getMachineCost(m, buyMode), canBuy: state.gold >= getMachineCost(m, buyMode) };
+          if (info.canBuy && state.gold >= info.cost) {
+            state.gold -= info.cost;
+            state.machines[id] += info.count;
+            AudioFX.anvil();
+            checkAchievements();
+            updateHud();
+            renderActiveTab();
+          }
+          return;
+        }
+
+        const fBtn = e.target.closest('[data-forge]');
+        if (fBtn && !fBtn.disabled) {
+          const id = fBtn.getAttribute('data-forge');
+          const r = FORGE_RECIPES.find(x => x.id === id);
+          if (!r || state.forged[id]) return;
+          if (state.gold < r.gold) return;
+          for (const [oid, qty] of Object.entries(r.ores)) {
+            if (state.ores[oid] < qty) return;
+          }
+          state.gold -= r.gold;
+          for (const [oid, qty] of Object.entries(r.ores)) {
+            state.ores[oid] -= qty;
+          }
+          state.forged[id] = true;
+          AudioFX.fanfare();
+          showToast('Alliage Forgé : ' + r.name, r.effect);
+          checkAchievements();
+          updateHud();
+          renderActiveTab();
+          return;
+        }
+
+        if (e.target.closest('#btnUpgradeFoundry')) {
+          const cost = getFoundryCost();
+          if (state.gold >= cost) {
+            state.gold -= cost;
+            state.foundryLevel++;
+            AudioFX.anvil();
+            updateHud();
+            renderActiveTab();
+          }
+          return;
+        }
+
+        if (e.target.closest('#btnSellHalfOres')) {
+          const fMult = Math.pow(1.3, state.foundryLevel);
+          let gained = 0;
+          for (const o of ORES) {
+            const sellQty = Math.floor(state.ores[o.id] * 0.5);
+            if (sellQty > 0) {
+              state.ores[o.id] -= sellQty;
+              gained += sellQty * o.val * fMult;
+            }
+          }
+          if (gained >= 1) {
+            grantGold(gained);
+            AudioFX.anvil();
+            showToast('Minerais Fondus !', '+' + fmt(gained) + ' Or obtenus');
+            checkAchievements();
+            updateHud();
+            renderActiveTab();
+          }
+          return;
+        }
+
+        if (e.target.closest('#btnBuySharp')) {
+          const cost = getSharpCost();
+          if (state.gold >= cost) {
+            state.gold -= cost;
+            state.pickaxeSharp++;
+            AudioFX.anvil();
+            updateHud();
+            renderActiveTab();
+          }
+          return;
+        }
+
+        if (e.target.closest('#btnBuyCrit')) {
+          const cost = getCritCost();
+          if (state.gold >= cost) {
+            state.gold -= cost;
+            state.critLevel++;
+            AudioFX.anvil();
+            updateHud();
+            renderActiveTab();
+          }
+          return;
+        }
+
+        const pTierBtn = e.target.closest('[data-pickaxe-tier]');
+        if (pTierBtn && !pTierBtn.disabled) {
+          const idx = Number(pTierBtn.getAttribute('data-pickaxe-tier'));
+          const tier = PICKAXE_TIERS[idx];
+          if (idx === state.pickaxeTier + 1 && state.gold >= tier.cost) {
+            state.gold -= tier.cost;
+            state.pickaxeTier = idx;
+            AudioFX.fanfare();
+            showToast('Nouvelle Pioche !', tier.name + ' équipée');
+            updateHud();
+            renderActiveTab();
+          }
+          return;
+        }
+
+        if (e.target.closest('#btnDoPrestige')) {
+          const gained = getPendingPrestigeCores();
+          if (state.depth >= 1500 && gained > 0) {
+            onPrestige();
+            state.starCores += gained;
+            state.prestigeCount++;
+            state.gold = state.prestigeUpgrades.startKit * 2500;
+            state.runGold = 0;
+            state.depth = state.prestigeUpgrades.startDepth * 100;
+            state.pickaxeTier = 0;
+            state.pickaxeSharp = 0;
+            state.critLevel = 0;
+            state.foundryLevel = 0;
+            state.machines = { miner: 0, cart: 0, drill: 0, dynamite: 0, laser: 0, quantum: 0 };
+            state.ores = { coal: 0, copper: 0, goldOre: 0, ruby: 0, emerald: 0, diamond: 0, obsidian: 0 };
+            state.forged = {};
+            AudioFX.fanfare();
+            showToast('Nouvelle Planète Colonisée !', '+' + fmt(gained) + ' Noyaux d’Étoile obtenus');
+            checkAchievements();
+            saveGame();
+            updateHud();
+            renderActiveTab();
+          }
+          return;
+        }
+
+        const pUpBtn = e.target.closest('[data-prestige-up]');
+        if (pUpBtn && !pUpBtn.disabled) {
+          const id = pUpBtn.getAttribute('data-prestige-up');
+          const u = PRESTIGE_UPGRADES.find(x => x.id === id);
+          const lvl = state.prestigeUpgrades[id] || 0;
+          const cost = Math.floor(u.baseCost * Math.pow(2, lvl));
+          if (u && lvl < u.max && state.starCores >= cost) {
+            state.starCores -= cost;
+            state.prestigeUpgrades[id] = lvl + 1;
+            AudioFX.anvil();
+            saveGame();
+            updateHud();
+            renderActiveTab();
+          }
+        }
+      });
+
+      // AdSense Reward Boost Buttons
+      document.getElementById('btnAdLaser').addEventListener('click', () => {
+        AudioFX.init();
+        onAdRewardBoost(() => {
+          state.boosts.laserAdEnd = Date.now() + 180000;
+          AudioFX.fanfare();
+          showToast('Surcharge Laser Activée !', 'Production x2 pendant 3 minutes');
+          updateHud();
+        });
+      });
+
+      document.getElementById('btnAdMeteor').addEventListener('click', () => {
+        AudioFX.init();
+        onAdRewardBoost(() => {
+          if (!meteor.active) {
+            spawnMeteorite();
+            showToast('Météorite en approche !', 'Cliquez 10 fois dessus en 5 secondes !');
+          }
+        });
+      });
+
+      // Mute toggle
+      function toggleMute() {
+        state.muted = !state.muted;
+        const btn = document.getElementById('btnMute');
+        const lbl = document.getElementById('lblMute');
+        btn.classList.toggle('muted', state.muted);
+        lbl.textContent = state.muted ? 'Muet' : 'Son';
+        saveGame();
+      }
+      document.getElementById('btnMute').addEventListener('click', () => {
+        AudioFX.init();
+        toggleMute();
+      });
+
+      // Keyboard shortcuts
+      window.addEventListener('keydown', e => {
+        const activeTag = document.activeElement ? document.activeElement.tagName : '';
+        if (activeTag === 'TEXTAREA' || activeTag === 'INPUT') return;
+
+        if (!isPlaying && (e.code === 'Space' || e.code === 'Enter')) {
+          e.preventDefault();
+          startGameFromTitle();
+          return;
+        }
+        if (!isPlaying) return;
+
+        if (e.code === 'Space' && !e.repeat) {
+          e.preventDefault();
+          triggerManualHit();
+        } else if (e.key === 'm' || e.key === 'M') {
+          toggleMute();
+        } else if (e.key >= '1' && e.key <= '5') {
+          const tabs = ['machines', 'forge', 'pickaxe', 'achievements', 'prestige'];
+          activeTab = tabs[Number(e.key) - 1];
+          renderActiveTab();
+        }
+      });
+
+      /* =========================================================
+         11. SAVE / LOAD / OFFLINE PROGRESS / EXPORT-IMPORT
+         ========================================================= */
+      function saveGame() {
+        try {
+          state.lastSaveTime = Date.now();
+          localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Storage quota fallback ignored silently
+        }
+      }
+
+      function applyLoadedData(raw) {
+        const base = defaultState();
+        state = Object.assign({}, base, raw);
+        state.machines = Object.assign({}, base.machines, raw.machines || {});
+        state.ores = Object.assign({}, base.ores, raw.ores || {});
+        state.prestigeUpgrades = Object.assign({}, base.prestigeUpgrades, raw.prestigeUpgrades || {});
+        state.boosts = Object.assign({}, base.boosts, raw.boosts || {});
+        state.stats = Object.assign({}, base.stats, raw.stats || {});
+        state.forged = raw.forged || {};
+        state.achievements = raw.achievements || {};
+      }
+
+      function loadGame() {
+        try {
+          const saved = localStorage.getItem(SAVE_KEY);
+          if (!saved) return false;
+          const parsed = JSON.parse(saved);
+          applyLoadedData(parsed);
+
+          // Update mute button UI
+          document.getElementById('btnMute').classList.toggle('muted', state.muted);
+          document.getElementById('lblMute').textContent = state.muted ? 'Muet' : 'Son';
+
+          // Offline Progress check
+          const elapsedSec = Math.max(0, (Date.now() - (state.lastSaveTime || Date.now())) / 1000);
+          const gps = getTotalGps();
+          if (elapsedSec >= 30 && gps > 0) {
+            const cappedSec = Math.min(elapsedSec, 86400); // cap 24h
+            const eff = 0.5 + (state.prestigeUpgrades.offlineEff || 0) * 0.1;
+            pendingOfflineGold = Math.floor(gps * cappedSec * eff);
+            if (pendingOfflineGold > 0) {
+              const hrs = Math.floor(elapsedSec / 3600);
+              const mins = Math.floor((elapsedSec % 3600) / 60);
+              const durLabel = hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m`;
+              document.getElementById('offlineText').textContent =
+                `Pendant votre absence (${durLabel}), vos mineurs ont extrait ${fmt(pendingOfflineGold)} Or !`;
+            }
+          }
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function startGameFromTitle() {
+        AudioFX.init();
+        isPlaying = true;
+        document.getElementById('titleOverlay').classList.add('hidden');
+        if (pendingOfflineGold > 0) {
+          document.getElementById('offlineModal').classList.remove('hidden');
+        }
+      }
+
+      document.getElementById('btnStartGame').addEventListener('click', startGameFromTitle);
+
+      document.getElementById('btnCollectOffline').addEventListener('click', () => {
+        AudioFX.init();
+        grantGold(pendingOfflineGold);
+        pendingOfflineGold = 0;
+        document.getElementById('offlineModal').classList.add('hidden');
+        AudioFX.fanfare();
+        checkAchievements();
+        updateHud();
+        renderActiveTab();
+      });
+
+      document.getElementById('btnDoubleOffline').addEventListener('click', () => {
+        AudioFX.init();
+        onAdDoubleOffline(() => {
+          grantGold(pendingOfflineGold * 2);
+          pendingOfflineGold = 0;
+          document.getElementById('offlineModal').classList.add('hidden');
+          AudioFX.fanfare();
+          showToast('Gains Doublés !', 'Votre équipe a livré le double de chargement.');
+          checkAchievements();
+          updateHud();
+          renderActiveTab();
+        });
+      });
+
+      // Settings / Export / Import / Reset
+      document.getElementById('btnSettings').addEventListener('click', () => {
+        saveGame();
+        document.getElementById('saveCodeBox').value = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+        document.getElementById('settingsModal').classList.remove('hidden');
+      });
+
+      document.getElementById('btnCloseSettings').addEventListener('click', () => {
+        document.getElementById('settingsModal').classList.add('hidden');
+      });
+
+      document.getElementById('btnExportSave').addEventListener('click', () => {
+        saveGame();
+        const code = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+        document.getElementById('saveCodeBox').value = code;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).catch(() => {});
+        }
+        showToast('Sauvegarde Exportée', 'Le code a été copié dans le presse-papiers.');
+      });
+
+      document.getElementById('btnImportSave').addEventListener('click', () => {
+        const raw = document.getElementById('saveCodeBox').value.trim();
+        if (!raw) return;
+        try {
+          const decoded = JSON.parse(decodeURIComponent(escape(atob(raw))));
+          if (typeof decoded.gold !== 'number') throw new Error('Invalid');
+          applyLoadedData(decoded);
+          saveGame();
+          updateHud();
+          renderActiveTab();
+          document.getElementById('settingsModal').classList.add('hidden');
+          showToast('Sauvegarde Importée', 'Votre progression a été restaurée.');
+        } catch (err) {
+          showToast('Erreur d’importation', 'Le code de sauvegarde est invalide.');
+        }
+      });
+
+      document.getElementById('btnOpenReset').addEventListener('click', () => {
+        document.getElementById('settingsModal').classList.add('hidden');
+        document.getElementById('resetModal').classList.remove('hidden');
+      });
+
+      document.getElementById('btnCancelReset').addEventListener('click', () => {
+        document.getElementById('resetModal').classList.add('hidden');
+      });
+
+      document.getElementById('btnConfirmReset').addEventListener('click', () => {
+        localStorage.removeItem(SAVE_KEY);
+        state = defaultState();
+        saveGame();
+        document.getElementById('resetModal').classList.add('hidden');
+        updateHud();
+        renderActiveTab();
+        showToast('Partie Réinitialisée', 'Nouveau puits prêt au forage.');
+      });
+
+      /* =========================================================
+         12. MAIN SIMULATION LOOP (60FPS, DT CLAMPED <= 0.05s)
+         ========================================================= */
+      let lastFrame = performance.now();
+      let uiTick = 0;
+      let saveTick = 0;
+
+      function gameLoop(nowMs) {
+        const rawDt = (nowMs - lastFrame) / 1000;
+        lastFrame = nowMs;
+        const dt = Math.min(Math.max(rawDt, 0), 0.05);
+        const nowSec = nowMs / 1000;
+
+        if (isPlaying) {
+          // Passive gold & depth
+          const gps = getTotalGps();
+          if (gps > 0) {
+            grantGold(gps * dt);
+            const depthStep = getActualDepthPerSec() * dt;
+            advanceDepth(depthStep);
+            extractOres((0.15 + Math.log10(1 + gps) * 0.12) * dt);
+          }
+
+          // Ambient drill pulse audio
+          if (state.machines.drill > 0 || state.machines.laser > 0) {
+            drillAudioTimer += dt;
+            if (drillAudioTimer > 0.65) {
+              drillAudioTimer = 0;
+              AudioFX.drillPulse();
+            }
+          }
+
+          // Meteorite spawn / countdown
+          if (meteor.active) {
+            meteor.timeLeft -= dt;
+            if (meteor.timeLeft <= 0) {
+              meteor.active = false;
+              meteor.nextSpawn = (40 + Math.random() * 40) / (1 + state.prestigeUpgrades.meteorFreq * 0.2);
+            }
+          } else {
+            meteor.nextSpawn -= dt;
+            if (meteor.nextSpawn <= 0) {
+              spawnMeteorite();
+            }
+          }
+        }
+
+        renderMineCanvas(nowSec, dt);
+        if (activeTab === 'forge') {
+          renderForgeHearth(nowSec);
+        }
+
+        uiTick += dt;
+        if (uiTick >= 0.2) {
+          uiTick = 0;
+          checkAchievements();
+          updateHud();
+        }
+
+        saveTick += dt;
+        if (saveTick >= 5.0) {
+          saveTick = 0;
+          saveGame();
+        }
+
+        requestAnimationFrame(gameLoop);
+      }
+
+      // Initialize game
+      const hasSave = loadGame();
+      if (hasSave && (state.totalGold > 0 || state.depth > 0)) {
+        document.getElementById('btnStartGame').textContent = 'Continuer l’Expédition';
+      }
+      updateHud();
+      renderActiveTab();
+      window.addEventListener('beforeunload', saveGame);
+      requestAnimationFrame(gameLoop);
+    })();
+  </script>
+</body>
+</html>

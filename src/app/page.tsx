@@ -98,11 +98,14 @@ export default function ArcadePortalPage() {
 
   const heroGame = games[0];
 
-  const filterTabs = [
+    const filterTabs = [
     { id: 'all', label: 'ALL GAMES' },
-    { id: 'canvas', label: 'HTML5 CANVAS' },
     { id: 'Idle / RPG', label: 'IDLE / RPG' },
+    { id: '3D Action', label: '3D ACTION' },
     { id: 'Arcade', label: 'ARCADE' },
+    { id: 'Arcade Sports', label: 'SPORTS' },
+    { id: 'Puzzle / Logic', label: 'PUZZLE' },
+    { id: 'Educational', label: 'LEARN & KIDS' },
   ];
 
   return (

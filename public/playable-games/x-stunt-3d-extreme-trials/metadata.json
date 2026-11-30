@@ -1,0 +1,6 @@
+{
+  "name": "X-STUNT 3D : EXTREME TRIALS",
+  "description": "Jeu de moto cascadeur 2.5D nerveux en Three.js et Matter.js avec 15 niveaux, 3 biomes, 4 motos déblocables, garage et figures extrêmes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

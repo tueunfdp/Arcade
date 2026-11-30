@@ -1,0 +1,6 @@
+{
+  "name": "Ignis & Aqua : Les Temples Lumineux",
+  "description": "Jeu de plateforme-énigme coopératif 2D HTML5 Canvas inspiré des classiques feu et eau, avec éclairage dynamique, courte-échelle, pouvoirs élémentaires et 24 niveaux.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

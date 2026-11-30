@@ -1,0 +1,6 @@
+{
+  "name": "ARCHITECTE STELLAIRE : EMPIRE SPATIAL",
+  "description": "Jeu spatial 3D Idle Clicker complet en WebGL/Three.js : flotte orbitale, Sphère de Dyson évolutive, comètes dorées et arbre de Matière Noire.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

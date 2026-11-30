@@ -1,0 +1,3324 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>ROBOT FACTORY IDLE : DE L’ATELIER À L’IA</title>
+    <meta name="description" content="Jeu Idle Clicker 3D WebGL avec Three.js : évoluez du garage en bois au réseau planétaire IA, débloquez des algorithmes, interceptez des drones dorés et lancez la Singularité V2.0." />
+    <meta property="og:title" content="ROBOT FACTORY IDLE : DE L’ATELIER À L’IA" />
+    <meta property="og:description" content="Jeu Idle Clicker 3D WebGL avec Three.js : évoluez du garage en bois au réseau planétaire IA, débloquez des algorithmes, interceptez des drones dorés et lancez la Singularité V2.0." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/"
+        }
+      }
+    </script>
+
+    <style>
+      :root {
+        --hud-bg: rgba(11, 15, 25, 0.90);
+        --hud-bg-soft: rgba(17, 24, 39, 0.86);
+        --hud-border: rgba(148, 163, 184, 0.24);
+        --accent: #f59e0b;
+        --accent-soft: rgba(245, 158, 11, 0.16);
+        --cyan: #38bdf8;
+        --cyan-soft: rgba(56, 189, 248, 0.16);
+        --emerald: #10b981;
+        --gold: #fbbf24;
+        --danger: #ef4444;
+        --text: #f8fafc;
+        --text-muted: #94a3b8;
+        --radius: 12px;
+      }
+
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #0b0f19;
+        color: var(--text);
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        user-select: none;
+      }
+
+      .num {
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* 3D Canvas Container */
+      #canvas-mount {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        touch-action: none;
+      }
+
+      #canvas-mount canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        outline: none;
+      }
+
+      /* Flash overlay for epoch transition */
+      #epoch-flash {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        pointer-events: none;
+        background: radial-gradient(circle at center, rgba(255, 255, 255, 0.92), rgba(56, 189, 248, 0.45));
+        opacity: 0;
+        transition: opacity 420ms ease-out;
+      }
+
+      /* Floating 3D Click Popups */
+      #float-layer {
+        position: fixed;
+        inset: 0;
+        z-index: 15;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .float-pop {
+        position: absolute;
+        font-weight: 800;
+        font-size: 15px;
+        letter-spacing: 0.01em;
+        color: #fef3c7;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+        white-space: nowrap;
+        transform: translate(-50%, -50%);
+        animation: floatUp 850ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        will-change: transform, opacity;
+      }
+
+      .float-pop.drone {
+        color: #fde047;
+        font-size: 18px;
+      }
+
+      @keyframes floatUp {
+        0% {
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(0.88);
+        }
+        20% {
+          opacity: 1;
+          transform: translate(-50%, -72%) scale(1.08);
+        }
+        100% {
+          opacity: 0;
+          transform: translate(-50%, -165%) scale(0.96);
+        }
+      }
+
+      /* HUD Wrapper (non-blocking) */
+      #hud-layer {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        pointer-events: none;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 12px;
+      }
+
+      #hud-layer.hidden {
+        display: none;
+      }
+
+      /* Top Compact Telemetry Strip */
+      .top-bar {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .stat-cluster {
+        pointer-events: auto;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        background: var(--hud-bg);
+        border: 1px solid var(--hud-border);
+        border-radius: var(--radius);
+        padding: 8px 14px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+      }
+
+      .stat-item {
+        display: flex;
+        flex-direction: column;
+        min-width: 90px;
+      }
+
+      .stat-label {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text-muted);
+        font-weight: 700;
+      }
+
+      .stat-value {
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--text);
+        line-height: 1.2;
+      }
+
+      .stat-value.accent {
+        color: var(--accent);
+      }
+
+      .stat-value.cyan {
+        color: var(--cyan);
+      }
+
+      .stat-sub {
+        font-size: 11px;
+        color: var(--emerald);
+        font-weight: 600;
+      }
+
+      .divider-v {
+        width: 1px;
+        height: 30px;
+        background: var(--hud-border);
+      }
+
+      /* Epoch & Actions Cluster */
+      .epoch-cluster {
+        pointer-events: auto;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--hud-bg);
+        border: 1px solid var(--hud-border);
+        border-radius: var(--radius);
+        padding: 8px 12px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+      }
+
+      .epoch-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 165px;
+      }
+
+      .epoch-title {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--text);
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .progress-track {
+        width: 100%;
+        height: 6px;
+        border-radius: 999px;
+        background: rgba(148, 163, 184, 0.2);
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--accent), var(--cyan));
+        border-radius: 999px;
+        transition: width 180ms linear;
+      }
+
+      .btn {
+        pointer-events: auto;
+        appearance: none;
+        border: 1px solid var(--hud-border);
+        background: rgba(30, 41, 59, 0.92);
+        color: var(--text);
+        border-radius: 8px;
+        padding: 7px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: transform 120ms ease, background 150ms ease, border-color 150ms ease, opacity 150ms ease;
+      }
+
+      .btn:hover:not(:disabled) {
+        background: rgba(51, 65, 85, 0.96);
+        border-color: rgba(248, 250, 252, 0.4);
+      }
+
+      .btn:active:not(:disabled) {
+        transform: scale(0.97);
+      }
+
+      .btn:disabled {
+        opacity: 0.42;
+        cursor: not-allowed;
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        border-color: #fbbf24;
+        color: #111827;
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        background: #fbbf24;
+        border-color: #fde68a;
+      }
+
+      .btn-cyan {
+        background: #0284c7;
+        border-color: #38bdf8;
+        color: #f8fafc;
+      }
+
+      .btn-cyan:hover:not(:disabled) {
+        background: #0ea5e9;
+      }
+
+      .btn-gold {
+        background: linear-gradient(135deg, #f59e0b, #eab308);
+        border-color: #fef08a;
+        color: #111827;
+      }
+
+      .btn-danger {
+        background: rgba(185, 28, 28, 0.85);
+        border-color: rgba(248, 113, 113, 0.5);
+        color: #fef2f2;
+      }
+
+      .btn-sm {
+        padding: 5px 9px;
+        font-size: 11px;
+      }
+
+      .overclock-badge {
+        background: rgba(234, 179, 8, 0.2);
+        border: 1px solid rgba(250, 204, 21, 0.65);
+        color: #fde047;
+        border-radius: 8px;
+        padding: 5px 10px;
+        font-size: 11px;
+        font-weight: 800;
+        display: none;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .overclock-badge.active {
+        display: inline-flex;
+      }
+
+      /* Drone Alert Banner (subtle top-center) */
+      .drone-alert {
+        pointer-events: none;
+        align-self: center;
+        margin-top: 6px;
+        background: rgba(24, 18, 4, 0.9);
+        border: 1px solid rgba(251, 191, 36, 0.7);
+        color: #fde047;
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        opacity: 0;
+        transform: translateY(-6px);
+        transition: opacity 200ms ease, transform 200ms ease;
+      }
+
+      .drone-alert.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Collapsible Bottom Dock */
+      .dock-wrapper {
+        pointer-events: none;
+        position: relative;
+        width: min(940px, 96vw);
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .dock-wrapper.collapsed {
+        transform: translateY(calc(100% - 34px));
+      }
+
+      .dock-toggle {
+        pointer-events: auto;
+        background: var(--hud-bg);
+        border: 1px solid var(--hud-border);
+        border-bottom: none;
+        border-radius: 10px 10px 0 0;
+        color: var(--text);
+        font-size: 11px;
+        font-weight: 700;
+        padding: 6px 16px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        letter-spacing: 0.03em;
+      }
+
+      .dock-toggle:hover {
+        color: var(--accent);
+      }
+
+      .dock-panel {
+        pointer-events: auto;
+        width: 100%;
+        background: var(--hud-bg);
+        border: 1px solid var(--hud-border);
+        border-radius: 14px;
+        box-shadow: 0 -8px 34px rgba(0, 0, 0, 0.55);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .dock-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--hud-border);
+        background: rgba(15, 23, 42, 0.72);
+        flex-wrap: wrap;
+      }
+
+      .tab-strip {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .tab-strip::-webkit-scrollbar {
+        display: none;
+      }
+
+      .tab-btn {
+        appearance: none;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--text-muted);
+        border-radius: 8px;
+        padding: 6px 11px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+      }
+
+      .tab-btn:hover {
+        color: var(--text);
+        background: rgba(148, 163, 184, 0.12);
+      }
+
+      .tab-btn.active {
+        color: #f8fafc;
+        background: var(--accent-soft);
+        border-color: rgba(245, 158, 11, 0.55);
+      }
+
+      .buy-modes {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .mode-btn {
+        appearance: none;
+        border: 1px solid var(--hud-border);
+        background: rgba(30, 41, 59, 0.8);
+        color: var(--text-muted);
+        border-radius: 6px;
+        padding: 4px 8px;
+        font-size: 11px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .mode-btn.active {
+        background: var(--cyan-soft);
+        border-color: var(--cyan);
+        color: #e0f2fe;
+      }
+
+      .dock-body {
+        max-height: min(31vh, 255px);
+        overflow-y: auto;
+        padding: 10px 12px;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+      }
+
+      /* Grids inside tabs */
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+        gap: 8px;
+      }
+
+      .item-card {
+        background: var(--hud-bg-soft);
+        border: 1px solid var(--hud-border);
+        border-radius: 10px;
+        padding: 9px 11px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        transition: border-color 150ms ease;
+      }
+
+      .item-card.locked {
+        opacity: 0.52;
+      }
+
+      .item-card.owned {
+        border-color: rgba(16, 185, 129, 0.45);
+        background: rgba(6, 78, 59, 0.25);
+      }
+
+      .item-info {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+      }
+
+      .item-title {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .count-badge {
+        font-size: 11px;
+        font-weight: 800;
+        color: var(--cyan);
+        background: var(--cyan-soft);
+        padding: 1px 6px;
+        border-radius: 6px;
+      }
+
+      .item-desc {
+        font-size: 11px;
+        color: var(--text-muted);
+        line-height: 1.3;
+      }
+
+      .item-rate {
+        font-size: 11px;
+        color: var(--emerald);
+        font-weight: 700;
+      }
+
+      .buy-btn {
+        flex-shrink: 0;
+        min-width: 92px;
+        flex-direction: column;
+        gap: 1px;
+        padding: 7px 10px;
+      }
+
+      .buy-cost {
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .buy-qty {
+        font-size: 10px;
+        opacity: 0.85;
+      }
+
+      /* Achievement cards */
+      .ach-card {
+        background: var(--hud-bg-soft);
+        border: 1px solid var(--hud-border);
+        border-radius: 10px;
+        padding: 8px 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        opacity: 0.5;
+      }
+
+      .ach-card.unlocked {
+        opacity: 1;
+        border-color: rgba(251, 191, 36, 0.5);
+        background: rgba(120, 53, 15, 0.22);
+      }
+
+      .ach-icon {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        background: rgba(148, 163, 184, 0.14);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+        flex-shrink: 0;
+      }
+
+      .ach-card.unlocked .ach-icon {
+        background: rgba(251, 191, 36, 0.22);
+      }
+
+      /* Singularity & System panels */
+      .prestige-banner {
+        background: linear-gradient(135deg, rgba(88, 28, 135, 0.35), rgba(14, 116, 144, 0.32));
+        border: 1px solid rgba(168, 85, 247, 0.48);
+        border-radius: 10px;
+        padding: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+      }
+
+      .system-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .save-area {
+        width: 100%;
+        min-height: 62px;
+        background: rgba(2, 6, 23, 0.8);
+        border: 1px solid var(--hud-border);
+        border-radius: 8px;
+        color: #cbd5e1;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        padding: 8px;
+        resize: vertical;
+        user-select: text;
+      }
+
+      /* Achievement Toast */
+      #toast-stack {
+        position: fixed;
+        top: 76px;
+        right: 14px;
+        z-index: 45;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        pointer-events: none;
+      }
+
+      .toast {
+        background: rgba(15, 23, 42, 0.95);
+        border: 1px solid rgba(251, 191, 36, 0.7);
+        border-radius: 10px;
+        padding: 9px 13px;
+        min-width: 240px;
+        max-width: 310px;
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
+        animation: toastIn 260ms ease forwards;
+      }
+
+      @keyframes toastIn {
+        from {
+          opacity: 0;
+          transform: translateX(18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      /* Title Screen Overlay */
+      #title-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        padding: 36px 20px 28px;
+        background: linear-gradient(180deg, rgba(11, 15, 25, 0.72) 0%, rgba(11, 15, 25, 0.14) 45%, rgba(11, 15, 25, 0.78) 100%);
+        transition: opacity 320ms ease;
+      }
+
+      #title-screen.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .title-lockup {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        max-width: 680px;
+        gap: 10px;
+      }
+
+      .title-cta-group {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .btn-start {
+        padding: 13px 34px;
+        font-size: 16px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(245, 158, 11, 0.35);
+      }
+
+      .control-hint {
+        font-size: 12px;
+        color: #cbd5e1;
+        background: rgba(11, 15, 25, 0.82);
+        border: 1px solid rgba(148, 163, 184, 0.28);
+        border-radius: 999px;
+        padding: 6px 16px;
+        letter-spacing: 0.02em;
+      }
+
+      /* Modals (Offline / Prestige / Confirm) */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        background: rgba(2, 6, 23, 0.76);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+
+      .modal-backdrop.open {
+        display: flex;
+      }
+
+      .modal-card {
+        width: min(440px, 100%);
+        background: #0f172a;
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        border-radius: 14px;
+        padding: 20px;
+        box-shadow: 0 24px 50px rgba(0, 0, 0, 0.7);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .modal-title {
+        font-size: 18px;
+        font-weight: 800;
+        margin: 0;
+        color: var(--text);
+      }
+
+      .modal-body {
+        font-size: 14px;
+        color: #cbd5e1;
+        line-height: 1.5;
+        margin: 0;
+      }
+
+      .modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      @media (max-width: 680px) {
+        #hud-layer {
+          padding: 8px;
+        }
+        .stat-cluster {
+          padding: 6px 10px;
+          gap: 8px;
+          width: 100%;
+          justify-content: space-between;
+        }
+        .stat-item {
+          min-width: 72px;
+        }
+        .stat-value {
+          font-size: 15px;
+        }
+        .epoch-cluster {
+          width: 100%;
+          justify-content: space-between;
+          padding: 6px 10px;
+        }
+        .dock-body {
+          max-height: 36vh;
+        }
+        .card-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas-mount"></div>
+    <div id="epoch-flash"></div>
+    <div id="float-layer"></div>
+    <div id="toast-stack"></div>
+
+    <!-- Title Screen -->
+    <div id="title-screen">
+      <div class="title-lockup">
+        <svg viewBox="0 0 640 128" width="100%" style="max-width: 560px; height: auto;" aria-label="Robot Factory Idle : De l'Atelier à l'IA">
+          <defs>
+            <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#fbbf24" />
+              <stop offset="55%" stop-color="#f8fafc" />
+              <stop offset="100%" stop-color="#38bdf8" />
+            </linearGradient>
+          </defs>
+          <rect x="24" y="10" width="592" height="108" rx="14" fill="rgba(11,15,25,0.72)" stroke="rgba(245,158,11,0.45)" stroke-width="1.5" />
+          <text x="320" y="58" text-anchor="middle" fill="url(#titleGrad)" font-family="Inter, Segoe UI, sans-serif" font-size="38" font-weight="900" letter-spacing="3">
+            ROBOT FACTORY IDLE
+          </text>
+          <text x="320" y="88" text-anchor="middle" fill="#cbd5e1" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="700" letter-spacing="5">
+            DE L’ATELIER À L’IA
+          </text>
+          <line x1="120" y1="102" x2="520" y2="102" stroke="rgba(56,189,248,0.45)" stroke-width="1.5" />
+        </svg>
+      </div>
+
+      <div class="title-cta-group">
+        <button id="btn-start" class="btn btn-primary btn-start">DÉMARRER LA PRODUCTION</button>
+        <div class="control-hint">Clic : Souder · Glisser : Orbite · Molette : Zoom · H : Masquer HUD</div>
+      </div>
+    </div>
+
+    <!-- Main HUD -->
+    <div id="hud-layer" class="hidden">
+      <div class="top-bar">
+        <div class="stat-cluster">
+          <div class="stat-item">
+            <span class="stat-label">Puces</span>
+            <span id="ui-chips" class="stat-value accent num">0</span>
+            <span id="ui-cps" class="stat-sub num">+0 /s</span>
+          </div>
+          <div class="divider-v"></div>
+          <div class="stat-item">
+            <span class="stat-label">Par Clic</span>
+            <span id="ui-click" class="stat-value num">1</span>
+            <span id="ui-mult" class="stat-sub num">Bonus x1.00</span>
+          </div>
+          <div id="ui-flops-sep" class="divider-v" style="display:none;"></div>
+          <div id="ui-flops-box" class="stat-item" style="display:none;">
+            <span class="stat-label">Calcul IA (FLOPS)</span>
+            <span id="ui-flops" class="stat-value cyan num">0</span>
+            <span id="ui-flops-ps" class="stat-sub num">+0 /s</span>
+          </div>
+          <div id="ui-oc-badge" class="overclock-badge num">⚡ OVERCLOCK x3 · 20s</div>
+        </div>
+
+        <div class="epoch-cluster">
+          <div class="epoch-meta">
+            <div class="epoch-title">
+              <span id="ui-epoch-name">Époque I : Garage</span>
+              <span id="ui-epoch-pct" class="num">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="ui-epoch-bar" class="progress-fill"></div>
+            </div>
+          </div>
+          <button id="btn-evolve" class="btn btn-cyan btn-sm" style="display:none;">ÉVOLUER →</button>
+          <button id="btn-mute" class="btn btn-sm" title="Activer / Couper le son">🔊 Son</button>
+        </div>
+      </div>
+
+      <div id="drone-alert" class="drone-alert">✨ Drone Doré détecté ! Cliquez dessus dans la scène 3D !</div>
+
+      <!-- Collapsible Bottom Dock -->
+      <div id="dock-wrapper" class="dock-wrapper">
+        <button id="btn-dock-toggle" class="dock-toggle">
+          <span id="dock-toggle-label">▾ Masquer le panneau (H)</span>
+        </button>
+
+        <div class="dock-panel">
+          <div class="dock-header">
+            <div class="tab-strip" id="tab-strip">
+              <button class="tab-btn active" data-tab="production">Production</button>
+              <button class="tab-btn" data-tab="algorithms">Algorithmes IA</button>
+              <button class="tab-btn" data-tab="boosts">Boosts & Drone</button>
+              <button class="tab-btn" data-tab="achievements">Succès (<span id="ui-ach-count" class="num">0/27</span>)</button>
+              <button class="tab-btn" data-tab="singularity">Singularité V2.0</button>
+              <button class="tab-btn" data-tab="system">Système</button>
+            </div>
+
+            <div class="buy-modes" id="buy-modes">
+              <button class="mode-btn active" data-mode="1">x1</button>
+              <button class="mode-btn" data-mode="10">x10</button>
+              <button class="mode-btn" data-mode="max">Max</button>
+            </div>
+          </div>
+
+          <div class="dock-body" id="dock-body"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Offline Progress Modal -->
+    <div id="modal-offline" class="modal-backdrop">
+      <div class="modal-card">
+        <h2 class="modal-title">⏱️ Gains Hors-Ligne</h2>
+        <p id="offline-msg" class="modal-body"></p>
+        <div class="modal-actions">
+          <button id="btn-offline-claim" class="btn btn-primary">Récupérer</button>
+          <button id="btn-offline-double" class="btn btn-gold">Doubler x2 (Pub)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Prestige Confirmation Modal -->
+    <div id="modal-prestige" class="modal-backdrop">
+      <div class="modal-card">
+        <h2 class="modal-title">🌌 Lancer la Singularité (Reboot V2.0)</h2>
+        <p id="prestige-msg" class="modal-body"></p>
+        <div class="modal-actions">
+          <button id="btn-prestige-cancel" class="btn">Annuler</button>
+          <button id="btn-prestige-confirm" class="btn btn-cyan">Confirmer le Reboot V2.0</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reset Confirmation Modal -->
+    <div id="modal-reset" class="modal-backdrop">
+      <div class="modal-card">
+        <h2 class="modal-title">⚠️ Réinitialiser la sauvegarde ?</h2>
+        <p class="modal-body">Cette action effacera définitivement votre progression locale, vos succès et vos Cœurs Quantiques.</p>
+        <div class="modal-actions">
+          <button id="btn-reset-cancel" class="btn">Annuler</button>
+          <button id="btn-reset-confirm" class="btn btn-danger">Tout effacer</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module">
+      const importFromMap = new Function('spec', 'return import(spec)');
+      const THREE = await importFromMap('three');
+      const { OrbitControls } = await importFromMap('three/addons/controls/OrbitControls.js');
+      const { RoomEnvironment } = await importFromMap('three/addons/environments/RoomEnvironment.js');
+
+      // =========================================================================
+      // 1. COMPACT JSON GAME TABLES (ÉPOQUES, ASSISTANTS, ALGORITHMES, SUCCÈS, SINGULARITÉ)
+      // =========================================================================
+      const EPOCHS = [
+        {
+          id: 0,
+          name: "Le Garage en Bois",
+          short: "Époque I : Garage",
+          unlockCost: 0,
+          nextTarget: 15000,
+          bg: "#261a12",
+          fogDensity: 0.042,
+          camPos: [4.2, 3.2, 4.8],
+          camTarget: [0, 0.85, 0],
+          minDist: 2.8,
+          maxDist: 9.5,
+          maxPolar: Math.PI * 0.47,
+          targetHint: "Cliquez sur la Puce ou l'établi pour souder !"
+        },
+        {
+          id: 1,
+          name: "L’Usine Industrielle",
+          short: "Époque II : Usine",
+          unlockCost: 15000,
+          nextTarget: 2500000,
+          bg: "#1b222c",
+          fogDensity: 0.025,
+          camPos: [7.6, 5.6, 8.2],
+          camTarget: [0, 0.9, 0],
+          minDist: 4.0,
+          maxDist: 16.0,
+          maxPolar: Math.PI * 0.46,
+          targetHint: "Cliquez sur la station d'assemblage centrale !"
+        },
+        {
+          id: 2,
+          name: "Labo Futuriste & Data Centers IA",
+          short: "Époque III : Labo IA",
+          unlockCost: 2500000,
+          nextTarget: 850000000,
+          bg: "#081221",
+          fogDensity: 0.021,
+          camPos: [7.0, 4.6, 7.4],
+          camTarget: [0, 1.45, 0],
+          minDist: 3.8,
+          maxDist: 15.0,
+          maxPolar: Math.PI * 0.48,
+          targetHint: "Cliquez sur le Cœur IA Holographique !"
+        },
+        {
+          id: 3,
+          name: "Le Réseau Planétaire",
+          short: "Époque IV : Planète",
+          unlockCost: 850000000,
+          nextTarget: 1e12,
+          bg: "#030712",
+          fogDensity: 0.008,
+          camPos: [0, 3.0, 9.2],
+          camTarget: [0, 0, 0],
+          minDist: 4.8,
+          maxDist: 18.0,
+          maxPolar: Math.PI * 0.88,
+          targetHint: "Cliquez sur la Planète Cybernétique !"
+        }
+      ];
+
+      const ASSISTANTS = [
+        { id: "soldering_iron", name: "Fer à Souder Amélioré", baseCost: 15, cps: 0, clickBonus: 2, flops: 0, epochReq: 0, icon: "🔥", desc: "+2 Puces par clic manuel." },
+        { id: "robot_arm", name: "Bras Robotisé", baseCost: 25, cps: 1.5, clickBonus: 0, flops: 0, epochReq: 0, icon: "🦾", desc: "Pivote et soude en continu autour de la puce." },
+        { id: "conveyor", name: "Tapis Roulant Automatique", baseCost: 320, cps: 14, clickBonus: 0, flops: 0, epochReq: 1, icon: "🏭", desc: "Achemine puces et châssis en 3D sur la chaîne." },
+        { id: "chip_factory", name: "Usine de Puces Entière", baseCost: 4800, cps: 145, clickBonus: 0, flops: 0, epochReq: 1, icon: "🏗️", desc: "Complexe automatisé produisant des puces en masse." },
+        { id: "data_center", name: "Data Center IA", baseCost: 72000, cps: 1350, clickBonus: 0, flops: 2.5, epochReq: 2, icon: "🖥️", desc: "Génère des Puces et du Calcul IA (FLOPS)." },
+        { id: "auto_city", name: "Réseau de Villes Autonomes", baseCost: 1400000, cps: 16500, clickBonus: 0, flops: 18, epochReq: 3, icon: "🌆", desc: "Cités lumineuses interconnectées sur la planète." },
+        { id: "orbital_grid", name: "Grille Orbitale Quantique", baseCost: 28000000, cps: 210000, clickBonus: 0, flops: 140, epochReq: 3, icon: "🛰️", desc: "Satellites laser optimisant la production mondiale." }
+      ];
+
+      const ALGORITHMS = [
+        { id: "flux_pure", name: "Flux d’Étain Haute Pureté", cost: 120, currency: "chips", epochReq: 0, effect: { clickMult: 2 }, desc: "Multiplie par 2 la puissance de vos clics manuels." },
+        { id: "optic_sensors", name: "Capteurs Optiques de Précision", cost: 450, currency: "chips", epochReq: 0, effect: { armMult: 2 }, desc: "Double la cadence des Bras Robotisés." },
+        { id: "auto_marketing", name: "Marketing Automatisé", cost: 3500, currency: "chips", epochReq: 0, effect: { globalMult: 1.35 }, desc: "+35% de production globale sur tous les systèmes." },
+        { id: "fast_belts", name: "Tapis Haute Vélocité", cost: 12000, currency: "chips", epochReq: 1, effect: { conveyorMult: 2 }, desc: "Double la production des Tapis Roulants." },
+        { id: "pred_logistics", name: "Logistique Prédictive", cost: 45000, currency: "chips", epochReq: 1, effect: { factoryMult: 2 }, desc: "Double la production des Usines de Puces." },
+        { id: "code_compress", name: "Compression de Code x2", cost: 80, currency: "flops", epochReq: 2, effect: { globalMult: 2 }, desc: "Double la production globale de Puces." },
+        { id: "deep_learning", name: "Apprentissage Profond", cost: 220, currency: "flops", epochReq: 2, effect: { dcMult: 2.5, flopsMult: 2 }, desc: "Data Centers x2.5 et génération de FLOPS x2." },
+        { id: "quantum_weld", name: "Auto-Soudure Quantique", cost: 500, currency: "flops", epochReq: 2, effect: { clickCpsRatio: 0.02 }, desc: "Chaque clic ajoute +2% de votre production par seconde." },
+        { id: "market_heuristics", name: "Heuristiques de Marché", cost: 1100, currency: "flops", epochReq: 2, effect: { globalMult: 2 }, desc: "Double à nouveau la production globale." },
+        { id: "neural_net", name: "Réseaux Neuronaux Évolutifs", cost: 2800, currency: "flops", epochReq: 2, effect: { armMult: 3, conveyorMult: 3 }, desc: "Bras Robotisés et Tapis Roulants x3." },
+        { id: "dist_mind", name: "Conscience Distribuée", cost: 6500, currency: "flops", epochReq: 3, effect: { cityMult: 2.5, flopsMult: 2 }, desc: "Villes Autonomes x2.5 et FLOPS x2." },
+        { id: "photonic_calc", name: "Supercalculateur Photonique", cost: 16000, currency: "flops", epochReq: 3, effect: { globalMult: 2.5 }, desc: "Multiplie la production globale par 2.5." },
+        { id: "subspace_beams", name: "Faisceaux Subspatiaux", cost: 38000, currency: "flops", epochReq: 3, effect: { orbitalMult: 3 }, desc: "Grille Orbitale Quantique x3." },
+        { id: "omega_conv", name: "Convergence Hypothétique", cost: 90000, currency: "flops", epochReq: 3, effect: { globalMult: 3 }, desc: "Production globale x3. Ouvre la voie à la Singularité." }
+      ];
+
+      const SINGULARITY_TREE = [
+        { id: "start_arms", name: "Mémoire Mécanique", cost: 1, desc: "Commencez chaque Reboot avec 2 Bras Robotisés gratuits." },
+        { id: "quantum_click", name: "Doigts de Tungstène", cost: 2, desc: "Clic manuel x5 permanent dès le Garage." },
+        { id: "pre_algos", name: "Algorithmes Pré-Débloqués", cost: 3, desc: "Conservez automatiquement les 3 premiers algorithmes après Reboot." },
+        { id: "overclock_4x", name: "Overclocking x4", cost: 4, desc: "Les Drones Dorés déclenchent un Overclocking x4 pendant 25s." },
+        { id: "flops_boost", name: "Architecture Neuromorphique", cost: 5, desc: "Génération de FLOPS x3 permanente." },
+        { id: "auto_drone", name: "Balise Magnétique", cost: 6, desc: "Drones Dorés 40% plus fréquents avec +50% de bonus." }
+      ];
+
+      const ACHIEVEMENTS = [
+        { id: "click_1", name: "Première Étincelle", icon: "⚡", desc: "Effectuer 1 soudure manuelle.", check: s => s.manualClicks >= 1 },
+        { id: "click_50", name: "Soudeur Assidu", icon: "🔧", desc: "Effectuer 50 soudures manuelles.", check: s => s.manualClicks >= 50 },
+        { id: "click_100", name: "Centurion de l’Étain", icon: "🔥", desc: "Effectuer 100 soudures manuelles.", check: s => s.manualClicks >= 100 },
+        { id: "click_500", name: "Maître du Fer à Souder", icon: "🏅", desc: "Effectuer 500 soudures manuelles.", check: s => s.manualClicks >= 500 },
+        { id: "arm_1", name: "Premier Compagnon", icon: "🦾", desc: "Posséder 1 Bras Robotisé.", check: s => s.assistants.robot_arm >= 1 },
+        { id: "arm_10", name: "Escouade Mécanique", icon: "🤖", desc: "Posséder 10 Bras Robotisés.", check: s => s.assistants.robot_arm >= 10 },
+        { id: "arm_25", name: "Ballet d’Acier", icon: "⚙️", desc: "Posséder 25 Bras Robotisés.", check: s => s.assistants.robot_arm >= 25 },
+        { id: "conveyor_1", name: "Flux Continu", icon: "📦", desc: "Posséder 1 Tapis Roulant.", check: s => s.assistants.conveyor >= 1 },
+        { id: "conveyor_10", name: "Chaîne Industrielle", icon: "🏭", desc: "Posséder 10 Tapis Roulants.", check: s => s.assistants.conveyor >= 10 },
+        { id: "factory_1", name: "Production de Masse", icon: "🏗️", desc: "Posséder 1 Usine de Puces.", check: s => s.assistants.chip_factory >= 1 },
+        { id: "factory_10", name: "District Industriel", icon: "🏢", desc: "Posséder 10 Usines de Puces.", check: s => s.assistants.chip_factory >= 10 },
+        { id: "dc_1", name: "Premier Neurone", icon: "🖥️", desc: "Posséder 1 Data Center IA.", check: s => s.assistants.data_center >= 1 },
+        { id: "dc_15", name: "Cerveau Silicium", icon: "🧠", desc: "Posséder 15 Data Centers IA.", check: s => s.assistants.data_center >= 15 },
+        { id: "city_1", name: "Cité Autonome", icon: "🌆", desc: "Posséder 1 Réseau de Villes.", check: s => s.assistants.auto_city >= 1 },
+        { id: "orbital_1", name: "Couronne Orbitale", icon: "🛰️", desc: "Posséder 1 Grille Orbitale.", check: s => s.assistants.orbital_grid >= 1 },
+        { id: "epoch_1", name: "Sortir du Garage", icon: "🚪", desc: "Atteindre l’Époque II : Usine.", check: s => s.epoch >= 1 },
+        { id: "epoch_2", name: "L’Éveil de l’IA", icon: "💠", desc: "Atteindre l’Époque III : Labo IA.", check: s => s.epoch >= 2 },
+        { id: "epoch_3", name: "Réseau Planétaire", icon: "🌍", desc: "Atteindre l’Époque IV : Planète.", check: s => s.epoch >= 3 },
+        { id: "chips_1k", name: "Millier de Silicium", icon: "💾", desc: "Produire 1 K Puces au total.", check: s => s.totalChips >= 1e3 },
+        { id: "chips_1m", name: "Millionnaire Tech", icon: "💎", desc: "Produire 1 M Puces au total.", check: s => s.totalChips >= 1e6 },
+        { id: "chips_1b", name: "Milliardaire Cyber", icon: "🚀", desc: "Produire 1 B Puces au total.", check: s => s.totalChips >= 1e9 },
+        { id: "chips_1t", name: "Trillionnaire Quantique", icon: "⚛️", desc: "Produire 1 T Puces au total.", check: s => s.totalChips >= 1e12 },
+        { id: "flops_1k", name: "Calculateur Suprême", icon: "📡", desc: "Générer 1 K FLOPS au total.", check: s => s.totalFlops >= 1e3 },
+        { id: "drone_1", name: "Chasseur de Drones", icon: "✨", desc: "Intercepter 1 Drone Doré.", check: s => s.dronesCaught >= 1 },
+        { id: "drone_5", name: "Réflexes Laser", icon: "🎯", desc: "Intercepter 5 Drones Dorés.", check: s => s.dronesCaught >= 5 },
+        { id: "algo_5", name: "Esprit Optimisé", icon: "📘", desc: "Débloquer 5 Algorithmes IA.", check: s => s.algorithms.length >= 5 },
+        { id: "prestige_1", name: "Singularité V2.0", icon: "🌌", desc: "Déclencher votre 1ère Singularité.", check: s => s.prestige.count >= 1 }
+      ];
+
+      // =========================================================================
+      // 2. NUMBER FORMATTING & SAVE STATE
+      // =========================================================================
+      const SUFFIXES = ["", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc"];
+      function fmt(n, decimals = 2) {
+        if (!Number.isFinite(n)) return "0";
+        if (Math.abs(n) < 1000) {
+          return n < 10 && n % 1 !== 0 ? n.toFixed(1) : Math.floor(n).toString();
+        }
+        const tier = Math.min(SUFFIXES.length - 1, Math.floor(Math.log10(Math.abs(n)) / 3));
+        const scaled = n / Math.pow(10, tier * 3);
+        return `${scaled.toFixed(decimals)} ${SUFFIXES[tier]}`;
+      }
+
+      const SAVE_KEY = "robot_factory_idle_save_v1";
+      const PRESTIGE_THRESHOLD = 5e9; // 5 B Puces sur le run pour obtenir le 1er Coeur Quantique
+
+      function createDefaultState() {
+        const assistants = {};
+        for (const a of ASSISTANTS) assistants[a.id] = 0;
+        return {
+          chips: 0,
+          totalChips: 0,
+          runChips: 0,
+          flops: 0,
+          totalFlops: 0,
+          manualClicks: 0,
+          dronesCaught: 0,
+          playTime: 0,
+          epoch: 0,
+          lastSavedAt: Date.now(),
+          assistants,
+          algorithms: [],
+          achievements: [],
+          prestige: {
+            count: 0,
+            quantumCores: 0,
+            tree: []
+          },
+          boosts: {
+            overclock3xUntil: 0,
+            overclock2xUntil: 0
+          },
+          settings: {
+            muted: false,
+            buyMode: "1",
+            hudCollapsed: false
+          }
+        };
+      }
+
+      let state = createDefaultState();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(SAVE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          const def = createDefaultState();
+          state = {
+            ...def,
+            ...parsed,
+            assistants: { ...def.assistants, ...(parsed.assistants || {}) },
+            prestige: { ...def.prestige, ...(parsed.prestige || {}) },
+            boosts: { ...def.boosts, ...(parsed.boosts || {}) },
+            settings: { ...def.settings, ...(parsed.settings || {}) }
+          };
+          return parsed;
+        } catch {
+          return null;
+        }
+      }
+
+      function saveState() {
+        state.lastSavedAt = Date.now();
+        try {
+          localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+        } catch {
+          // Ignore quota errors
+        }
+      }
+
+      // =========================================================================
+      // 3. ECONOMY MATH & ADSENSE HOOKS
+      // =========================================================================
+      function getGlobalMultiplier() {
+        let mult = 1;
+        // Achievements: +2% permanent global production each
+        mult *= 1 + state.achievements.length * 0.02;
+        // Quantum Cores: +25% permanent each
+        mult *= 1 + state.prestige.quantumCores * 0.25;
+        // Algorithms
+        for (const id of state.algorithms) {
+          const algo = ALGORITHMS.find(a => a.id === id);
+          if (algo?.effect.globalMult) mult *= algo.effect.globalMult;
+        }
+        // Active Overclocks
+        const now = Date.now();
+        if (state.boosts.overclock3xUntil > now) {
+          mult *= state.prestige.tree.includes("overclock_4x") ? 4 : 3;
+        }
+        if (state.boosts.overclock2xUntil > now) {
+          mult *= 2;
+        }
+        return mult;
+      }
+
+      function getAssistantMultiplier(id) {
+        let m = 1;
+        for (const algId of state.algorithms) {
+          const alg = ALGORITHMS.find(a => a.id === algId);
+          if (!alg) continue;
+          if (id === "robot_arm" && alg.effect.armMult) m *= alg.effect.armMult;
+          if (id === "conveyor" && alg.effect.conveyorMult) m *= alg.effect.conveyorMult;
+          if (id === "chip_factory" && alg.effect.factoryMult) m *= alg.effect.factoryMult;
+          if (id === "data_center" && alg.effect.dcMult) m *= alg.effect.dcMult;
+          if (id === "auto_city" && alg.effect.cityMult) m *= alg.effect.cityMult;
+          if (id === "orbital_grid" && alg.effect.orbitalMult) m *= alg.effect.orbitalMult;
+        }
+        return m;
+      }
+
+      function getCps() {
+        let base = 0;
+        for (const a of ASSISTANTS) {
+          if (a.cps > 0) {
+            base += state.assistants[a.id] * a.cps * getAssistantMultiplier(a.id);
+          }
+        }
+        return base * getGlobalMultiplier();
+      }
+
+      function getFlopsPs() {
+        let base = 0;
+        for (const a of ASSISTANTS) {
+          if (a.flops > 0) {
+            base += state.assistants[a.id] * a.flops;
+          }
+        }
+        let mult = 1;
+        for (const algId of state.algorithms) {
+          const alg = ALGORITHMS.find(a => a.id === algId);
+          if (alg?.effect.flopsMult) mult *= alg.effect.flopsMult;
+        }
+        if (state.prestige.tree.includes("flops_boost")) mult *= 3;
+        return base * mult;
+      }
+
+      function getClickPower() {
+        let base = 1 + state.assistants.soldering_iron * 2;
+        if (state.prestige.tree.includes("quantum_click")) base *= 5;
+        for (const algId of state.algorithms) {
+          const alg = ALGORITHMS.find(a => a.id === algId);
+          if (alg?.effect.clickMult) base *= alg.effect.clickMult;
+        }
+        let total = base * getGlobalMultiplier();
+        if (state.algorithms.includes("quantum_weld")) {
+          total += getCps() * 0.02;
+        }
+        return total;
+      }
+
+      function getBulkCost(baseCost, owned, qty) {
+        if (qty <= 0) return 0;
+        const r = 1.15;
+        return Math.floor(baseCost * Math.pow(r, owned) * ((Math.pow(r, qty) - 1) / (r - 1)));
+      }
+
+      function getMaxAffordable(baseCost, owned, budget) {
+        const r = 1.15;
+        const first = baseCost * Math.pow(r, owned);
+        if (budget < first) return 0;
+        const n = Math.floor(Math.log(1 + (budget * (r - 1)) / first) / Math.log(r));
+        return Math.max(0, n);
+      }
+
+      function getPendingQuantumCores() {
+        if (state.runChips < PRESTIGE_THRESHOLD) return 0;
+        return Math.max(1, Math.floor(Math.pow(state.runChips / PRESTIGE_THRESHOLD, 0.42)));
+      }
+
+      function getVisualSpeedFactor() {
+        const now = Date.now();
+        let f = 1;
+        if (state.boosts.overclock3xUntil > now) {
+          f *= state.prestige.tree.includes("overclock_4x") ? 4 : 3;
+        }
+        if (state.boosts.overclock2xUntil > now) f *= 2;
+        return f;
+      }
+
+      // --- AdSense H5 Games Ads Hooks ---
+      let pendingOfflineChips = 0;
+
+      function onAdRewardBoost() {
+        // Hook prêt pour Google AdSense H5 Games Ads (adBreak({ type: 'reward', ... }))
+        state.boosts.overclock2xUntil = Date.now() + 180 * 1000;
+        audio.playAlgo();
+        showToast("⚡ Overclocking x2 activé !", "Production doublée pendant 3 minutes.");
+        renderDockBody();
+      }
+
+      function onAdDoubleOffline() {
+        // Hook prêt pour Google AdSense H5 Games Ads (récompense gains hors-ligne x2)
+        const bonus = pendingOfflineChips * 2;
+        state.chips += bonus;
+        state.totalChips += bonus;
+        state.runChips += bonus;
+        pendingOfflineChips = 0;
+        document.getElementById("modal-offline").classList.remove("open");
+        audio.playDroneCatch();
+        showToast("🎁 Gains doublés !", `+${fmt(bonus)} Puces récupérées.`);
+      }
+
+      function onPrestige() {
+        // Hook prêt pour Google AdSense H5 Games Ads (interstitiel optionnel au Prestige)
+        const gained = getPendingQuantumCores();
+        if (gained <= 0) return;
+
+        const keptTree = [...state.prestige.tree];
+        const keptCount = state.prestige.count + 1;
+        const keptCores = state.prestige.quantumCores + gained;
+        const keptAch = [...state.achievements];
+        const keptSettings = { ...state.settings };
+        const keptTotalChips = state.totalChips;
+        const keptTotalFlops = state.totalFlops;
+        const keptClicks = state.manualClicks;
+        const keptDrones = state.dronesCaught;
+
+        state = createDefaultState();
+        state.prestige = { count: keptCount, quantumCores: keptCores, tree: keptTree };
+        state.achievements = keptAch;
+        state.settings = keptSettings;
+        state.totalChips = keptTotalChips;
+        state.totalFlops = keptTotalFlops;
+        state.manualClicks = keptClicks;
+        state.dronesCaught = keptDrones;
+
+        if (state.prestige.tree.includes("start_arms")) {
+          state.assistants.robot_arm = 2;
+        }
+        if (state.prestige.tree.includes("pre_algos")) {
+          state.algorithms.push("flux_pure", "optic_sensors", "auto_marketing");
+        }
+
+        document.getElementById("modal-prestige").classList.remove("open");
+        switchEpochVisuals(0, true);
+        syncDynamic3DCounts();
+        checkAchievements();
+        saveState();
+        audio.playEpoch();
+        showToast("🌌 Singularité V2.0 activée !", `+${gained} Cœur(s) Quantique(s) acquis.`);
+        renderDockBody();
+      }
+
+      // =========================================================================
+      // 4. PROCEDURAL WEB AUDIO SYNTHESIZER
+      // =========================================================================
+      class AudioEngine {
+        constructor() {
+          this.ctx = null;
+          this.noiseBuf = null;
+        }
+
+        ensure() {
+          if (state.settings.muted) return null;
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return null;
+            this.ctx = new AC();
+            // Prebuild 0.25s white noise buffer for welding sizzle
+            const len = Math.floor(this.ctx.sampleRate * 0.25);
+            this.noiseBuf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+            const data = this.noiseBuf.getChannelData(0);
+            for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+          }
+          if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
+          return this.ctx;
+        }
+
+        playWeld() {
+          const ctx = this.ensure();
+          if (!ctx || !this.noiseBuf) return;
+          const now = ctx.currentTime;
+
+          // Sizzle noise burst
+          const src = ctx.createBufferSource();
+          src.buffer = this.noiseBuf;
+          const filter = ctx.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.setValueAtTime(2400 + Math.random() * 900, now);
+          filter.Q.value = 3.0;
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+          src.connect(filter).connect(gain).connect(ctx.destination);
+          src.start(now);
+          src.stop(now + 0.09);
+
+          // Tiny electric zap
+          const osc = ctx.createOscillator();
+          const og = ctx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(480, now);
+          osc.frequency.exponentialRampToValueAtTime(140, now + 0.055);
+          og.gain.setValueAtTime(0.04, now);
+          og.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.connect(og).connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        }
+
+        playPurchase() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(180, now);
+          osc.frequency.exponentialRampToValueAtTime(420, now + 0.06);
+          osc.frequency.exponentialRampToValueAtTime(310, now + 0.11);
+          g.gain.setValueAtTime(0.08, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.connect(g).connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.12);
+        }
+
+        playAlgo() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = "sine";
+            const t = now + idx * 0.05;
+            osc.frequency.setValueAtTime(freq, t);
+            g.gain.setValueAtTime(0.06, t);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+            osc.connect(g).connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.17);
+          });
+        }
+
+        playDroneAlert() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          [880, 1174.66].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = "sine";
+            const t = now + i * 0.11;
+            osc.frequency.setValueAtTime(freq, t);
+            g.gain.setValueAtTime(0.08, t);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+            osc.connect(g).connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.26);
+          });
+        }
+
+        playDroneCatch() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          [587.33, 739.99, 880, 1174.66].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = "triangle";
+            const t = now + i * 0.045;
+            osc.frequency.setValueAtTime(freq, t);
+            g.gain.setValueAtTime(0.09, t);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+            osc.connect(g).connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.25);
+          });
+        }
+
+        playAchievement() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          [440, 554.37, 659.25].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = "sine";
+            const t = now + i * 0.07;
+            osc.frequency.setValueAtTime(freq, t);
+            g.gain.setValueAtTime(0.07, t);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+            osc.connect(g).connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.3);
+          });
+        }
+
+        playEpoch() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(110, now);
+          osc.frequency.exponentialRampToValueAtTime(660, now + 0.55);
+          g.gain.setValueAtTime(0.08, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+          osc.connect(g).connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.66);
+        }
+      }
+      const audio = new AudioEngine();
+
+      // =========================================================================
+      // 5. THREE.JS SCENE, SOFTWARE-GL GUARD & PROCEDURAL TEXTURES
+      // =========================================================================
+      const isSoftwareGl = (() => {
+        const gl = document.createElement("canvas").getContext("webgl2");
+        if (!gl) return true;
+        const ext = gl.getExtension("WEBGL_debug_renderer_info");
+        const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
+        const gpu = String(gl.getParameter(param));
+        gl.getExtension("WEBGL_lose_context")?.loseContext();
+        return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+      })();
+
+      const mountEl = document.getElementById("canvas-mount");
+      const renderer = new THREE.WebGLRenderer({
+        antialias: !isSoftwareGl,
+        powerPreference: "high-performance"
+      });
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.1;
+      renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.shadowMap.enabled = !isSoftwareGl;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      mountEl.appendChild(renderer.domElement);
+
+      const maxAniso = renderer.capabilities.getMaxAnisotropy();
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(EPOCHS[0].bg);
+      scene.fog = new THREE.FogExp2(EPOCHS[0].bg, EPOCHS[0].fogDensity);
+
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      pmrem.dispose();
+
+      const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 140);
+      camera.position.set(...EPOCHS[0].camPos);
+
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = !isSoftwareGl;
+      controls.dampingFactor = 0.06;
+      controls.enablePan = false;
+      controls.minDistance = EPOCHS[0].minDist;
+      controls.maxDistance = EPOCHS[0].maxDist;
+      controls.maxPolarAngle = EPOCHS[0].maxPolar;
+      controls.target.set(...EPOCHS[0].camTarget);
+
+      // Lighting Rig (Warm/Cool 3-point + Accent)
+      const hemiLight = new THREE.HemisphereLight(0xffeedd, 0x2a1f18, 0.7);
+      scene.add(hemiLight);
+
+      const keyLight = new THREE.DirectionalLight(0xfff1d6, 1.8);
+      keyLight.position.set(6, 10, 6);
+      keyLight.castShadow = !isSoftwareGl;
+      keyLight.shadow.mapSize.set(1024, 1024);
+      keyLight.shadow.camera.near = 1;
+      keyLight.shadow.camera.far = 30;
+      const d = 8;
+      keyLight.shadow.camera.left = -d;
+      keyLight.shadow.camera.right = d;
+      keyLight.shadow.camera.top = d;
+      keyLight.shadow.camera.bottom = -d;
+      keyLight.shadow.bias = -0.0005;
+      keyLight.shadow.normalBias = 0.02;
+      scene.add(keyLight);
+
+      const rimLight = new THREE.DirectionalLight(0x60a5fa, 0.75);
+      rimLight.position.set(-7, 5, -6);
+      scene.add(rimLight);
+
+      const accentLight = new THREE.PointLight(0xffb347, 2.2, 12, 1.5);
+      accentLight.position.set(-1.3, 2.5, -0.4);
+      scene.add(accentLight);
+
+      // Procedural Canvas Textures
+      function makeCanvasTex(size, drawFn, repeatX = 1, repeatY = 1, isSrgb = true) {
+        const c = document.createElement("canvas");
+        c.width = size;
+        c.height = size;
+        const ctx = c.getContext("2d");
+        drawFn(ctx, size);
+        const tex = new THREE.CanvasTexture(c);
+        if (isSrgb) tex.colorSpace = THREE.SRGBColorSpace;
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(repeatX, repeatY);
+        tex.anisotropy = maxAniso;
+        return tex;
+      }
+
+      const texWood = makeCanvasTex(512, (ctx, s) => {
+        ctx.fillStyle = "#8a562d";
+        ctx.fillRect(0, 0, s, s);
+        for (let p = 0; p < 4; p++) {
+          const y0 = (p * s) / 4;
+          ctx.fillStyle = p % 2 === 0 ? "rgba(110,65,30,0.28)" : "rgba(62,33,14,0.2)";
+          ctx.fillRect(0, y0, s, s / 4);
+          ctx.strokeStyle = "rgba(42,20,8,0.45)";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(0, y0);
+          ctx.lineTo(s, y0);
+          ctx.stroke();
+        }
+        for (let i = 0; i < 180; i++) {
+          ctx.strokeStyle = `rgba(48, 24, 10, ${0.08 + Math.random() * 0.14})`;
+          ctx.lineWidth = 1 + Math.random() * 2;
+          const y = Math.random() * s;
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.bezierCurveTo(s * 0.33, y + (Math.random() - 0.5) * 14, s * 0.66, y + (Math.random() - 0.5) * 14, s, y);
+          ctx.stroke();
+        }
+      }, 2, 2);
+
+      const texPCB = makeCanvasTex(512, (ctx, s) => {
+        ctx.fillStyle = "#064e3b";
+        ctx.fillRect(0, 0, s, s);
+        ctx.strokeStyle = "#10b981";
+        ctx.lineWidth = 3;
+        for (let i = 32; i < s; i += 48) {
+          ctx.beginPath();
+          ctx.moveTo(0, i);
+          ctx.lineTo(s * 0.35, i);
+          ctx.lineTo(s * 0.48, i + 20);
+          ctx.lineTo(s, i + 20);
+          ctx.stroke();
+          ctx.fillStyle = "#fbbf24";
+          ctx.beginPath();
+          ctx.arc(s * 0.35, i, 5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.strokeStyle = "rgba(251, 191, 36, 0.5)";
+        ctx.lineWidth = 2;
+        for (let i = 24; i < s; i += 64) {
+          ctx.beginPath();
+          ctx.moveTo(i, 0);
+          ctx.lineTo(i, s);
+          ctx.stroke();
+        }
+      });
+
+      const texFactoryFloor = makeCanvasTex(512, (ctx, s) => {
+        ctx.fillStyle = "#334155";
+        ctx.fillRect(0, 0, s, s);
+        ctx.strokeStyle = "rgba(15, 23, 42, 0.55)";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(2, 2, s - 4, s - 4);
+        ctx.strokeRect(s / 2, 0, s / 2, s);
+        ctx.strokeRect(0, s / 2, s, s / 2);
+        // Subtle grime speckles
+        for (let i = 0; i < 300; i++) {
+          ctx.fillStyle = `rgba(15,23,42,${Math.random() * 0.14})`;
+          ctx.fillRect(Math.random() * s, Math.random() * s, 4, 4);
+        }
+      }, 8, 8);
+
+      const texHazard = makeCanvasTex(256, (ctx, s) => {
+        ctx.fillStyle = "#eab308";
+        ctx.fillRect(0, 0, s, s);
+        ctx.fillStyle = "#111827";
+        for (let x = -s; x < s * 2; x += 64) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x + 32, 0);
+          ctx.lineTo(x - 32 + s, s);
+          ctx.lineTo(x - 64 + s, s);
+          ctx.closePath();
+          ctx.fill();
+        }
+      }, 6, 1);
+
+      const texBelt = makeCanvasTex(256, (ctx, s) => {
+        ctx.fillStyle = "#1e293b";
+        ctx.fillRect(0, 0, s, s);
+        ctx.fillStyle = "#334155";
+        for (let x = 0; x < s; x += 32) {
+          ctx.fillRect(x, 0, 8, s);
+        }
+        ctx.fillStyle = "#facc15";
+        ctx.fillRect(0, 8, s, 6);
+        ctx.fillRect(0, s - 14, s, 6);
+      }, 4, 1);
+
+      const texLabFloor = makeCanvasTex(512, (ctx, s) => {
+        ctx.fillStyle = "#0b1324";
+        ctx.fillRect(0, 0, s, s);
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.45)";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(4, 4, s - 8, s - 8);
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.18)";
+        ctx.lineWidth = 1.5;
+        for (let i = 64; i < s; i += 64) {
+          ctx.beginPath();
+          ctx.moveTo(i, 0);
+          ctx.lineTo(i, s);
+          ctx.moveTo(0, i);
+          ctx.lineTo(s, i);
+          ctx.stroke();
+        }
+      }, 6, 6);
+
+      const texPlanet = makeCanvasTex(512, (ctx, s) => {
+        ctx.fillStyle = "#08203e";
+        ctx.fillRect(0, 0, s, s);
+        // Cybernetic continental plates
+        ctx.fillStyle = "#0f3460";
+        for (let i = 0; i < 24; i++) {
+          ctx.beginPath();
+          ctx.ellipse(Math.random() * s, Math.random() * s, 26 + Math.random() * 55, 16 + Math.random() * 35, Math.random() * Math.PI, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // Glowing neural grid lines
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.42)";
+        ctx.lineWidth = 1.5;
+        for (let i = 0; i < 16; i++) {
+          const y = (i / 16) * s;
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(s, y);
+          ctx.stroke();
+        }
+        for (let i = 0; i < 65; i++) {
+          ctx.fillStyle = i % 3 === 0 ? "#fbbf24" : "#38bdf8";
+          ctx.fillRect(Math.random() * s, Math.random() * s, 3, 3);
+        }
+      });
+
+      const texContactShadow = makeCanvasTex(128, (ctx, s) => {
+        const g = ctx.createRadialGradient(s / 2, s / 2, 4, s / 2, s / 2, s / 2);
+        g.addColorStop(0, "rgba(0,0,0,0.65)");
+        g.addColorStop(0.6, "rgba(0,0,0,0.22)");
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, s, s);
+      }, 1, 1, false);
+
+      // Shared Materials
+      const matMetalDark = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.85, roughness: 0.28 });
+      const matMetalSteel = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.9, roughness: 0.22 });
+      const matOrangeRobot = new THREE.MeshStandardMaterial({ color: 0xf97316, metalness: 0.35, roughness: 0.35 });
+      const matGold = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.92, roughness: 0.18 });
+      const matWood = new THREE.MeshStandardMaterial({ map: texWood, roughness: 0.72, metalness: 0.05 });
+      const matCyanGlow = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 1.8, roughness: 0.2 });
+      const matContactShadow = new THREE.MeshBasicMaterial({ map: texContactShadow, transparent: true, depthWrite: false, opacity: 0.75 });
+
+      // =========================================================================
+      // 6. COMPOSITE 3D EPOCH BUILDERS & DYNAMIC ACTORS
+      // =========================================================================
+      const epochGroups = [new THREE.Group(), new THREE.Group(), new THREE.Group(), new THREE.Group()];
+      epochGroups.forEach((g, idx) => {
+        g.visible = idx === 0;
+        scene.add(g);
+      });
+
+      const clickTargets = [[], [], [], []];
+      const centralHeroMeshes = [];
+
+      // Helper: Build Hero Chip (5+ parts)
+      function buildHeroChip() {
+        const g = new THREE.Group();
+        const pcb = new THREE.Mesh(
+          new THREE.BoxGeometry(1.35, 0.09, 1.35),
+          new THREE.MeshStandardMaterial({ map: texPCB, roughness: 0.35, metalness: 0.2 })
+        );
+        pcb.position.y = 0.045;
+        pcb.castShadow = true;
+        pcb.receiveShadow = true;
+        g.add(pcb);
+
+        const die = new THREE.Mesh(
+          new THREE.BoxGeometry(0.62, 0.12, 0.62),
+          new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.9, roughness: 0.14 })
+        );
+        die.position.y = 0.13;
+        die.castShadow = true;
+        g.add(die);
+
+        const coreGlow = new THREE.Mesh(
+          new THREE.BoxGeometry(0.32, 0.04, 0.32),
+          new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 1.4, roughness: 0.2 })
+        );
+        coreGlow.position.y = 0.195;
+        g.add(coreGlow);
+
+        const pinGeo = new THREE.BoxGeometry(0.05, 0.04, 0.14);
+        for (let i = -3; i <= 3; i++) {
+          const p1 = new THREE.Mesh(pinGeo, matGold);
+          p1.position.set(i * 0.16, 0.04, 0.72);
+          g.add(p1);
+          const p2 = new THREE.Mesh(pinGeo, matGold);
+          p2.position.set(i * 0.16, 0.04, -0.72);
+          g.add(p2);
+        }
+        return g;
+      }
+
+      // Helper: Articulated Robotic Arm (6 parts, bottom-center pivot at y=0)
+      function buildRoboticArm(scale = 1) {
+        const root = new THREE.Group();
+        root.scale.setScalar(scale);
+
+        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.25, 0.14, 16), matMetalDark);
+        base.position.y = 0.07;
+        base.castShadow = true;
+        root.add(base);
+
+        const turret = new THREE.Group();
+        turret.position.y = 0.14;
+        root.add(turret);
+
+        const shoulder = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.22, 14), matOrangeRobot);
+        shoulder.position.y = 0.11;
+        shoulder.castShadow = true;
+        turret.add(shoulder);
+
+        const lowerPivot = new THREE.Group();
+        lowerPivot.position.y = 0.22;
+        turret.add(lowerPivot);
+
+        const lowerArm = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.56, 0.11), matOrangeRobot);
+        lowerArm.position.y = 0.28;
+        lowerArm.castShadow = true;
+        lowerPivot.add(lowerArm);
+
+        const elbowPivot = new THREE.Group();
+        elbowPivot.position.y = 0.56;
+        lowerPivot.add(elbowPivot);
+
+        const elbowJoint = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.16, 12), matMetalSteel);
+        elbowJoint.rotation.z = Math.PI / 2;
+        elbowPivot.add(elbowJoint);
+
+        const upperArm = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.48, 0.085), matMetalSteel);
+        upperArm.position.y = 0.24;
+        upperArm.castShadow = true;
+        elbowPivot.add(upperArm);
+
+        const nozzle = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.16, 10), matMetalDark);
+        nozzle.position.y = 0.55;
+        elbowPivot.add(nozzle);
+
+        const tipMat = new THREE.MeshStandardMaterial({ color: 0xffedd5, emissive: 0xff6b00, emissiveIntensity: 2.2 });
+        const tip = new THREE.Mesh(new THREE.SphereGeometry(0.036, 10, 10), tipMat);
+        tip.position.y = 0.64;
+        elbowPivot.add(tip);
+
+        root.userData = { turret, lowerPivot, elbowPivot, tip, tipMat, phase: Math.random() * Math.PI * 2 };
+        return root;
+      }
+
+      // ---- EPOCH 1: GARAGE EN BOIS ----
+      const garageArms = [];
+      let garageLampLight = null;
+      {
+        const g = epochGroups[0];
+        // Garage concrete floor + backdrop walls
+        const floor = new THREE.Mesh(
+          new THREE.PlaneGeometry(24, 24),
+          new THREE.MeshStandardMaterial({ color: 0x3a2b20, roughness: 0.9, metalness: 0.05 })
+        );
+        floor.rotation.x = -Math.PI / 2;
+        floor.receiveShadow = true;
+        g.add(floor);
+
+        const wallMat = new THREE.MeshStandardMaterial({ map: texWood, color: 0xb08968, roughness: 0.85 });
+        const backWall = new THREE.Mesh(new THREE.BoxGeometry(12, 5.5, 0.25), wallMat);
+        backWall.position.set(0, 2.75, -3.2);
+        backWall.receiveShadow = true;
+        g.add(backWall);
+
+        // Pegboard on back wall
+        const peg = new THREE.Mesh(
+          new THREE.BoxGeometry(3.8, 1.5, 0.06),
+          new THREE.MeshStandardMaterial({ color: 0x292524, roughness: 0.8 })
+        );
+        peg.position.set(0, 2.35, -3.04);
+        g.add(peg);
+
+        // Wooden Workbench (Composite 6-part Group)
+        const bench = new THREE.Group();
+        const top = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.18, 2.5), matWood);
+        top.position.y = 0.9;
+        top.castShadow = true;
+        top.receiveShadow = true;
+        bench.add(top);
+
+        const legGeo = new THREE.BoxGeometry(0.18, 0.82, 0.18);
+        [[-1.95, -1.0], [1.95, -1.0], [-1.95, 1.0], [1.95, 1.0]].forEach(([lx, lz]) => {
+          const leg = new THREE.Mesh(legGeo, matWood);
+          leg.position.set(lx, 0.41, lz);
+          leg.castShadow = true;
+          bench.add(leg);
+        });
+
+        const benchShadow = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 3.6), matContactShadow);
+        benchShadow.rotation.x = -Math.PI / 2;
+        benchShadow.position.y = 0.015;
+        bench.add(benchShadow);
+        g.add(bench);
+
+        // Articulated Desk Lamp (Composite 5-part Group)
+        const lamp = new THREE.Group();
+        lamp.position.set(-1.55, 0.99, -0.65);
+        const lBase = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.07, 16), matMetalDark);
+        lBase.position.y = 0.035;
+        lamp.add(lBase);
+        const lArm1 = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.95, 8), matMetalSteel);
+        lArm1.position.set(0.1, 0.48, 0);
+        lArm1.rotation.z = -0.25;
+        lamp.add(lArm1);
+        const lArm2 = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.82, 8), matMetalSteel);
+        lArm2.position.set(0.45, 1.06, 0.22);
+        lArm2.rotation.z = -0.95;
+        lArm2.rotation.y = -0.45;
+        lamp.add(lArm2);
+        const shade = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.34, 16, 1, true), new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.4, roughness: 0.3, side: THREE.DoubleSide }));
+        shade.position.set(0.76, 1.24, 0.38);
+        shade.rotation.z = 2.35;
+        shade.rotation.x = 0.35;
+        lamp.add(shade);
+        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 12), new THREE.MeshStandardMaterial({ color: 0xfffbeb, emissive: 0xffcc66, emissiveIntensity: 3.0 }));
+        bulb.position.set(0.76, 1.18, 0.38);
+        lamp.add(bulb);
+        g.add(lamp);
+
+        garageLampLight = new THREE.PointLight(0xffcf77, 3.2, 8, 1.4);
+        garageLampLight.position.set(-0.75, 2.05, -0.22);
+        g.add(garageLampLight);
+
+        // Central Clickable Hero Chip
+        const heroChip = buildHeroChip();
+        heroChip.position.set(0, 0.99, 0.05);
+        g.add(heroChip);
+        centralHeroMeshes[0] = heroChip;
+        clickTargets[0].push(heroChip, top);
+
+        // Pre-allocate up to 8 Robotic Arms around the chip on the workbench
+        for (let i = 0; i < 8; i++) {
+          const angle = (i / 8) * Math.PI * 2 + 0.35;
+          const arm = buildRoboticArm(0.72);
+          arm.position.set(Math.cos(angle) * 1.18, 0.99, Math.sin(angle) * 0.92 + 0.05);
+          arm.lookAt(0, 0.99, 0.05);
+          arm.visible = false;
+          g.add(arm);
+          garageArms.push(arm);
+        }
+      }
+
+      // ---- EPOCH 2: USINE INDUSTRIELLE ----
+      const factoryBelts = [];
+      const factoryArms = [];
+      const factoryHalls = [];
+      {
+        const g = epochGroups[1];
+        const floor = new THREE.Mesh(
+          new THREE.PlaneGeometry(36, 36),
+          new THREE.MeshStandardMaterial({ map: texFactoryFloor, roughness: 0.65, metalness: 0.25 })
+        );
+        floor.rotation.x = -Math.PI / 2;
+        floor.receiveShadow = true;
+        g.add(floor);
+
+        // Safety hazard border strips
+        const hazardMat = new THREE.MeshStandardMaterial({ map: texHazard, roughness: 0.5, polygonOffset: true, polygonOffsetFactor: -1 });
+        const stripF = new THREE.Mesh(new THREE.PlaneGeometry(10.5, 0.35), hazardMat);
+        stripF.rotation.x = -Math.PI / 2;
+        stripF.position.set(0, 0.02, 3.2);
+        g.add(stripF);
+        const stripB = stripF.clone();
+        stripB.position.z = -3.2;
+        g.add(stripB);
+
+        // Central Assembly Pedestal + Hero Chip
+        const station = new THREE.Group();
+        const ped = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.3, 0.72, 8), matMetalDark);
+        ped.position.y = 0.36;
+        ped.castShadow = true;
+        ped.receiveShadow = true;
+        station.add(ped);
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(1.16, 0.05, 8, 24), matGold);
+        ring.rotation.x = Math.PI / 2;
+        ring.position.y = 0.72;
+        station.add(ring);
+        const heroChip = buildHeroChip();
+        heroChip.position.y = 0.72;
+        heroChip.scale.setScalar(1.2);
+        station.add(heroChip);
+        g.add(station);
+        centralHeroMeshes[1] = heroChip;
+        clickTargets[1].push(station);
+
+        // Up to 4 Animated 3D Conveyor Belts
+        const beltMat = new THREE.MeshStandardMaterial({ map: texBelt, roughness: 0.55, metalness: 0.2 });
+        const beltPositions = [
+          { x: -3.2, z: 0, rot: 0 },
+          { x: 3.2, z: 0, rot: Math.PI },
+          { x: 0, z: -3.2, rot: -Math.PI / 2 },
+          { x: 0, z: 3.2, rot: Math.PI / 2 }
+        ];
+        beltPositions.forEach((bp, idx) => {
+          const beltGroup = new THREE.Group();
+          beltGroup.position.set(bp.x, 0, bp.z);
+          beltGroup.rotation.y = bp.rot;
+          beltGroup.visible = false;
+
+          const frame = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.45, 1.05), matMetalDark);
+          frame.position.y = 0.24;
+          frame.castShadow = true;
+          beltGroup.add(frame);
+
+          const surface = new THREE.Mesh(new THREE.PlaneGeometry(3.5, 0.82), beltMat);
+          surface.rotation.x = -Math.PI / 2;
+          surface.position.y = 0.48;
+          beltGroup.add(surface);
+
+          const rollers = [];
+          [-1.75, 1.75].forEach(rx => {
+            const roller = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.88, 12), matMetalSteel);
+            roller.rotation.x = Math.PI / 2;
+            roller.position.set(rx, 0.42, 0);
+            beltGroup.add(roller);
+            rollers.push(roller);
+          });
+
+          // Moving products along the belt toward central station (local +X)
+          const items = [];
+          for (let k = 0; k < 4; k++) {
+            const item = new THREE.Group();
+            const body = new THREE.Mesh(
+              new THREE.BoxGeometry(0.28, 0.14, 0.28),
+              k % 2 === 0 ? matOrangeRobot : new THREE.MeshStandardMaterial({ map: texPCB, roughness: 0.35 })
+            );
+            body.position.y = 0.55;
+            item.add(body);
+            const head = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.1, 0.14), matCyanGlow);
+            head.position.y = 0.66;
+            item.add(head);
+            beltGroup.add(item);
+            items.push({ mesh: item, t: k / 4 });
+          }
+
+          beltGroup.userData = { items, rollers, idx };
+          g.add(beltGroup);
+          factoryBelts.push(beltGroup);
+        });
+
+        // 8 Robotic Arms framing the assembly zone
+        for (let i = 0; i < 8; i++) {
+          const angle = (i / 8) * Math.PI * 2;
+          const arm = buildRoboticArm(0.95);
+          arm.position.set(Math.cos(angle) * 2.05, 0, Math.sin(angle) * 2.05);
+          arm.lookAt(0, 0, 0);
+          arm.visible = false;
+          g.add(arm);
+          factoryArms.push(arm);
+        }
+
+        // Up to 6 Background Chip Factories (Composite 5-part structures)
+        for (let i = 0; i < 6; i++) {
+          const angle = -Math.PI * 0.85 + (i / 5) * Math.PI * 0.7;
+          const dist = 8.8;
+          const hall = new THREE.Group();
+          hall.position.set(Math.cos(angle) * dist, 0, Math.sin(angle) * dist - 1.5);
+          hall.lookAt(0, 0, 0);
+          hall.visible = false;
+
+          const body = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.8, 2.2), new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.5, roughness: 0.5 }));
+          body.position.y = 0.9;
+          body.castShadow = true;
+          hall.add(body);
+
+          const roof = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.25, 2.4), matMetalDark);
+          roof.position.y = 1.9;
+          hall.add(roof);
+
+          const stack = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.26, 1.5, 12), matOrangeRobot);
+          stack.position.set(0.7, 2.6, -0.4);
+          hall.add(stack);
+
+          const windowBand = new THREE.Mesh(new THREE.BoxGeometry(2.64, 0.28, 1.6), matCyanGlow);
+          windowBand.position.y = 1.1;
+          hall.add(windowBand);
+
+          g.add(hall);
+          factoryHalls.push(hall);
+        }
+      }
+
+      // ---- EPOCH 3: LABO FUTURISTE & DATA CENTERS IA ----
+      const aiCoreRings = [];
+      let aiCoreSphere = null;
+      const dataCenterRacks = [];
+      let ledInstanced = null;
+      const LED_ROWS = 12;
+      const LEDS_PER_RACK = 6;
+      {
+        const g = epochGroups[2];
+        const floor = new THREE.Mesh(
+          new THREE.PlaneGeometry(36, 36),
+          new THREE.MeshStandardMaterial({ map: texLabFloor, roughness: 0.18, metalness: 0.72 })
+        );
+        floor.rotation.x = -Math.PI / 2;
+        floor.receiveShadow = true;
+        g.add(floor);
+
+        // Central Holographic AI Core (Composite multi-ring gyroscope)
+        const coreGroup = new THREE.Group();
+        coreGroup.position.set(0, 0, 0);
+
+        const plinth = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.6, 0.36, 24), matMetalDark);
+        plinth.position.y = 0.18;
+        coreGroup.add(plinth);
+
+        const plinthRing = new THREE.Mesh(new THREE.TorusGeometry(1.35, 0.04, 8, 36), matCyanGlow);
+        plinthRing.rotation.x = Math.PI / 2;
+        plinthRing.position.y = 0.37;
+        coreGroup.add(plinthRing);
+
+        const holoCenter = new THREE.Group();
+        holoCenter.position.y = 1.75;
+        coreGroup.add(holoCenter);
+
+        aiCoreSphere = new THREE.Mesh(
+          new THREE.IcosahedronGeometry(0.58, 1),
+          new THREE.MeshPhysicalMaterial({
+            color: 0x38bdf8,
+            emissive: 0x0284c7,
+            emissiveIntensity: 1.5,
+            roughness: 0.1,
+            metalness: 0.2,
+            wireframe: false
+          })
+        );
+        holoCenter.add(aiCoreSphere);
+
+        const ringRadii = [0.9, 1.15, 1.4];
+        ringRadii.forEach((r, idx) => {
+          const torus = new THREE.Mesh(
+            new THREE.TorusGeometry(r, 0.032, 10, 48),
+            idx === 1 ? matGold : matCyanGlow
+          );
+          torus.rotation.set(idx * 0.7, idx * 1.1, 0);
+          holoCenter.add(torus);
+          aiCoreRings.push(torus);
+        });
+
+        g.add(coreGroup);
+        centralHeroMeshes[2] = holoCenter;
+        clickTargets[2].push(coreGroup);
+
+        // 12 Data Center Racks in semi-circle
+        for (let i = 0; i < LED_ROWS; i++) {
+          const angle = -Math.PI * 0.9 + (i / (LED_ROWS - 1)) * Math.PI * 1.8;
+          const dist = 4.6;
+          const rack = new THREE.Group();
+          rack.position.set(Math.cos(angle) * dist, 0, Math.sin(angle) * dist);
+          rack.lookAt(0, 0, 0);
+          rack.visible = false;
+
+          const body = new THREE.Mesh(new THREE.BoxGeometry(0.95, 2.4, 0.85), matMetalDark);
+          body.position.y = 1.2;
+          body.castShadow = true;
+          rack.add(body);
+
+          const trim = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.08, 0.88), matCyanGlow);
+          trim.position.y = 2.38;
+          rack.add(trim);
+
+          // Glowing data conduit on the floor pointing to core
+          const conduit = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.025, dist - 1.5), matCyanGlow);
+          conduit.position.set(0, 0.02, (dist - 1.5) * 0.5);
+          rack.add(conduit);
+
+          g.add(rack);
+          dataCenterRacks.push(rack);
+        }
+
+        // Instanced blinking server LEDs across all racks
+        const ledGeo = new THREE.BoxGeometry(0.55, 0.05, 0.04);
+        const ledMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        ledInstanced = new THREE.InstancedMesh(ledGeo, ledMat, LED_ROWS * LEDS_PER_RACK);
+        ledInstanced.frustumCulled = false;
+        g.add(ledInstanced);
+      }
+
+      // ---- EPOCH 4: LE RÉSEAU PLANÉTAIRE ----
+      let planetGroup = null;
+      const planetCities = [];
+      const planetSatellites = [];
+      let laserSegments = null;
+      {
+        const g = epochGroups[3];
+        planetGroup = new THREE.Group();
+        g.add(planetGroup);
+
+        // Starfield (THREE.Points)
+        const starCount = 900;
+        const starPos = new Float32Array(starCount * 3);
+        for (let i = 0; i < starCount; i++) {
+          const r = 24 + Math.random() * 35;
+          const theta = Math.random() * Math.PI * 2;
+          const phi = Math.acos(2 * Math.random() - 1);
+          starPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+          starPos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+          starPos[i * 3 + 2] = r * Math.cos(phi);
+        }
+        const starGeo = new THREE.BufferGeometry();
+        starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
+        const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xe0f2fe, size: 0.14, sizeAttenuation: true }));
+        g.add(stars);
+
+        // Cybernetic Planet Sphere
+        const planetMesh = new THREE.Mesh(
+          new THREE.SphereGeometry(2.5, 48, 36),
+          new THREE.MeshStandardMaterial({ map: texPlanet, roughness: 0.42, metalness: 0.35 })
+        );
+        planetGroup.add(planetMesh);
+
+        // Atmosphere glow halo
+        const atmo = new THREE.Mesh(
+          new THREE.SphereGeometry(2.64, 36, 28),
+          new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.14, side: THREE.BackSide })
+        );
+        planetGroup.add(atmo);
+
+        // Orbital holographic ring
+        const orbRing = new THREE.Mesh(new THREE.TorusGeometry(3.5, 0.025, 8, 72), matCyanGlow);
+        orbRing.rotation.x = Math.PI * 0.42;
+        planetGroup.add(orbRing);
+
+        centralHeroMeshes[3] = planetGroup;
+        clickTargets[3].push(planetMesh);
+
+        // 24 Autonomous Cities on Fibonacci Sphere
+        const totalCities = 24;
+        const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+        for (let i = 0; i < totalCities; i++) {
+          const y = 1 - (i / (totalCities - 1)) * 2;
+          const radiusAtY = Math.sqrt(1 - y * y);
+          const theta = goldenAngle * i;
+          const nx = Math.cos(theta) * radiusAtY;
+          const nz = Math.sin(theta) * radiusAtY;
+          const normal = new THREE.Vector3(nx, y, nz).normalize();
+
+          const city = new THREE.Group();
+          city.position.copy(normal).multiplyScalar(2.49);
+          city.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), normal);
+          city.visible = false;
+
+          const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.04, 8), matMetalDark);
+          pad.position.y = 0.02;
+          city.add(pad);
+          const spire = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.32, 0.08), matCyanGlow);
+          spire.position.y = 0.18;
+          city.add(spire);
+          const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), matGold);
+          beacon.position.y = 0.36;
+          city.add(beacon);
+
+          planetGroup.add(city);
+          planetCities.push({ mesh: city, localPos: city.position.clone() });
+        }
+
+        // 8 Quantum Satellites orbiting planet
+        for (let i = 0; i < 8; i++) {
+          const sat = new THREE.Group();
+          sat.visible = false;
+
+          const bus = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.16, 0.22), matGold);
+          sat.add(bus);
+          const panelL = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.02, 0.16), matCyanGlow);
+          panelL.position.x = -0.32;
+          sat.add(panelL);
+          const panelR = panelL.clone();
+          panelR.position.x = 0.32;
+          sat.add(panelR);
+
+          sat.userData = {
+            radius: 3.35 + (i % 2) * 0.45,
+            speed: 0.35 + (i % 3) * 0.12,
+            phase: (i / 8) * Math.PI * 2,
+            tilt: (i % 2 === 0 ? 1 : -1) * (0.28 + (i % 3) * 0.18)
+          };
+          planetGroup.add(sat);
+          planetSatellites.push(sat);
+        }
+
+        // Dynamic AI Data Laser Beams connecting cities & satellites
+        const maxLaserVerts = 32 * 2 * 3;
+        const laserGeo = new THREE.BufferGeometry();
+        laserGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(maxLaserVerts), 3));
+        laserSegments = new THREE.LineSegments(
+          laserGeo,
+          new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.72 })
+        );
+        laserSegments.frustumCulled = false;
+        planetGroup.add(laserSegments);
+      }
+
+      // ---- SPECIAL ENTITY: GOLDEN DRONE (5-part composite) ----
+      const droneGroup = new THREE.Group();
+      droneGroup.visible = false;
+      {
+        const hull = new THREE.Mesh(new THREE.OctahedronGeometry(0.32, 1), matGold);
+        hull.scale.set(1.25, 0.65, 1.0);
+        droneGroup.add(hull);
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 12), new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x10b981, emissiveIntensity: 2.5 }));
+        eye.position.z = 0.24;
+        droneGroup.add(eye);
+        for (let i = 0; i < 4; i++) {
+          const angle = (i / 4) * Math.PI * 2 + Math.PI / 4;
+          const rotor = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.025, 8, 16), matGold);
+          rotor.rotation.x = Math.PI / 2;
+          rotor.position.set(Math.cos(angle) * 0.44, 0.08, Math.sin(angle) * 0.44);
+          droneGroup.add(rotor);
+        }
+        const droneLight = new THREE.PointLight(0xfbbf24, 2.2, 6);
+        droneGroup.add(droneLight);
+      }
+      scene.add(droneGroup);
+
+      // ---- POOLED 3D SPARK PARTICLE SYSTEM (Zero GC) ----
+      const SPARK_COUNT = 120;
+      const sparkPositions = new Float32Array(SPARK_COUNT * 3);
+      for (let i = 0; i < SPARK_COUNT; i++) sparkPositions[i * 3 + 1] = -999;
+      const sparkVel = Array.from({ length: SPARK_COUNT }, () => new THREE.Vector3());
+      const sparkLife = new Float32Array(SPARK_COUNT);
+      let sparkCursor = 0;
+
+      const sparkGeo = new THREE.BufferGeometry();
+      sparkGeo.setAttribute("position", new THREE.BufferAttribute(sparkPositions, 3));
+      const sparkMat = new THREE.PointsMaterial({
+        color: 0xffa726,
+        size: 0.14,
+        transparent: true,
+        opacity: 0.95,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const sparkPoints = new THREE.Points(sparkGeo, sparkMat);
+      sparkPoints.frustumCulled = false;
+      scene.add(sparkPoints);
+
+      function spawnSparks(worldPos, count = 18, colorHex = 0xff9a1f) {
+        sparkMat.color.setHex(colorHex);
+        for (let i = 0; i < count; i++) {
+          const idx = sparkCursor;
+          sparkCursor = (sparkCursor + 1) % SPARK_COUNT;
+          sparkPositions[idx * 3] = worldPos.x;
+          sparkPositions[idx * 3 + 1] = worldPos.y + 0.05;
+          sparkPositions[idx * 3 + 2] = worldPos.z;
+          sparkVel[idx].set(
+            (Math.random() - 0.5) * 3.8,
+            1.6 + Math.random() * 2.8,
+            (Math.random() - 0.5) * 3.8
+          );
+          sparkLife[idx] = 0.45 + Math.random() * 0.3;
+        }
+        sparkGeo.attributes.position.needsUpdate = true;
+      }
+
+      // =========================================================================
+      // 7. SCENE SYNC, EPOCH TRANSITIONS & GOLDEN DRONE CONTROLLER
+      // =========================================================================
+      function syncDynamic3DCounts() {
+        const arms = state.assistants.robot_arm;
+        garageArms.forEach((m, i) => (m.visible = i < Math.min(8, arms)));
+        factoryArms.forEach((m, i) => (m.visible = i < Math.min(8, arms)));
+
+        const belts = state.assistants.conveyor;
+        factoryBelts.forEach((m, i) => (m.visible = i < Math.min(4, belts)));
+
+        const halls = state.assistants.chip_factory;
+        factoryHalls.forEach((m, i) => (m.visible = i < Math.min(6, halls)));
+
+        const dcs = state.assistants.data_center;
+        dataCenterRacks.forEach((m, i) => (m.visible = i < Math.min(12, dcs)));
+
+        const cities = state.assistants.auto_city;
+        planetCities.forEach((c, i) => (c.mesh.visible = i < Math.min(24, cities)));
+
+        const sats = state.assistants.orbital_grid;
+        planetSatellites.forEach((s, i) => (s.visible = i < Math.min(8, sats)));
+      }
+
+      const camGoalPos = new THREE.Vector3(...EPOCHS[0].camPos);
+      const camGoalTarget = new THREE.Vector3(...EPOCHS[0].camTarget);
+      let camTransitioning = false;
+      controls.addEventListener("start", () => {
+        camTransitioning = false;
+      });
+
+      const _bgTarget = new THREE.Color(EPOCHS[0].bg);
+      let targetFogDensity = EPOCHS[0].fogDensity;
+
+      function switchEpochVisuals(epochIdx, immediate = false) {
+        state.epoch = epochIdx;
+        const ep = EPOCHS[epochIdx];
+        epochGroups.forEach((g, idx) => (g.visible = idx === epochIdx));
+
+        _bgTarget.set(ep.bg);
+        targetFogDensity = ep.fogDensity;
+        camGoalPos.set(...ep.camPos);
+        camGoalTarget.set(...ep.camTarget);
+        controls.minDistance = ep.minDist;
+        controls.maxDistance = ep.maxDist;
+        controls.maxPolarAngle = ep.maxPolar;
+
+        if (immediate) {
+          camera.position.copy(camGoalPos);
+          controls.target.copy(camGoalTarget);
+          scene.background.copy(_bgTarget);
+          scene.fog.color.copy(_bgTarget);
+          scene.fog.density = targetFogDensity;
+        } else {
+          camTransitioning = true;
+          const flash = document.getElementById("epoch-flash");
+          flash.style.opacity = "0.85";
+          setTimeout(() => (flash.style.opacity = "0"), 140);
+        }
+
+        // Update lighting temperature per epoch
+        if (epochIdx === 0) {
+          keyLight.color.setHex(0xfff1d6);
+          hemiLight.color.setHex(0xffeedd);
+          hemiLight.groundColor.setHex(0x2a1f18);
+          rimLight.color.setHex(0x60a5fa);
+        } else if (epochIdx === 1) {
+          keyLight.color.setHex(0xf8fafc);
+          hemiLight.color.setHex(0xe2e8f0);
+          hemiLight.groundColor.setHex(0x334155);
+          rimLight.color.setHex(0xfacc15);
+        } else if (epochIdx === 2) {
+          keyLight.color.setHex(0xe0f2fe);
+          hemiLight.color.setHex(0x38bdf8);
+          hemiLight.groundColor.setHex(0x091322);
+          rimLight.color.setHex(0x06b6d4);
+        } else {
+          keyLight.color.setHex(0xffffff);
+          hemiLight.color.setHex(0x93c5fd);
+          hemiLight.groundColor.setHex(0x030712);
+          rimLight.color.setHex(0xfbbf24);
+        }
+      }
+
+      // Golden Drone Lifecycle
+      let droneActive = false;
+      let droneTimer = 0;
+      let nextDroneDelay = 50 + Math.random() * 35;
+      let droneProgress = 0;
+      const droneStart = new THREE.Vector3();
+      const droneEnd = new THREE.Vector3();
+
+      function summonGoldenDrone(fromAd = false) {
+        if (droneActive) return;
+        droneActive = true;
+        droneProgress = 0;
+        const span = state.epoch === 3 ? 6.5 : 4.8;
+        const yBase = state.epoch === 0 ? 2.2 : 2.6;
+        const side = Math.random() > 0.5 ? 1 : -1;
+        droneStart.set(-span * side, yBase, (Math.random() - 0.5) * 3.0);
+        droneEnd.set(span * side, yBase + 0.5, (Math.random() - 0.5) * 3.0);
+        droneGroup.position.copy(droneStart);
+        droneGroup.visible = true;
+        document.getElementById("drone-alert").classList.add("visible");
+        audio.playDroneAlert();
+        if (fromAd) {
+          showToast("✨ Drone Doré appelé !", "Cliquez dessus dans la scène 3D !");
+        }
+      }
+
+      function catchGoldenDrone(screenX, screenY) {
+        if (!droneActive) return;
+        droneActive = false;
+        droneGroup.visible = false;
+        document.getElementById("drone-alert").classList.remove("visible");
+        state.dronesCaught += 1;
+        spawnSparks(droneGroup.position, 32, 0xfde047);
+        audio.playDroneCatch();
+
+        const multBonus = state.prestige.tree.includes("auto_drone") ? 1.5 : 1;
+        if (Math.random() < 0.55) {
+          const reward = Math.max(350, getCps() * 45) * multBonus;
+          state.chips += reward;
+          state.totalChips += reward;
+          state.runChips += reward;
+          spawnFloatingText(screenX, screenY, `+${fmt(reward)} 💾 (Drone Doré!)`, true);
+          showToast("✨ Drone Doré intercepté !", `Bonus instantané : +${fmt(reward)} Puces`);
+        } else {
+          const dur = state.prestige.tree.includes("overclock_4x") ? 25000 : 20000;
+          const factor = state.prestige.tree.includes("overclock_4x") ? 4 : 3;
+          state.boosts.overclock3xUntil = Date.now() + dur;
+          spawnFloatingText(screenX, screenY, `⚡ OVERCLOCK x${factor} !`, true);
+          showToast(`⚡ Overclocking x${factor} !`, `Vos robots tournent ${factor}x plus vite pendant ${dur / 1000}s.`);
+        }
+        checkAchievements();
+      }
+
+      // =========================================================================
+      // 8. RAYCASTING (CLICK VS ORBIT < 8px) & FLOATING TEXT
+      // =========================================================================
+      const raycaster = new THREE.Raycaster();
+      const pointerNDC = new THREE.Vector2();
+      let pointerDownPos = { x: 0, y: 0 };
+      let heroBounce = 0;
+
+      function spawnFloatingText(x, y, text, isDrone = false) {
+        const el = document.createElement("div");
+        el.className = isDrone ? "float-pop drone" : "float-pop";
+        el.textContent = text;
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        document.getElementById("float-layer").appendChild(el);
+        setTimeout(() => el.remove(), 860);
+      }
+
+      renderer.domElement.addEventListener("pointerdown", e => {
+        pointerDownPos = { x: e.clientX, y: e.clientY };
+      });
+
+      renderer.domElement.addEventListener("pointerup", e => {
+        if (!gameStarted) return;
+        const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+        if (dist >= 8) return; // User rotated camera, not a click
+
+        const rect = renderer.domElement.getBoundingClientRect();
+        pointerNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointerNDC, camera);
+
+        // 1. Check Golden Drone first
+        if (droneActive) {
+          const droneHits = raycaster.intersectObject(droneGroup, true);
+          if (droneHits.length > 0) {
+            catchGoldenDrone(e.clientX, e.clientY);
+            return;
+          }
+        }
+
+        // 2. Check current Epoch target
+        const targets = clickTargets[state.epoch];
+        const hits = raycaster.intersectObjects(targets, true);
+        if (hits.length > 0) {
+          const gain = getClickPower();
+          state.chips += gain;
+          state.totalChips += gain;
+          state.runChips += gain;
+          state.manualClicks += 1;
+          heroBounce = 1.0;
+
+          spawnSparks(hits[0].point, 18, state.epoch >= 2 ? 0x38bdf8 : 0xff9421);
+          spawnFloatingText(e.clientX, e.clientY, `+${fmt(gain)} 💾`);
+          audio.playWeld();
+          checkAchievements();
+        }
+      });
+
+      // =========================================================================
+      // 9. UI CONTROLLER (TABS, ACHIEVEMENTS, MODALS, AUTO-SAVE)
+      // =========================================================================
+      let activeTab = "production";
+      let gameStarted = false;
+
+      function showToast(title, body) {
+        const stack = document.getElementById("toast-stack");
+        const toast = document.createElement("div");
+        toast.className = "toast";
+        toast.innerHTML = `<div style="font-size:12px;font-weight:800;color:#fde047;margin-bottom:2px;">${title}</div><div style="font-size:11px;color:#e2e8f0;">${body}</div>`;
+        stack.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = "0";
+          toast.style.transition = "opacity 240ms ease";
+          setTimeout(() => toast.remove(), 250);
+        }, 3600);
+      }
+
+      function checkAchievements() {
+        let unlockedAny = false;
+        for (const ach of ACHIEVEMENTS) {
+          if (!state.achievements.includes(ach.id) && ach.check(state)) {
+            state.achievements.push(ach.id);
+            unlockedAny = true;
+            audio.playAchievement();
+            showToast(`🏆 Succès : ${ach.name}`, `${ach.desc} (+2% prod. permanente)`);
+          }
+        }
+        if (unlockedAny) {
+          document.getElementById("ui-ach-count").textContent = `${state.achievements.length}/${ACHIEVEMENTS.length}`;
+          if (activeTab === "achievements") renderDockBody();
+        }
+      }
+
+      function buyAssistant(id) {
+        const a = ASSISTANTS.find(x => x.id === id);
+        if (!a || state.epoch < a.epochReq) return;
+        const owned = state.assistants[id];
+        let qty = 1;
+        if (state.settings.buyMode === "10") qty = 10;
+        else if (state.settings.buyMode === "max") qty = Math.max(1, getMaxAffordable(a.baseCost, owned, state.chips));
+
+        const cost = getBulkCost(a.baseCost, owned, qty);
+        if (state.chips < cost) return;
+
+        state.chips -= cost;
+        state.assistants[id] += qty;
+        audio.playPurchase();
+        syncDynamic3DCounts();
+        checkAchievements();
+        renderDockBody();
+      }
+
+      function buyAlgorithm(id) {
+        const alg = ALGORITHMS.find(x => x.id === id);
+        if (!alg || state.algorithms.includes(id) || state.epoch < alg.epochReq) return;
+        if (alg.currency === "chips") {
+          if (state.chips < alg.cost) return;
+          state.chips -= alg.cost;
+        } else {
+          if (state.flops < alg.cost) return;
+          state.flops -= alg.cost;
+        }
+        state.algorithms.push(id);
+        audio.playAlgo();
+        showToast(`📘 Algorithme compilé : ${alg.name}`, alg.desc);
+        checkAchievements();
+        updateHUD();
+        renderDockBody();
+      }
+
+      function buySingularityNode(id) {
+        const node = SINGULARITY_TREE.find(x => x.id === id);
+        if (!node || state.prestige.tree.includes(id)) return;
+        if (state.prestige.quantumCores < node.cost) return;
+        state.prestige.quantumCores -= node.cost;
+        state.prestige.tree.push(id);
+        if (id === "start_arms" && state.assistants.robot_arm < 2) {
+          state.assistants.robot_arm = 2;
+          syncDynamic3DCounts();
+        }
+        audio.playAlgo();
+        renderDockBody();
+      }
+
+      function renderDockBody() {
+        const body = document.getElementById("dock-body");
+        document.getElementById("buy-modes").style.display = activeTab === "production" ? "flex" : "none";
+
+        if (activeTab === "production") {
+          const cards = ASSISTANTS.map(a => {
+            const unlocked = state.epoch >= a.epochReq;
+            const owned = state.assistants[a.id];
+            let qty = state.settings.buyMode === "10" ? 10 : state.settings.buyMode === "max" ? Math.max(1, getMaxAffordable(a.baseCost, owned, state.chips)) : 1;
+            const cost = getBulkCost(a.baseCost, owned, qty);
+            const canAfford = unlocked && state.chips >= cost;
+            const eachCps = a.cps * getAssistantMultiplier(a.id) * getGlobalMultiplier();
+            const rateStr = a.cps > 0 ? `+${fmt(eachCps)} /s${a.flops > 0 ? ` · +${fmt(a.flops)} FLOPS/s` : ""}` : `+${fmt(a.clickBonus)} /clic`;
+
+            return `
+              <div class="item-card ${unlocked ? "" : "locked"}">
+                <div class="item-info">
+                  <div class="item-title">${a.icon} ${a.name} <span class="count-badge num">${owned}</span></div>
+                  <div class="item-desc">${unlocked ? a.desc : `Requiert : ${EPOCHS[a.epochReq].short}`}</div>
+                  <div class="item-rate num">${rateStr}</div>
+                </div>
+                <button class="btn ${canAfford ? "btn-primary" : ""} buy-btn" data-buy-ast="${a.id}" ${canAfford ? "" : "disabled"}>
+                  <span class="buy-cost num">${fmt(cost)} 💾</span>
+                  <span class="buy-qty num">Acheter x${qty}</span>
+                </button>
+              </div>`;
+          }).join("");
+          body.innerHTML = `<div class="card-grid">${cards}</div>`;
+          body.querySelectorAll("[data-buy-ast]").forEach(btn => {
+            btn.addEventListener("click", () => buyAssistant(btn.dataset.buyAst));
+          });
+        } else if (activeTab === "algorithms") {
+          const cards = ALGORITHMS.map(alg => {
+            const owned = state.algorithms.includes(alg.id);
+            const unlocked = state.epoch >= alg.epochReq;
+            const currBal = alg.currency === "chips" ? state.chips : state.flops;
+            const canBuy = !owned && unlocked && currBal >= alg.cost;
+            const currLabel = alg.currency === "chips" ? "💾" : "FLOPS";
+            let hint = "";
+            if (!owned && unlocked && alg.effect.conveyorMult && state.assistants.conveyor === 0) {
+              hint = " (Astuce : achetez un Tapis Roulant pour en profiter)";
+            } else if (!owned && unlocked && alg.effect.armMult && state.assistants.robot_arm === 0) {
+              hint = " (Astuce : achetez un Bras Robotisé pour en profiter)";
+            } else if (!owned && unlocked && alg.effect.factoryMult && state.assistants.chip_factory === 0) {
+              hint = " (Astuce : achetez une Usine de Puces pour en profiter)";
+            }
+            return `
+              <div class="item-card ${owned ? "owned" : !unlocked ? "locked" : ""}">
+                <div class="item-info">
+                  <div class="item-title">${alg.name}</div>
+                  <div class="item-desc">${unlocked ? alg.desc + hint : `Requiert : ${EPOCHS[alg.epochReq].short}`}</div>
+                </div>
+                ${
+                  owned
+                    ? `<span class="count-badge" style="background:rgba(16,185,129,0.2);color:#34d399;">ACTIF</span>`
+                    : `<button class="btn ${canBuy ? "btn-cyan" : ""} buy-btn" data-buy-alg="${alg.id}" ${canBuy ? "" : "disabled"}>
+                        <span class="buy-cost num">${fmt(alg.cost)} ${currLabel}</span>
+                        <span class="buy-qty">Compiler</span>
+                      </button>`
+                }
+              </div>`;
+          }).join("");
+          body.innerHTML = `<div class="card-grid">${cards}</div>`;
+          body.querySelectorAll("[data-buy-alg]").forEach(btn => {
+            btn.addEventListener("click", () => buyAlgorithm(btn.dataset.buyAlg));
+          });
+        } else if (activeTab === "boosts") {
+          const oc2Left = Math.max(0, Math.ceil((state.boosts.overclock2xUntil - Date.now()) / 1000));
+          body.innerHTML = `
+            <div class="card-grid">
+              <div class="item-card">
+                <div class="item-info">
+                  <div class="item-title">⚡ Overclocking x2 (3 min)</div>
+                  <div class="item-desc">Double toute votre production de Puces et de clics pendant 180 secondes (Hook AdSense Récompensé).</div>
+                  <div class="item-rate num">${oc2Left > 0 ? `Actif : ${oc2Left}s restantes` : "Disponible immédiatement"}</div>
+                </div>
+                <button id="btn-ad-boost" class="btn btn-gold buy-btn" ${oc2Left > 0 ? "disabled" : ""}>
+                  <span class="buy-cost">Activer x2</span>
+                  <span class="buy-qty">Pub / Bonus</span>
+                </button>
+              </div>
+              <div class="item-card">
+                <div class="item-info">
+                  <div class="item-title">✨ Appeler un Drone Doré</div>
+                  <div class="item-desc">Fait apparaître immédiatement un Drone Doré dans la scène 3D (Jackpot ou Overclocking x3).</div>
+                  <div class="item-rate num">Drones attrapés : ${state.dronesCaught}</div>
+                </div>
+                <button id="btn-ad-drone" class="btn btn-gold buy-btn" ${droneActive ? "disabled" : ""}>
+                  <span class="buy-cost">${droneActive ? "En vol..." : "Appeler"}</span>
+                  <span class="buy-qty">Pub / Bonus</span>
+                </button>
+              </div>
+            </div>`;
+          document.getElementById("btn-ad-boost")?.addEventListener("click", onAdRewardBoost);
+          document.getElementById("btn-ad-drone")?.addEventListener("click", () => {
+            summonGoldenDrone(true);
+            renderDockBody();
+          });
+        } else if (activeTab === "achievements") {
+          const cards = ACHIEVEMENTS.map(ach => {
+            const ok = state.achievements.includes(ach.id);
+            return `
+              <div class="ach-card ${ok ? "unlocked" : ""}">
+                <div class="ach-icon">${ok ? ach.icon : "🔒"}</div>
+                <div class="item-info">
+                  <div class="item-title">${ach.name}</div>
+                  <div class="item-desc">${ach.desc}</div>
+                </div>
+              </div>`;
+          }).join("");
+          body.innerHTML = `<div class="card-grid">${cards}</div>`;
+        } else if (activeTab === "singularity") {
+          const pending = getPendingQuantumCores();
+          const treeHtml = SINGULARITY_TREE.map(node => {
+            const owned = state.prestige.tree.includes(node.id);
+            const canBuy = !owned && state.prestige.quantumCores >= node.cost;
+            return `
+              <div class="item-card ${owned ? "owned" : ""}">
+                <div class="item-info">
+                  <div class="item-title">⚛️ ${node.name}</div>
+                  <div class="item-desc">${node.desc}</div>
+                </div>
+                ${
+                  owned
+                    ? `<span class="count-badge" style="background:rgba(16,185,129,0.2);color:#34d399;">ACQUIS</span>`
+                    : `<button class="btn ${canBuy ? "btn-cyan" : ""} buy-btn" data-buy-sing="${node.id}" ${canBuy ? "" : "disabled"}>
+                        <span class="buy-cost num">${node.cost} Cœur(s)</span>
+                        <span class="buy-qty">Débloquer</span>
+                      </button>`
+                }
+              </div>`;
+          }).join("");
+
+          body.innerHTML = `
+            <div class="prestige-banner">
+              <div>
+                <div style="font-size:14px;font-weight:800;color:#f3e8ff;">Cœurs Quantiques : <span class="num">${state.prestige.quantumCores}</span> (+${state.prestige.quantumCores * 25}% permanent)</div>
+                <div style="font-size:12px;color:#cbd5e1;">Seuil Singularité : ${fmt(PRESTIGE_THRESHOLD)} Puces sur ce cycle · Gain au Reboot : <strong class="num" style="color:#fde047;">+${pending} Cœur(s)</strong></div>
+              </div>
+              <button id="btn-open-prestige" class="btn btn-cyan" ${pending > 0 ? "" : "disabled"}>🌌 Reboot V2.0 (+${pending})</button>
+            </div>
+            <div class="card-grid">${treeHtml}</div>`;
+          document.getElementById("btn-open-prestige")?.addEventListener("click", () => {
+            document.getElementById("prestige-msg").textContent =
+              `Vous allez redémarrer au Garage en conservant vos succès et votre Arbre de Singularité, tout en recevant +${getPendingQuantumCores()} Cœur(s) Quantique(s) (+25% de production permanente chacun).`;
+            document.getElementById("modal-prestige").classList.add("open");
+          });
+          body.querySelectorAll("[data-buy-sing]").forEach(btn => {
+            btn.addEventListener("click", () => buySingularityNode(btn.dataset.buySing));
+          });
+        } else if (activeTab === "system") {
+          body.innerHTML = `
+            <div class="system-grid">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button id="btn-sys-save" class="btn btn-primary btn-sm">💾 Sauvegarder maintenant</button>
+                <button id="btn-sys-export" class="btn btn-sm">📤 Exporter JSON</button>
+                <button id="btn-sys-import" class="btn btn-cyan btn-sm">📥 Importer JSON</button>
+                <button id="btn-sys-reset" class="btn btn-danger btn-sm">🗑️ Réinitialiser</button>
+              </div>
+              <textarea id="save-json-box" class="save-area" placeholder="Collez ici une sauvegarde JSON exportée pour l'importer..."></textarea>
+            </div>`;
+          document.getElementById("btn-sys-save").addEventListener("click", () => {
+            saveState();
+            showToast("💾 Sauvegarde effectuée", "Progression enregistrée dans le navigateur.");
+          });
+          document.getElementById("btn-sys-export").addEventListener("click", () => {
+            saveState();
+            document.getElementById("save-json-box").value = localStorage.getItem(SAVE_KEY) || "";
+          });
+          document.getElementById("btn-sys-import").addEventListener("click", () => {
+            try {
+              const raw = document.getElementById("save-json-box").value.trim();
+              if (!raw) return;
+              const parsed = JSON.parse(raw);
+              if (typeof parsed.chips !== "number") throw new Error("Format invalide");
+              localStorage.setItem(SAVE_KEY, raw);
+              loadState();
+              switchEpochVisuals(state.epoch, true);
+              syncDynamic3DCounts();
+              checkAchievements();
+              renderDockBody();
+              showToast("📥 Sauvegarde importée !", "Votre partie a été restaurée.");
+            } catch {
+              showToast("⚠️ Import échoué", "Le texte JSON fourni est invalide.");
+            }
+          });
+          document.getElementById("btn-sys-reset").addEventListener("click", () => {
+            document.getElementById("modal-reset").classList.add("open");
+          });
+        }
+      }
+
+      // Wire static HUD controls
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeTab = btn.dataset.tab;
+          renderDockBody();
+        });
+      });
+
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.settings.buyMode = btn.dataset.mode;
+          renderDockBody();
+        });
+      });
+
+      function toggleDockCollapse() {
+        state.settings.hudCollapsed = !state.settings.hudCollapsed;
+        const wrap = document.getElementById("dock-wrapper");
+        wrap.classList.toggle("collapsed", state.settings.hudCollapsed);
+        document.getElementById("dock-toggle-label").textContent = state.settings.hudCollapsed
+          ? "▴ Ouvrir le panneau (H)"
+          : "▾ Masquer le panneau (H)";
+      }
+
+      document.getElementById("btn-dock-toggle").addEventListener("click", toggleDockCollapse);
+
+      document.getElementById("btn-mute").addEventListener("click", () => {
+        state.settings.muted = !state.settings.muted;
+        document.getElementById("btn-mute").textContent = state.settings.muted ? "🔇 Muet" : "🔊 Son";
+        saveState();
+      });
+
+      document.getElementById("btn-evolve").addEventListener("click", () => {
+        const nextEp = EPOCHS[state.epoch + 1];
+        if (!nextEp || state.chips < nextEp.unlockCost) return;
+        state.chips -= nextEp.unlockCost;
+        switchEpochVisuals(nextEp.id, false);
+        audio.playEpoch();
+        checkAchievements();
+        renderDockBody();
+        showToast(`🚀 ${nextEp.name}`, nextEp.targetHint);
+      });
+
+      document.getElementById("btn-offline-claim").addEventListener("click", () => {
+        state.chips += pendingOfflineChips;
+        state.totalChips += pendingOfflineChips;
+        state.runChips += pendingOfflineChips;
+        pendingOfflineChips = 0;
+        document.getElementById("modal-offline").classList.remove("open");
+        audio.playPurchase();
+      });
+      document.getElementById("btn-offline-double").addEventListener("click", onAdDoubleOffline);
+
+      document.getElementById("btn-prestige-cancel").addEventListener("click", () => {
+        document.getElementById("modal-prestige").classList.remove("open");
+      });
+      document.getElementById("btn-prestige-confirm").addEventListener("click", onPrestige);
+
+      document.getElementById("btn-reset-cancel").addEventListener("click", () => {
+        document.getElementById("modal-reset").classList.remove("open");
+      });
+      document.getElementById("btn-reset-confirm").addEventListener("click", () => {
+        localStorage.removeItem(SAVE_KEY);
+        state = createDefaultState();
+        document.getElementById("modal-reset").classList.remove("open");
+        switchEpochVisuals(0, true);
+        syncDynamic3DCounts();
+        renderDockBody();
+        showToast("🔄 Partie réinitialisée", "Retour au Garage en bois.");
+      });
+
+      // Start Game from Title Screen
+      function startGame() {
+        if (gameStarted) return;
+        gameStarted = true;
+        document.getElementById("title-screen").classList.add("hidden");
+        document.getElementById("hud-layer").classList.remove("hidden");
+        audio.ensure();
+        renderDockBody();
+      }
+
+      document.getElementById("btn-start").addEventListener("click", startGame);
+      window.addEventListener("keydown", e => {
+        if (e.target && (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT")) return;
+        if (!gameStarted && (e.key === "Enter" || e.key === " ")) {
+          e.preventDefault();
+          startGame();
+        } else if (gameStarted && (e.key === "h" || e.key === "H")) {
+          toggleDockCollapse();
+        }
+      });
+
+      // =========================================================================
+      // 10. INITIALIZE SAVED STATE & OFFLINE PROGRESS
+      // =========================================================================
+      const loaded = loadState();
+      if (loaded) {
+        switchEpochVisuals(state.epoch, true);
+        syncDynamic3DCounts();
+        document.getElementById("ui-ach-count").textContent = `${state.achievements.length}/${ACHIEVEMENTS.length}`;
+        document.getElementById("btn-mute").textContent = state.settings.muted ? "🔇 Muet" : "🔊 Son";
+        if (state.settings.hudCollapsed) {
+          document.getElementById("dock-wrapper").classList.add("collapsed");
+          document.getElementById("dock-toggle-label").textContent = "▴ Ouvrir le panneau (H)";
+        }
+        document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === state.settings.buyMode));
+
+        // Offline Gains check (> 60s)
+        const elapsedSec = Math.floor((Date.now() - (loaded.lastSavedAt || Date.now())) / 1000);
+        const cpsNow = getCps();
+        if (elapsedSec >= 60 && cpsNow > 0) {
+          const cappedSec = Math.min(elapsedSec, 86400); // max 24h
+          pendingOfflineChips = Math.floor(cpsNow * cappedSec * 0.75);
+          if (pendingOfflineChips > 0) {
+            const h = Math.floor(cappedSec / 3600);
+            const m = Math.floor((cappedSec % 3600) / 60);
+            document.getElementById("offline-msg").textContent =
+              `Pendant votre absence (${h}h ${m}m), vos robots ont produit ${fmt(pendingOfflineChips)} Puces !`;
+            document.getElementById("modal-offline").classList.add("open");
+          }
+        }
+      }
+
+      // =========================================================================
+      // 11. MAIN 60FPS GAME & RENDER LOOP (Zero-GC, Damp, SoftwareGL Pacing)
+      // =========================================================================
+      const clock = new THREE.Clock();
+      const _v1 = new THREE.Vector3();
+      const _v2 = new THREE.Vector3();
+      const _m1 = new THREE.Matrix4();
+      const _c1 = new THREE.Color();
+      let hudRefreshTimer = 0;
+      let autoSaveTimer = 0;
+      let frameId = 0;
+
+      if (!isSoftwareGl) {
+        renderer.compile(scene, camera);
+      }
+
+      window.addEventListener("resize", () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      function afterDraw(cb) {
+        const gl = renderer.getContext();
+        const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+        gl.flush();
+        const poll = () => {
+          const st = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
+          if (st === gl.UNSIGNALED) {
+            frameId = window.setTimeout(poll, 5);
+          } else {
+            gl.deleteSync(sync);
+            frameId = window.setTimeout(cb, 80);
+          }
+        };
+        frameId = window.setTimeout(poll, 5);
+      }
+
+      function updateHUD() {
+        const cps = getCps();
+        const flopsPs = getFlopsPs();
+        document.getElementById("ui-chips").textContent = fmt(state.chips);
+        document.getElementById("ui-cps").textContent = `+${fmt(cps)} /s`;
+        document.getElementById("ui-click").textContent = fmt(getClickPower());
+        document.getElementById("ui-mult").textContent = `Bonus x${getGlobalMultiplier().toFixed(2)}`;
+
+        const showFlops = state.epoch >= 2 || state.totalFlops > 0 || state.assistants.data_center > 0;
+        document.getElementById("ui-flops-sep").style.display = showFlops ? "block" : "none";
+        document.getElementById("ui-flops-box").style.display = showFlops ? "flex" : "none";
+        if (showFlops) {
+          document.getElementById("ui-flops").textContent = fmt(state.flops);
+          document.getElementById("ui-flops-ps").textContent = `+${fmt(flopsPs)} /s`;
+        }
+
+        // Overclock badge
+        const now = Date.now();
+        const oc3 = Math.max(0, Math.ceil((state.boosts.overclock3xUntil - now) / 1000));
+        const oc2 = Math.max(0, Math.ceil((state.boosts.overclock2xUntil - now) / 1000));
+        const ocBadge = document.getElementById("ui-oc-badge");
+        if (oc3 > 0 || oc2 > 0) {
+          const factor = (oc3 > 0 ? (state.prestige.tree.includes("overclock_4x") ? 4 : 3) : 1) * (oc2 > 0 ? 2 : 1);
+          ocBadge.textContent = `⚡ OVERCLOCK x${factor} · ${Math.max(oc3, oc2)}s`;
+          ocBadge.classList.add("active");
+        } else {
+          ocBadge.classList.remove("active");
+        }
+
+        // Epoch Progress & Evolve Button
+        const ep = EPOCHS[state.epoch];
+        const nextEp = EPOCHS[state.epoch + 1];
+        document.getElementById("ui-epoch-name").textContent = ep.short;
+        const evolveBtn = document.getElementById("btn-evolve");
+        if (nextEp) {
+          const pct = Math.min(100, Math.floor((state.chips / nextEp.unlockCost) * 100));
+          document.getElementById("ui-epoch-pct").textContent = `${pct}%`;
+          document.getElementById("ui-epoch-bar").style.width = `${pct}%`;
+          if (state.chips >= nextEp.unlockCost) {
+            evolveBtn.style.display = "inline-flex";
+            evolveBtn.textContent = `ÉVOLUER (${fmt(nextEp.unlockCost)}) →`;
+          } else {
+            evolveBtn.style.display = "none";
+          }
+        } else {
+          const pct = Math.min(100, Math.floor((state.runChips / PRESTIGE_THRESHOLD) * 100));
+          document.getElementById("ui-epoch-pct").textContent = `Sing. ${pct}%`;
+          document.getElementById("ui-epoch-bar").style.width = `${pct}%`;
+          evolveBtn.style.display = "none";
+        }
+      }
+
+      function tick() {
+        const dt = Math.min(clock.getDelta(), 0.05);
+        const t = clock.elapsedTime;
+        const speed = getVisualSpeedFactor();
+
+        // 1. Idle Production Tick
+        if (gameStarted) {
+          const dChips = getCps() * dt;
+          const dFlops = getFlopsPs() * dt;
+          state.chips += dChips;
+          state.totalChips += dChips;
+          state.runChips += dChips;
+          state.flops += dFlops;
+          state.totalFlops += dFlops;
+          state.playTime += dt;
+
+          // Golden Drone Spawner
+          if (!droneActive) {
+            droneTimer += dt;
+            const multFreq = state.prestige.tree.includes("auto_drone") ? 0.6 : 1;
+            if (droneTimer >= nextDroneDelay * multFreq) {
+              droneTimer = 0;
+              nextDroneDelay = 45 + Math.random() * 45;
+              summonGoldenDrone(false);
+            }
+          }
+        }
+
+        // 2. Title Screen gentle live pan or Smooth Epoch Camera Transition
+        if (!gameStarted) {
+          const ang = t * 0.22;
+          camera.position.set(Math.cos(ang) * 4.8, 2.9, Math.sin(ang) * 4.8);
+          controls.target.set(0, 0.9, 0);
+        } else if (camTransitioning) {
+          camera.position.x = THREE.MathUtils.damp(camera.position.x, camGoalPos.x, 4.0, dt);
+          camera.position.y = THREE.MathUtils.damp(camera.position.y, camGoalPos.y, 4.0, dt);
+          camera.position.z = THREE.MathUtils.damp(camera.position.z, camGoalPos.z, 4.0, dt);
+          controls.target.x = THREE.MathUtils.damp(controls.target.x, camGoalTarget.x, 4.0, dt);
+          controls.target.y = THREE.MathUtils.damp(controls.target.y, camGoalTarget.y, 4.0, dt);
+          controls.target.z = THREE.MathUtils.damp(controls.target.z, camGoalTarget.z, 4.0, dt);
+          if (camera.position.distanceTo(camGoalPos) < 0.05) camTransitioning = false;
+        }
+        controls.update();
+
+        // Smooth sky/fog color blend
+        scene.background.lerp(_bgTarget, 1 - Math.exp(-3 * dt));
+        scene.fog.color.copy(scene.background);
+        scene.fog.density = THREE.MathUtils.damp(scene.fog.density, targetFogDensity, 3, dt);
+
+        // Hero click bounce decay
+        if (heroBounce > 0.001) {
+          heroBounce = THREE.MathUtils.damp(heroBounce, 0, 14, dt);
+        }
+        const hero = centralHeroMeshes[state.epoch];
+        if (hero) {
+          const s = (state.epoch === 1 ? 1.2 : 1.0) + heroBounce * 0.1;
+          hero.scale.setScalar(s);
+        }
+
+        // 3. Epoch-specific 3D Animations
+        if (state.epoch === 0) {
+          // Garage arms auto-welding
+          for (const arm of garageArms) {
+            if (!arm.visible) continue;
+            const ud = arm.userData;
+            const ph = t * 2.8 * speed + ud.phase;
+            ud.turret.rotation.y = Math.sin(ph * 0.5) * 0.25;
+            ud.lowerPivot.rotation.x = 0.35 + Math.sin(ph) * 0.16;
+            ud.elbowPivot.rotation.x = 0.85 + Math.cos(ph * 2) * 0.22;
+            const flash = Math.max(0, Math.sin(ph * 4));
+            ud.tipMat.emissiveIntensity = 1.2 + flash * 3.5;
+          }
+          if (garageLampLight) {
+            garageLampLight.intensity = 3.1 + Math.sin(t * 7) * 0.08;
+          }
+        } else if (state.epoch === 1) {
+          // Conveyor belt scrolling & moving robot parts (accelerated by Tapis Haute Vélocité)
+          const beltSpeed = speed * Math.min(6, getAssistantMultiplier("conveyor"));
+          texBelt.offset.x -= dt * 0.85 * beltSpeed;
+          for (const belt of factoryBelts) {
+            if (!belt.visible) continue;
+            for (const roller of belt.userData.rollers) {
+              roller.rotation.z -= dt * 4.2 * beltSpeed;
+            }
+            for (const item of belt.userData.items) {
+              item.t = (item.t + dt * 0.28 * beltSpeed) % 1;
+              item.mesh.position.x = (item.t - 0.5) * 3.1;
+            }
+          }
+          for (const arm of factoryArms) {
+            if (!arm.visible) continue;
+            const ud = arm.userData;
+            const ph = t * 3.2 * speed + ud.phase;
+            ud.turret.rotation.y = Math.sin(ph * 0.6) * 0.3;
+            ud.lowerPivot.rotation.x = 0.4 + Math.sin(ph) * 0.18;
+            ud.elbowPivot.rotation.x = 0.78 + Math.cos(ph * 2) * 0.2;
+          }
+        } else if (state.epoch === 2) {
+          // Holographic AI Core rotation
+          if (aiCoreSphere) {
+            aiCoreSphere.rotation.y += dt * 0.8 * speed;
+            aiCoreSphere.rotation.x += dt * 0.35 * speed;
+          }
+          aiCoreRings.forEach((ring, i) => {
+            ring.rotation.x += dt * (0.5 + i * 0.25) * speed;
+            ring.rotation.y += dt * (0.7 - i * 0.2) * speed;
+          });
+          // Data Center blinking LEDs
+          if (ledInstanced) {
+            let idx = 0;
+            for (let r = 0; r < LED_ROWS; r++) {
+              const rack = dataCenterRacks[r];
+              const vis = rack.visible;
+              for (let l = 0; l < LEDS_PER_RACK; l++) {
+                if (!vis) {
+                  _m1.makeScale(0, 0, 0);
+                } else {
+                  _v1.set(0, 0.55 + l * 0.28, 0.43).applyQuaternion(rack.quaternion).add(rack.position);
+                  _m1.compose(_v1, rack.quaternion, _v2.set(1, 1, 1));
+                  const blink = Math.sin(t * (5 + l) * speed + r * 1.7) > 0 ? 1 : 0.2;
+                  _c1.setRGB(0.1 * blink, 0.78 * blink, 1.0 * blink);
+                  ledInstanced.setColorAt(idx, _c1);
+                }
+                ledInstanced.setMatrixAt(idx, _m1);
+                idx++;
+              }
+            }
+            ledInstanced.instanceMatrix.needsUpdate = true;
+            if (ledInstanced.instanceColor) ledInstanced.instanceColor.needsUpdate = true;
+          }
+        } else if (state.epoch === 3 && planetGroup) {
+          // Cybernetic Planet rotation, orbiting satellites & data laser beams
+          planetGroup.rotation.y += dt * 0.14 * speed;
+          planetSatellites.forEach(sat => {
+            if (!sat.visible) return;
+            const ud = sat.userData;
+            const ang = t * ud.speed * speed + ud.phase;
+            sat.position.set(
+              Math.cos(ang) * ud.radius,
+              Math.sin(ang * 1.2) * ud.radius * Math.sin(ud.tilt),
+              Math.sin(ang) * ud.radius
+            );
+            sat.lookAt(0, 0, 0);
+          });
+          if (laserSegments) {
+            const posAttr = laserSegments.geometry.attributes.position;
+            let ptr = 0;
+            const activeCities = planetCities.filter(c => c.mesh.visible);
+            const activeSats = planetSatellites.filter(s => s.visible);
+            for (let i = 0; i < Math.min(16, activeCities.length); i++) {
+              const cA = activeCities[i].localPos;
+              const cB = activeSats.length > 0 ? activeSats[i % activeSats.length].position : activeCities[(i + 1) % activeCities.length].localPos;
+              posAttr.array[ptr++] = cA.x;
+              posAttr.array[ptr++] = cA.y;
+              posAttr.array[ptr++] = cA.z;
+              posAttr.array[ptr++] = cB.x;
+              posAttr.array[ptr++] = cB.y;
+              posAttr.array[ptr++] = cB.z;
+            }
+            while (ptr < posAttr.array.length) posAttr.array[ptr++] = 0;
+            posAttr.needsUpdate = true;
+          }
+        }
+
+        // 4. Golden Drone Flight
+        if (droneActive) {
+          droneProgress += dt * 0.085;
+          if (droneProgress >= 1) {
+            droneActive = false;
+            droneGroup.visible = false;
+            document.getElementById("drone-alert").classList.remove("visible");
+          } else {
+            droneGroup.position.lerpVectors(droneStart, droneEnd, droneProgress);
+            droneGroup.position.y += Math.sin(droneProgress * Math.PI * 3) * 0.42;
+            droneGroup.rotation.y += dt * 2.8;
+          }
+        }
+
+        // 5. Update 3D Spark Pool
+        let sparksDirty = false;
+        for (let i = 0; i < SPARK_COUNT; i++) {
+          if (sparkLife[i] > 0) {
+            sparkLife[i] -= dt;
+            sparkVel[i].y -= 7.5 * dt;
+            sparkPositions[i * 3] += sparkVel[i].x * dt;
+            sparkPositions[i * 3 + 1] += sparkVel[i].y * dt;
+            sparkPositions[i * 3 + 2] += sparkVel[i].z * dt;
+            if (sparkLife[i] <= 0) {
+              sparkPositions[i * 3 + 1] = -999;
+            }
+            sparksDirty = true;
+          }
+        }
+        if (sparksDirty) sparkGeo.attributes.position.needsUpdate = true;
+
+        // 6. Periodic HUD refresh & 5s Auto-Save
+        if (gameStarted) {
+          hudRefreshTimer += dt;
+          if (hudRefreshTimer >= 0.12) {
+            hudRefreshTimer = 0;
+            updateHUD();
+            checkAchievements();
+            if (activeTab === "production" || activeTab === "algorithms" || activeTab === "singularity") {
+              // Refresh disabled/affordability states cleanly without destroying scroll
+              const body = document.getElementById("dock-body");
+              body.querySelectorAll("[data-buy-ast]").forEach(btn => {
+                const a = ASSISTANTS.find(x => x.id === btn.dataset.buyAst);
+                if (!a) return;
+                const unlocked = state.epoch >= a.epochReq;
+                const owned = state.assistants[a.id];
+                const qty = state.settings.buyMode === "10" ? 10 : state.settings.buyMode === "max" ? Math.max(1, getMaxAffordable(a.baseCost, owned, state.chips)) : 1;
+                const cost = getBulkCost(a.baseCost, owned, qty);
+                const ok = unlocked && state.chips >= cost;
+                btn.disabled = !ok;
+                btn.classList.toggle("btn-primary", ok);
+                if (state.settings.buyMode === "max") {
+                  btn.querySelector(".buy-cost").textContent = `${fmt(cost)} 💾`;
+                  btn.querySelector(".buy-qty").textContent = `Acheter x${qty}`;
+                }
+              });
+              body.querySelectorAll("[data-buy-alg]").forEach(btn => {
+                const alg = ALGORITHMS.find(x => x.id === btn.dataset.buyAlg);
+                if (!alg) return;
+                const unlocked = state.epoch >= alg.epochReq;
+                const bal = alg.currency === "chips" ? state.chips : state.flops;
+                const ok = unlocked && bal >= alg.cost;
+                btn.disabled = !ok;
+                btn.classList.toggle("btn-cyan", ok);
+              });
+              const prestigeBtn = document.getElementById("btn-open-prestige");
+              if (prestigeBtn) {
+                const pending = getPendingQuantumCores();
+                prestigeBtn.disabled = pending <= 0;
+                prestigeBtn.textContent = `🌌 Reboot V2.0 (+${pending})`;
+              }
+            } else if (activeTab === "boosts") {
+              const oc2Left = Math.max(0, Math.ceil((state.boosts.overclock2xUntil - Date.now()) / 1000));
+              const adBoostBtn = document.getElementById("btn-ad-boost");
+              if (adBoostBtn) adBoostBtn.disabled = oc2Left > 0;
+              const adDroneBtn = document.getElementById("btn-ad-drone");
+              if (adDroneBtn) {
+                adDroneBtn.disabled = droneActive;
+                adDroneBtn.querySelector(".buy-cost").textContent = droneActive ? "En vol..." : "Appeler";
+              }
+            }
+          }
+
+          autoSaveTimer += dt;
+          if (autoSaveTimer >= 5) {
+            autoSaveTimer = 0;
+            saveState();
+          }
+        }
+
+        renderer.render(scene, camera);
+        if (isSoftwareGl) afterDraw(tick);
+        else frameId = requestAnimationFrame(tick);
+      }
+
+      tick();
+    </script>
+  </body>
+</html>

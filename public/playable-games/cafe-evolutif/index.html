@@ -1,0 +1,3080 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Café Évolutif : De la Charrette à la Galaxie</title>
+    <meta name="description" content="Jeu Idle Clicker HTML5 Canvas 2D complet en français : développez votre charrette à café en salon cosy, empire urbain et station galactique." />
+    <meta property="og:title" content="Café Évolutif : De la Charrette à la Galaxie" />
+    <meta property="og:description" content="Jeu Idle Clicker HTML5 Canvas 2D complet en français : développez votre charrette à café en salon cosy, empire urbain et station galactique." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg-canvas: #FAF6F0;
+        --bg-surface: #FFFFFF;
+        --bg-subtle: #F2EAE0;
+        --bg-hover: #EAE0D2;
+        --text-main: #2D1A0E;
+        --text-muted: #755643;
+        --border-hairline: rgba(59, 35, 20, 0.12);
+        --accent-espresso: #3B2314;
+        --accent-gold: #D97706;
+        --accent-gold-bg: #FEF3C7;
+        --accent-mint: #10B981;
+        --accent-mint-dark: #059669;
+        --accent-mint-bg: #D1FAE5;
+        --accent-danger: #DC2626;
+        --shadow-sm: 0 2px 8px rgba(45, 26, 14, 0.06);
+        --shadow-md: 0 8px 24px rgba(45, 26, 14, 0.12);
+        --font-display: 'Fraunces', Georgia, serif;
+        --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      }
+
+      body.era-4 {
+        --bg-canvas: #12101E;
+        --bg-surface: #1B182C;
+        --bg-subtle: #25213B;
+        --bg-hover: #2F2A4A;
+        --text-main: #F5F3FF;
+        --text-muted: #B6AED6;
+        --border-hairline: rgba(196, 181, 253, 0.16);
+        --accent-espresso: #F59E0B;
+        --accent-gold: #FBBF24;
+        --accent-gold-bg: rgba(245, 158, 11, 0.18);
+        --accent-mint: #34D399;
+        --accent-mint-dark: #10B981;
+        --accent-mint-bg: rgba(52, 211, 153, 0.16);
+        --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+        --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+      }
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: var(--bg-canvas);
+        color: var(--text-main);
+        font-family: var(--font-sans);
+        line-height: 1.45;
+        transition: background-color 0.6s ease, color 0.4s ease;
+        user-select: none;
+      }
+
+      .tabular {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* App Shell */
+      .app-shell {
+        display: flex;
+        flex-direction: column;
+        width: 100vw;
+        height: 100dvh;
+        overflow: hidden;
+      }
+
+      /* Top Header Bar */
+      .top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 16px;
+        background: var(--bg-surface);
+        border-bottom: 1px solid var(--border-hairline);
+        flex-shrink: 0;
+        z-index: 20;
+      }
+
+      .brand-zone {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .brand-title {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.05rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        letter-spacing: -0.01em;
+      }
+
+      .era-meta {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        white-space: nowrap;
+      }
+
+      .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .icon-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-width: 40px;
+        min-height: 40px;
+        padding: 0 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border-hairline);
+        background: var(--bg-subtle);
+        color: var(--text-main);
+        font-family: var(--font-sans);
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: transform 0.12s ease, background-color 0.15s ease;
+      }
+
+      .icon-btn:hover {
+        background: var(--bg-hover);
+      }
+
+      .icon-btn:active {
+        transform: scale(0.96);
+      }
+
+      .icon-btn:focus-visible, .primary-btn:focus-visible, .tab-btn:focus-visible, .buy-btn:focus-visible {
+        outline: 2px solid var(--accent-gold);
+        outline-offset: 2px;
+      }
+
+      /* Main Split Layout */
+      .main-grid {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+      }
+
+      /* Scene Pane (Mobile Top 40%, Desktop Left 58%) */
+      .scene-pane {
+        position: relative;
+        height: 40dvh;
+        min-height: 240px;
+        display: flex;
+        flex-direction: column;
+        background: #EFE4D4;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+
+      .scene-canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        cursor: pointer;
+      }
+
+      /* Floating HUD on Scene (Zero occlusion, pointer-events: none on wrapper) */
+      .scene-hud-top {
+        position: absolute;
+        top: 10px;
+        left: 12px;
+        right: 12px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        pointer-events: none;
+        z-index: 5;
+      }
+
+      .wallet-panel {
+        background: rgba(255, 255, 255, 0.92);
+        color: #2D1A0E;
+        padding: 8px 14px;
+        border-radius: 12px;
+        border: 1px solid rgba(59, 35, 20, 0.12);
+        box-shadow: var(--shadow-sm);
+        pointer-events: auto;
+      }
+
+      body.era-4 .wallet-panel {
+        background: rgba(27, 24, 44, 0.9);
+        color: #F5F3FF;
+        border-color: rgba(196, 181, 253, 0.2);
+      }
+
+      .wallet-coins {
+        font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+        font-weight: 700;
+        line-height: 1.15;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .wallet-sub {
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        margin-top: 2px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .boost-strip {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 6px;
+        pointer-events: auto;
+      }
+
+      .boost-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 36px;
+        padding: 6px 11px;
+        border-radius: 10px;
+        border: 1px solid rgba(217, 119, 6, 0.35);
+        background: rgba(255, 251, 235, 0.94);
+        color: #78350F;
+        font-family: var(--font-sans);
+        font-size: 0.75rem;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        box-shadow: var(--shadow-sm);
+        transition: transform 0.12s ease, opacity 0.15s ease;
+      }
+
+      body.era-4 .boost-btn {
+        background: rgba(30, 27, 50, 0.92);
+        color: #FDE68A;
+        border-color: rgba(251, 191, 36, 0.4);
+      }
+
+      .boost-btn:hover:not(:disabled) {
+        transform: translateY(-1px);
+      }
+
+      .boost-btn:disabled {
+        opacity: 0.72;
+        cursor: default;
+      }
+
+      /* Active Frenzy / Ad Boost Countdown Bar */
+      .timers-stack {
+        position: absolute;
+        top: 76px;
+        left: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        pointer-events: none;
+        z-index: 5;
+      }
+
+      .timer-banner {
+        display: none;
+        align-items: center;
+        gap: 8px;
+        background: rgba(217, 119, 6, 0.94);
+        color: #FFFBEB;
+        padding: 5px 10px;
+        border-radius: 8px;
+        font-size: 0.76rem;
+        font-weight: 700;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .timer-banner.active {
+        display: inline-flex;
+      }
+
+      .timer-banner.ad-boost {
+        background: rgba(5, 150, 105, 0.94);
+      }
+
+      .timer-bar-track {
+        width: 64px;
+        height: 6px;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 3px;
+        overflow: hidden;
+      }
+
+      .timer-bar-fill {
+        height: 100%;
+        background: #FFFFFF;
+        width: 100%;
+        transform-origin: left;
+      }
+
+      /* Bottom Brew Action Bar on Scene */
+      .scene-bottom-bar {
+        position: absolute;
+        bottom: 10px;
+        left: 12px;
+        right: 12px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 10px;
+        pointer-events: none;
+        z-index: 5;
+      }
+
+      .brew-cta {
+        pointer-events: auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 46px;
+        padding: 10px 18px;
+        border-radius: 12px;
+        border: 2px solid rgba(255, 255, 255, 0.25);
+        background: linear-gradient(135deg, #4B2B17 0%, #2D1A0E 100%);
+        color: #FFFBEB;
+        font-family: var(--font-sans);
+        font-size: 0.92rem;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: var(--shadow-md);
+        white-space: nowrap;
+        transition: transform 0.1s ease, filter 0.15s ease;
+      }
+
+      body.era-4 .brew-cta {
+        background: linear-gradient(135deg, #D97706 0%, #92400E 100%);
+      }
+
+      .brew-cta:hover {
+        filter: brightness(1.08);
+      }
+
+      .brew-cta:active {
+        transform: scale(0.95);
+      }
+
+      .plantation-badge {
+        display: none;
+        pointer-events: auto;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: 10px;
+        background: rgba(16, 185, 129, 0.92);
+        color: #FFFFFF;
+        font-size: 0.76rem;
+        font-weight: 700;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .plantation-badge.visible {
+        display: inline-flex;
+      }
+
+      /* Right / Bottom Management Pane */
+      .panel-pane {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
+        background: var(--bg-canvas);
+        border-top: 1px solid var(--border-hairline);
+      }
+
+      .tabs-nav {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 8px 12px;
+        background: var(--bg-surface);
+        border-bottom: 1px solid var(--border-hairline);
+        overflow-x: auto;
+        flex-shrink: 0;
+        scrollbar-width: none;
+      }
+
+      .tabs-nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .tab-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 40px;
+        padding: 0 12px;
+        border-radius: 10px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--text-muted);
+        font-family: var(--font-sans);
+        font-size: 0.83rem;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 0.15s ease, color 0.15s ease;
+      }
+
+      .tab-btn:hover {
+        background: var(--bg-subtle);
+        color: var(--text-main);
+      }
+
+      .tab-btn.active {
+        background: var(--accent-espresso);
+        color: #FFFFFF;
+      }
+
+      body.era-4 .tab-btn.active {
+        color: #12101E;
+      }
+
+      .tab-count {
+        font-size: 0.72rem;
+        opacity: 0.85;
+      }
+
+      .panel-scroll {
+        flex: 1;
+        overflow-y: auto;
+        padding: 14px;
+      }
+
+      .panel-header-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+      }
+
+      .section-title {
+        font-family: var(--font-display);
+        font-size: 1.12rem;
+        font-weight: 700;
+        margin: 0;
+      }
+
+      .qty-selector {
+        display: inline-flex;
+        padding: 3px;
+        background: var(--bg-subtle);
+        border-radius: 10px;
+        gap: 2px;
+      }
+
+      .qty-btn {
+        min-width: 40px;
+        min-height: 32px;
+        padding: 0 10px;
+        border: none;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 0.15s ease, color 0.15s ease;
+      }
+
+      .qty-btn.active {
+        background: var(--bg-surface);
+        color: var(--text-main);
+        box-shadow: var(--shadow-sm);
+      }
+
+      /* Cards List */
+      .cards-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .item-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 14px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: 14px;
+        transition: transform 0.12s ease, border-color 0.15s ease;
+      }
+
+      .item-card.locked {
+        opacity: 0.68;
+      }
+
+      .item-card.owned-done {
+        background: var(--bg-subtle);
+      }
+
+      .item-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+        flex: 1;
+      }
+
+      .item-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: var(--bg-subtle);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.35rem;
+        flex-shrink: 0;
+      }
+
+      .item-info {
+        min-width: 0;
+        flex: 1;
+      }
+
+      .item-title-row {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .item-name {
+        font-weight: 700;
+        font-size: 0.94rem;
+      }
+
+      .item-owned {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--accent-gold);
+      }
+
+      .item-desc {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-top: 2px;
+      }
+
+      .item-meta {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        margin-top: 3px;
+      }
+
+      .buy-btn {
+        min-width: 96px;
+        min-height: 44px;
+        padding: 8px 14px;
+        border-radius: 11px;
+        border: none;
+        background: var(--accent-mint);
+        color: #FFFFFF;
+        font-family: var(--font-sans);
+        font-size: 0.82rem;
+        font-weight: 700;
+        cursor: pointer;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        line-height: 1.2;
+        white-space: nowrap;
+        transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease;
+      }
+
+      .buy-btn:hover:not(:disabled) {
+        background: var(--accent-mint-dark);
+      }
+
+      .buy-btn:active:not(:disabled) {
+        transform: scale(0.96);
+      }
+
+      .buy-btn:disabled {
+        background: var(--bg-subtle);
+        color: var(--text-muted);
+        cursor: not-allowed;
+      }
+
+      .buy-btn.prestige-btn {
+        background: var(--accent-gold);
+        color: #FFFFFF;
+      }
+
+      .buy-btn.prestige-btn:disabled {
+        background: var(--bg-subtle);
+        color: var(--text-muted);
+      }
+
+      /* Achievements Grid */
+      .ach-summary {
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        margin-bottom: 12px;
+        font-size: 0.84rem;
+      }
+
+      .ach-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        gap: 10px;
+      }
+
+      .ach-card {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+      }
+
+      .ach-card.locked {
+        opacity: 0.52;
+      }
+
+      .ach-card.unlocked {
+        border-color: rgba(16, 185, 129, 0.4);
+      }
+
+      /* Prestige Box */
+      .prestige-hero {
+        padding: 16px;
+        border-radius: 14px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        margin-bottom: 14px;
+      }
+
+      .progress-track {
+        width: 100%;
+        height: 10px;
+        border-radius: 99px;
+        background: var(--bg-subtle);
+        overflow: hidden;
+        margin: 10px 0;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #D97706, #F59E0B);
+        transition: width 0.25s ease;
+      }
+
+      .primary-btn {
+        width: 100%;
+        min-height: 46px;
+        padding: 10px 16px;
+        border-radius: 12px;
+        border: none;
+        background: var(--accent-gold);
+        color: #FFFFFF;
+        font-family: var(--font-sans);
+        font-size: 0.92rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.12s ease, filter 0.15s ease;
+      }
+
+      .primary-btn:hover:not(:disabled) {
+        filter: brightness(1.06);
+      }
+
+      .primary-btn:disabled {
+        background: var(--bg-subtle);
+        color: var(--text-muted);
+        cursor: not-allowed;
+      }
+
+      /* Modals & Title Screen */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(20, 12, 6, 0.62);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        z-index: 50;
+      }
+
+      .modal-backdrop.open {
+        display: flex;
+      }
+
+      .modal-card {
+        width: 100%;
+        max-width: 460px;
+        background: var(--bg-surface);
+        color: var(--text-main);
+        border-radius: 18px;
+        border: 1px solid var(--border-hairline);
+        box-shadow: var(--shadow-md);
+        padding: 22px;
+      }
+
+      .modal-title {
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        font-weight: 700;
+        margin: 0 0 8px 0;
+      }
+
+      .modal-text {
+        font-size: 0.92rem;
+        color: var(--text-muted);
+        margin: 0 0 16px 0;
+      }
+
+      .modal-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .modal-actions > button {
+        flex: 1;
+        min-width: 140px;
+      }
+
+      .secondary-btn {
+        min-height: 44px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        border: 1px solid var(--border-hairline);
+        background: var(--bg-subtle);
+        color: var(--text-main);
+        font-family: var(--font-sans);
+        font-size: 0.86rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .danger-btn {
+        min-height: 44px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        border: none;
+        background: var(--accent-danger);
+        color: #FFFFFF;
+        font-family: var(--font-sans);
+        font-size: 0.86rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      textarea.save-box {
+        width: 100%;
+        height: 88px;
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid var(--border-hairline);
+        background: var(--bg-subtle);
+        color: var(--text-main);
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        resize: none;
+        margin-bottom: 10px;
+      }
+
+      /* Title Overlay */
+      .title-overlay {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: rgba(25, 15, 8, 0.56);
+        z-index: 60;
+        transition: opacity 0.3s ease;
+      }
+
+      .title-overlay.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .title-card {
+        width: 100%;
+        max-width: 480px;
+        background: #FAF6F0;
+        color: #2D1A0E;
+        border-radius: 22px;
+        padding: 28px 24px;
+        text-align: center;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        border: 1px solid rgba(59, 35, 20, 0.14);
+      }
+
+      .title-card h1 {
+        font-family: var(--font-display);
+        font-size: clamp(1.65rem, 3.6vw, 2.2rem);
+        line-height: 1.15;
+        margin: 12px 0 8px 0;
+        text-wrap: balance;
+      }
+
+      .title-hint {
+        font-size: 0.8rem;
+        color: #755643;
+        margin-top: 14px;
+      }
+
+      /* Toast Notification */
+      .toast-container {
+        position: fixed;
+        bottom: 16px;
+        left: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        z-index: 70;
+        pointer-events: none;
+      }
+
+      .toast {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: #2D1A0E;
+        color: #FFFBEB;
+        box-shadow: var(--shadow-md);
+        font-size: 0.84rem;
+        font-weight: 600;
+        animation: toastIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      @keyframes toastIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      /* Desktop Responsive Split */
+      @media (min-width: 1024px) {
+        .main-grid {
+          flex-direction: row;
+        }
+        .scene-pane {
+          width: 58%;
+          height: 100%;
+        }
+        .panel-pane {
+          width: 42%;
+          height: 100%;
+          border-top: none;
+          border-left: 1px solid var(--border-hairline);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="top-bar">
+        <div class="brand-zone">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="#3B2314"/>
+            <path d="M8 14H20V20C20 23.3137 17.3137 26 14 26C10.6863 26 8 23.3137 8 20V14Z" fill="#FEF3C7"/>
+            <path d="M20 15.5H22C23.6569 15.5 25 16.8431 25 18.5C25 20.1569 23.6569 21.5 22 21.5H20" stroke="#FEF3C7" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M11 10.5C11 9 12.5 8.5 12.5 7M16 10.5C16 9 17.5 8.5 17.5 7" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <div class="brand-title">Café Évolutif</div>
+            <div class="era-meta" id="eraHeaderLabel">Époque 1 · Stand de Rue</div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button type="button" class="icon-btn" id="btnMute" title="Couper / Activer le son">🔊 Son</button>
+          <button type="button" class="icon-btn" id="btnOptions" title="Sauvegarde et Options">⚙️ Options</button>
+        </div>
+      </header>
+
+      <main class="main-grid">
+        <!-- Left / Top Live Canvas Scene -->
+        <section class="scene-pane" aria-label="Scène du Café">
+          <canvas id="cafeCanvas" class="scene-canvas"></canvas>
+
+          <div class="scene-hud-top">
+            <div class="wallet-panel">
+              <div class="wallet-coins tabular">
+                <span>🪙</span>
+                <span id="coinsDisplay">0</span>
+              </div>
+              <div class="wallet-sub tabular">
+                <span id="cpsDisplay">0 /s</span>
+                <span aria-hidden="true">·</span>
+                <span id="clickDisplay">+1 /clic</span>
+                <span aria-hidden="true">·</span>
+                <span id="beansHeaderDisplay">0 🫘</span>
+              </div>
+            </div>
+
+            <div class="boost-strip">
+              <button type="button" class="boost-btn" id="btnAdBoost">⚡ Boost Prod. x2 (3 min)</button>
+              <button type="button" class="boost-btn" id="btnAdVipBus">🚌 Attirer un Bus de VIP</button>
+            </div>
+          </div>
+
+          <div class="timers-stack">
+            <div class="timer-banner" id="frenzyBanner">
+              <span>🔥 Frénésie Caféinée x3</span>
+              <span class="tabular" id="frenzyTime">20s</span>
+              <div class="timer-bar-track"><div class="timer-bar-fill" id="frenzyFill"></div></div>
+            </div>
+            <div class="timer-banner ad-boost" id="adBoostBanner">
+              <span>⚡ Boost Pub x2</span>
+              <span class="tabular" id="adBoostTime">3:00</span>
+              <div class="timer-bar-track"><div class="timer-bar-fill" id="adBoostFill"></div></div>
+            </div>
+          </div>
+
+          <div class="scene-bottom-bar">
+            <button type="button" class="brew-cta" id="btnBrewManual">
+              <span>☕ Préparer un Café</span>
+              <span class="tabular" id="btnBrewValue">+1 🪙</span>
+            </button>
+
+            <div class="plantation-badge" id="plantationBadge">
+              <span>🌱</span>
+              <span id="plantationBadgeText">Plantations : 0 (+0%)</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right / Bottom Management Tabs -->
+        <section class="panel-pane" aria-label="Gestion du Café">
+          <nav class="tabs-nav" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="assistants" role="tab">Assistants</button>
+            <button type="button" class="tab-btn" data-tab="recipes" role="tab">Recettes <span class="tab-count tabular" id="tabRecipesCount">1/6</span></button>
+            <button type="button" class="tab-btn" data-tab="upgrades" role="tab">Améliorations <span class="tab-count tabular" id="tabUpgradesCount">0</span></button>
+            <button type="button" class="tab-btn" data-tab="achievements" role="tab">Succès <span class="tab-count tabular" id="tabAchCount">0/26</span></button>
+            <button type="button" class="tab-btn" data-tab="prestige" role="tab">Franchise</button>
+          </nav>
+
+          <div class="panel-scroll" id="panelContent"></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Title Screen Overlay -->
+    <div class="title-overlay" id="titleOverlay">
+      <div class="title-card">
+        <svg width="68" height="68" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+          <path d="M18 28H40V38C40 44.0751 35.0751 49 29 49C22.9249 49 18 44.0751 18 38V28Z" fill="#3B2314"/>
+          <path d="M40 31H43.5C46.5376 31 49 33.4624 49 36.5C49 39.5376 46.5376 42 43.5 42H40" stroke="#3B2314" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M23 21C23 18 26 17 26 14M30 21C30 18 33 17 33 14M37 21C37 18 40 17 40 14" stroke="#D97706" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <h1>Café Évolutif : De la Charrette à la Galaxie</h1>
+        <p class="modal-text" id="titleSubtitle">Commencez avec une charrette à expresso et bâtissez un empire interstellaire du café.</p>
+        <button type="button" class="primary-btn" id="btnStartGame">Ouvrir le Café</button>
+        <div class="title-hint">Clic ou Espace pour servir · Attrapez les Clients VIP dorés · M pour le son</div>
+      </div>
+    </div>
+
+    <!-- Offline Progress Modal -->
+    <div class="modal-backdrop" id="offlineModal">
+      <div class="modal-card">
+        <h2 class="modal-title">Bon retour au Café !</h2>
+        <p class="modal-text" id="offlineText">Pendant votre absence, votre café a continué de tourner.</p>
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" id="btnOfflineClaim">Récupérer</button>
+          <button type="button" class="primary-btn" id="btnOfflineDouble">Doubler x2 (Pub)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Options & Save Modal -->
+    <div class="modal-backdrop" id="optionsModal">
+      <div class="modal-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h2 class="modal-title" style="margin:0;">Options &amp; Sauvegarde</h2>
+          <button type="button" class="icon-btn" id="btnCloseOptions">✕</button>
+        </div>
+        <p class="modal-text">Votre progression est sauvegardée automatiquement toutes les 5 secondes dans votre navigateur.</p>
+        <p class="item-meta tabular" id="lastSaveInfo" style="margin-bottom:14px;"></p>
+        <button type="button" class="secondary-btn" id="btnSaveNow" style="width:100%;margin-bottom:10px;">💾 Sauvegarder maintenant</button>
+        <div id="resetConfirmZone">
+          <button type="button" class="danger-btn" id="btnAskReset" style="width:100%;">Réinitialiser la partie</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+      (function () {
+        'use strict';
+
+        // =====================================================================
+        // 1. DONNÉES COMPACTES DU JEU (JSON)
+        // =====================================================================
+        const SAVE_KEY = 'cafe_evolutif_save_v1';
+
+        const ERAS = [
+          { id: 1, name: 'Stand de Rue', short: 'Époque 1 · Stand de Rue' },
+          { id: 2, name: 'Salon de Café Cosy', short: 'Époque 2 · Salon Cosy' },
+          { id: 3, name: 'L’Empire Urbain', short: 'Époque 3 · Empire Urbain' },
+          { id: 4, name: 'Le Café Galactique', short: 'Époque 4 · Café Galactique' }
+        ];
+
+        const ASSISTANTS = [
+          { id: 'table', name: 'Table Supplémentaire', icon: '🪑', baseCost: 15, baseCps: 0.5, desc: 'Ajoute des places et augmente le flux visuel de clients.' },
+          { id: 'barista', name: 'Barista Automatique', icon: '🧑‍🍳', baseCost: 100, baseCps: 4, desc: 'Sert les commandes derrière le comptoir en continu.' },
+          { id: 'machine', name: 'Machine Expresso Double', icon: '☕', baseCost: 1100, baseCps: 32, desc: 'Double buse chromée pour des extractions ultra-rapides.' },
+          { id: 'patissier', name: 'Pâtissier', icon: '🥐', baseCost: 12000, baseCps: 260, desc: 'Booste les croissants et gâteaux (+15% sur les recettes sucrées/unité).' },
+          { id: 'velo', name: 'Livreur à Vélo', icon: '🚲', baseCost: 130000, baseCps: 1400, desc: 'Sillonne le quartier et débloque le dynamisme urbain.' },
+          { id: 'drone', name: 'Drone de Livraison', icon: '🛸', baseCost: 1400000, baseCps: 9500, desc: 'Décolle du toit avec des commandes chaudes vers la ville.' },
+          { id: 'plantation', name: 'Plantation de Café', icon: '🌱', baseCost: 20000000, baseCps: 68000, desc: 'Produit vos grains et ajoute +8% de marge globale par unité !' },
+          { id: 'spatial', name: 'Base Café Spatiale', icon: '🚀', baseCost: 330000000, baseCps: 520000, desc: 'Propulse votre café dans la galaxie auprès des clients aliens.' }
+        ];
+
+        const RECIPES = [
+          { id: 'expresso', name: 'Expresso', icon: '☕', cost: 0, mult: 1, sweet: false, desc: 'Un classique corsé qui lance l’aventure.' },
+          { id: 'cappuccino', name: 'Cappuccino', icon: '🥛', cost: 250, mult: 1.5, sweet: false, desc: 'Mousse onctueuse. Revenus de service ×1.5.' },
+          { id: 'bubbletea', name: 'Bubble Tea', icon: '🧋', cost: 4500, mult: 2.25, sweet: true, desc: 'Perles de tapioca et thé glacé. Revenus ×2.25.' },
+          { id: 'croissant', name: 'Croissant Chaud', icon: '🥐', cost: 65000, mult: 3.5, sweet: true, desc: 'Feuilletage doré au beurre. Revenus ×3.5.' },
+          { id: 'gateau', name: 'Gâteau Chocolat', icon: '🍰', cost: 1100000, mult: 5.5, sweet: true, desc: 'Fondant artisanal irrésistible. Revenus ×5.5.' },
+          { id: 'cosmique', name: 'Café Cosmique', icon: '✨', cost: 45000000, mult: 10, sweet: true, desc: 'Infusion stellaire nébuleuse. Revenus ×10.' }
+        ];
+
+        const UPGRADES = [
+          // Améliorations de clic
+          { id: 'u_click1', name: 'Tamper Ergonomique', icon: '🔨', cost: 25, type: 'click', mult: 2, cpsShare: 0, desc: 'Double la puissance de chaque clic manuel.' },
+          { id: 'u_click2', name: 'Moulin Artisanal', icon: '⚙️', cost: 180, type: 'click', mult: 2, cpsShare: 0, desc: 'Mouture régulière : clics encore doublés.' },
+          { id: 'u_click3', name: 'Machine Double Pression', icon: '💨', cost: 1400, type: 'click', mult: 3, cpsShare: 0, desc: 'Extraction rapide : puissance de clic ×3.' },
+          { id: 'u_click4', name: 'Moulin en Or', icon: '🥇', cost: 14000, type: 'click', mult: 3, cpsShare: 0.01, desc: 'Clics ×3 et ajoute +1% de votre CPS à chaque clic.' },
+          { id: 'u_click5', name: 'Turbo Vapeur', icon: '🔥', cost: 150000, type: 'click', mult: 4, cpsShare: 0.02, desc: 'Clics ×4 et +2% du CPS ajoutés par clic.' },
+          { id: 'u_click6', name: 'Extraction 15 Bars', icon: '💎', cost: 2200000, type: 'click', mult: 5, cpsShare: 0.03, desc: 'Clics ×5 et +3% du CPS ajoutés par clic.' },
+          { id: 'u_click7', name: 'Pression Quantique', icon: '⚛️', cost: 85000000, type: 'click', mult: 8, cpsShare: 0.06, desc: 'Clics ×8 et +6% du CPS ajoutés par clic.' },
+          // Améliorations d'assistants & globales
+          { id: 'u_table', name: 'Menu Ardoise Illustré', icon: '🪧', cost: 120, type: 'assistant', target: 'table', mult: 2, desc: 'Les Tables Supplémentaires rapportent ×2.' },
+          { id: 'u_barista', name: 'Formation Latte Art', icon: '🎨', cost: 750, type: 'assistant', target: 'barista', mult: 2, desc: 'Les Baristas Automatiques produisent ×2.' },
+          { id: 'u_machine', name: 'Buses Inox Pro', icon: '🔩', cost: 5500, type: 'assistant', target: 'machine', mult: 2, desc: 'Les Machines Expresso Double produisent ×2.' },
+          { id: 'u_patissier', name: 'Beurre AOP de Normandie', icon: '🧈', cost: 45000, type: 'assistant', target: 'patissier', mult: 2, desc: 'Les Pâtissiers produisent ×2.' },
+          { id: 'u_velo', name: 'Pneus Haute Pression', icon: '🛞', cost: 420000, type: 'assistant', target: 'velo', mult: 2, desc: 'Les Livreurs à Vélo produisent ×2.' },
+          { id: 'u_drone', name: 'Batteries Solaires', icon: '🔋', cost: 5000000, type: 'assistant', target: 'drone', mult: 2, desc: 'Les Drones de Livraison produisent ×2.' },
+          { id: 'u_plant', name: 'Engrais Volcanique Bio', icon: '🌋', cost: 65000000, type: 'assistant', target: 'plantation', mult: 2, desc: 'Les Plantations de Café produisent ×2.' },
+          { id: 'u_spatial', name: 'Propulsion Supraluminique', icon: '🌌', cost: 1100000000, type: 'assistant', target: 'spatial', mult: 2, desc: 'Les Bases Café Spatiales produisent ×2.' },
+          { id: 'u_glob1', name: 'Sourire Commercial', icon: '😊', cost: 6000, type: 'global', mult: 1.25, desc: 'Toute la production globale est augmentée de +25%.' },
+          { id: 'u_glob2', name: 'Torréfaction Maison', icon: '🫘', cost: 85000, type: 'global', mult: 1.35, desc: 'Toute la production globale est augmentée de +35%.' },
+          { id: 'u_glob3', name: 'Chaîne Logistique 4.0', icon: '📦', cost: 4500000, type: 'global', mult: 1.5, desc: 'Toute la production globale est augmentée de +50%.' },
+          { id: 'u_glob4', name: 'Réseau Intergalactique', icon: '🪐', cost: 900000000, type: 'global', mult: 2, desc: 'Double l’ensemble de votre production globale.' }
+        ];
+
+        const PRESTIGE_PERKS = [
+          { id: 'p_barista', name: 'Barista Fidèle', icon: '🧑‍🍳', cost: 1, desc: 'Commencez chaque nouvelle franchise avec 1 Barista gratuit.' },
+          { id: 'p_tables', name: 'Tables d’Accueil', icon: '🪑', cost: 2, desc: 'Commencez chaque partie avec 3 Tables gratuites.' },
+          { id: 'p_discount', name: 'Ristourne Fournisseurs', icon: '🏷️', cost: 4, desc: 'Réduit de 10% le coût de tous les assistants à vie.' },
+          { id: 'p_vip', name: 'Aimant à VIP', icon: '🎩', cost: 6, desc: 'Les Clients VIP arrivent 30% plus souvent avec +50% de pourboire.' },
+          { id: 'p_cappu', name: 'Torréfaction Héritée', icon: '🥛', cost: 10, desc: 'Débloque le Cappuccino dès le départ et double les clics.' },
+          { id: 'p_patent', name: 'Brevet Galactique', icon: '🌟', cost: 20, desc: 'Multiplie la production globale permanente par ×2.' }
+        ];
+
+        const ACHIEVEMENTS = [
+          { id: 'a_c1', name: 'Premier Expresso', icon: '☕', desc: 'Préparer votre 1er café à la main.', check: s => s.totalClicks >= 1 },
+          { id: 'a_c50', name: 'Poignet d’Acier', icon: '💪', desc: 'Effectuer 50 clics manuels.', check: s => s.totalClicks >= 50 },
+          { id: 'a_c250', name: 'Barista Passionné', icon: '🔥', desc: 'Effectuer 250 clics manuels.', check: s => s.totalClicks >= 250 },
+          { id: 'a_c1000', name: 'Machine Infernale', icon: '⚡', desc: 'Effectuer 1 000 clics manuels.', check: s => s.totalClicks >= 1000 },
+          { id: 'a_t1', name: 'Première Table', icon: '🪑', desc: 'Acheter votre 1re Table Supplémentaire.', check: s => s.assistants.table >= 1 },
+          { id: 'a_t15', name: 'Terrasse Bondée', icon: '🏡', desc: 'Posséder 15 Tables Supplémentaires.', check: s => s.assistants.table >= 15 },
+          { id: 'a_b1', name: 'Main-d’Œuvre', icon: '🧑‍🍳', desc: 'Recruter votre 1er Barista Automatique.', check: s => s.assistants.barista >= 1 },
+          { id: 'a_b10', name: 'Brigade du Matin', icon: '👥', desc: 'Posséder 10 Baristas Automatiques.', check: s => s.assistants.barista >= 10 },
+          { id: 'a_m5', name: 'Vapeur Continue', icon: '💨', desc: 'Posséder 5 Machines Expresso Double.', check: s => s.assistants.machine >= 5 },
+          { id: 'a_p1', name: 'Douceurs du Chef', icon: '🥐', desc: 'Embaucher votre 1er Pâtissier.', check: s => s.assistants.patissier >= 1 },
+          { id: 'a_v1', name: 'En Selle !', icon: '🚲', desc: 'Débloquer votre 1er Livreur à Vélo.', check: s => s.assistants.velo >= 1 },
+          { id: 'a_d1', name: 'Livraison Aérienne', icon: '🛸', desc: 'Déployer votre 1er Drone de Livraison.', check: s => s.assistants.drone >= 1 },
+          { id: 'a_pl1', name: 'Du Grain à la Tasse', icon: '🌱', desc: 'Acquérir votre 1re Plantation de Café.', check: s => s.assistants.plantation >= 1 },
+          { id: 'a_sp1', name: 'Vers l’Infini', icon: '🚀', desc: 'Construire votre 1re Base Café Spatiale.', check: s => s.assistants.spatial >= 1 },
+          { id: 'a_ast50', name: 'Grand Patron', icon: '🏢', desc: 'Posséder 50 assistants au total.', check: s => totalAssistantsCount(s) >= 50 },
+          { id: 'a_ast150', name: 'Multinationale', icon: '🌍', desc: 'Posséder 150 assistants au total.', check: s => totalAssistantsCount(s) >= 150 },
+          { id: 'a_r_cap', name: 'Mousse Dorée', icon: '🥛', desc: 'Débloquer le Cappuccino.', check: s => s.recipes.includes('cappuccino') },
+          { id: 'a_r_bub', name: 'Tendance Tapioca', icon: '🧋', desc: 'Débloquer le Bubble Tea.', check: s => s.recipes.includes('bubbletea') },
+          { id: 'a_r_cro', name: 'Matin Gourmand', icon: '🥐', desc: 'Débloquer le Croissant Chaud.', check: s => s.recipes.includes('croissant') },
+          { id: 'a_r_gat', name: 'Salon Sucré', icon: '🍰', desc: 'Débloquer le Gâteau Chocolat.', check: s => s.recipes.includes('gateau') },
+          { id: 'a_r_cos', name: 'Menu Complet', icon: '✨', desc: 'Débloquer le Café Cosmique.', check: s => s.recipes.includes('cosmique') },
+          { id: 'a_m1k', name: 'Première Caisse', icon: '🪙', desc: 'Cumuler 1 000 Pièces au total.', check: s => s.totalEarnedAllTime >= 1000 },
+          { id: 'a_m100k', name: 'Commerce Florissant', icon: '💰', desc: 'Cumuler 100 K Pièces au total.', check: s => s.totalEarnedAllTime >= 100000 },
+          { id: 'a_m1m', name: 'Millionnaire du Grain', icon: '🏦', desc: 'Cumuler 1 M Pièces au total.', check: s => s.totalEarnedAllTime >= 1000000 },
+          { id: 'a_m1b', name: 'Magnat de l’Expresso', icon: '👑', desc: 'Cumuler 1 B Pièces au total.', check: s => s.totalEarnedAllTime >= 1000000000 },
+          { id: 'a_vip1', name: 'Accueil Royal', icon: '🎩', desc: 'Attraper votre 1er Client VIP ou Critique.', check: s => s.vipsCaught >= 1 },
+          { id: 'a_vip5', name: 'Chouchou de la Presse', icon: '🌟', desc: 'Attraper 5 Clients VIP ou Critiques.', check: s => s.vipsCaught >= 5 },
+          { id: 'a_pres1', name: 'Nouvelle Franchise', icon: '🫘', desc: 'Vendre votre franchise pour la 1re fois.', check: s => s.prestigeCount >= 1 }
+        ];
+
+        // =====================================================================
+        // 2. FORMATAGE DES NOMBRES & UTILITAIRES MATHÉMATIQUES
+        // =====================================================================
+        const SUFFIXES = ['', 'K', 'M', 'B', 'T', 'Qa', 'Qi', 'Sx', 'Sp', 'Oc', 'No', 'Dc'];
+
+        function formatNum(val) {
+          if (!Number.isFinite(val) || val < 0) return '0';
+          if (val < 1000) {
+            return val >= 10 || Number.isInteger(val) ? Math.floor(val).toString() : val.toFixed(1);
+          }
+          const tier = Math.min(SUFFIXES.length - 1, Math.floor(Math.log10(val) / 3));
+          const scaled = val / Math.pow(10, tier * 3);
+          return scaled.toFixed(2) + ' ' + SUFFIXES[tier];
+        }
+
+        function formatDuration(seconds) {
+          const s = Math.max(0, Math.floor(seconds));
+          const h = Math.floor(s / 3600);
+          const m = Math.floor((s % 3600) / 60);
+          const rem = s % 60;
+          if (h > 0) return `${h}h ${m}m`;
+          if (m > 0) return `${m}:${rem < 10 ? '0' : ''}${rem}`;
+          return `${rem}s`;
+        }
+
+        function totalAssistantsCount(s) {
+          let total = 0;
+          for (const k in s.assistants) total += s.assistants[k] || 0;
+          return total;
+        }
+
+        // =====================================================================
+        // 3. SYNTHÉTISEUR AUDIO PROCÉDURAL (WEB AUDIO API)
+        // =====================================================================
+        const SoundEngine = {
+          ctx: null,
+          muted: false,
+          init() {
+            if (!this.ctx) {
+              const AudioCtx = window.AudioContext || window.webkitAudioContext;
+              if (AudioCtx) this.ctx = new AudioCtx();
+            }
+            if (this.ctx && this.ctx.state === 'suspended') {
+              this.ctx.resume().catch(() => {});
+            }
+          },
+          playTone(freq, type, duration, gainVal, delay = 0, slideTo = null) {
+            if (this.muted) return;
+            this.init();
+            if (!this.ctx) return;
+            const now = this.ctx.currentTime + delay;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+            if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.012);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + duration + 0.02);
+          },
+          playSteam() {
+            if (this.muted) return;
+            this.init();
+            if (!this.ctx) return;
+            const dur = 0.09;
+            const bufSize = Math.floor(this.ctx.sampleRate * dur);
+            const buf = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
+            const data = buf.getChannelData(0);
+            for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufSize);
+            const src = this.ctx.createBufferSource();
+            src.buffer = buf;
+            const filter = this.ctx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.value = 2400;
+            const gain = this.ctx.createGain();
+            gain.gain.value = 0.06;
+            src.connect(filter);
+            filter.connect(gain);
+            gain.connect(this.ctx.destination);
+            src.start();
+          },
+          playClick() {
+            this.playSteam();
+            this.playTone(987.77, 'triangle', 0.09, 0.08, 0.02);
+            this.playTone(1318.5, 'sine', 0.14, 0.07, 0.06);
+          },
+          playBuy() {
+            this.playTone(523.25, 'sine', 0.09, 0.08, 0);
+            this.playTone(659.25, 'sine', 0.12, 0.08, 0.05);
+          },
+          playUnlock() {
+            this.playTone(523.25, 'triangle', 0.1, 0.08, 0);
+            this.playTone(659.25, 'triangle', 0.1, 0.08, 0.06);
+            this.playTone(783.99, 'triangle', 0.18, 0.09, 0.12);
+          },
+          playAchievement() {
+            this.playTone(587.33, 'sine', 0.1, 0.09, 0);
+            this.playTone(739.99, 'sine', 0.1, 0.09, 0.07);
+            this.playTone(880, 'sine', 0.12, 0.09, 0.14);
+            this.playTone(1174.66, 'triangle', 0.24, 0.1, 0.21);
+          },
+          playVipAppear() {
+            this.playTone(1046.5, 'sine', 0.25, 0.08, 0);
+            this.playTone(1567.98, 'sine', 0.3, 0.07, 0.1);
+          },
+          playVipCatch() {
+            [659.25, 830.61, 987.77, 1318.51].forEach((f, idx) => {
+              this.playTone(f, 'triangle', 0.22, 0.09, idx * 0.06);
+            });
+          },
+          playPrestige() {
+            [392, 493.88, 587.33, 783.99, 987.77].forEach((f, idx) => {
+              this.playTone(f, 'triangle', 0.35, 0.1, idx * 0.08);
+            });
+          }
+        };
+
+        // =====================================================================
+        // 4. ÉTAT DU JEU & GESTION DE SAUVEGARDE
+        // =====================================================================
+        function createDefaultState() {
+          const assistants = {};
+          ASSISTANTS.forEach(a => { assistants[a.id] = 0; });
+          return {
+            coins: 0,
+            totalEarnedRun: 0,
+            totalEarnedAllTime: 0,
+            totalClicks: 0,
+            vipsCaught: 0,
+            prestigeCount: 0,
+            goldenBeansTotal: 0,
+            goldenBeansWallet: 0,
+            assistants,
+            recipes: ['expresso'],
+            upgrades: [],
+            achievements: [],
+            prestigePerks: [],
+            frenzyTimer: 0,
+            adBoostTimer: 0,
+            vipBusCooldown: 0,
+            muted: false,
+            lastSavedAt: Date.now()
+          };
+        }
+
+        let state = createDefaultState();
+        let activeTab = 'assistants';
+        let buyQty = 1; // 1 | 10 | 'max'
+        let pendingOfflineCoins = 0;
+
+        function loadState() {
+          try {
+            const raw = localStorage.getItem(SAVE_KEY);
+            if (!raw) return false;
+            const parsed = JSON.parse(raw);
+            const fresh = createDefaultState();
+            state = Object.assign(fresh, parsed);
+            state.assistants = Object.assign(fresh.assistants, parsed.assistants || {});
+            if (!Array.isArray(state.recipes) || !state.recipes.includes('expresso')) state.recipes = ['expresso'];
+            if (!Array.isArray(state.upgrades)) state.upgrades = [];
+            if (!Array.isArray(state.achievements)) state.achievements = [];
+            if (!Array.isArray(state.prestigePerks)) state.prestigePerks = [];
+            SoundEngine.muted = !!state.muted;
+            return true;
+          } catch (e) {
+            return false;
+          }
+        }
+
+        function saveState() {
+          try {
+            state.lastSavedAt = Date.now();
+            localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+          } catch (e) {}
+        }
+
+        // =====================================================================
+        // 5. FORMULES DE CALCUL (COÛTS, CPS, CLIC, ÉPOQUE, PRESTIGE)
+        // =====================================================================
+        function getDiscountMult() {
+          return state.prestigePerks.includes('p_discount') ? 0.9 : 1;
+        }
+
+        function getAssistantCost(assistant, owned, qty) {
+          const disc = getDiscountMult();
+          const base = assistant.baseCost * disc;
+          if (qty === 1) return Math.floor(base * Math.pow(1.15, owned));
+          const first = base * Math.pow(1.15, owned);
+          return Math.floor(first * ((Math.pow(1.15, qty) - 1) / 0.15));
+        }
+
+        function getMaxAffordable(assistant, owned, coins) {
+          const disc = getDiscountMult();
+          const first = assistant.baseCost * disc * Math.pow(1.15, owned);
+          if (coins < first) return 0;
+          const n = Math.floor(Math.log(1 + (coins * 0.15) / first) / Math.log(1.15));
+          return Math.max(1, n);
+        }
+
+        function getRecipeMultiplier() {
+          // Meilleure recette débloquée + bonus Pâtissier sur recettes sucrées
+          let best = 1;
+          let unlockedSweet = false;
+          for (const r of RECIPES) {
+            if (state.recipes.includes(r.id)) {
+              best = Math.max(best, r.mult);
+              if (r.sweet) unlockedSweet = true;
+            }
+          }
+          const patissierBonus = unlockedSweet ? 1 + (state.assistants.patissier || 0) * 0.15 : 1;
+          return best * patissierBonus;
+        }
+
+        function getGlobalMultiplier() {
+          let mult = 1;
+          // Succès (+2% chacun)
+          mult *= 1 + state.achievements.length * 0.02;
+          // Grains d'Or (+25% chacun à vie)
+          mult *= 1 + state.goldenBeansTotal * 0.25;
+          // Brevet Galactique
+          if (state.prestigePerks.includes('p_patent')) mult *= 2;
+          // Plantations (+8% par plantation)
+          mult *= 1 + (state.assistants.plantation || 0) * 0.08;
+          // Améliorations globales
+          for (const up of UPGRADES) {
+            if (up.type === 'global' && state.upgrades.includes(up.id)) {
+              mult *= up.mult;
+            }
+          }
+          // Recettes
+          mult *= getRecipeMultiplier();
+          // Boosts temporaires
+          if (state.frenzyTimer > 0) mult *= 3;
+          if (state.adBoostTimer > 0) mult *= 2;
+          return mult;
+        }
+
+        function getAssistantMultiplier(id) {
+          let mult = 1;
+          for (const up of UPGRADES) {
+            if (up.type === 'assistant' && up.target === id && state.upgrades.includes(up.id)) {
+              mult *= up.mult;
+            }
+          }
+          return mult;
+        }
+
+        function getBaseCps() {
+          let sum = 0;
+          for (const a of ASSISTANTS) {
+            const count = state.assistants[a.id] || 0;
+            if (count > 0) sum += count * a.baseCps * getAssistantMultiplier(a.id);
+          }
+          return sum;
+        }
+
+        function getCps() {
+          return getBaseCps() * getGlobalMultiplier();
+        }
+
+        function getClickValue() {
+          let base = 1;
+          let cpsShare = 0;
+          if (state.prestigePerks.includes('p_cappu')) base *= 2;
+          for (const up of UPGRADES) {
+            if (up.type === 'click' && state.upgrades.includes(up.id)) {
+              base *= up.mult;
+              cpsShare += up.cpsShare || 0;
+            }
+          }
+          // Appliquer recettes, prestige, succès et boosts au clic
+          let clickMult = 1 + state.achievements.length * 0.02;
+          clickMult *= 1 + state.goldenBeansTotal * 0.25;
+          if (state.prestigePerks.includes('p_patent')) clickMult *= 2;
+          clickMult *= getRecipeMultiplier();
+          if (state.frenzyTimer > 0) clickMult *= 3;
+          if (state.adBoostTimer > 0) clickMult *= 2;
+          return Math.max(1, base * clickMult + getCps() * cpsShare);
+        }
+
+        function getCurrentEra() {
+          if ((state.assistants.spatial || 0) >= 1 || state.totalEarnedRun >= 300000000) return 4;
+          if ((state.assistants.velo || 0) >= 1 || (state.assistants.drone || 0) >= 1 || state.totalEarnedRun >= 250000) return 3;
+          if ((state.assistants.barista || 0) >= 1 || (state.assistants.table || 0) >= 3 || state.totalEarnedRun >= 1000) return 2;
+          return 1;
+        }
+
+        function getPendingGoldenBeans() {
+          const totalPossible = Math.floor(Math.sqrt(state.totalEarnedRun / 1000000));
+          return Math.max(0, totalPossible);
+        }
+
+        function getNextBeanThreshold() {
+          const nextIdx = getPendingGoldenBeans() + 1;
+          return nextIdx * nextIdx * 1000000;
+        }
+
+        // =====================================================================
+        // 6. HOOKS ADSENSE H5 GAMES & BOOSTS TEMPORAIRES
+        // =====================================================================
+        function onAdRewardBoost() {
+          // Hook Google AdSense H5 Games (Rewarded Ad) : remplacer le callback par adBreak({ type: 'reward', ... })
+          state.adBoostTimer = 180; // 3 minutes x2
+          SoundEngine.playUnlock();
+          showToast('⚡', 'Boost Production x2 activé pour 3 minutes !');
+          updateHudAndTheme();
+        }
+
+        function onAdDoubleOffline() {
+          // Hook Google AdSense H5 Games (Rewarded Ad) pour doubler les gains hors-ligne
+          if (pendingOfflineCoins > 0) {
+            const reward = pendingOfflineCoins * 2;
+            state.coins += reward;
+            state.totalEarnedRun += reward;
+            state.totalEarnedAllTime += reward;
+            pendingOfflineCoins = 0;
+            SoundEngine.playVipCatch();
+            showToast('🪙', `Gains hors-ligne doublés : +${formatNum(reward)} Pièces !`);
+            document.getElementById('offlineModal').classList.remove('open');
+            checkAchievements();
+            renderActiveTab();
+          }
+        }
+
+        function onAdVipBus() {
+          // Hook Google AdSense H5 Games (Rewarded Ad) pour attirer un Bus de VIP
+          if (state.vipBusCooldown > 0) return;
+          state.vipBusCooldown = 60;
+          SoundEngine.playVipAppear();
+          spawnVipEntity(true);
+          setTimeout(() => spawnVipEntity(false), 900);
+          setTimeout(() => spawnVipEntity(true), 1800);
+          showToast('🚌', 'Un Bus de VIP arrive devant le café ! Cliquez vite !');
+        }
+
+        function onPrestige() {
+          // Hook Google AdSense H5 Games (Interstitial / Next) lors de la vente de franchise
+          const gain = getPendingGoldenBeans();
+          if (gain <= 0) return;
+          state.goldenBeansTotal += gain;
+          state.goldenBeansWallet += gain;
+          state.prestigeCount += 1;
+
+          // Réinitialisation de la partie en conservant Succès, Grains d'Or & Bonus de Franchise
+          state.coins = 0;
+          state.totalEarnedRun = 0;
+          state.frenzyTimer = 0;
+          ASSISTANTS.forEach(a => { state.assistants[a.id] = 0; });
+          state.upgrades = [];
+          state.recipes = ['expresso'];
+
+          // Application des bonus permanents de Franchise
+          if (state.prestigePerks.includes('p_barista')) state.assistants.barista = 1;
+          if (state.prestigePerks.includes('p_tables')) state.assistants.table = 3;
+          if (state.prestigePerks.includes('p_cappu')) state.recipes.push('cappuccino');
+
+          SoundEngine.playPrestige();
+          showToast('🫘', `Franchise vendue ! +${gain} Grain${gain > 1 ? 's' : ''} d’Or permanent${gain > 1 ? 's' : ''} !`);
+          checkAchievements();
+          saveState();
+          updateHudAndTheme();
+          renderActiveTab();
+        }
+
+        // =====================================================================
+        // 7. SYSTÈME DE SUCCÈS & NOTIFICATIONS TOAST
+        // =====================================================================
+        function showToast(icon, message) {
+          const box = document.getElementById('toastContainer');
+          const el = document.createElement('div');
+          el.className = 'toast';
+          el.innerHTML = `<span>${icon}</span><span>${message}</span>`;
+          box.appendChild(el);
+          setTimeout(() => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(8px)';
+            el.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+            setTimeout(() => el.remove(), 260);
+          }, 3400);
+        }
+
+        function checkAchievements() {
+          let newlyUnlocked = false;
+          for (const ach of ACHIEVEMENTS) {
+            if (!state.achievements.includes(ach.id) && ach.check(state)) {
+              state.achievements.push(ach.id);
+              newlyUnlocked = true;
+              SoundEngine.playAchievement();
+              showToast(ach.icon, `Succès débloqué : ${ach.name} (+2% prod.)`);
+            }
+          }
+          if (newlyUnlocked) {
+            document.getElementById('tabAchCount').textContent = `${state.achievements.length}/${ACHIEVEMENTS.length}`;
+          }
+        }
+
+        // =====================================================================
+        // 8. ACTIONS JOUEUR (CLIC, ACHATS, PRESTIGE)
+        // =====================================================================
+        function handleManualBrew(canvasX, canvasY) {
+          const val = getClickValue();
+          state.coins += val;
+          state.totalEarnedRun += val;
+          state.totalEarnedAllTime += val;
+          state.totalClicks += 1;
+          SoundEngine.playClick();
+          CafeRenderer.triggerBrewPulse(canvasX, canvasY, val);
+          checkAchievements();
+        }
+
+        function buyAssistant(id) {
+          const item = ASSISTANTS.find(a => a.id === id);
+          if (!item) return;
+          const owned = state.assistants[id] || 0;
+          const qty = buyQty === 'max' ? getMaxAffordable(item, owned, state.coins) : buyQty;
+          if (qty <= 0) return;
+          const cost = getAssistantCost(item, owned, qty);
+          if (state.coins < cost) return;
+          state.coins -= cost;
+          state.assistants[id] = owned + qty;
+          SoundEngine.playBuy();
+          checkAchievements();
+          updateHudAndTheme();
+          renderActiveTab();
+        }
+
+        function buyRecipe(id) {
+          const r = RECIPES.find(x => x.id === id);
+          if (!r || state.recipes.includes(id) || state.coins < r.cost) return;
+          state.coins -= r.cost;
+          state.recipes.push(id);
+          SoundEngine.playUnlock();
+          showToast(r.icon, `Nouvelle recette au menu : ${r.name} !`);
+          checkAchievements();
+          updateHudAndTheme();
+          renderActiveTab();
+        }
+
+        function buyUpgrade(id) {
+          const u = UPGRADES.find(x => x.id === id);
+          if (!u || state.upgrades.includes(id) || state.coins < u.cost) return;
+          state.coins -= u.cost;
+          state.upgrades.push(id);
+          SoundEngine.playUnlock();
+          showToast(u.icon, `Amélioration achetée : ${u.name}`);
+          checkAchievements();
+          updateHudAndTheme();
+          renderActiveTab();
+        }
+
+        function buyPrestigePerk(id) {
+          const p = PRESTIGE_PERKS.find(x => x.id === id);
+          if (!p || state.prestigePerks.includes(id) || state.goldenBeansWallet < p.cost) return;
+          state.goldenBeansWallet -= p.cost;
+          state.prestigePerks.push(id);
+          if (id === 'p_barista' && state.assistants.barista < 1) state.assistants.barista = 1;
+          if (id === 'p_tables' && state.assistants.table < 3) state.assistants.table = 3;
+          if (id === 'p_cappu' && !state.recipes.includes('cappuccino')) state.recipes.push('cappuccino');
+          SoundEngine.playUnlock();
+          showToast(p.icon, `Bonus de Franchise acquis : ${p.name} !`);
+          updateHudAndTheme();
+          renderActiveTab();
+        }
+
+        // =====================================================================
+        // 9. MOTEUR DE RENDU CANVAS 2D (COZY VECTOR ART - 4 ÉPOQUES)
+        // =====================================================================
+        const canvas = document.getElementById('cafeCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function roundRectPath(c, x, y, w, h, r) {
+          const rad = Math.min(r, w / 2, h / 2);
+          c.beginPath();
+          c.moveTo(x + rad, y);
+          c.arcTo(x + w, y, x + w, y + h, rad);
+          c.arcTo(x + w, y + h, x, y + h, rad);
+          c.arcTo(x, y + h, x, y, rad);
+          c.arcTo(x, y, x + w, y, rad);
+          c.closePath();
+        }
+
+        // Entités animées de la scène
+        const sceneEntities = {
+          particles: [],
+          floatingTexts: [],
+          customers: [],
+          couriers: [],
+          drones: [],
+          vips: [],
+          stars: Array.from({ length: 65 }, () => ({
+            x: Math.random(),
+            y: Math.random() * 0.78,
+            r: 0.8 + Math.random() * 1.8,
+            phase: Math.random() * Math.PI * 2
+          })),
+          clouds: Array.from({ length: 4 }, (_, i) => ({
+            x: i * 0.28,
+            y: 0.1 + (i % 2) * 0.08,
+            s: 0.75 + (i % 3) * 0.22
+          }))
+        };
+
+        let nextVipCountdown = 50 + Math.random() * 35;
+
+        function spawnVipEntity(isCritic) {
+          const w = canvas.clientWidth || 600;
+          const h = canvas.clientHeight || 400;
+          const fromLeft = Math.random() < 0.5;
+          sceneEntities.vips.push({
+            x: fromLeft ? -45 : w + 45,
+            y: h * 0.76,
+            dir: fromLeft ? 1 : -1,
+            speed: 58 + Math.random() * 20,
+            isCritic: !!isCritic,
+            bob: Math.random() * Math.PI * 2,
+            alive: true
+          });
+          SoundEngine.playVipAppear();
+        }
+
+        function spawnParticles(x, y, type, count) {
+          for (let i = 0; i < count; i++) {
+            if (sceneEntities.particles.length > 160) sceneEntities.particles.shift();
+            if (type === 'steam') {
+              sceneEntities.particles.push({
+                x: x + (Math.random() - 0.5) * 18,
+                y: y + (Math.random() - 0.5) * 6,
+                vx: (Math.random() - 0.5) * 14,
+                vy: -28 - Math.random() * 28,
+                r: 4 + Math.random() * 6,
+                life: 0.8 + Math.random() * 0.6,
+                maxLife: 1.4,
+                type: 'steam'
+              });
+            } else if (type === 'coin') {
+              sceneEntities.particles.push({
+                x: x + (Math.random() - 0.5) * 14,
+                y: y - 6,
+                vx: (Math.random() - 0.5) * 90,
+                vy: -95 - Math.random() * 65,
+                r: 6,
+                life: 0.85,
+                maxLife: 0.85,
+                type: 'coin'
+              });
+            } else if (type === 'spark') {
+              const ang = Math.random() * Math.PI * 2;
+              const spd = 40 + Math.random() * 90;
+              sceneEntities.particles.push({
+                x, y,
+                vx: Math.cos(ang) * spd,
+                vy: Math.sin(ang) * spd,
+                r: 3.5,
+                life: 0.7,
+                maxLife: 0.7,
+                type: 'spark'
+              });
+            }
+          }
+        }
+
+        function spawnFloatingText(x, y, text, color) {
+          if (sceneEntities.floatingTexts.length > 40) sceneEntities.floatingTexts.shift();
+          sceneEntities.floatingTexts.push({
+            x, y, text, color: color || '#D97706', life: 1.1, maxLife: 1.1
+          });
+        }
+
+        const CafeRenderer = {
+          width: 600,
+          height: 400,
+          machineBounce: 0,
+          pressureNeedle: 0.25,
+          time: 0,
+          customerSpawnTimer: 0.5,
+          courierSpawnTimer: 1.5,
+          droneSpawnTimer: 1.2,
+
+          resize() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const rect = canvas.getBoundingClientRect();
+            this.width = Math.max(200, rect.width);
+            this.height = Math.max(180, rect.height);
+            canvas.width = Math.floor(this.width * dpr);
+            canvas.height = Math.floor(this.height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          },
+
+          triggerBrewPulse(cx, cy, val) {
+            this.machineBounce = 1;
+            this.pressureNeedle = 1;
+            const px = cx !== undefined ? cx : this.width * 0.5;
+            const py = cy !== undefined ? cy : this.height * 0.58;
+            spawnParticles(px, py - 14, 'steam', 6);
+            spawnParticles(px, py - 8, 'coin', 2);
+            spawnFloatingText(px, py - 24, `+${formatNum(val)} 🪙`, state.frenzyTimer > 0 ? '#F59E0B' : '#92400E');
+          },
+
+          drawRecipeIcon(x, y, recipeId) {
+            ctx.save();
+            ctx.translate(x, y);
+            if (recipeId === 'expresso') {
+              ctx.fillStyle = '#FFFFFF';
+              roundRectPath(ctx, -6, -4, 12, 9, 3);
+              ctx.fill();
+              ctx.fillStyle = '#3B2314';
+              ctx.fillRect(-4, -3, 8, 2);
+            } else if (recipeId === 'cappuccino') {
+              ctx.fillStyle = '#F59E0B';
+              roundRectPath(ctx, -7, -4, 14, 10, 4);
+              ctx.fill();
+              ctx.fillStyle = '#FFFBEB';
+              ctx.beginPath();
+              ctx.arc(0, -4, 5.5, Math.PI, 0);
+              ctx.fill();
+            } else if (recipeId === 'bubbletea') {
+              ctx.fillStyle = '#A7F3D0';
+              roundRectPath(ctx, -5, -6, 10, 13, 2);
+              ctx.fill();
+              ctx.fillStyle = '#2D1A0E';
+              ctx.beginPath();
+              ctx.arc(-2, 4, 1.3, 0, Math.PI * 2);
+              ctx.arc(2, 4, 1.3, 0, Math.PI * 2);
+              ctx.arc(0, 2, 1.3, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.strokeStyle = '#EC4899';
+              ctx.lineWidth = 1.8;
+              ctx.beginPath();
+              ctx.moveTo(1, -5);
+              ctx.lineTo(3, -10);
+              ctx.stroke();
+            } else if (recipeId === 'croissant') {
+              ctx.fillStyle = '#F59E0B';
+              ctx.beginPath();
+              ctx.ellipse(0, 0, 8, 4.5, -0.2, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.strokeStyle = '#B45309';
+              ctx.lineWidth = 1.2;
+              ctx.stroke();
+            } else if (recipeId === 'gateau') {
+              ctx.fillStyle = '#5C341D';
+              ctx.beginPath();
+              ctx.moveTo(-7, 5);
+              ctx.lineTo(7, 5);
+              ctx.lineTo(7, -3);
+              ctx.lineTo(-5, -5);
+              ctx.closePath();
+              ctx.fill();
+              ctx.fillStyle = '#F43F5E';
+              ctx.beginPath();
+              ctx.arc(0, -5, 2.2, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              // Café Cosmique
+              ctx.fillStyle = '#6366F1';
+              roundRectPath(ctx, -6, -5, 12, 11, 3);
+              ctx.fill();
+              ctx.fillStyle = '#34D399';
+              ctx.beginPath();
+              ctx.arc(0, -6, 4, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          },
+
+          drawPerson(x, y, shirtColor, skinColor, isAlien, bobPhase) {
+            const bob = Math.sin(bobPhase) * 2;
+            ctx.save();
+            ctx.translate(x, y + bob);
+            // Ombre
+            ctx.fillStyle = 'rgba(0,0,0,0.14)';
+            ctx.beginPath();
+            ctx.ellipse(0, 14 - bob, 9, 3.5, 0, 0, Math.PI * 2);
+            ctx.fill();
+            // Corps
+            ctx.fillStyle = shirtColor;
+            roundRectPath(ctx, -7, -2, 14, 15, 5);
+            ctx.fill();
+            // Tête
+            ctx.fillStyle = skinColor;
+            ctx.beginPath();
+            ctx.arc(0, -8, 6.5, 0, Math.PI * 2);
+            ctx.fill();
+            if (isAlien) {
+              // Antennes et visière
+              ctx.strokeStyle = skinColor;
+              ctx.lineWidth = 1.6;
+              ctx.beginPath();
+              ctx.moveTo(-3, -13); ctx.lineTo(-5, -18);
+              ctx.moveTo(3, -13); ctx.lineTo(5, -18);
+              ctx.stroke();
+              ctx.fillStyle = '#FDE047';
+              ctx.beginPath();
+              ctx.arc(-5, -18, 1.7, 0, Math.PI * 2);
+              ctx.arc(5, -18, 1.7, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.fillStyle = '#1E1B4B';
+              roundRectPath(ctx, -4.5, -10, 9, 3.5, 1.5);
+              ctx.fill();
+            } else {
+              // Yeux discrets
+              ctx.fillStyle = '#2D1A0E';
+              ctx.beginPath();
+              ctx.arc(-2.2, -8, 1, 0, Math.PI * 2);
+              ctx.arc(2.2, -8, 1, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          },
+
+          drawEspressoMachine(x, y, scale) {
+            ctx.save();
+            const bounce = 1 + this.machineBounce * 0.06;
+            ctx.translate(x, y);
+            ctx.scale(scale * bounce, scale / bounce);
+            // Corps laiton & acier
+            ctx.fillStyle = '#4B2E1E';
+            roundRectPath(ctx, -28, -42, 56, 42, 8);
+            ctx.fill();
+            ctx.fillStyle = '#D97706';
+            roundRectPath(ctx, -24, -38, 48, 12, 4);
+            ctx.fill();
+            // Cadran de pression animé
+            ctx.fillStyle = '#FFFBEB';
+            ctx.beginPath();
+            ctx.arc(0, -32, 6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#DC2626';
+            ctx.lineWidth = 1.6;
+            const ang = -Math.PI * 0.75 + this.pressureNeedle * Math.PI * 1.1;
+            ctx.beginPath();
+            ctx.moveTo(0, -32);
+            ctx.lineTo(Math.cos(ang) * 4.5, -32 + Math.sin(ang) * 4.5);
+            ctx.stroke();
+            // Porte-filtre & tasse
+            ctx.fillStyle = '#CBD5E1';
+            ctx.fillRect(-14, -22, 28, 5);
+            ctx.fillStyle = '#2D1A0E';
+            roundRectPath(ctx, -5, -19, 10, 5, 2);
+            ctx.fill();
+            ctx.fillStyle = '#FFFFFF';
+            roundRectPath(ctx, -6, -11, 12, 9, 3);
+            ctx.fill();
+            ctx.restore();
+          },
+
+          drawEra1(w, h) {
+            // Ciel matinal chaud
+            const grad = ctx.createLinearGradient(0, 0, 0, h);
+            grad.addColorStop(0, '#FDE68A');
+            grad.addColorStop(0.6, '#FEF3C7');
+            grad.addColorStop(1, '#F3E3CE');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, w, h);
+
+            // Soleil doux
+            ctx.fillStyle = 'rgba(245, 158, 11, 0.25)';
+            ctx.beginPath();
+            ctx.arc(w * 0.82, h * 0.2, 34, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Nuages
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+            for (const c of sceneEntities.clouds) {
+              const cx = ((c.x + this.time * 0.012) % 1.2 - 0.1) * w;
+              const cy = c.y * h;
+              ctx.beginPath();
+              ctx.arc(cx, cy, 18 * c.s, 0, Math.PI * 2);
+              ctx.arc(cx + 16 * c.s, cy - 5 * c.s, 22 * c.s, 0, Math.PI * 2);
+              ctx.arc(cx + 34 * c.s, cy, 16 * c.s, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            // Arbres en fond
+            const groundY = h * 0.72;
+            [0.14, 0.3, 0.75, 0.9].forEach((px, idx) => {
+              const tx = w * px;
+              ctx.fillStyle = '#785038';
+              ctx.fillRect(tx - 5, groundY - 46, 10, 46);
+              ctx.fillStyle = idx % 2 === 0 ? '#6EE7B7' : '#34D399';
+              ctx.beginPath();
+              ctx.arc(tx, groundY - 62, 26, 0, Math.PI * 2);
+              ctx.fill();
+            });
+
+            // Trottoir pavé
+            ctx.fillStyle = '#D6C7B2';
+            ctx.fillRect(0, groundY, w, h - groundY);
+            ctx.fillStyle = '#C2B097';
+            ctx.fillRect(0, groundY, w, 4);
+
+            // Charrette en bois au centre
+            const cx = w * 0.5;
+            const cy = groundY;
+            // Roues
+            ctx.fillStyle = '#3B2314';
+            ctx.beginPath();
+            ctx.arc(cx - 48, cy - 10, 16, 0, Math.PI * 2);
+            ctx.arc(cx + 48, cy - 10, 16, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#D97706';
+            ctx.beginPath();
+            ctx.arc(cx - 48, cy - 10, 7, 0, Math.PI * 2);
+            ctx.arc(cx + 48, cy - 10, 7, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Corps de la charrette
+            ctx.fillStyle = '#8B5A3C';
+            roundRectPath(ctx, cx - 68, cy - 58, 136, 44, 6);
+            ctx.fill();
+            ctx.fillStyle = '#FEF3C7';
+            roundRectPath(ctx, cx - 54, cy - 48, 56, 26, 4);
+            ctx.fill();
+            ctx.fillStyle = '#3B2314';
+            ctx.font = '700 10px "Plus Jakarta Sans", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('CAFÉ FRAIS', cx - 26, cy - 32);
+
+            // Poteaux & Auvent rayé
+            ctx.fillStyle = '#5C3822';
+            ctx.fillRect(cx - 64, cy - 118, 6, 62);
+            ctx.fillRect(cx + 58, cy - 118, 6, 62);
+            for (let i = 0; i < 6; i++) {
+              ctx.fillStyle = i % 2 === 0 ? '#D97706' : '#FFFBEB';
+              ctx.fillRect(cx - 72 + i * 24, cy - 134, 24, 20);
+            }
+            ctx.strokeStyle = '#3B2314';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(cx - 72, cy - 134, 144, 20);
+
+            // Machine à expresso sur le comptoir
+            this.drawEspressoMachine(cx + 22, cy - 58, 0.92);
+          },
+
+          drawEra2(w, h) {
+            // Salon de Café Cosy (intérieur chaleureux + grande vitrine)
+            ctx.fillStyle = '#F6ECDF';
+            ctx.fillRect(0, 0, w, h);
+
+            // Fenêtre vitrine donnant sur la rue
+            const winX = w * 0.06;
+            const winY = h * 0.14;
+            const winW = w * 0.88;
+            const winH = h * 0.4;
+            const skyGrad = ctx.createLinearGradient(0, winY, 0, winY + winH);
+            skyGrad.addColorStop(0, '#BAE6FD');
+            skyGrad.addColorStop(1, '#FEF3C7');
+            ctx.fillStyle = skyGrad;
+            roundRectPath(ctx, winX, winY, winW, winH, 12);
+            ctx.fill();
+            ctx.strokeStyle = '#6B4226';
+            ctx.lineWidth = 5;
+            ctx.stroke();
+
+            // Sol parquet
+            const floorY = h * 0.62;
+            ctx.fillStyle = '#D9B99B';
+            ctx.fillRect(0, floorY, w, h - floorY);
+            ctx.strokeStyle = 'rgba(59, 35, 20, 0.1)';
+            ctx.lineWidth = 1;
+            for (let x = 0; x < w; x += 36) {
+              ctx.beginPath();
+              ctx.moveTo(x, floorY);
+              ctx.lineTo(x - 16, h);
+              ctx.stroke();
+            }
+
+            // Luminaires suspendus
+            [0.25, 0.5, 0.75].forEach(px => {
+              const lx = w * px;
+              ctx.strokeStyle = '#3B2314';
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.moveTo(lx, 0);
+              ctx.lineTo(lx, h * 0.13);
+              ctx.stroke();
+              ctx.fillStyle = '#F59E0B';
+              ctx.beginPath();
+              ctx.arc(lx, h * 0.16, 11, Math.PI, 0);
+              ctx.fill();
+              ctx.fillStyle = 'rgba(253, 224, 71, 0.22)';
+              ctx.beginPath();
+              ctx.arc(lx, h * 0.21, 22, 0, Math.PI * 2);
+              ctx.fill();
+            });
+
+            // Baristas derrière le comptoir
+            const baristaCount = Math.min(4, Math.max(1, state.assistants.barista || 0));
+            const counterX = w * 0.12;
+            const counterW = w * 0.42;
+            const counterY = floorY - 32;
+            for (let i = 0; i < baristaCount; i++) {
+              const bx = counterX + 36 + i * ((counterW - 60) / Math.max(1, baristaCount));
+              this.drawPerson(bx, counterY - 4, '#10B981', '#FCD5B5', false, this.time * 5 + i);
+            }
+
+            // Pâtissier avec toque blanche si embauché
+            if ((state.assistants.patissier || 0) >= 1) {
+              const px = counterX + counterW * 0.88;
+              this.drawPerson(px, counterY - 4, '#F43F5E', '#FCD5B5', false, this.time * 4 + 2);
+              ctx.fillStyle = '#FFFFFF';
+              ctx.beginPath();
+              ctx.arc(px, counterY - 19, 6, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.fillRect(px - 4, counterY - 16, 8, 5);
+            }
+
+            // Comptoir
+            ctx.fillStyle = '#5C3822';
+            roundRectPath(ctx, counterX, counterY, counterW, 38, 6);
+            ctx.fill();
+            ctx.fillStyle = '#FFFBEB';
+            ctx.fillRect(counterX - 4, counterY, counterW + 8, 6);
+
+            // Machine expresso sur le comptoir
+            this.drawEspressoMachine(counterX + counterW * 0.72, counterY, 0.88);
+
+            // Tables visibles (selon nombre de tables achetées)
+            const tableSlots = Math.min(4, Math.max(1, Math.ceil((state.assistants.table || 1) / 2)));
+            for (let i = 0; i < tableSlots; i++) {
+              const tx = w * (0.62 + (i % 2) * 0.19);
+              const ty = h * (0.68 + Math.floor(i / 2) * 0.14);
+              // Chaises
+              ctx.fillStyle = '#7C4D32';
+              ctx.fillRect(tx - 22, ty - 6, 8, 16);
+              ctx.fillRect(tx + 14, ty - 6, 8, 16);
+              // Table ronde
+              ctx.fillStyle = '#3B2314';
+              ctx.fillRect(tx - 2, ty - 4, 4, 16);
+              ctx.fillStyle = '#A46D4A';
+              ctx.beginPath();
+              ctx.ellipse(tx, ty - 5, 16, 6, 0, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          },
+
+          drawEra3(w, h) {
+            // Empire Urbain : Skyline moderne + Flagship Café
+            const sky = ctx.createLinearGradient(0, 0, 0, h);
+            sky.addColorStop(0, '#93C5FD');
+            sky.addColorStop(0.65, '#E0F2FE');
+            sky.addColorStop(1, '#FDE68A');
+            ctx.fillStyle = sky;
+            ctx.fillRect(0, 0, w, h);
+
+            const roadY = h * 0.74;
+            // Gratte-ciels en arrière-plan
+            const towers = [
+              { x: 0.04, w: 0.12, h: 0.45, c: '#CBD5E1' },
+              { x: 0.15, w: 0.11, h: 0.56, c: '#94A3B8' },
+              { x: 0.72, w: 0.13, h: 0.52, c: '#94A3B8' },
+              { x: 0.84, w: 0.12, h: 0.42, c: '#CBD5E1' }
+            ];
+            for (const t of towers) {
+              const tx = w * t.x;
+              const tw = w * t.w;
+              const th = h * t.h;
+              ctx.fillStyle = t.c;
+              ctx.fillRect(tx, roadY - th, tw, th);
+              ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+              for (let wy = roadY - th + 12; wy < roadY - 20; wy += 16) {
+                ctx.fillRect(tx + 8, wy, tw - 16, 6);
+              }
+            }
+
+            // Building Flagship Café au centre
+            const bx = w * 0.27;
+            const bw = w * 0.46;
+            const bh = h * 0.56;
+            const by = roadY - bh;
+            ctx.fillStyle = '#3B2314';
+            roundRectPath(ctx, bx, by, bw, bh, 10);
+            ctx.fill();
+
+            // Grande façade vitrée
+            ctx.fillStyle = '#FEF3C7';
+            roundRectPath(ctx, bx + 12, by + 34, bw - 24, bh - 44, 6);
+            ctx.fill();
+
+            // Conservatoire vitré des Plantations si possédées
+            if ((state.assistants.plantation || 0) >= 1) {
+              const gx = bx + bw + 6;
+              const gw = Math.min(54, w * 0.14);
+              ctx.fillStyle = 'rgba(167, 243, 208, 0.75)';
+              roundRectPath(ctx, gx, roadY - 58, gw, 58, 6);
+              ctx.fill();
+              ctx.strokeStyle = '#059669';
+              ctx.lineWidth = 2;
+              ctx.stroke();
+              ctx.fillStyle = '#065F46';
+              ctx.beginPath();
+              ctx.arc(gx + gw * 0.35, roadY - 22, 10, 0, Math.PI * 2);
+              ctx.arc(gx + gw * 0.65, roadY - 28, 11, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            // Enseigne dorée
+            ctx.fillStyle = '#D97706';
+            roundRectPath(ctx, bx + 18, by + 8, bw - 36, 20, 5);
+            ctx.fill();
+            ctx.fillStyle = '#FFFBEB';
+            ctx.font = '700 11px "Fraunces", serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('EMPIRE CAFÉ', w * 0.5, by + 22);
+
+            // Route urbaine
+            ctx.fillStyle = '#475569';
+            ctx.fillRect(0, roadY, w, h - roadY);
+            ctx.fillStyle = '#E2E8F0';
+            for (let x = 10; x < w; x += 48) {
+              ctx.fillRect(x, roadY + (h - roadY) * 0.48, 24, 3);
+            }
+
+            // Machine centrale visible dans la vitrine
+            this.drawEspressoMachine(w * 0.5, roadY - 10, 0.9);
+          },
+
+          drawEra4(w, h) {
+            // Le Café Galactique (Espace étoilé + Planète + Station)
+            const space = ctx.createLinearGradient(0, 0, 0, h);
+            space.addColorStop(0, '#090714');
+            space.addColorStop(0.55, '#191432');
+            space.addColorStop(1, '#261C47');
+            ctx.fillStyle = space;
+            ctx.fillRect(0, 0, w, h);
+
+            // Nébuleuse douce
+            const neb = ctx.createRadialGradient(w * 0.3, h * 0.3, 10, w * 0.3, h * 0.3, w * 0.45);
+            neb.addColorStop(0, 'rgba(52, 211, 153, 0.18)');
+            neb.addColorStop(0.5, 'rgba(139, 92, 246, 0.12)');
+            neb.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = neb;
+            ctx.fillRect(0, 0, w, h);
+
+            // Étoiles scintillantes
+            for (const st of sceneEntities.stars) {
+              const alpha = 0.4 + 0.6 * Math.abs(Math.sin(this.time * 2 + st.phase));
+              ctx.fillStyle = `rgba(255, 250, 230, ${alpha})`;
+              ctx.beginPath();
+              ctx.arc(st.x * w, st.y * h, st.r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            // Planète à anneaux
+            const px = w * 0.8;
+            const py = h * 0.26;
+            ctx.fillStyle = '#F59E0B';
+            ctx.beginPath();
+            ctx.arc(px, py, 28, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(253, 230, 138, 0.7)';
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.ellipse(px, py, 50, 12, -0.22, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Plateforme orbitale du Café Galactique
+            const deckY = h * 0.72;
+            ctx.fillStyle = '#312E59';
+            roundRectPath(ctx, w * 0.1, deckY, w * 0.8, 22, 11);
+            ctx.fill();
+            ctx.strokeStyle = '#34D399';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Dôme de verre cosmique
+            ctx.fillStyle = 'rgba(167, 243, 208, 0.14)';
+            ctx.beginPath();
+            ctx.arc(w * 0.5, deckY, w * 0.25, Math.PI, 0);
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(52, 211, 153, 0.6)';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            // Enseigne Néon Galactique
+            ctx.fillStyle = '#FBBF24';
+            ctx.font = '700 12px "Fraunces", serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('★ CAFÉ GALACTIQUE ★', w * 0.5, deckY - w * 0.26);
+
+            // Machine centrale quantique
+            this.drawEspressoMachine(w * 0.5, deckY, 0.95);
+          },
+
+          update(dt) {
+            this.time += dt;
+            this.machineBounce = Math.max(0, this.machineBounce - dt * 6);
+            this.pressureNeedle = Math.max(0.25, this.pressureNeedle - dt * 0.8);
+
+            const era = getCurrentEra();
+            const w = this.width;
+            const h = this.height;
+
+            // Spawn clients visibles dès l'époque 2 (ou époque 1 occasionnel)
+            const maxCustomers = era === 1 ? 2 : Math.min(8, 2 + Math.floor((state.assistants.table || 0) / 2) + (era >= 3 ? 2 : 0));
+            this.customerSpawnTimer -= dt;
+            if (this.customerSpawnTimer <= 0 && sceneEntities.customers.length < maxCustomers) {
+              this.customerSpawnTimer = era >= 2 ? 1.8 : 4.2;
+              const unlocked = state.recipes;
+              const recipe = unlocked[Math.floor(Math.random() * unlocked.length)];
+              const fromLeft = Math.random() < 0.5;
+              const targetX = era === 2
+                ? w * (0.58 + Math.random() * 0.28)
+                : w * (0.25 + Math.random() * 0.5);
+              sceneEntities.customers.push({
+                x: fromLeft ? -20 : w + 20,
+                y: era === 4 ? h * 0.72 - 14 : h * 0.72 - 10,
+                targetX,
+                exitX: fromLeft ? w + 28 : -28,
+                phase: 'walk_in', // walk_in -> wait -> walk_out
+                waitTimer: 2.4 + Math.random() * 2,
+                recipe,
+                shirt: ['#F59E0B', '#EC4899', '#3B82F6', '#8B5CF6', '#10B981'][Math.floor(Math.random() * 5)],
+                skin: era === 4 ? ['#6EE7B7', '#C4B5FD', '#FDBA74'][Math.floor(Math.random() * 3)] : '#FCD5B5',
+                isAlien: era === 4,
+                bob: Math.random() * 6
+              });
+            }
+
+            // Update customers
+            for (let i = sceneEntities.customers.length - 1; i >= 0; i--) {
+              const c = sceneEntities.customers[i];
+              c.bob += dt * 7;
+              if (c.phase === 'walk_in') {
+                const dx = c.targetX - c.x;
+                if (Math.abs(dx) < 4) {
+                  c.phase = 'wait';
+                } else {
+                  c.x += Math.sign(dx) * 62 * dt;
+                }
+              } else if (c.phase === 'wait') {
+                c.waitTimer -= dt;
+                if (c.waitTimer <= 0) {
+                  c.phase = 'walk_out';
+                  spawnParticles(c.x, c.y - 16, 'coin', 1);
+                }
+              } else {
+                const dx = c.exitX - c.x;
+                if (Math.abs(dx) < 6) {
+                  sceneEntities.customers.splice(i, 1);
+                } else {
+                  c.x += Math.sign(dx) * 70 * dt;
+                }
+              }
+            }
+
+            // Livreurs à vélo (Époque 3)
+            if ((state.assistants.velo || 0) >= 1 && era === 3) {
+              this.courierSpawnTimer -= dt;
+              if (this.courierSpawnTimer <= 0 && sceneEntities.couriers.length < 4) {
+                this.courierSpawnTimer = 2.6;
+                const left = Math.random() < 0.5;
+                sceneEntities.couriers.push({
+                  x: left ? -30 : w + 30,
+                  y: h * 0.84,
+                  dir: left ? 1 : -1,
+                  speed: 120 + Math.random() * 40
+                });
+              }
+            }
+            for (let i = sceneEntities.couriers.length - 1; i >= 0; i--) {
+              const b = sceneEntities.couriers[i];
+              b.x += b.dir * b.speed * dt;
+              if (b.x < -50 || b.x > w + 50) sceneEntities.couriers.splice(i, 1);
+            }
+
+            // Drones (Époque 3) ou Vaisseaux (Époque 4)
+            if (((state.assistants.drone || 0) >= 1 && era >= 3) || ((state.assistants.spatial || 0) >= 1 && era === 4)) {
+              this.droneSpawnTimer -= dt;
+              if (this.droneSpawnTimer <= 0 && sceneEntities.drones.length < 5) {
+                this.droneSpawnTimer = 2.1;
+                const dir = Math.random() < 0.5 ? 1 : -1;
+                sceneEntities.drones.push({
+                  x: w * 0.5 + (Math.random() - 0.5) * 40,
+                  y: h * 0.35,
+                  vx: dir * (75 + Math.random() * 45),
+                  vy: -18 - Math.random() * 20,
+                  isShip: era === 4
+                });
+              }
+            }
+            for (let i = sceneEntities.drones.length - 1; i >= 0; i--) {
+              const d = sceneEntities.drones[i];
+              d.x += d.vx * dt;
+              d.y += d.vy * dt;
+              if (d.x < -40 || d.x > w + 40 || d.y < -40) sceneEntities.drones.splice(i, 1);
+            }
+
+            // VIP / Critique Culinaire toutes les 45-90s
+            nextVipCountdown -= dt * (state.prestigePerks.includes('p_vip') ? 1.3 : 1);
+            if (nextVipCountdown <= 0) {
+              nextVipCountdown = 45 + Math.random() * 45;
+              spawnVipEntity(Math.random() < 0.45);
+            }
+            for (let i = sceneEntities.vips.length - 1; i >= 0; i--) {
+              const v = sceneEntities.vips[i];
+              v.bob += dt * 7;
+              v.x += v.dir * v.speed * dt;
+              if (v.x < -60 || v.x > w + 60) sceneEntities.vips.splice(i, 1);
+            }
+
+            // Particules
+            for (let i = sceneEntities.particles.length - 1; i >= 0; i--) {
+              const p = sceneEntities.particles[i];
+              p.life -= dt;
+              if (p.life <= 0) {
+                sceneEntities.particles.splice(i, 1);
+                continue;
+              }
+              p.x += p.vx * dt;
+              p.y += p.vy * dt;
+              if (p.type === 'coin') p.vy += 260 * dt;
+            }
+
+            // Textes flottants
+            for (let i = sceneEntities.floatingTexts.length - 1; i >= 0; i--) {
+              const ft = sceneEntities.floatingTexts[i];
+              ft.life -= dt;
+              ft.y -= 34 * dt;
+              if (ft.life <= 0) sceneEntities.floatingTexts.splice(i, 1);
+            }
+          },
+
+          render() {
+            const w = this.width;
+            const h = this.height;
+            const era = getCurrentEra();
+
+            ctx.clearRect(0, 0, w, h);
+            if (era === 1) this.drawEra1(w, h);
+            else if (era === 2) this.drawEra2(w, h);
+            else if (era === 3) this.drawEra3(w, h);
+            else this.drawEra4(w, h);
+
+            // Clients & Bulles de commande
+            for (const c of sceneEntities.customers) {
+              this.drawPerson(c.x, c.y, c.shirt, c.skin, c.isAlien, c.phase === 'wait' ? 0 : c.bob);
+              if (c.phase === 'wait') {
+                // Bulle de commande
+                ctx.fillStyle = '#FFFFFF';
+                roundRectPath(ctx, c.x - 13, c.y - 38, 26, 20, 7);
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(59, 35, 20, 0.25)';
+                ctx.lineWidth = 1.2;
+                ctx.stroke();
+                this.drawRecipeIcon(c.x, c.y - 28, c.recipe);
+              }
+            }
+
+            // Livreurs à Vélo (Époque 3)
+            for (const b of sceneEntities.couriers) {
+              ctx.save();
+              ctx.translate(b.x, b.y);
+              ctx.scale(b.dir, 1);
+              ctx.strokeStyle = '#1E293B';
+              ctx.lineWidth = 2.2;
+              ctx.beginPath();
+              ctx.arc(-10, 8, 7, 0, Math.PI * 2);
+              ctx.arc(10, 8, 7, 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.strokeStyle = '#10B981';
+              ctx.beginPath();
+              ctx.moveTo(-10, 8); ctx.lineTo(0, 0); ctx.lineTo(10, 8);
+              ctx.stroke();
+              ctx.fillStyle = '#D97706';
+              roundRectPath(ctx, -14, -12, 12, 12, 3);
+              ctx.fill();
+              ctx.restore();
+            }
+
+            // Drones & Vaisseaux livreurs
+            for (const d of sceneEntities.drones) {
+              ctx.save();
+              ctx.translate(d.x, d.y);
+              if (d.isShip) {
+                // Vaisseau interstellaire
+                ctx.fillStyle = '#34D399';
+                ctx.beginPath();
+                ctx.ellipse(0, 0, 15, 6, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#FDE68A';
+                ctx.beginPath();
+                ctx.arc(0, -3, 6, Math.PI, 0);
+                ctx.fill();
+              } else {
+                // Drone de livraison
+                ctx.fillStyle = '#334155';
+                roundRectPath(ctx, -11, -3, 22, 6, 3);
+                ctx.fill();
+                ctx.strokeStyle = '#94A3B8';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(-14, -6); ctx.lineTo(-4, -6);
+                ctx.moveTo(4, -6); ctx.lineTo(14, -6);
+                ctx.stroke();
+                ctx.fillStyle = '#FFFBEB';
+                ctx.fillRect(-4, 3, 8, 7);
+              }
+              ctx.restore();
+            }
+
+            // Clients VIP / Critiques Culinaires (Cliquables!)
+            for (const v of sceneEntities.vips) {
+              ctx.save();
+              const pulse = 1 + Math.sin(this.time * 6) * 0.1;
+              ctx.fillStyle = 'rgba(251, 191, 36, 0.32)';
+              ctx.beginPath();
+              ctx.arc(v.x, v.y - 4, 24 * pulse, 0, Math.PI * 2);
+              ctx.fill();
+              this.drawPerson(v.x, v.y, '#F59E0B', '#FDE68A', false, v.bob);
+              // Chapeau haut de forme doré
+              ctx.fillStyle = '#78350F';
+              ctx.fillRect(v.x - 6, v.y - 19, 12, 7);
+              ctx.fillRect(v.x - 9, v.y - 13, 18, 2.5);
+              // Bulle VIP brillante
+              ctx.fillStyle = '#FEF3C7';
+              roundRectPath(ctx, v.x - 32, v.y - 44, 64, 18, 8);
+              ctx.fill();
+              ctx.strokeStyle = '#D97706';
+              ctx.lineWidth = 1.6;
+              ctx.stroke();
+              ctx.fillStyle = '#92400E';
+              ctx.font = '700 9px "Plus Jakarta Sans", sans-serif';
+              ctx.textAlign = 'center';
+              ctx.fillText(v.isCritic ? '★ CRITIQUE' : '★ CLIENT VIP', v.x, v.y - 32);
+              ctx.restore();
+            }
+
+            // Particules
+            for (const p of sceneEntities.particles) {
+              const alpha = Math.max(0, p.life / p.maxLife);
+              if (p.type === 'steam') {
+                ctx.fillStyle = `rgba(255, 255, 255, ${alpha * 0.55})`;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fill();
+              } else if (p.type === 'coin') {
+                ctx.globalAlpha = alpha;
+                ctx.fillStyle = '#F59E0B';
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#FFFBEB';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+                ctx.globalAlpha = 1;
+              } else if (p.type === 'spark') {
+                ctx.fillStyle = `rgba(251, 191, 36, ${alpha})`;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+
+            // Textes flottants (+X 🪙)
+            for (const ft of sceneEntities.floatingTexts) {
+              const alpha = Math.max(0, ft.life / ft.maxLife);
+              ctx.globalAlpha = alpha;
+              ctx.font = '700 13px "JetBrains Mono", monospace';
+              ctx.textAlign = 'center';
+              ctx.fillStyle = '#FFFFFF';
+              ctx.fillText(ft.text, ft.x + 1, ft.y + 1);
+              ctx.fillStyle = ft.color;
+              ctx.fillText(ft.text, ft.x, ft.y);
+              ctx.globalAlpha = 1;
+            }
+          }
+        };
+
+        // Interaction sur le Canvas (VIP en priorité, sinon préparation de café)
+        canvas.addEventListener('pointerdown', (e) => {
+          const rect = canvas.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+
+          // Vérifier clic sur VIP
+          for (let i = sceneEntities.vips.length - 1; i >= 0; i--) {
+            const v = sceneEntities.vips[i];
+            if (Math.hypot(x - v.x, y - (v.y - 10)) <= 42) {
+              sceneEntities.vips.splice(i, 1);
+              state.vipsCaught += 1;
+              SoundEngine.playVipCatch();
+              spawnParticles(v.x, v.y - 10, 'spark', 18);
+
+              const vipBonusMult = state.prestigePerks.includes('p_vip') ? 1.5 : 1;
+              if (Math.random() < 0.5) {
+                const tip = Math.max(250, (getCps() * 45 + getClickValue() * 25) * vipBonusMult);
+                state.coins += tip;
+                state.totalEarnedRun += tip;
+                state.totalEarnedAllTime += tip;
+                spawnFloatingText(v.x, v.y - 30, `VIP +${formatNum(tip)} 🪙`, '#D97706');
+                showToast('🎩', `Pourboire VIP ! +${formatNum(tip)} Pièces !`);
+              } else {
+                state.frenzyTimer = 20;
+                spawnFloatingText(v.x, v.y - 30, 'FRÉNÉSIE x3 !', '#D97706');
+                showToast('🔥', 'Frénésie Caféinée x3 activée pendant 20s !');
+              }
+              checkAchievements();
+              updateHudAndTheme();
+              return;
+            }
+          }
+
+          handleManualBrew(x, y);
+        });
+
+        // =====================================================================
+        // 10. RENDU DES ONGLETS & MISES À JOUR DOM
+        // =====================================================================
+        let lastRenderedEra = 0;
+
+        function updateHudAndTheme() {
+          document.getElementById('coinsDisplay').textContent = formatNum(state.coins);
+          document.getElementById('cpsDisplay').textContent = `${formatNum(getCps())} /s`;
+          const clickVal = getClickValue();
+          document.getElementById('clickDisplay').textContent = `+${formatNum(clickVal)} /clic`;
+          document.getElementById('btnBrewValue').textContent = `+${formatNum(clickVal)} 🪙`;
+          document.getElementById('beansHeaderDisplay').textContent = `${state.goldenBeansTotal} 🫘`;
+
+          const era = getCurrentEra();
+          if (era !== lastRenderedEra) {
+            lastRenderedEra = era;
+            document.getElementById('eraHeaderLabel').textContent = ERAS[era - 1].short;
+            document.body.classList.toggle('era-4', era === 4);
+          }
+
+          // Badge Plantations (Époque 3+)
+          const plantCount = state.assistants.plantation || 0;
+          const pBadge = document.getElementById('plantationBadge');
+          if (plantCount > 0 || era >= 3) {
+            pBadge.classList.add('visible');
+            document.getElementById('plantationBadgeText').textContent = `Plantations : ${plantCount} (+${plantCount * 8}%)`;
+          } else {
+            pBadge.classList.remove('visible');
+          }
+
+          // Compteurs d'onglets
+          document.getElementById('tabRecipesCount').textContent = `${state.recipes.length}/${RECIPES.length}`;
+          const availUpg = UPGRADES.filter(u => !state.upgrades.includes(u.id) && state.coins >= u.cost).length;
+          document.getElementById('tabUpgradesCount').textContent = availUpg > 0 ? `${availUpg} dispo` : `${state.upgrades.length}/${UPGRADES.length}`;
+          document.getElementById('tabAchCount').textContent = `${state.achievements.length}/${ACHIEVEMENTS.length}`;
+
+          // Bannières de compte à rebours
+          const frenzyBanner = document.getElementById('frenzyBanner');
+          if (state.frenzyTimer > 0) {
+            frenzyBanner.classList.add('active');
+            document.getElementById('frenzyTime').textContent = `${Math.ceil(state.frenzyTimer)}s`;
+            document.getElementById('frenzyFill').style.transform = `scaleX(${Math.min(1, state.frenzyTimer / 20)})`;
+          } else {
+            frenzyBanner.classList.remove('active');
+          }
+
+          const adBanner = document.getElementById('adBoostBanner');
+          if (state.adBoostTimer > 0) {
+            adBanner.classList.add('active');
+            document.getElementById('adBoostTime').textContent = formatDuration(state.adBoostTimer);
+            document.getElementById('adBoostFill').style.transform = `scaleX(${Math.min(1, state.adBoostTimer / 180)})`;
+          } else {
+            adBanner.classList.remove('active');
+          }
+
+          const btnBus = document.getElementById('btnAdVipBus');
+          if (state.vipBusCooldown > 0) {
+            btnBus.disabled = true;
+            btnBus.textContent = `🚌 Bus VIP (${Math.ceil(state.vipBusCooldown)}s)`;
+          } else {
+            btnBus.disabled = false;
+            btnBus.textContent = '🚌 Attirer un Bus de VIP';
+          }
+        }
+
+        function refreshAffordabilityOnly() {
+          if (activeTab === 'assistants' && buyQty === 'max') {
+            for (const a of ASSISTANTS) {
+              const btn = document.querySelector(`[data-buy-assistant="${a.id}"]`);
+              if (!btn) continue;
+              const owned = state.assistants[a.id] || 0;
+              const qty = Math.max(1, getMaxAffordable(a, owned, state.coins));
+              const cost = getAssistantCost(a, owned, qty);
+              btn.setAttribute('data-cost-check', String(cost));
+              const spans = btn.querySelectorAll('span');
+              if (spans.length >= 2) {
+                spans[0].textContent = `Acheter ×${qty}`;
+                spans[1].textContent = `${formatNum(cost)} 🪙`;
+              }
+            }
+          }
+          const btns = document.querySelectorAll('[data-cost-check]');
+          btns.forEach(btn => {
+            const cost = Number(btn.getAttribute('data-cost-check'));
+            const currency = btn.getAttribute('data-currency') || 'coins';
+            const balance = currency === 'beans' ? state.goldenBeansWallet : state.coins;
+            if (btn.getAttribute('data-locked-perm') === '1') return;
+            btn.disabled = balance < cost;
+          });
+        }
+
+        function renderActiveTab() {
+          const root = document.getElementById('panelContent');
+          if (activeTab === 'assistants') {
+            const globalMult = getGlobalMultiplier();
+            let html = `
+              <div class="panel-header-row">
+                <h2 class="section-title">Assistants &amp; Logistique</h2>
+                <div class="qty-selector">
+                  <button type="button" class="qty-btn ${buyQty === 1 ? 'active' : ''}" data-qty="1">x1</button>
+                  <button type="button" class="qty-btn ${buyQty === 10 ? 'active' : ''}" data-qty="10">x10</button>
+                  <button type="button" class="qty-btn ${buyQty === 'max' ? 'active' : ''}" data-qty="max">Max</button>
+                </div>
+              </div>
+              <div class="cards-list">
+            `;
+            for (const a of ASSISTANTS) {
+              const owned = state.assistants[a.id] || 0;
+              const qty = buyQty === 'max' ? Math.max(1, getMaxAffordable(a, owned, state.coins)) : buyQty;
+              const cost = getAssistantCost(a, owned, qty);
+              const eachCps = a.baseCps * getAssistantMultiplier(a.id) * globalMult;
+              const canBuy = state.coins >= cost;
+              html += `
+                <div class="item-card">
+                  <div class="item-left">
+                    <div class="item-icon">${a.icon}</div>
+                    <div class="item-info">
+                      <div class="item-title-row">
+                        <span class="item-name">${a.name}</span>
+                        <span class="item-owned tabular">Possédés : ${owned}</span>
+                      </div>
+                      <div class="item-desc">${a.desc}</div>
+                      <div class="item-meta tabular">+${formatNum(eachCps)} /s chacun · Total : ${formatNum(eachCps * owned)} /s</div>
+                    </div>
+                  </div>
+                  <button type="button" class="buy-btn" data-buy-assistant="${a.id}" data-cost-check="${cost}" ${canBuy ? '' : 'disabled'}>
+                    <span>Acheter ×${qty}</span>
+                    <span class="tabular">${formatNum(cost)} 🪙</span>
+                  </button>
+                </div>
+              `;
+            }
+            html += '</div>';
+            root.innerHTML = html;
+          } else if (activeTab === 'recipes') {
+            let html = `
+              <div class="panel-header-row">
+                <h2 class="section-title">Menu &amp; Recettes</h2>
+              </div>
+              <div class="cards-list">
+            `;
+            for (const r of RECIPES) {
+              const unlocked = state.recipes.includes(r.id);
+              const canBuy = !unlocked && state.coins >= r.cost;
+              html += `
+                <div class="item-card ${unlocked ? 'owned-done' : ''}">
+                  <div class="item-left">
+                    <div class="item-icon">${r.icon}</div>
+                    <div class="item-info">
+                      <div class="item-title-row">
+                        <span class="item-name">${r.name}</span>
+                        <span class="item-owned tabular">${unlocked ? 'Au Menu' : `Multiplicateur ×${r.mult}`}</span>
+                      </div>
+                      <div class="item-desc">${r.desc}</div>
+                    </div>
+                  </div>
+                  ${unlocked
+                    ? `<button type="button" class="buy-btn" disabled data-locked-perm="1">Débloqué ✓</button>`
+                    : `<button type="button" class="buy-btn" data-buy-recipe="${r.id}" data-cost-check="${r.cost}" ${canBuy ? '' : 'disabled'}>
+                        <span>Débloquer</span>
+                        <span class="tabular">${formatNum(r.cost)} 🪙</span>
+                      </button>`
+                  }
+                </div>
+              `;
+            }
+            html += '</div>';
+            root.innerHTML = html;
+          } else if (activeTab === 'upgrades') {
+            const pending = UPGRADES.filter(u => !state.upgrades.includes(u.id));
+            const bought = UPGRADES.filter(u => state.upgrades.includes(u.id));
+            let html = `
+              <div class="panel-header-row">
+                <h2 class="section-title">Améliorations (${bought.length}/${UPGRADES.length})</h2>
+              </div>
+              <div class="cards-list">
+            `;
+            if (pending.length === 0) {
+              html += `<div class="ach-summary">Toutes les améliorations ont été achetées ! Bravo !</div>`;
+            }
+            for (const u of pending) {
+              const canBuy = state.coins >= u.cost;
+              html += `
+                <div class="item-card">
+                  <div class="item-left">
+                    <div class="item-icon">${u.icon}</div>
+                    <div class="item-info">
+                      <div class="item-title-row"><span class="item-name">${u.name}</span></div>
+                      <div class="item-desc">${u.desc}</div>
+                    </div>
+                  </div>
+                  <button type="button" class="buy-btn" data-buy-upgrade="${u.id}" data-cost-check="${u.cost}" ${canBuy ? '' : 'disabled'}>
+                    <span>Améliorer</span>
+                    <span class="tabular">${formatNum(u.cost)} 🪙</span>
+                  </button>
+                </div>
+              `;
+            }
+            for (const u of bought) {
+              html += `
+                <div class="item-card owned-done">
+                  <div class="item-left">
+                    <div class="item-icon">${u.icon}</div>
+                    <div class="item-info">
+                      <div class="item-title-row"><span class="item-name">${u.name}</span></div>
+                      <div class="item-desc">${u.desc}</div>
+                    </div>
+                  </div>
+                  <button type="button" class="buy-btn" disabled data-locked-perm="1">Acquis ✓</button>
+                </div>
+              `;
+            }
+            html += '</div>';
+            root.innerHTML = html;
+          } else if (activeTab === 'achievements') {
+            const bonus = state.achievements.length * 2;
+            let html = `
+              <div class="panel-header-row">
+                <h2 class="section-title">Tableau de Succès</h2>
+              </div>
+              <div class="ach-summary tabular">
+                Débloqués : <strong>${state.achievements.length} / ${ACHIEVEMENTS.length}</strong> · Bonus permanent de production globale : <strong>+${bonus}%</strong>
+              </div>
+              <div class="ach-grid">
+            `;
+            for (const a of ACHIEVEMENTS) {
+              const ok = state.achievements.includes(a.id);
+              html += `
+                <div class="ach-card ${ok ? 'unlocked' : 'locked'}">
+                  <div class="item-icon" style="width:38px;height:38px;font-size:1.1rem;">${ok ? a.icon : '🔒'}</div>
+                  <div class="item-info">
+                    <div class="item-name" style="font-size:0.85rem;">${a.name}</div>
+                    <div class="item-desc">${a.desc}</div>
+                  </div>
+                </div>
+              `;
+            }
+            html += '</div>';
+            root.innerHTML = html;
+          } else if (activeTab === 'prestige') {
+            const pendingBeans = getPendingGoldenBeans();
+            const nextThresh = getNextBeanThreshold();
+            const prevThresh = pendingBeans * pendingBeans * 1000000;
+            const pct = Math.min(100, Math.max(0, ((state.totalEarnedRun - prevThresh) / (nextThresh - prevThresh)) * 100));
+            let html = `
+              <div class="panel-header-row">
+                <h2 class="section-title">Franchise &amp; Prestige</h2>
+              </div>
+              <div class="prestige-hero">
+                <div class="item-title-row" style="justify-content:space-between;">
+                  <span class="item-name">Vendre la Franchise</span>
+                  <span class="item-owned tabular">Grains d’Or à vie : ${state.goldenBeansTotal} (+${state.goldenBeansTotal * 25}%)</span>
+                </div>
+                <p class="item-desc" style="margin-top:6px;">
+                  Réinitialisez vos pièces, assistants et recettes pour repartir avec des <strong>Grains d’Or</strong>. Chaque Grain d’Or donne <strong>+25% de revenus à vie</strong> et permet d’acheter des avantages permanents.
+                </p>
+                <div class="item-meta tabular" style="margin-top:8px;">
+                  Gains de cette partie : ${formatNum(state.totalEarnedRun)} 🪙 · Prochain grain à ${formatNum(nextThresh)} 🪙
+                </div>
+                <div class="progress-track"><div class="progress-fill" style="width:${pct.toFixed(1)}%"></div></div>
+                <button type="button" class="primary-btn" id="btnPrestigeExecute" ${pendingBeans > 0 ? '' : 'disabled'}>
+                  ${pendingBeans > 0 ? `Vendre la Franchise (+${pendingBeans} 🫘)` : 'Atteignez 1 M 🪙 cumulés pour vendre'}
+                </button>
+              </div>
+              <div class="panel-header-row">
+                <h3 class="section-title" style="font-size:1rem;">Boutique de Franchise (Disponible : <span class="tabular">${state.goldenBeansWallet} 🫘</span>)</h3>
+              </div>
+              <div class="cards-list">
+            `;
+            for (const p of PRESTIGE_PERKS) {
+              const owned = state.prestigePerks.includes(p.id);
+              const canBuy = !owned && state.goldenBeansWallet >= p.cost;
+              html += `
+                <div class="item-card ${owned ? 'owned-done' : ''}">
+                  <div class="item-left">
+                    <div class="item-icon">${p.icon}</div>
+                    <div class="item-info">
+                      <div class="item-title-row"><span class="item-name">${p.name}</span></div>
+                      <div class="item-desc">${p.desc}</div>
+                    </div>
+                  </div>
+                  ${owned
+                    ? `<button type="button" class="buy-btn prestige-btn" disabled data-locked-perm="1">Acquis ✓</button>`
+                    : `<button type="button" class="buy-btn prestige-btn" data-buy-perk="${p.id}" data-cost-check="${p.cost}" data-currency="beans" ${canBuy ? '' : 'disabled'}>
+                        <span>Débloquer</span>
+                        <span class="tabular">${p.cost} 🫘</span>
+                      </button>`
+                  }
+                </div>
+              `;
+            }
+            html += '</div>';
+            root.innerHTML = html;
+          }
+        }
+
+        // Délégation d'événements dans le panneau de gestion
+        document.getElementById('panelContent').addEventListener('click', (e) => {
+          const qtyBtn = e.target.closest('[data-qty]');
+          if (qtyBtn) {
+            const q = qtyBtn.getAttribute('data-qty');
+            buyQty = q === 'max' ? 'max' : Number(q);
+            renderActiveTab();
+            return;
+          }
+          const astBtn = e.target.closest('[data-buy-assistant]');
+          if (astBtn) { buyAssistant(astBtn.getAttribute('data-buy-assistant')); return; }
+          const recBtn = e.target.closest('[data-buy-recipe]');
+          if (recBtn) { buyRecipe(recBtn.getAttribute('data-buy-recipe')); return; }
+          const upgBtn = e.target.closest('[data-buy-upgrade]');
+          if (upgBtn) { buyUpgrade(upgBtn.getAttribute('data-buy-upgrade')); return; }
+          const perkBtn = e.target.closest('[data-buy-perk]');
+          if (perkBtn) { buyPrestigePerk(perkBtn.getAttribute('data-buy-perk')); return; }
+          if (e.target.closest('#btnPrestigeExecute')) { onPrestige(); }
+        });
+
+        // Navigation par onglets
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeTab = btn.getAttribute('data-tab');
+            renderActiveTab();
+          });
+        });
+
+        // =====================================================================
+        // 11. CONTRÔLES PRINCIPAUX, MODALES & RACCOURCIS CLAVIER
+        // =====================================================================
+        document.getElementById('btnBrewManual').addEventListener('click', () => {
+          handleManualBrew(CafeRenderer.width * 0.5, CafeRenderer.height * 0.54);
+        });
+
+        document.getElementById('btnAdBoost').addEventListener('click', onAdRewardBoost);
+        document.getElementById('btnAdVipBus').addEventListener('click', onAdVipBus);
+
+        function updateMuteBtn() {
+          document.getElementById('btnMute').textContent = SoundEngine.muted ? '🔇 Muet' : '🔊 Son';
+        }
+        document.getElementById('btnMute').addEventListener('click', () => {
+          SoundEngine.muted = !SoundEngine.muted;
+          state.muted = SoundEngine.muted;
+          updateMuteBtn();
+          saveState();
+        });
+
+        // Options / Sauvegarde navigateur / Reset
+        const optionsModal = document.getElementById('optionsModal');
+        function refreshLastSaveLabel() {
+          const d = new Date(state.lastSavedAt || Date.now());
+          const hh = String(d.getHours()).padStart(2, '0');
+          const mm = String(d.getMinutes()).padStart(2, '0');
+          const ss = String(d.getSeconds()).padStart(2, '0');
+          document.getElementById('lastSaveInfo').textContent = `Dernière sauvegarde : ${hh}:${mm}:${ss}`;
+        }
+        document.getElementById('btnOptions').addEventListener('click', () => {
+          refreshLastSaveLabel();
+          optionsModal.classList.add('open');
+        });
+        document.getElementById('btnCloseOptions').addEventListener('click', () => optionsModal.classList.remove('open'));
+        document.getElementById('btnSaveNow').addEventListener('click', () => {
+          saveState();
+          refreshLastSaveLabel();
+          SoundEngine.playBuy();
+          showToast('💾', 'Partie sauvegardée dans le navigateur !');
+        });
+
+        // Confirmation en deux étapes sans window.confirm
+        function renderResetButton() {
+          const zone = document.getElementById('resetConfirmZone');
+          zone.innerHTML = `<button type="button" class="danger-btn" id="btnAskReset" style="width:100%;">Réinitialiser la partie</button>`;
+          document.getElementById('btnAskReset').addEventListener('click', () => {
+            zone.innerHTML = `
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="secondary-btn" id="btnCancelReset" style="flex:1;">Annuler</button>
+                <button type="button" class="danger-btn" id="btnConfirmReset" style="flex:1;">Confirmer l’effacement</button>
+              </div>
+            `;
+            document.getElementById('btnCancelReset').addEventListener('click', renderResetButton);
+            document.getElementById('btnConfirmReset').addEventListener('click', () => {
+              localStorage.removeItem(SAVE_KEY);
+              state = createDefaultState();
+              saveState();
+              updateHudAndTheme();
+              renderActiveTab();
+              renderResetButton();
+              optionsModal.classList.remove('open');
+              showToast('🔄', 'Partie réinitialisée à zéro.');
+            });
+          });
+        }
+        renderResetButton();
+
+        // Modale Gains Hors-Ligne
+        document.getElementById('btnOfflineClaim').addEventListener('click', () => {
+          if (pendingOfflineCoins > 0) {
+            state.coins += pendingOfflineCoins;
+            state.totalEarnedRun += pendingOfflineCoins;
+            state.totalEarnedAllTime += pendingOfflineCoins;
+            showToast('🪙', `+${formatNum(pendingOfflineCoins)} Pièces récupérées !`);
+            pendingOfflineCoins = 0;
+            SoundEngine.playBuy();
+            checkAchievements();
+            renderActiveTab();
+          }
+          document.getElementById('offlineModal').classList.remove('open');
+        });
+        document.getElementById('btnOfflineDouble').addEventListener('click', onAdDoubleOffline);
+
+        // Écran Titre
+        const titleOverlay = document.getElementById('titleOverlay');
+        function dismissTitle() {
+          SoundEngine.init();
+          SoundEngine.playUnlock();
+          titleOverlay.classList.add('hidden');
+          if (pendingOfflineCoins > 0) {
+            document.getElementById('offlineModal').classList.add('open');
+          }
+        }
+        document.getElementById('btnStartGame').addEventListener('click', dismissTitle);
+
+        window.addEventListener('keydown', (e) => {
+          if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+          if (!titleOverlay.classList.contains('hidden')) {
+            if (e.code === 'Space' || e.code === 'Enter') {
+              e.preventDefault();
+              dismissTitle();
+            }
+            return;
+          }
+          if (e.code === 'Space') {
+            e.preventDefault();
+            if (!e.repeat) handleManualBrew(CafeRenderer.width * 0.5, CafeRenderer.height * 0.54);
+          } else if (e.key === 'm' || e.key === 'M') {
+            document.getElementById('btnMute').click();
+          }
+        });
+
+        // =====================================================================
+        // 12. INITIALISATION & BOUCLE PRINCIPALE 60 FPS
+        // =====================================================================
+        const hasSave = loadState();
+        if (hasSave) {
+          document.getElementById('btnStartGame').textContent = 'Reprendre le Service';
+          const elapsedSec = Math.min(43200, Math.max(0, (Date.now() - (state.lastSavedAt || Date.now())) / 1000));
+          const offlineCps = getCps();
+          if (elapsedSec >= 30 && offlineCps > 0) {
+            pendingOfflineCoins = Math.floor(offlineCps * elapsedSec * 0.65);
+            if (pendingOfflineCoins > 0) {
+              document.getElementById('offlineText').innerHTML =
+                `Pendant votre absence (<strong>${formatDuration(elapsedSec)}</strong>), votre café a généré <strong class="tabular">${formatNum(pendingOfflineCoins)} Pièces</strong> !`;
+            }
+          }
+        }
+
+        updateMuteBtn();
+        CafeRenderer.resize();
+        window.addEventListener('resize', () => CafeRenderer.resize());
+        if (window.ResizeObserver) {
+          new ResizeObserver(() => CafeRenderer.resize()).observe(document.querySelector('.scene-pane'));
+        }
+
+        updateHudAndTheme();
+        renderActiveTab();
+
+        let lastTime = performance.now();
+        let uiRefreshAccum = 0;
+        let autoSaveAccum = 0;
+
+        function gameLoop(now) {
+          const rawDt = (now - lastTime) / 1000;
+          lastTime = now;
+          const dt = Math.min(Math.max(rawDt, 0), 0.05);
+
+          // Production passive
+          const cps = getCps();
+          if (cps > 0) {
+            const gain = cps * dt;
+            state.coins += gain;
+            state.totalEarnedRun += gain;
+            state.totalEarnedAllTime += gain;
+          }
+
+          if (state.frenzyTimer > 0) state.frenzyTimer = Math.max(0, state.frenzyTimer - dt);
+          if (state.adBoostTimer > 0) state.adBoostTimer = Math.max(0, state.adBoostTimer - dt);
+          if (state.vipBusCooldown > 0) state.vipBusCooldown = Math.max(0, state.vipBusCooldown - dt);
+
+          CafeRenderer.update(dt);
+          CafeRenderer.render();
+          updateHudAndTheme();
+
+          uiRefreshAccum += dt;
+          if (uiRefreshAccum >= 0.15) {
+            uiRefreshAccum = 0;
+            refreshAffordabilityOnly();
+            checkAchievements();
+            if (activeTab === 'prestige') {
+              const pFill = document.querySelector('.progress-fill');
+              const pBtn = document.getElementById('btnPrestigeExecute');
+              if (pFill && pBtn) {
+                const pending = getPendingGoldenBeans();
+                const nextT = getNextBeanThreshold();
+                const prevT = pending * pending * 1000000;
+                pFill.style.width = `${Math.min(100, Math.max(0, ((state.totalEarnedRun - prevT) / (nextT - prevT)) * 100)).toFixed(1)}%`;
+                pBtn.disabled = pending <= 0;
+                pBtn.textContent = pending > 0 ? `Vendre la Franchise (+${pending} 🫘)` : 'Atteignez 1 M 🪙 cumulés pour vendre';
+              }
+            }
+          }
+
+          autoSaveAccum += dt;
+          if (autoSaveAccum >= 5) {
+            autoSaveAccum = 0;
+            saveState();
+          }
+
+          requestAnimationFrame(gameLoop);
+        }
+
+        window.addEventListener('beforeunload', saveState);
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) saveState();
+        });
+
+        requestAnimationFrame(gameLoop);
+      })();
+    </script>
+  </body>
+</html>
