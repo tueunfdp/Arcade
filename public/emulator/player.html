@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,6 +13,15 @@
       color: #e2e8f0;
       font-family: system-ui, -apple-system, sans-serif;
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    #stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      position: relative;
+      background: #05060c;
     }
     #game {
       width: 100%;
@@ -30,16 +39,330 @@
     }
     .error-box h1 { color: #38bdf8; font-size: 1.25rem; }
     .error-box p { color: #94a3b8; font-size: 0.9rem; max-width: 420px; }
+
+    /* Arcade Control Deck */
+    #arcade-deck {
+      flex: 0 0 auto;
+      background: linear-gradient(180deg, #0f172a 0%, #090d16 100%);
+      border-top: 1px solid rgba(34, 211, 238, 0.25);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #arcade-deck.collapsed {
+      padding: 4px 16px;
+    }
+    #arcade-deck.collapsed .deck-controls {
+      display: none;
+    }
+    .deck-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      gap: 16px;
+    }
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 34px);
+      grid-template-rows: repeat(2, 30px);
+      gap: 4px;
+      align-items: center;
+      justify-items: center;
+    }
+    .dpad-up { grid-column: 2; grid-row: 1; }
+    .dpad-left { grid-column: 1; grid-row: 2; }
+    .dpad-down { grid-column: 2; grid-row: 2; }
+    .dpad-right { grid-column: 3; grid-row: 2; }
+
+    .btn-arcade {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.1;
+      transition: transform 0.06s, background 0.1s, border-color 0.1s, box-shadow 0.1s;
+      touch-action: none;
+    }
+    .btn-arcade:hover {
+      border-color: #22d3ee;
+      background: #273549;
+    }
+    .btn-arcade.active, .btn-arcade:active {
+      transform: translateY(1px) scale(0.96);
+      background: #0891b2;
+      border-color: #67e8f9;
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.55);
+    }
+    .btn-dir {
+      width: 34px;
+      height: 30px;
+    }
+    .mid-buttons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      min-width: 74px;
+    }
+    .action-buttons {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn-round {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #dc2626, #991b1b);
+      border-color: rgba(248, 113, 113, 0.55);
+    }
+    .btn-round:hover {
+      background: radial-gradient(circle at 30% 30%, #ef4444, #b91c1c);
+      border-color: #fca5a5;
+    }
+    .btn-round.active, .btn-round:active {
+      background: radial-gradient(circle at 30% 30%, #f87171, #dc2626);
+      box-shadow: 0 0 14px rgba(248, 113, 113, 0.7);
+    }
+    .key-hint {
+      font-size: 9px;
+      font-weight: 500;
+      opacity: 0.8;
+      margin-top: 1px;
+    }
+    .deck-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+    .deck-tip {
+      font-size: 11px;
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+    #toggle-deck {
+      background: transparent;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #94a3b8;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    #toggle-deck:hover {
+      color: #e2e8f0;
+      border-color: #22d3ee;
+    }
+    @media (max-width: 640px) {
+      .deck-tip { display: none; }
+      #arcade-deck { padding: 8px 10px; }
+    }
   </style>
 </head>
 <body>
-  <div id="game"></div>
+  <div id="stage">
+    <div id="game"></div>
+  </div>
+
+  <div id="arcade-deck" aria-label="Contrôles Arcade">
+    <div class="deck-controls">
+      <div class="dpad" title="Flèches ou ZQSD">
+        <button class="btn-arcade btn-dir dpad-up" data-btn="up" type="button">▲</button>
+        <button class="btn-arcade btn-dir dpad-left" data-btn="left" type="button">◀</button>
+        <button class="btn-arcade btn-dir dpad-down" data-btn="down" type="button">▼</button>
+        <button class="btn-arcade btn-dir dpad-right" data-btn="right" type="button">▶</button>
+      </div>
+
+      <div class="mid-buttons">
+        <button class="btn-arcade btn-pill" data-btn="select" type="button">
+          SELECT<span class="key-hint">Retour</span>
+        </button>
+        <button class="btn-arcade btn-pill" data-btn="start" type="button">
+          START<span class="key-hint">Entrée</span>
+        </button>
+      </div>
+
+      <div class="action-buttons">
+        <button class="btn-arcade btn-round" data-btn="b" type="button">
+          B<span class="key-hint">E</span>
+        </button>
+        <button class="btn-arcade btn-round" data-btn="a" type="button">
+          A<span class="key-hint">Espace</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="deck-meta">
+      <span class="deck-tip">Flèches / ZQSD • Cliquable</span>
+      <button id="toggle-deck" type="button">Masquer manette</button>
+    </div>
+  </div>
 
   <script>
     const params = new URLSearchParams(window.location.search);
     const romUrl = params.get('rom');
     const core = params.get('core') || 'nes';
     const title = params.get('title') || 'Retro Game';
+
+    // Native EmulatorJS button indices (RetroArch standard):
+    // 0: B, 2: Select, 3: Start, 4: Up, 5: Down, 6: Left, 7: Right, 8: A
+    const EJS_BUTTON_INDEX = {
+      b: 0,
+      select: 2,
+      start: 3,
+      up: 4,
+      down: 5,
+      left: 6,
+      right: 7,
+      a: 8
+    };
+
+    // Native EmulatorJS default keys (fallback if gameManager is not ready yet)
+    const EJS_NATIVE_KEYS = {
+      up:     { key: 'ArrowUp',    code: 'ArrowUp',    keyCode: 38 },
+      down:   { key: 'ArrowDown',  code: 'ArrowDown',  keyCode: 40 },
+      left:   { key: 'ArrowLeft',  code: 'ArrowLeft',  keyCode: 37 },
+      right:  { key: 'ArrowRight', code: 'ArrowRight', keyCode: 39 },
+      a:      { key: 'x',          code: 'KeyX',       keyCode: 88 },
+      b:      { key: 'z',          code: 'KeyZ',       keyCode: 90 },
+      start:  { key: 'Enter',      code: 'Enter',      keyCode: 13 },
+      select: { key: 'Shift',      code: 'ShiftLeft',  keyCode: 16 }
+    };
+
+    // Intuitive PC / AZERTY aliases -> EmulatorJS button
+    const KEY_ALIASES = {
+      arrowup: 'up',
+      arrowdown: 'down',
+      arrowleft: 'left',
+      arrowright: 'right',
+      z: 'up',
+      s: 'down',
+      q: 'left',
+      d: 'right',
+      ' ': 'a',
+      x: 'a',
+      e: 'b',
+      enter: 'start',
+      backspace: 'select',
+      shift: 'select'
+    };
+
+    function focusGame() {
+      window.focus();
+      const canvas = document.querySelector('#game canvas');
+      if (canvas) {
+        canvas.setAttribute('tabindex', '0');
+        canvas.focus();
+      }
+    }
+
+    function sendEmulatorInput(isDown, btnName) {
+      const gm = window.EJS_emulator && window.EJS_emulator.gameManager;
+      const idx = EJS_BUTTON_INDEX[btnName];
+      if (gm && typeof gm.simulateInput === 'function' && idx !== undefined) {
+        gm.simulateInput(0, idx, isDown ? 1 : 0);
+        return;
+      }
+      const spec = EJS_NATIVE_KEYS[btnName];
+      if (!spec) return;
+      const target = document.querySelector('#game canvas') || document;
+      const evt = new KeyboardEvent(isDown ? 'keydown' : 'keyup', {
+        key: spec.key,
+        code: spec.code,
+        keyCode: spec.keyCode,
+        which: spec.keyCode,
+        bubbles: true,
+        cancelable: true
+      });
+      target.dispatchEvent(evt);
+    }
+
+    function setBtnActive(btnName, active) {
+      const el = document.querySelector('[data-btn="' + btnName + '"]');
+      if (el) el.classList.toggle('active', active);
+    }
+
+    // Bind clickable / touchable arcade buttons
+    document.querySelectorAll('[data-btn]').forEach((btn) => {
+      const name = btn.dataset.btn;
+      let pressed = false;
+
+      const press = (e) => {
+        e.preventDefault();
+        if (pressed) return;
+        pressed = true;
+        focusGame();
+        setBtnActive(name, true);
+        sendEmulatorInput(true, name);
+      };
+
+      const release = (e) => {
+        if (!pressed) return;
+        e.preventDefault();
+        pressed = false;
+        setBtnActive(name, false);
+        sendEmulatorInput(false, name);
+      };
+
+      btn.addEventListener('pointerdown', press);
+      btn.addEventListener('pointerup', release);
+      btn.addEventListener('pointercancel', release);
+      btn.addEventListener('pointerleave', release);
+    });
+
+    // Translate AZERTY / Space / Backspace aliases & highlight on-screen buttons
+    window.addEventListener('keydown', (e) => {
+      if (e.key === ' ' || e.key.startsWith('Arrow')) {
+        e.preventDefault();
+      }
+      const lower = e.key.toLowerCase();
+      const matched = KEY_ALIASES[lower];
+      if (!matched) return;
+      setBtnActive(matched, true);
+      if (e.isTrusted && lower !== EJS_NATIVE_KEYS[matched].key.toLowerCase()) {
+        if (lower === 'z') e.stopPropagation();
+        sendEmulatorInput(true, matched);
+      }
+    }, true);
+
+    window.addEventListener('keyup', (e) => {
+      const lower = e.key.toLowerCase();
+      const matched = KEY_ALIASES[lower];
+      if (!matched) return;
+      setBtnActive(matched, false);
+      if (e.isTrusted && lower !== EJS_NATIVE_KEYS[matched].key.toLowerCase()) {
+        if (lower === 'z') e.stopPropagation();
+        sendEmulatorInput(false, matched);
+      }
+    }, true);
+
+    // Toggle arcade deck visibility
+    const deck = document.getElementById('arcade-deck');
+    const toggleBtn = document.getElementById('toggle-deck');
+    toggleBtn.addEventListener('click', () => {
+      const collapsed = deck.classList.toggle('collapsed');
+      toggleBtn.textContent = collapsed ? 'Afficher manette' : 'Masquer manette';
+      focusGame();
+    });
 
     if (!romUrl) {
       document.getElementById('game').innerHTML =
@@ -55,12 +378,7 @@
       window.EJS_threads = false;
       window.EJS_color = '#22d3ee';
       window.EJS_onGameStart = function () {
-        window.focus();
-        const canvas = document.querySelector('#game canvas');
-        if (canvas) {
-          canvas.setAttribute('tabindex', '0');
-          canvas.focus();
-        }
+        focusGame();
       };
 
       const script = document.createElement('script');

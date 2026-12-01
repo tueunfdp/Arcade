@@ -2523,5 +2523,34 @@ export const INITIAL_GAMES: GameItem[] = [
         "score": "197 pts"
       }
     ]
+  },
+  {
+    "id": "the-legend-of-zelda-nes",
+    "title": "The Legend of Zelda (NES)",
+    "creator": "RDB Production",
+    "engine": "EmulatorJS (NES)",
+    "category": "Action / Adventure",
+    "rating": 4.96,
+    "plays": 54210,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start)",
+    "thumb": "/games/the-legend-of-zelda-nes.jpg",
+    "playableUrl": "/emulator/player.html?core=nes&rom=/roms/the-legend-of-zelda.nes&title=The%20Legend%20of%20Zelda",
+    "desc": "Explore Hyrule, conquer dungeons, and assemble the Triforce to rescue Princess Zelda in the classic 1986 NES action-adventure, playable in your browser with keyboard controls.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "3200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "2450 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "1840 pts"
+      }
+    ]
   }
 ];
