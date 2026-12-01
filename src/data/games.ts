@@ -408,6 +408,586 @@ export const INITIAL_GAMES: GameItem[] = [
     ]
   },
   {
+    "id": "10-yard-fight-nes",
+    "title": "10-Yard Fight (NES)",
+    "creator": "Neo Studio",
+    "engine": "EmulatorJS (NES)",
+    "category": "Arcade",
+    "rating": 4.82,
+    "plays": 18500,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Arrow Keys / Z & X / Enter & Shift",
+    "thumb": "/games/10-yard-fight-nes.jpg",
+    "playableUrl": "/emulator/player.html?core=nes&rom=/roms/10-Yard%20Fight.nes&title=10-Yard%20Fight",
+    "desc": "Play 10-Yard Fight (NES) right in your browser via EmulatorJS.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "890 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "640 pts"
+      }
+    ]
+  },
+  {
+    "id": "100-world-story-nes",
+    "title": "100 World Story (NES)",
+    "creator": "Neo Studio",
+    "engine": "EmulatorJS (NES)",
+    "category": "Arcade",
+    "rating": 4.82,
+    "plays": 18500,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Arrow Keys / Z & X / Enter & Shift",
+    "thumb": "/games/100-world-story-nes.jpg",
+    "playableUrl": "/emulator/player.html?core=nes&rom=/roms/100%20World%20Story.nes&title=100%20World%20Story",
+    "desc": "Play 100 World Story (NES) right in your browser via EmulatorJS.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "890 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "640 pts"
+      }
+    ]
+  },
+  {
+    "id": "1942-nes",
+    "title": "1942 (NES)",
+    "creator": "Neo Studio",
+    "engine": "EmulatorJS (NES)",
+    "category": "Arcade",
+    "rating": 4.82,
+    "plays": 18500,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Arrow Keys / Z & X / Enter & Shift",
+    "thumb": "/games/1942-nes.jpg",
+    "playableUrl": "/emulator/player.html?core=nes&rom=/roms/1942.nes&title=1942",
+    "desc": "Play 1942 (NES) right in your browser via EmulatorJS.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "890 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "640 pts"
+      }
+    ]
+  },
+  {
+    "id": "1943-nes",
+    "title": "1943 (NES)",
+    "creator": "Neo Studio",
+    "engine": "EmulatorJS (NES)",
+    "category": "Arcade",
+    "rating": 4.82,
+    "plays": 18500,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Arrow Keys / Z & X / Enter & Shift",
+    "thumb": "/games/1943-nes.jpg",
+    "playableUrl": "/emulator/player.html?core=nes&rom=/roms/1943.nes&title=1943",
+    "desc": "Play 1943 (NES) right in your browser via EmulatorJS.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "890 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "640 pts"
+      }
+    ]
+  },
+  {
+    "id": "2-in-1-cosmo-cop-nes",
+    "title": "2-in-1 Cosmo Cop (NES)",
+    "creator": "Neo Studio",
+    "engine": "EmulatorJS (NES)",
+    "category": "Arcade",
+    "rating": 4.82,
+    "plays": 18500,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Arrow Keys / Z & X / Enter & Shift",
+    "thumb": "/games/2-in-1-cosmo-cop-nes.jpg",
+    "playableUrl": "/emulator/player.html?core=nes&rom=/roms/2-in-1%20Cosmo%20Cop.nes&title=2-in-1%20Cosmo%20Cop",
+    "desc": "Play 2-in-1 Cosmo Cop (NES) right in your browser via EmulatorJS.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "890 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "640 pts"
+      }
+    ]
+  },
+  {
+    "id": "2-in-1-tough-cop-nes",
+    "title": "2-in-1 Tough Cop (NES)",
+    "creator": "Neo Studio",
+    "engine": "EmulatorJS (NES)",
+    "category": "Arcade",
+    "rating": 4.82,
+    "plays": 18500,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Arrow Keys / Z & X / Enter & Shift",
+    "thumb": "/games/2-in-1-tough-cop-nes.jpg",
+    "playableUrl": "/emulator/player.html?core=nes&rom=/roms/2-in-1%20Tough%20Cop.nes&title=2-in-1%20Tough%20Cop",
+    "desc": "Play 2-in-1 Tough Cop (NES) right in your browser via EmulatorJS.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "890 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "640 pts"
+      }
+    ]
+  },
+  {
+    "id": "3-d-battles-of-worldrunner-part-ii-nes",
+    "title": "3-D Battles of WorldRunner - Part II (NES)",
+    "creator": "Neo Studio",
+    "engine": "EmulatorJS (NES)",
+    "category": "Arcade",
+    "rating": 4.82,
+    "plays": 18500,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Arrow Keys / Z & X / Enter & Shift",
+    "thumb": "/games/3-d-battles-of-worldrunner-part-ii-nes.jpg",
+    "playableUrl": "/emulator/player.html?core=nes&rom=/roms/3-D%20Battles%20of%20WorldRunner%20-%20Part%20II.nes&title=3-D%20Battles%20of%20WorldRunner%20-%20Part%20II",
+    "desc": "Play 3-D Battles of WorldRunner - Part II (NES) right in your browser via EmulatorJS.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "890 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "640 pts"
+      }
+    ]
+  },
+  {
+    "id": "3-d-battles-of-worldrunner-nes",
+    "title": "3-D Battles of WorldRunner (NES)",
+    "creator": "Neo Studio",
+    "engine": "EmulatorJS (NES)",
+    "category": "Arcade",
+    "rating": 4.82,
+    "plays": 18500,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Arrow Keys / Z & X / Enter & Shift",
+    "thumb": "/games/3-d-battles-of-worldrunner-nes.jpg",
+    "playableUrl": "/emulator/player.html?core=nes&rom=/roms/3-D%20Battles%20of%20WorldRunner.nes&title=3-D%20Battles%20of%20WorldRunner",
+    "desc": "Play 3-D Battles of WorldRunner (NES) right in your browser via EmulatorJS.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "890 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "640 pts"
+      }
+    ]
+  },
+  {
+    "id": "3d-block-nes",
+    "title": "3D Block (NES)",
+    "creator": "Neo Studio",
+    "engine": "EmulatorJS (NES)",
+    "category": "Arcade",
+    "rating": 4.82,
+    "plays": 18500,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Arrow Keys / Z & X / Enter & Shift",
+    "thumb": "/games/3d-block-nes.jpg",
+    "playableUrl": "/emulator/player.html?core=nes&rom=/roms/3D%20Block.nes&title=3D%20Block",
+    "desc": "Play 3D Block (NES) right in your browser via EmulatorJS.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "890 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "640 pts"
+      }
+    ]
+  },
+  {
+    "id": "720-nes",
+    "title": "720 (NES)",
+    "creator": "Neo Studio",
+    "engine": "EmulatorJS (NES)",
+    "category": "Arcade",
+    "rating": 4.82,
+    "plays": 18500,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Arrow Keys / Z & X / Enter & Shift",
+    "thumb": "/games/720-nes.jpg",
+    "playableUrl": "/emulator/player.html?core=nes&rom=/roms/720.nes&title=720",
+    "desc": "Play 720 (NES) right in your browser via EmulatorJS.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "890 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "640 pts"
+      }
+    ]
+  },
+  {
+    "id": "75-bingo-nes",
+    "title": "75 Bingo (NES)",
+    "creator": "Neo Studio",
+    "engine": "EmulatorJS (NES)",
+    "category": "Arcade",
+    "rating": 4.82,
+    "plays": 18500,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Arrow Keys / Z & X / Enter & Shift",
+    "thumb": "/games/75-bingo-nes.jpg",
+    "playableUrl": "/emulator/player.html?core=nes&rom=/roms/75%20Bingo.nes&title=75%20Bingo",
+    "desc": "Play 75 Bingo (NES) right in your browser via EmulatorJS.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "890 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "640 pts"
+      }
+    ]
+  },
+  {
+    "id": "8-eyes-nes",
+    "title": "8 Eyes (NES)",
+    "creator": "Neo Studio",
+    "engine": "EmulatorJS (NES)",
+    "category": "Arcade",
+    "rating": 4.82,
+    "plays": 18500,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Arrow Keys / Z & X / Enter & Shift",
+    "thumb": "/games/8-eyes-nes.jpg",
+    "playableUrl": "/emulator/player.html?core=nes&rom=/roms/8%20Eyes.nes&title=8%20Eyes",
+    "desc": "Play 8 Eyes (NES) right in your browser via EmulatorJS.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "890 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "640 pts"
+      }
+    ]
+  },
+  {
+    "id": "a-boy-and-his-blob-nes",
+    "title": "A Boy and His Blob (NES)",
+    "creator": "Neo Studio",
+    "engine": "EmulatorJS (NES)",
+    "category": "Arcade",
+    "rating": 4.82,
+    "plays": 18500,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Arrow Keys / Z & X / Enter & Shift",
+    "thumb": "/games/a-boy-and-his-blob-nes.jpg",
+    "playableUrl": "/emulator/player.html?core=nes&rom=/roms/A%20Boy%20and%20His%20Blob.nes&title=A%20Boy%20and%20His%20Blob",
+    "desc": "Play A Boy and His Blob (NES) right in your browser via EmulatorJS.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "890 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "640 pts"
+      }
+    ]
+  },
+  {
+    "id": "a-nightmare-on-elm-street-nes",
+    "title": "A Nightmare On Elm Street (NES)",
+    "creator": "Neo Studio",
+    "engine": "EmulatorJS (NES)",
+    "category": "Arcade",
+    "rating": 4.82,
+    "plays": 18500,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Arrow Keys / Z & X / Enter & Shift",
+    "thumb": "/games/a-nightmare-on-elm-street-nes.jpg",
+    "playableUrl": "/emulator/player.html?core=nes&rom=/roms/A%20Nightmare%20On%20Elm%20Street.nes&title=A%20Nightmare%20On%20Elm%20Street",
+    "desc": "Play A Nightmare On Elm Street (NES) right in your browser via EmulatorJS.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "890 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "640 pts"
+      }
+    ]
+  },
+  {
+    "id": "adandd-dragons-of-flame-nes",
+    "title": "AD&D - Dragons of Flame (NES)",
+    "creator": "Neo Studio",
+    "engine": "EmulatorJS (NES)",
+    "category": "Arcade",
+    "rating": 4.82,
+    "plays": 18500,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Arrow Keys / Z & X / Enter & Shift",
+    "thumb": "/games/adandd-dragons-of-flame-nes.jpg",
+    "playableUrl": "/emulator/player.html?core=nes&rom=/roms/AD%26D%20-%20Dragons%20of%20Flame.nes&title=AD%26D%20-%20Dragons%20of%20Flame",
+    "desc": "Play AD&D - Dragons of Flame (NES) right in your browser via EmulatorJS.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "890 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "640 pts"
+      }
+    ]
+  },
+  {
+    "id": "adandd-dragon-strike-nes",
+    "title": "AD&D Dragon Strike (NES)",
+    "creator": "Neo Studio",
+    "engine": "EmulatorJS (NES)",
+    "category": "Arcade",
+    "rating": 4.82,
+    "plays": 18500,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Arrow Keys / Z & X / Enter & Shift",
+    "thumb": "/games/adandd-dragon-strike-nes.jpg",
+    "playableUrl": "/emulator/player.html?core=nes&rom=/roms/AD%26D%20Dragon%20Strike.nes&title=AD%26D%20Dragon%20Strike",
+    "desc": "Play AD&D Dragon Strike (NES) right in your browser via EmulatorJS.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "890 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "640 pts"
+      }
+    ]
+  },
+  {
+    "id": "adandd-heroes-of-the-lance-nes",
+    "title": "AD&D Heroes of the Lance (NES)",
+    "creator": "Neo Studio",
+    "engine": "EmulatorJS (NES)",
+    "category": "Arcade",
+    "rating": 4.82,
+    "plays": 18500,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Arrow Keys / Z & X / Enter & Shift",
+    "thumb": "/games/adandd-heroes-of-the-lance-nes.jpg",
+    "playableUrl": "/emulator/player.html?core=nes&rom=/roms/AD%26D%20Heroes%20of%20the%20Lance.nes&title=AD%26D%20Heroes%20of%20the%20Lance",
+    "desc": "Play AD&D Heroes of the Lance (NES) right in your browser via EmulatorJS.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "890 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "640 pts"
+      }
+    ]
+  },
+  {
+    "id": "adandd-hillsfar-nes",
+    "title": "AD&D Hillsfar (NES)",
+    "creator": "Neo Studio",
+    "engine": "EmulatorJS (NES)",
+    "category": "Arcade",
+    "rating": 4.82,
+    "plays": 18500,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Arrow Keys / Z & X / Enter & Shift",
+    "thumb": "/games/adandd-hillsfar-nes.jpg",
+    "playableUrl": "/emulator/player.html?core=nes&rom=/roms/AD%26D%20Hillsfar.nes&title=AD%26D%20Hillsfar",
+    "desc": "Play AD&D Hillsfar (NES) right in your browser via EmulatorJS.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "890 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "640 pts"
+      }
+    ]
+  },
+  {
+    "id": "abadox-nes",
+    "title": "Abadox (NES)",
+    "creator": "Neo Studio",
+    "engine": "EmulatorJS (NES)",
+    "category": "Arcade",
+    "rating": 4.82,
+    "plays": 18500,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Arrow Keys / Z & X / Enter & Shift",
+    "thumb": "/games/abadox-nes.jpg",
+    "playableUrl": "/emulator/player.html?core=nes&rom=/roms/Abadox.nes&title=Abadox",
+    "desc": "Play Abadox (NES) right in your browser via EmulatorJS.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "890 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "640 pts"
+      }
+    ]
+  },
+  {
+    "id": "acala-legend-nes",
+    "title": "Acala Legend (NES)",
+    "creator": "Neo Studio",
+    "engine": "EmulatorJS (NES)",
+    "category": "Arcade",
+    "rating": 4.82,
+    "plays": 18500,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Arrow Keys / Z & X / Enter & Shift",
+    "thumb": "/games/acala-legend-nes.jpg",
+    "playableUrl": "/emulator/player.html?core=nes&rom=/roms/Acala%20Legend.nes&title=Acala%20Legend",
+    "desc": "Play Acala Legend (NES) right in your browser via EmulatorJS.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "890 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "640 pts"
+      }
+    ]
+  },
+  {
     "id": "8-ball-pool",
     "title": "Neon 8 Ball Pool",
     "creator": "RDB Production",
