@@ -205,6 +205,64 @@ export const INITIAL_GAMES: GameItem[] = [
     ]
   },
   {
+    "id": "pac-man-neon-arcade",
+    "title": "PAC-MAN: Neon Arcade Edition",
+    "creator": "Neo Studio",
+    "engine": "HTML5 Canvas",
+    "category": "Arcade",
+    "rating": 4.94,
+    "plays": 44210,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Arrow Keys / WASD / Touch Swipe",
+    "thumb": "/games/pac-man-neon-arcade.jpg",
+    "playableUrl": "/playable-games/pac-man-neon-arcade/index.html",
+    "desc": "Classic maze-chase arcade action supercharged with glowing neon visuals. Gobble pellets, dodge Blinky, Pinky, Inky, and Clyde, and snag power pellets to turn the tables.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1420 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "980 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "740 pts"
+      }
+    ]
+  },
+  {
+    "id": "donkey-kong-arcade",
+    "title": "Donkey Kong Arcade HTML5",
+    "creator": "Neo Studio",
+    "engine": "HTML5 Canvas",
+    "category": "Arcade",
+    "rating": 4.90,
+    "plays": 39850,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Arrow Keys / Spacebar to Jump",
+    "thumb": "/games/donkey-kong-arcade.jpg",
+    "playableUrl": "/playable-games/donkey-kong-arcade/index.html",
+    "desc": "Scale the steel girders, leap over rolling barrels, grab the hammer power-up, and rescue Pauline from the top of the construction site in this faithful HTML5 arcade tribute.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1150 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "830 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "620 pts"
+      }
+    ]
+  },
+  {
     "id": "8-ball-pool",
     "title": "Neon 8 Ball Pool",
     "creator": "RDB Production",
