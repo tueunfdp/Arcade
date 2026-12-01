@@ -321,6 +321,35 @@ export const INITIAL_GAMES: GameItem[] = [
     ]
   },
   {
+    "id": "tmnt-nes",
+    "title": "Teenage Mutant Ninja Turtles (NES)",
+    "creator": "Neo Studio",
+    "engine": "EmulatorJS (NES)",
+    "category": "Arcade",
+    "rating": 4.92,
+    "plays": 51280,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Arrow Keys / Z & X / Enter & Shift",
+    "thumb": "/games/tmnt-nes.jpg",
+    "playableUrl": "/emulator/player.html?core=nes&rom=/roms/tmnt.nes&title=Teenage%20Mutant%20Ninja%20Turtles",
+    "desc": "Switch between Leonardo, Donatello, Michelangelo, and Raphael in this classic 1989 NES action-platformer. Battle the Foot Clan, rescue April, and take down Shredder via EmulatorJS.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1760 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "1340 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "920 pts"
+      }
+    ]
+  },
+  {
     "id": "8-ball-pool",
     "title": "Neon 8 Ball Pool",
     "creator": "RDB Production",
