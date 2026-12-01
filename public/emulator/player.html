@@ -49,7 +49,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       user-select: none;
       -webkit-user-select: none;
     }
@@ -64,9 +64,9 @@
       align-items: center;
       justify-content: space-between;
       flex: 1;
-      max-width: 760px;
+      max-width: 860px;
       margin: 0 auto;
-      gap: 16px;
+      gap: 14px;
     }
     .dpad {
       display: grid;
@@ -115,21 +115,23 @@
     .mid-buttons {
       display: flex;
       align-items: center;
-      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
     }
     .btn-pill {
-      padding: 7px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
-      min-width: 74px;
+      min-width: 64px;
     }
     .action-buttons {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
     .btn-round {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #dc2626, #991b1b);
       border-color: rgba(248, 113, 113, 0.55);
@@ -141,6 +143,28 @@
     .btn-round.active, .btn-round:active {
       background: radial-gradient(circle at 30% 30%, #f87171, #dc2626);
       box-shadow: 0 0 14px rgba(248, 113, 113, 0.7);
+    }
+    .btn-c {
+      width: 28px;
+      height: 26px;
+      font-size: 10px;
+      background: #422006;
+      border-color: rgba(250, 204, 21, 0.45);
+      color: #fde047;
+    }
+    .btn-c.active, .btn-c:active {
+      background: #ca8a04;
+      border-color: #fef08a;
+      color: #ffffff;
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.6);
+    }
+    .cpad {
+      display: none;
+      grid-template-columns: repeat(3, 28px);
+      grid-template-rows: repeat(2, 26px);
+      gap: 3px;
+      align-items: center;
+      justify-items: center;
     }
     .key-hint {
       font-size: 9px;
@@ -159,7 +183,11 @@
       color: #94a3b8;
       white-space: nowrap;
     }
-    #toggle-deck {
+    .deck-actions {
+      display: flex;
+      gap: 6px;
+    }
+    .meta-btn {
       background: transparent;
       border: 1px solid rgba(148, 163, 184, 0.25);
       color: #94a3b8;
@@ -167,12 +195,13 @@
       padding: 3px 8px;
       font-size: 11px;
       cursor: pointer;
+      white-space: nowrap;
     }
-    #toggle-deck:hover {
+    .meta-btn:hover, .meta-btn.active {
       color: #e2e8f0;
       border-color: #22d3ee;
     }
-    @media (max-width: 640px) {
+    @media (max-width: 720px) {
       .deck-tip { display: none; }
       #arcade-deck { padding: 8px 10px; }
     }
@@ -199,7 +228,7 @@
         <button class="btn-arcade btn-pill n64-btn" data-btn="z_btn" type="button" style="display:none">
           Z<span class="key-hint">F</span>
         </button>
-        <button class="btn-arcade btn-pill" data-btn="select" type="button">
+        <button class="btn-arcade btn-pill select-btn" data-btn="select" type="button">
           SELECT<span class="key-hint">Retour</span>
         </button>
         <button class="btn-arcade btn-pill" data-btn="start" type="button">
@@ -208,6 +237,13 @@
         <button class="btn-arcade btn-pill shoulder-btn" data-btn="r" type="button" style="display:none">
           R<span class="key-hint">R</span>
         </button>
+      </div>
+
+      <div class="cpad" id="n64-cpad" title="Boutons C (I/K/J/L)">
+        <button class="btn-arcade btn-c dpad-up" data-btn="cup" type="button">C▲</button>
+        <button class="btn-arcade btn-c dpad-left" data-btn="cleft" type="button">C◀</button>
+        <button class="btn-arcade btn-c dpad-down" data-btn="cdown" type="button">C▼</button>
+        <button class="btn-arcade btn-c dpad-right" data-btn="cright" type="button">C▶</button>
       </div>
 
       <div class="action-buttons">
@@ -221,33 +257,54 @@
     </div>
 
     <div class="deck-meta">
-      <span class="deck-tip">Flèches / ZQSD • Cliquable</span>
-      <button id="toggle-deck" type="button">Masquer manette</button>
+      <span class="deck-tip" id="deck-tip">Flèches / ZQSD • Cliquable</span>
+      <div class="deck-actions">
+        <button id="toggle-n64-pad" class="meta-btn" type="button" style="display:none">Stick 3D</button>
+        <button id="toggle-deck" class="meta-btn" type="button">Masquer manette</button>
+      </div>
     </div>
   </div>
 
   <script>
     const params = new URLSearchParams(window.location.search);
     const romUrl = params.get('rom');
-    const core = params.get('core') || 'nes';
+    const core = (params.get('core') || 'nes').toLowerCase();
     const title = params.get('title') || 'Retro Game';
 
-    // Native EmulatorJS button indices (RetroArch standard):
+    // RetroArch / EmulatorJS standard button indices:
     // 0: B, 2: Select, 3: Start, 4: Up, 5: Down, 6: Left, 7: Right, 8: A, 10: L, 11: R, 12: Z (L2)
-    const EJS_BUTTON_INDEX = {
-      b: 0,
-      select: 2,
-      start: 3,
-      up: 4,
-      down: 5,
-      left: 6,
-      right: 7,
-      a: 8,
-      l: 10,
-      r: 11,
-      z_btn: 12
-    };
+    // 16: Stick Right, 17: Stick Left, 18: Stick Down, 19: Stick Up
+    // 20: C-Right, 21: C-Left, 22: C-Down, 23: C-Up
+    let n64UseStick = true;
 
+    function getButtonIndex(btnName) {
+      if (core === 'n64' && n64UseStick) {
+        if (btnName === 'up') return 19;
+        if (btnName === 'down') return 18;
+        if (btnName === 'left') return 17;
+        if (btnName === 'right') return 16;
+      }
+      const map = {
+        b: 0,
+        select: 2,
+        start: 3,
+        up: 4,
+        down: 5,
+        left: 6,
+        right: 7,
+        a: 8,
+        l: 10,
+        r: 11,
+        z_btn: 12,
+        cright: 20,
+        cleft: 21,
+        cdown: 22,
+        cup: 23
+      };
+      return map[btnName];
+    }
+
+    // Configure visible buttons per console range
     if (core === 'gba' || core === 'snes' || core === 'n64') {
       document.querySelectorAll('.shoulder-btn').forEach((el) => {
         el.style.display = 'inline-flex';
@@ -257,9 +314,14 @@
       document.querySelectorAll('.n64-btn').forEach((el) => {
         el.style.display = 'inline-flex';
       });
+      document.querySelectorAll('.select-btn').forEach((el) => {
+        el.style.display = 'none';
+      });
+      document.getElementById('n64-cpad').style.display = 'grid';
+      document.getElementById('toggle-n64-pad').style.display = 'inline-block';
+      document.getElementById('deck-tip').textContent = 'Flèches/ZQSD: Stick • I/K/J/L: C • F: Z';
     }
 
-    // Native EmulatorJS default keys (fallback if gameManager is not ready yet)
     const EJS_NATIVE_KEYS = {
       up:     { key: 'ArrowUp',    code: 'ArrowUp',    keyCode: 38 },
       down:   { key: 'ArrowDown',  code: 'ArrowDown',  keyCode: 40 },
@@ -274,7 +336,6 @@
       z_btn:  { key: 'c',          code: 'KeyC',       keyCode: 67 }
     };
 
-    // Intuitive PC / AZERTY aliases -> EmulatorJS button
     const KEY_ALIASES = {
       arrowup: 'up',
       arrowdown: 'down',
@@ -292,7 +353,11 @@
       shift: 'select',
       a: 'l',
       r: 'r',
-      f: 'z_btn'
+      f: 'z_btn',
+      i: 'cup',
+      k: 'cdown',
+      j: 'cleft',
+      l: 'cright'
     };
 
     function focusGame() {
@@ -306,13 +371,14 @@
 
     function sendEmulatorInput(isDown, btnName) {
       const gm = window.EJS_emulator && window.EJS_emulator.gameManager;
-      const idx = EJS_BUTTON_INDEX[btnName];
+      const idx = getButtonIndex(btnName);
       if (gm && typeof gm.simulateInput === 'function' && idx !== undefined) {
-        gm.simulateInput(0, idx, isDown ? 1 : 0);
-        return;
+        const isAnalogOrC = idx >= 16 && idx <= 23;
+        gm.simulateInput(0, idx, isDown ? (isAnalogOrC ? 0x7fff : 1) : 0);
+        return true;
       }
       const spec = EJS_NATIVE_KEYS[btnName];
-      if (!spec) return;
+      if (!spec) return false;
       const target = document.querySelector('#game canvas') || document;
       const evt = new KeyboardEvent(isDown ? 'keydown' : 'keyup', {
         key: spec.key,
@@ -323,6 +389,7 @@
         cancelable: true
       });
       target.dispatchEvent(evt);
+      return false;
     }
 
     function setBtnActive(btnName, active) {
@@ -358,7 +425,7 @@
       btn.addEventListener('pointerleave', release);
     });
 
-    // Translate AZERTY / Space / Backspace aliases & highlight on-screen buttons
+    // Unified keyboard handler: routes ALL mapped keys cleanly via simulateInput when ready
     window.addEventListener('keydown', (e) => {
       if (e.key === ' ' || e.key.startsWith('Arrow')) {
         e.preventDefault();
@@ -366,10 +433,19 @@
       const lower = e.key.toLowerCase();
       const matched = KEY_ALIASES[lower];
       if (!matched) return;
+      if (core !== 'n64' && (matched === 'cup' || matched === 'cdown' || matched === 'cleft' || matched === 'cright' || matched === 'z_btn')) {
+        return;
+      }
       setBtnActive(matched, true);
-      if (e.isTrusted && lower !== EJS_NATIVE_KEYS[matched].key.toLowerCase()) {
-        if (lower === 'z' || lower === 'q') e.stopPropagation();
-        sendEmulatorInput(true, matched);
+      if (e.isTrusted) {
+        const gm = window.EJS_emulator && window.EJS_emulator.gameManager;
+        if (gm && typeof gm.simulateInput === 'function') {
+          e.stopPropagation();
+          sendEmulatorInput(true, matched);
+        } else if (lower !== (EJS_NATIVE_KEYS[matched] && EJS_NATIVE_KEYS[matched].key.toLowerCase())) {
+          if (lower === 'z' || lower === 'q') e.stopPropagation();
+          sendEmulatorInput(true, matched);
+        }
       }
     }, true);
 
@@ -377,12 +453,30 @@
       const lower = e.key.toLowerCase();
       const matched = KEY_ALIASES[lower];
       if (!matched) return;
+      if (core !== 'n64' && (matched === 'cup' || matched === 'cdown' || matched === 'cleft' || matched === 'cright' || matched === 'z_btn')) {
+        return;
+      }
       setBtnActive(matched, false);
-      if (e.isTrusted && lower !== EJS_NATIVE_KEYS[matched].key.toLowerCase()) {
-        if (lower === 'z' || lower === 'q') e.stopPropagation();
-        sendEmulatorInput(false, matched);
+      if (e.isTrusted) {
+        const gm = window.EJS_emulator && window.EJS_emulator.gameManager;
+        if (gm && typeof gm.simulateInput === 'function') {
+          e.stopPropagation();
+          sendEmulatorInput(false, matched);
+        } else if (lower !== (EJS_NATIVE_KEYS[matched] && EJS_NATIVE_KEYS[matched].key.toLowerCase())) {
+          if (lower === 'z' || lower === 'q') e.stopPropagation();
+          sendEmulatorInput(false, matched);
+        }
       }
     }, true);
+
+    // N64 Stick 3D / D-Pad toggle (for games like Kirby 64 that require D-Pad)
+    const n64PadBtn = document.getElementById('toggle-n64-pad');
+    n64PadBtn.addEventListener('click', () => {
+      n64UseStick = !n64UseStick;
+      n64PadBtn.textContent = n64UseStick ? 'Stick 3D' : 'Croix D-Pad';
+      n64PadBtn.classList.toggle('active', !n64UseStick);
+      focusGame();
+    });
 
     // Toggle arcade deck visibility
     const deck = document.getElementById('arcade-deck');
