@@ -90,9 +90,12 @@ export default function ArcadePortalPage() {
       return true;
     });
 
+    if (sortBy === 'newest') {
+      return [...list].reverse().sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+    }
+
     return [...list].sort((a, b) => {
       if (sortBy === 'rating') return b.rating - a.rating;
-      if (sortBy === 'newest') return (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0);
       if (sortBy === 'title') return a.title.localeCompare(b.title);
       return b.plays - a.plays;
     });
