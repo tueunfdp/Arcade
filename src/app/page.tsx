@@ -27,6 +27,7 @@ export default function ArcadePortalPage() {
   const [games] = useState<GameItem[]>(INITIAL_GAMES);
   const [selectedFilter, setSelectedFilter] = useState<string>('all');
   const [selectedStudio, setSelectedStudio] = useState<string>('all');
+  const [selectedPlatform, setSelectedPlatform] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [sortBy, setSortBy] = useState<'popular' | 'rating' | 'newest' | 'title'>('newest');
   const [favoritesOnly, setFavoritesOnly] = useState<boolean>(false);
@@ -68,9 +69,37 @@ export default function ArcadePortalPage() {
     setTimeout(() => setToastMessage((c) => (c === msg ? null : c)), 2800);
   };
 
+  const getPlatform = (g: GameItem): string => {
+    const eng = (g.engine || '').toLowerCase();
+    const url = (g.playableUrl || '').toLowerCase();
+    if (eng.includes('(nes)') || url.includes('core=nes')) return 'nes';
+    if (eng.includes('(gbc)') || url.includes('core=gbc')) return 'gbc';
+    if (eng.includes('(gba)') || url.includes('core=gba')) return 'gba';
+    if (eng.includes('(n64)') || url.includes('core=n64')) return 'n64';
+    return 'html5';
+  };
+
+  const platformCounts = useMemo(() => {
+    const studioGames = games.filter((g) => selectedStudio === 'all' || g.creator === selectedStudio);
+    const counts: Record<string, number> = {
+      all: studioGames.length,
+      html5: 0,
+      nes: 0,
+      gbc: 0,
+      gba: 0,
+      n64: 0,
+    };
+    for (const g of studioGames) {
+      const p = getPlatform(g);
+      counts[p] = (counts[p] || 0) + 1;
+    }
+    return counts;
+  }, [games, selectedStudio]);
+
   const filteredGames = useMemo(() => {
     let list = games.filter((g) => {
       if (selectedStudio !== 'all' && g.creator !== selectedStudio) return false;
+      if (selectedPlatform !== 'all' && getPlatform(g) !== selectedPlatform) return false;
       if (selectedFilter === 'three' && g.engine !== 'Three.js') return false;
       if (selectedFilter === 'canvas' && g.engine !== 'HTML5 Canvas') return false;
       if (selectedFilter !== 'all' && selectedFilter !== 'three' && selectedFilter !== 'canvas') {
@@ -99,7 +128,7 @@ export default function ArcadePortalPage() {
       if (sortBy === 'title') return a.title.localeCompare(b.title);
       return b.plays - a.plays;
     });
-  }, [games, selectedFilter, selectedStudio, favoritesOnly, favorites, searchQuery, sortBy]);
+  }, [games, selectedFilter, selectedStudio, selectedPlatform, favoritesOnly, favorites, searchQuery, sortBy]);
 
   const heroGame = games[0];
 
@@ -119,6 +148,31 @@ export default function ArcadePortalPage() {
     { id: 'RDB Production', label: '🕹️ RDB PRODUCTION' },
   ];
 
+  const platformTabs = [
+    { id: 'all', label: 'All Systems', count: platformCounts.all },
+    { id: 'html5', label: 'HTML5 Originals', count: platformCounts.html5 },
+    { id: 'nes', label: 'NES', count: platformCounts.nes },
+    { id: 'gbc', label: 'GBC', count: platformCounts.gbc },
+    { id: 'gba', label: 'GBA', count: platformCounts.gba },
+    { id: 'n64', label: 'N64', count: platformCounts.n64 },
+  ];
+
+  const hasActiveFilters =
+    selectedStudio !== 'all' ||
+    selectedPlatform !== 'all' ||
+    selectedFilter !== 'all' ||
+    favoritesOnly ||
+    searchQuery.trim() !== '';
+
+  const resetAllFilters = () => {
+    playBlip(520);
+    setSelectedStudio('all');
+    setSelectedPlatform('all');
+    setSelectedFilter('all');
+    setFavoritesOnly(false);
+    setSearchQuery('');
+  };
+
   return (
     <div className="relative min-h-screen flex flex-col">
       <ThreeBackground />
@@ -130,16 +184,20 @@ export default function ArcadePortalPage() {
           onClick={() => { playBlip(700); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
           className="flex items-center gap-3 cursor-pointer group select-none"
         >
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-400 via-sky-500 to-fuchsia-500 p-0.5 shadow-lg shadow-cyan-500/30">
-            <div className="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
-              <Gamepad2 className="w-5 h-5 text-cyan-300 group-hover:scale-110 transition-transform" />
-            </div>
+          <div className="w-11 h-11 rounded-xl bg-slate-900/90 border border-cyan-400/30 p-1 shadow-lg shadow-cyan-500/20 flex items-center justify-center overflow-hidden">
+            <Image
+              src="/playpal-logo.png"
+              alt="PlayPal"
+              width={40}
+              height={40}
+              className="w-full h-full object-contain group-hover:scale-110 transition-transform"
+            />
           </div>
           <div>
-            <span className="font-display font-extrabold text-xl tracking-wider text-white flex items-center gap-2">
-              PLAY<span className="text-cyan-400">FORGE</span>
+            <span className="font-display font-extrabold text-xl tracking-wide text-white flex items-center gap-2">
+              <span>Play<span className="text-cyan-400">Pal</span></span>
               <span className="text-[10px] px-1.5 py-0.5 rounded bg-cyan-400/10 text-cyan-300 border border-cyan-400/30 font-tech">
-                CF NEXT.JS
+                ARCADE
               </span>
             </span>
             <span className="text-[10px] font-tech text-slate-400 tracking-widest uppercase">
@@ -252,32 +310,73 @@ export default function ArcadePortalPage() {
 
         {/* Filters */}
         <section className="flex flex-col gap-4">
-          {/* Studio Tabs */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-            <span className="shrink-0 text-xs font-tech text-slate-500 uppercase tracking-widest mr-1">Studio:</span>
-            {studioTabs.map((tab) => {
-              const isActive = selectedStudio === tab.id;
-              const activeStyle =
-                tab.id === 'Neo Studio'
-                  ? 'bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 shadow-lg shadow-amber-400/25'
-                  : tab.id === 'RDB Production'
-                  ? 'bg-gradient-to-r from-fuchsia-500 to-purple-500 text-white shadow-lg shadow-fuchsia-500/25'
-                  : 'bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 shadow-lg shadow-cyan-400/20';
-              return (
+          {/* Studio & Platform Bar */}
+          <div className="flex flex-col gap-2.5 p-3.5 rounded-2xl bg-white/[0.03] border border-white/10">
+            {/* Studio Tabs */}
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+                <span className="shrink-0 text-xs font-tech text-slate-400 uppercase tracking-widest mr-1">Studio:</span>
+                {studioTabs.map((tab) => {
+                  const isActive = selectedStudio === tab.id;
+                  const activeStyle =
+                    tab.id === 'Neo Studio'
+                      ? 'bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 shadow-lg shadow-amber-400/25'
+                      : tab.id === 'RDB Production'
+                      ? 'bg-gradient-to-r from-fuchsia-500 to-purple-500 text-white shadow-lg shadow-fuchsia-500/25'
+                      : 'bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 shadow-lg shadow-cyan-400/20';
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => { playBlip(600); setSelectedStudio(tab.id); }}
+                      className={`shrink-0 px-4 py-1.5 rounded-xl text-xs font-display font-bold tracking-wide transition-all cursor-pointer ${
+                        isActive
+                          ? activeStyle
+                          : 'bg-white/5 border border-white/10 text-slate-400 hover:border-white/30 hover:text-white'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {hasActiveFilters && (
                 <button
-                  key={tab.id}
                   type="button"
-                  onClick={() => { playBlip(600); setSelectedStudio(tab.id); }}
-                  className={`shrink-0 px-4 py-1.5 rounded-xl text-xs font-display font-bold tracking-wide transition-all cursor-pointer ${
-                    isActive
-                      ? activeStyle
-                      : 'bg-white/5 border border-white/10 text-slate-400 hover:border-white/30 hover:text-white'
-                  }`}
+                  onClick={resetAllFilters}
+                  className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 hover:bg-rose-500/25 text-xs font-tech transition-all cursor-pointer"
                 >
-                  {tab.label}
+                  <RotateCcw className="w-3 h-3" />
+                  Clear Filters
                 </button>
-              );
-            })}
+              )}
+            </div>
+
+            {/* Platform / Console Tabs */}
+            <div className="flex items-center gap-2 overflow-x-auto pt-1 border-t border-white/5 scrollbar-none">
+              <span className="shrink-0 text-xs font-tech text-slate-400 uppercase tracking-widest mr-1">System:</span>
+              {platformTabs.map((tab) => {
+                const isActive = selectedPlatform === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => { playBlip(580); setSelectedPlatform(tab.id); }}
+                    className={`shrink-0 px-3 py-1.5 rounded-xl text-xs font-tech font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+                      isActive
+                        ? 'bg-emerald-400 text-slate-950 shadow-md shadow-emerald-400/20'
+                        : 'bg-white/5 border border-white/10 text-slate-300 hover:border-emerald-400/50 hover:text-white'
+                    }`}
+                  >
+                    <span>{tab.label}</span>
+                    <span className={`text-[10px] px-1.5 py-0.2 rounded-md ${isActive ? 'bg-slate-950/20 text-slate-950' : 'bg-white/10 text-slate-400'}`}>
+                      {tab.count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">

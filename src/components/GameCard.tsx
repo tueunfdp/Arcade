@@ -40,6 +40,24 @@ export const GameCard: React.FC<GameCardProps> = ({
   };
 
   const isThree = game.engine === 'Three.js';
+  const eng = (game.engine || '').toLowerCase();
+  const url = (game.playableUrl || '').toLowerCase();
+  let platformLabel = isThree ? '3D HTML5' : 'HTML5';
+  let badgeColor = isThree ? 'border-cyan-400/50 text-cyan-300' : 'border-amber-400/50 text-amber-300';
+
+  if (eng.includes('(nes)') || url.includes('core=nes')) {
+    platformLabel = 'NES';
+    badgeColor = 'border-rose-400/60 text-rose-300';
+  } else if (eng.includes('(gbc)') || url.includes('core=gbc')) {
+    platformLabel = 'GBC';
+    badgeColor = 'border-purple-400/60 text-purple-300';
+  } else if (eng.includes('(gba)') || url.includes('core=gba')) {
+    platformLabel = 'GBA';
+    badgeColor = 'border-indigo-400/60 text-indigo-300';
+  } else if (eng.includes('(n64)') || url.includes('core=n64')) {
+    platformLabel = 'N64';
+    badgeColor = 'border-emerald-400/60 text-emerald-300';
+  }
 
   return (
     <article
@@ -80,11 +98,9 @@ export const GameCard: React.FC<GameCardProps> = ({
         {/* Engine & NEW badges */}
         <div className="absolute top-3 left-3 flex items-center gap-1.5 z-20">
           <span
-            className={`px-2.5 py-0.5 rounded-md bg-black/80 backdrop-blur-md border ${
-              isThree ? 'border-cyan-400/50 text-cyan-300' : 'border-amber-400/50 text-amber-300'
-            } text-[11px] font-tech font-bold`}
+            className={`px-2.5 py-0.5 rounded-md bg-black/80 backdrop-blur-md border ${badgeColor} text-[11px] font-tech font-bold`}
           >
-            {game.engine}
+            {platformLabel}
           </span>
           {game.isNew && (
             <span className="px-2 py-0.5 rounded-md bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 text-[11px] font-display font-bold">
