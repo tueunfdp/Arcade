@@ -196,6 +196,9 @@
         <button class="btn-arcade btn-pill shoulder-btn" data-btn="l" type="button" style="display:none">
           L<span class="key-hint">A</span>
         </button>
+        <button class="btn-arcade btn-pill n64-btn" data-btn="z_btn" type="button" style="display:none">
+          Z<span class="key-hint">F</span>
+        </button>
         <button class="btn-arcade btn-pill" data-btn="select" type="button">
           SELECT<span class="key-hint">Retour</span>
         </button>
@@ -230,7 +233,7 @@
     const title = params.get('title') || 'Retro Game';
 
     // Native EmulatorJS button indices (RetroArch standard):
-    // 0: B, 2: Select, 3: Start, 4: Up, 5: Down, 6: Left, 7: Right, 8: A, 10: L, 11: R
+    // 0: B, 2: Select, 3: Start, 4: Up, 5: Down, 6: Left, 7: Right, 8: A, 10: L, 11: R, 12: Z (L2)
     const EJS_BUTTON_INDEX = {
       b: 0,
       select: 2,
@@ -241,11 +244,17 @@
       right: 7,
       a: 8,
       l: 10,
-      r: 11
+      r: 11,
+      z_btn: 12
     };
 
-    if (core === 'gba' || core === 'snes') {
+    if (core === 'gba' || core === 'snes' || core === 'n64') {
       document.querySelectorAll('.shoulder-btn').forEach((el) => {
+        el.style.display = 'inline-flex';
+      });
+    }
+    if (core === 'n64') {
+      document.querySelectorAll('.n64-btn').forEach((el) => {
         el.style.display = 'inline-flex';
       });
     }
@@ -261,7 +270,8 @@
       start:  { key: 'Enter',      code: 'Enter',      keyCode: 13 },
       select: { key: 'Shift',      code: 'ShiftLeft',  keyCode: 16 },
       l:      { key: 'q',          code: 'KeyQ',       keyCode: 81 },
-      r:      { key: 'w',          code: 'KeyW',       keyCode: 87 }
+      r:      { key: 'w',          code: 'KeyW',       keyCode: 87 },
+      z_btn:  { key: 'c',          code: 'KeyC',       keyCode: 67 }
     };
 
     // Intuitive PC / AZERTY aliases -> EmulatorJS button
@@ -281,7 +291,8 @@
       backspace: 'select',
       shift: 'select',
       a: 'l',
-      r: 'r'
+      r: 'r',
+      f: 'z_btn'
     };
 
     function focusGame() {

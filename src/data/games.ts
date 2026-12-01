@@ -4089,5 +4089,788 @@ export const INITIAL_GAMES: GameItem[] = [
                          "score":  "3240 pts"
                      }
                  ]
+  },
+  {
+      "id":  "bomberman-hero-64",
+      "title":  "Bomberman Hero (N64)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (N64)",
+      "category":  "Platformer",
+      "rating":  4.81,
+      "plays":  35523,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "thumb":  "/games/bomberman-hero-64.jpg",
+      "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/bomberman-hero-64.zip\u0026title=Bomberman%20Hero",
+      "desc":  "Partez à la rescousse de la princesse Millian dans un jeu de plateforme et d\u0027action 3D avec Bomberman.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "2989 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "2213 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "1587 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "crash-bandicoot-64",
+      "title":  "Crash Bandicoot 64 (N64)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (N64)",
+      "category":  "Platformer",
+      "rating":  4.82,
+      "plays":  37046,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "thumb":  "/games/crash-bandicoot-64.jpg",
+      "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/crash-bandicoot-64.zip\u0026title=Crash%20Bandicoot%2064",
+      "desc":  "Hack N64 réunissant l\u0027univers de Crash Bandicoot en 3D jouable directement dans votre navigateur.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "3078 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "2276 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "1634 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "cruisn-usa-64",
+      "title":  "Cruis\u0027n USA (N64)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (N64)",
+      "category":  "Racing",
+      "rating":  4.83,
+      "plays":  38569,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "thumb":  "/games/cruisn-usa-64.jpg",
+      "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/cruisn-usa-64.zip\u0026title=Cruis\u0027n%20USA",
+      "desc":  "Course arcade effrénée à travers les États-Unis au volant de bolides mythiques.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "3167 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "2339 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "1681 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "diddy-kong-racing-64",
+      "title":  "Diddy Kong Racing (N64)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (N64)",
+      "category":  "Racing",
+      "rating":  4.84,
+      "plays":  40092,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "thumb":  "/games/diddy-kong-racing-64.jpg",
+      "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/diddy-kong-racing-64.zip\u0026title=Diddy%20Kong%20Racing",
+      "desc":  "Pilotez karts, aéroglisseurs et avions dans une aventure de course culte sur Nintendo 64.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "3256 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "2402 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "1728 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "duke-nukem-64",
+      "title":  "Duke Nukem 64 (N64)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (N64)",
+      "category":  "Shooter",
+      "rating":  4.85,
+      "plays":  41615,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "thumb":  "/games/duke-nukem-64.jpg",
+      "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/duke-nukem-64.zip\u0026title=Duke%20Nukem%2064",
+      "desc":  "Action FPS rétro survoltée avec Duke Nukem face à l\u0027invasion extraterrestre.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "3345 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "2465 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "1775 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "excitebike-64",
+      "title":  "Excitebike 64 (N64)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (N64)",
+      "category":  "Racing",
+      "rating":  4.86,
+      "plays":  43138,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "thumb":  "/games/excitebike-64.jpg",
+      "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/excitebike-64.zip\u0026title=Excitebike%2064",
+      "desc":  "Motocross 3D spectaculaire avec sauts géants, figures et circuits tout-terrain.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "3434 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "2528 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "1822 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "extreme-g-64",
+      "title":  "Extreme-G (N64)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (N64)",
+      "category":  "Racing",
+      "rating":  4.87,
+      "plays":  44661,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "thumb":  "/games/extreme-g-64.jpg",
+      "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/extreme-g-64.zip\u0026title=Extreme-G",
+      "desc":  "Courses futuristes à vitesse supersonique sur des motos armées dans des circuits néon.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "3523 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "2591 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "1869 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "f1-world-grand-prix-64",
+      "title":  "F-1 World Grand Prix (N64)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (N64)",
+      "category":  "Racing",
+      "rating":  4.88,
+      "plays":  46184,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "thumb":  "/games/f1-world-grand-prix-64.jpg",
+      "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/f1-world-grand-prix-64.zip\u0026title=F-1%20World%20Grand%20Prix",
+      "desc":  "Simulation de Formule 1 avec les circuits officiels, réglages et championnat du monde.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "3612 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "2654 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "1916 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "f-zero-x-64",
+      "title":  "F-Zero X (N64)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (N64)",
+      "category":  "Racing",
+      "rating":  4.89,
+      "plays":  47707,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "thumb":  "/games/f-zero-x-64.jpg",
+      "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/f-zero-x-64.zip\u0026title=F-Zero%20X",
+      "desc":  "Affrontez 29 pilotes à plus de 1 000 km/h sur des pistes antigravité vertigineuses.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "3701 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "2717 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "1963 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "fifa-99-64",
+      "title":  "FIFA 99 (N64)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (N64)",
+      "category":  "Sports",
+      "rating":  4.9,
+      "plays":  49230,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "thumb":  "/games/fifa-99-64.jpg",
+      "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/fifa-99-64.zip\u0026title=FIFA%2099",
+      "desc":  "Le classique du football arcade sur Nintendo 64 avec ligues européennes et coupes.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "3790 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "2780 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2010 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "goldeneye-007-64",
+      "title":  "GoldenEye 007 (N64)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (N64)",
+      "category":  "Shooter",
+      "rating":  4.91,
+      "plays":  50753,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "thumb":  "/games/goldeneye-007-64.jpg",
+      "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/goldeneye-007-64.zip\u0026title=GoldenEye%20007",
+      "desc":  "Le FPS légendaire de James Bond : infiltration, gadgets et missions cultes.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "3879 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "2843 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2057 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "hsv-adventure-racing-64",
+      "title":  "HSV Adventure Racing! (N64)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (N64)",
+      "category":  "Racing",
+      "rating":  4.92,
+      "plays":  52276,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "thumb":  "/games/hsv-adventure-racing-64.jpg",
+      "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/hsv-adventure-racing-64.z64\u0026title=HSV%20Adventure%20Racing!",
+      "desc":  "Course arcade pleine de raccourcis secrets, sauts et cascades au volant de bolides australiens.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "3968 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "2906 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2104 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "killer-instinct-gold-64",
+      "title":  "Killer Instinct Gold (N64)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (N64)",
+      "category":  "Fighting",
+      "rating":  4.93,
+      "plays":  53799,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "thumb":  "/games/killer-instinct-gold-64.jpg",
+      "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/killer-instinct-gold-64.zip\u0026title=Killer%20Instinct%20Gold",
+      "desc":  "Combats arcade ultra-rapides avec combos dévastateurs et combattants mythiques.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "4057 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "2969 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2151 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "kirby-64-crystal-shards",
+      "title":  "Kirby 64: The Crystal Shards (N64)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (N64)",
+      "category":  "Platformer",
+      "rating":  4.94,
+      "plays":  55322,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "thumb":  "/games/kirby-64-crystal-shards.jpg",
+      "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/kirby-64-crystal-shards.zip\u0026title=Kirby%2064%3A%20The%20Crystal%20Shards",
+      "desc":  "Combinez deux pouvoirs à la fois avec Kirby pour retrouver les éclats de cristal.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "4146 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "3032 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2198 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "lego-racers-64",
+      "title":  "LEGO Racers (N64)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (N64)",
+      "category":  "Racing",
+      "rating":  4.95,
+      "plays":  56845,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "thumb":  "/games/lego-racers-64.jpg",
+      "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/lego-racers-64.zip\u0026title=LEGO%20Racers",
+      "desc":  "Construisez votre voiture en briques LEGO et défiez Rocket Racer sur des circuits colorés.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "4235 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "3095 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2245 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "mario-kart-64",
+      "title":  "Mario Kart 64 (N64)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (N64)",
+      "category":  "Racing",
+      "rating":  4.96,
+      "plays":  58368,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "thumb":  "/games/mario-kart-64.jpg",
+      "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/mario-kart-64.zip\u0026title=Mario%20Kart%2064",
+      "desc":  "Le jeu de karting indémodable : 16 circuits cultes, objets et dérapages turbo.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "4324 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "3158 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2292 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "mario-odyssey-64",
+      "title":  "Mario Odyssey 64 (N64)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (N64)",
+      "category":  "Platformer",
+      "rating":  4.97,
+      "plays":  59891,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "thumb":  "/games/mario-odyssey-64.jpg",
+      "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/mario-odyssey-64.zip\u0026title=Mario%20Odyssey%2064",
+      "desc":  "Rom-hack ambitieux inspiré de Super Mario Odyssey sur le moteur de Super Mario 64.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "4413 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "3221 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2339 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "mario-tennis-64",
+      "title":  "Mario Tennis (N64)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (N64)",
+      "category":  "Sports",
+      "rating":  4.8,
+      "plays":  61414,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "thumb":  "/games/mario-tennis-64.jpg",
+      "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/mario-tennis-64.zip\u0026title=Mario%20Tennis",
+      "desc":  "Matchs de tennis arcade nerveux avec Mario, Luigi, Peach et Waluigi.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "4502 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "3284 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2386 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "san-francisco-rush-64",
+      "title":  "San Francisco Rush (N64)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (N64)",
+      "category":  "Racing",
+      "rating":  4.81,
+      "plays":  62937,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "thumb":  "/games/san-francisco-rush-64.jpg",
+      "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/san-francisco-rush-64.zip\u0026title=San%20Francisco%20Rush",
+      "desc":  "Courses urbaines à toute allure dans les rues vallonnées de San Francisco.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "4591 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "3347 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2433 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "shadows-of-eudoria-64",
+      "title":  "Shadows of Eudoria (N64)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (N64)",
+      "category":  "Action / Adventure",
+      "rating":  4.82,
+      "plays":  64460,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "thumb":  "/games/shadows-of-eudoria-64.jpg",
+      "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/shadows-of-eudoria-64.zip\u0026title=Shadows%20of%20Eudoria",
+      "desc":  "Aventure et exploration 3D originale sur Nintendo 64 dans les terres d\u0027Eudoria.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "4680 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "3410 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2480 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "star-wars-shadows-of-the-empire-64",
+      "title":  "Star Wars: Shadows of the Empire (N64)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (N64)",
+      "category":  "Action",
+      "rating":  4.83,
+      "plays":  65983,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "thumb":  "/games/star-wars-shadows-of-the-empire-64.jpg",
+      "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/star-wars-shadows-of-the-empire-64.zip\u0026title=Star%20Wars%3A%20Shadows%20of%20the%20Empire",
+      "desc":  "Incarnez Dash Rendar entre batailles sur Hoth, poursuites en speeder et duels.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "4769 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "3473 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2527 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "super-smash-bros-64",
+      "title":  "Super Smash Bros. (N64)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (N64)",
+      "category":  "Fighting",
+      "rating":  4.84,
+      "plays":  67506,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "thumb":  "/games/super-smash-bros-64.jpg",
+      "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/super-smash-bros-64.zip\u0026title=Super%20Smash%20Bros.",
+      "desc":  "Le premier affrontement culte réunissant Mario, Link, Pikachu, Samus et Fox.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "4858 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "3536 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2574 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "toy-story-2-64",
+      "title":  "Toy Story 2: Buzz Lightyear to the Rescue! (N64)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (N64)",
+      "category":  "Platformer",
+      "rating":  4.85,
+      "plays":  69029,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "thumb":  "/games/toy-story-2-64.jpg",
+      "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/toy-story-2-64.zip\u0026title=Toy%20Story%202%3A%20Buzz%20Lightyear%20to%20the%20Rescue!",
+      "desc":  "Explorez la maison d\u0027Andy et Al\u0027s Toy Barn en 3D avec Buzz l\u0027Éclair.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "4947 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "3599 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2621 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "turok-dinosaur-hunter-64",
+      "title":  "Turok: Dinosaur Hunter (N64)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (N64)",
+      "category":  "Shooter",
+      "rating":  4.86,
+      "plays":  70552,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "thumb":  "/games/turok-dinosaur-hunter-64.jpg",
+      "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/turok-dinosaur-hunter-64.zip\u0026title=Turok%3A%20Dinosaur%20Hunter",
+      "desc":  "Traquez dinosaures et cyborgs dans des jungles 3D remplies de secrets.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "5036 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "3662 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2668 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "wave-race-64",
+      "title":  "Wave Race 64 (N64)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (N64)",
+      "category":  "Racing",
+      "rating":  4.87,
+      "plays":  72075,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "thumb":  "/games/wave-race-64.jpg",
+      "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/wave-race-64.zip\u0026title=Wave%20Race%2064",
+      "desc":  "Courses de jet-ski réalistes sur des vagues dynamiques.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "5125 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "3725 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2715 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "wcw-nwo-revenge-64",
+      "title":  "WCW/nWo Revenge (N64)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (N64)",
+      "category":  "Fighting",
+      "rating":  4.88,
+      "plays":  73598,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "thumb":  "/games/wcw-nwo-revenge-64.jpg",
+      "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/wcw-nwo-revenge-64.zip\u0026title=WCW%2FnWo%20Revenge",
+      "desc":  "Le classique du catch arcade sur Nintendo 64 avec prises spectaculaires.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "5214 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "3788 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2762 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "yoshis-story-64",
+      "title":  "Yoshi\u0027s Story (N64)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (N64)",
+      "category":  "Platformer",
+      "rating":  4.89,
+      "plays":  75121,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "thumb":  "/games/yoshis-story-64.jpg",
+      "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/yoshis-story-64.zip\u0026title=Yoshi\u0027s%20Story",
+      "desc":  "Aventure colorée façon livre illustré : guidez les Yoshis et mangez les 30 fruits.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "5303 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "3851 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2809 pts"
+                     }
+                 ]
   }
 ];
