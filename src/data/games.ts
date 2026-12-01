@@ -350,6 +350,64 @@ export const INITIAL_GAMES: GameItem[] = [
     ]
   },
   {
+    "id": "donkey-kong-nes",
+    "title": "Donkey Kong (NES)",
+    "creator": "Neo Studio",
+    "engine": "EmulatorJS (NES)",
+    "category": "Arcade",
+    "rating": 4.88,
+    "plays": 36400,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Arrow Keys / Z & X / Enter & Shift",
+    "thumb": "/games/donkey-kong-nes.jpg",
+    "playableUrl": "/emulator/player.html?core=nes&rom=/roms/donkey-kong-nes.nes&title=Donkey%20Kong%20(NES)",
+    "desc": "The classic NES edition of Donkey Kong playable via EmulatorJS. Dodge barrels, climb ladders, and rescue Pauline from the top of the construction site.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1450 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "1120 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "840 pts"
+      }
+    ]
+  },
+  {
+    "id": "mike-tysons-punch-out",
+    "title": "Mike Tyson's Punch-Out!! (NES)",
+    "creator": "Neo Studio",
+    "engine": "EmulatorJS (NES)",
+    "category": "Arcade Sports",
+    "rating": 4.96,
+    "plays": 72150,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Arrow Keys / Z & X / Enter & Shift",
+    "thumb": "/games/mike-tysons-punch-out.jpg",
+    "playableUrl": "/emulator/player.html?core=nes&rom=/roms/mike-tysons-punch-out.nes&title=Mike%20Tyson's%20Punch-Out!!",
+    "desc": "Step into the ring as Little Mac! Read opponent tells, dodge heavy hooks, and land star uppercuts all the way to the Dream Fight against Mike Tyson via EmulatorJS.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "2210 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "1690 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "1240 pts"
+      }
+    ]
+  },
+  {
     "id": "8-ball-pool",
     "title": "Neon 8 Ball Pool",
     "creator": "RDB Production",
