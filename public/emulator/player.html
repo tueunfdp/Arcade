@@ -52,7 +52,16 @@
       window.EJS_gameUrl = romUrl;
       window.EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
       window.EJS_startOnLoaded = true;
+      window.EJS_threads = false;
       window.EJS_color = '#22d3ee';
+      window.EJS_onGameStart = function () {
+        window.focus();
+        const canvas = document.querySelector('#game canvas');
+        if (canvas) {
+          canvas.setAttribute('tabindex', '0');
+          canvas.focus();
+        }
+      };
 
       const script = document.createElement('script');
       script.src = 'https://cdn.emulatorjs.org/stable/data/loader.js';

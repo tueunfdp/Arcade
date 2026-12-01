@@ -17,7 +17,6 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { GameItem } from '@/types/game';
-import { ThreeBackground } from '@/components/ThreeBackground';
 import { useArcadeSFX } from '@/hooks/useArcadeSFX';
 
 interface GamePlayerClientProps {
@@ -91,9 +90,6 @@ export const GamePlayerClient: React.FC<GamePlayerClientProps> = ({ game, allGam
 
   return (
     <div className="relative min-h-screen flex flex-col bg-[#05060c] text-white">
-      {/* Dynamic Three.js Background */}
-      <ThreeBackground />
-
       {/* Top Navbar */}
       <header className="relative z-30 sticky top-0 bg-[#05060c]/85 backdrop-blur-xl border-b border-cyan-500/20 px-4 sm:px-8 py-3 flex items-center justify-between gap-4">
         {/* Back Link */}
@@ -210,6 +206,10 @@ export const GamePlayerClient: React.FC<GamePlayerClientProps> = ({ game, allGam
                 ref={iframeRef}
                 src={game.playableUrl}
                 title={game.title}
+                onLoad={() => {
+                  iframeRef.current?.focus();
+                  iframeRef.current?.contentWindow?.focus();
+                }}
                 className="w-full h-full border-0 bg-transparent"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
                 allowFullScreen
