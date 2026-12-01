@@ -28,7 +28,7 @@ export default function ArcadePortalPage() {
   const [selectedFilter, setSelectedFilter] = useState<string>('all');
   const [selectedStudio, setSelectedStudio] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [sortBy, setSortBy] = useState<'popular' | 'rating' | 'newest' | 'title'>('popular');
+  const [sortBy, setSortBy] = useState<'popular' | 'rating' | 'newest' | 'title'>('newest');
   const [favoritesOnly, setFavoritesOnly] = useState<boolean>(false);
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
   const [toastMessage, setToastMessage] = useState<string | null>(null);
