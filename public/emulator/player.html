@@ -193,11 +193,17 @@
       </div>
 
       <div class="mid-buttons">
+        <button class="btn-arcade btn-pill shoulder-btn" data-btn="l" type="button" style="display:none">
+          L<span class="key-hint">A</span>
+        </button>
         <button class="btn-arcade btn-pill" data-btn="select" type="button">
           SELECT<span class="key-hint">Retour</span>
         </button>
         <button class="btn-arcade btn-pill" data-btn="start" type="button">
           START<span class="key-hint">Entrée</span>
+        </button>
+        <button class="btn-arcade btn-pill shoulder-btn" data-btn="r" type="button" style="display:none">
+          R<span class="key-hint">R</span>
         </button>
       </div>
 
@@ -224,7 +230,7 @@
     const title = params.get('title') || 'Retro Game';
 
     // Native EmulatorJS button indices (RetroArch standard):
-    // 0: B, 2: Select, 3: Start, 4: Up, 5: Down, 6: Left, 7: Right, 8: A
+    // 0: B, 2: Select, 3: Start, 4: Up, 5: Down, 6: Left, 7: Right, 8: A, 10: L, 11: R
     const EJS_BUTTON_INDEX = {
       b: 0,
       select: 2,
@@ -233,8 +239,16 @@
       down: 5,
       left: 6,
       right: 7,
-      a: 8
+      a: 8,
+      l: 10,
+      r: 11
     };
+
+    if (core === 'gba' || core === 'snes') {
+      document.querySelectorAll('.shoulder-btn').forEach((el) => {
+        el.style.display = 'inline-flex';
+      });
+    }
 
     // Native EmulatorJS default keys (fallback if gameManager is not ready yet)
     const EJS_NATIVE_KEYS = {
@@ -245,7 +259,9 @@
       a:      { key: 'x',          code: 'KeyX',       keyCode: 88 },
       b:      { key: 'z',          code: 'KeyZ',       keyCode: 90 },
       start:  { key: 'Enter',      code: 'Enter',      keyCode: 13 },
-      select: { key: 'Shift',      code: 'ShiftLeft',  keyCode: 16 }
+      select: { key: 'Shift',      code: 'ShiftLeft',  keyCode: 16 },
+      l:      { key: 'q',          code: 'KeyQ',       keyCode: 81 },
+      r:      { key: 'w',          code: 'KeyW',       keyCode: 87 }
     };
 
     // Intuitive PC / AZERTY aliases -> EmulatorJS button
@@ -263,7 +279,9 @@
       e: 'b',
       enter: 'start',
       backspace: 'select',
-      shift: 'select'
+      shift: 'select',
+      a: 'l',
+      r: 'r'
     };
 
     function focusGame() {
@@ -339,7 +357,7 @@
       if (!matched) return;
       setBtnActive(matched, true);
       if (e.isTrusted && lower !== EJS_NATIVE_KEYS[matched].key.toLowerCase()) {
-        if (lower === 'z') e.stopPropagation();
+        if (lower === 'z' || lower === 'q') e.stopPropagation();
         sendEmulatorInput(true, matched);
       }
     }, true);
@@ -350,7 +368,7 @@
       if (!matched) return;
       setBtnActive(matched, false);
       if (e.isTrusted && lower !== EJS_NATIVE_KEYS[matched].key.toLowerCase()) {
-        if (lower === 'z') e.stopPropagation();
+        if (lower === 'z' || lower === 'q') e.stopPropagation();
         sendEmulatorInput(false, matched);
       }
     }, true);

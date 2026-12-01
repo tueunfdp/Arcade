@@ -2552,5 +2552,92 @@ export const INITIAL_GAMES: GameItem[] = [
         "score": "1840 pts"
       }
     ]
+  },
+  {
+    "id": "super-mario-advance-4-gba",
+    "title": "Super Mario Advance 4: Super Mario Bros. 3 (GBA)",
+    "creator": "RDB Production",
+    "engine": "EmulatorJS (GBA)",
+    "category": "Platformer",
+    "rating": 4.97,
+    "plays": 68410,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Flèches / ZQSD • Espace (A) • E (B) • A/R (L/R) • Entrée (Start)",
+    "thumb": "/games/super-mario-advance-4-gba.jpg",
+    "playableUrl": "/emulator/player.html?core=gba&rom=/roms/super-mario-advance-4.gba&title=Super%20Mario%20Advance%204",
+    "desc": "Le classique Super Mario Bros. 3 remasterisé sur Game Boy Advance. Envolez-vous avec Mario raton laveur et sauvez le Royaume Champignon directement dans votre navigateur.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "4120 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "3280 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "2190 pts"
+      }
+    ]
+  },
+  {
+    "id": "yugioh-dungeon-dice-monsters-gba",
+    "title": "Yu-Gi-Oh! Dungeon Dice Monsters (GBA)",
+    "creator": "RDB Production",
+    "engine": "EmulatorJS (GBA)",
+    "category": "Strategy",
+    "rating": 4.88,
+    "plays": 41320,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Flèches / ZQSD • Espace (A) • E (B) • A/R (L/R) • Entrée (Start)",
+    "thumb": "/games/yugioh-dungeon-dice-monsters-gba.jpg",
+    "playableUrl": "/emulator/player.html?core=gba&rom=/roms/yugioh-dungeon-dice-monsters.gba&title=Yu-Gi-Oh!%20Dungeon%20Dice%20Monsters",
+    "desc": "Jeu de stratégie tactique Yu-Gi-Oh! sur GBA : lancez vos dés, déployez votre donjon en 3D et invoquez vos monstres pour vaincre le Maître des Dés.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "2890 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "2140 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "1650 pts"
+      }
+    ]
+  },
+  {
+    "id": "yugioh-world-championship-2004-gba",
+    "title": "Yu-Gi-Oh! World Championship Tournament 2004 (GBA)",
+    "creator": "RDB Production",
+    "engine": "EmulatorJS (GBA)",
+    "category": "Strategy",
+    "rating": 4.93,
+    "plays": 53790,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Flèches / ZQSD • Espace (A) • E (B) • A/R (L/R) • Entrée (Start)",
+    "thumb": "/games/yugioh-world-championship-2004-gba.jpg",
+    "playableUrl": "/emulator/player.html?core=gba&rom=/roms/yugioh-world-championship-2004.gba&title=Yu-Gi-Oh!%20World%20Championship%202004",
+    "desc": "Construisez votre deck ultime parmi plus de 1 100 cartes et affrontez les meilleurs duellistes dans le tournoi officiel GBA.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "3650 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "2910 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "2040 pts"
+      }
+    ]
   }
 ];
