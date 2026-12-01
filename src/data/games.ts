@@ -2639,5 +2639,1455 @@ export const INITIAL_GAMES: GameItem[] = [
         "score": "2040 pts"
       }
     ]
+  },
+  {
+      "id":  "007-the-world-is-not-enough-gbc",
+      "title":  "007: The World Is Not Enough (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Action",
+      "rating":  4.79,
+      "plays":  29347,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/007-the-world-is-not-enough-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/007theworldisnotenough.gbc\u0026title=007%3A%20The%20World%20Is%20Not%20Enough",
+      "desc":  "Incarnez James Bond dans 8 missions d\u0027espionnage et d\u0027action tirées du film culte sur Game Boy Color.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "2473 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "1901 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "1329 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "3d-ultra-pinball-thrillride-gbc",
+      "title":  "3-D Ultra Pinball: Thrillride (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Arcade",
+      "rating":  4.8,
+      "plays":  30694,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/3d-ultra-pinball-thrillride-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/3dultrapinballthrillride.gbc\u0026title=3-D%20Ultra%20Pinball%3A%20Thrillride",
+      "desc":  "Flipper arcade explosif sur le thème des parcs d\u0027attractions avec rampes, multi-billes et mini-jeux.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "2546 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "1952 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "1368 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "aliens-thanatos-encounter-gbc",
+      "title":  "Aliens: Thanatos Encounter (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Action",
+      "rating":  4.81,
+      "plays":  32041,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/aliens-thanatos-encounter-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/aliensthanatosencounter.gbc\u0026title=Aliens%3A%20Thanatos%20Encounter",
+      "desc":  "Survivez à bord d\u0027un vaisseau infesté de Xénomorphes dans ce jeu d\u0027action et de survie intense.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "2619 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "2003 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "1407 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "bionic-commando-elite-forces-gbc",
+      "title":  "Bionic Commando: Elite Forces (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Action",
+      "rating":  4.82,
+      "plays":  33388,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/bionic-commando-elite-forces-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/bioniccommandoeliteforces.gbc\u0026title=Bionic%20Commando%3A%20Elite%20Forces",
+      "desc":  "Utilisez votre grappin bionique pour vous balancer entre les plateformes et neutraliser l\u0027ennemi.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "2692 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "2054 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "1446 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "conkers-pocket-tales-gbc",
+      "title":  "Conker\u0027s Pocket Tales (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Adventure",
+      "rating":  4.83,
+      "plays":  34735,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/conkers-pocket-tales-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/conkerspockettales.gbc\u0026title=Conker\u0027s%20Pocket%20Tales",
+      "desc":  "Partez à l\u0027aventure avec Conker l\u0027écureuil pour retrouver les cadeaux volés et sauver Berri.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "2765 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "2105 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "1485 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "donkey-kong-country-gbc",
+      "title":  "Donkey Kong Country (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Platformer",
+      "rating":  4.84,
+      "plays":  36082,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/donkey-kong-country-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/donkeykongcountry.gbc\u0026title=Donkey%20Kong%20Country",
+      "desc":  "Retrouvez Donkey Kong et Diddy Kong à travers la jungle pour récupérer votre réserve de bananes.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "2838 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "2156 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "1524 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "dragon-ball-z-legendary-super-warriors-gbc",
+      "title":  "Dragon Ball Z: Legendary Super Warriors (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "RPG / Strategy",
+      "rating":  4.85,
+      "plays":  37429,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/dragon-ball-z-legendary-super-warriors-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/dragonballzlegendarysuperwarriors.gbc\u0026title=Dragon%20Ball%20Z%3A%20Legendary%20Super%20Warriors",
+      "desc":  "Jeu de combat tactique au tour par tour avec cartes et transformations légendaires de Dragon Ball Z.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "2911 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "2207 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "1563 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "game-and-watch-gallery-3-gbc",
+      "title":  "Game \u0026 Watch Gallery 3 (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Arcade",
+      "rating":  4.86,
+      "plays":  38776,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/game-and-watch-gallery-3-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/gameandwatchgallery3.gbc\u0026title=Game%20%26%20Watch%20Gallery%203",
+      "desc":  "Collection de classiques Game \u0026 Watch jouables en version rétro ou modernisée avec Mario et ses amis.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "2984 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "2258 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "1602 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "grand-theft-auto-gbc",
+      "title":  "Grand Theft Auto (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Action",
+      "rating":  4.87,
+      "plays":  40123,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/grand-theft-auto-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/grandtheftauto.gbc\u0026title=Grand%20Theft%20Auto",
+      "desc":  "Action en vue de dessus dans Liberty City, San Andreas et Vice City sur Game Boy Color.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "3057 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "2309 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "1641 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "grand-theft-auto-2-gbc",
+      "title":  "Grand Theft Auto 2 (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Action",
+      "rating":  4.88,
+      "plays":  41470,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/grand-theft-auto-2-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/grandtheftauto2.gbc\u0026title=Grand%20Theft%20Auto%202",
+      "desc":  "Accomplissez des contrats pour les gangs rivaux dans cette suite arcade en vue aérienne.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "3130 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "2360 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "1680 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "hamtaro-ham-hams-unite-gbc",
+      "title":  "Hamtaro: Ham-Hams Unite! (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Adventure",
+      "rating":  4.89,
+      "plays":  42817,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/hamtaro-ham-hams-unite-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/hamtarohamhamsunite.gbc\u0026title=Hamtaro%3A%20Ham-Hams%20Unite!",
+      "desc":  "Apprenez le langage Ham-Chat et rassemblez tous les hamsters dans une aventure pleine de charme.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "3203 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "2411 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "1719 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "harry-potter-sorcerers-stone-gbc",
+      "title":  "Harry Potter and the Sorcerer\u0027s Stone (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "RPG",
+      "rating":  4.9,
+      "plays":  44164,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/harry-potter-sorcerers-stone-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/harrypotterandthesorcerersstone.gbc\u0026title=Harry%20Potter%20and%20the%20Sorcerer\u0027s%20Stone",
+      "desc":  "Vivez la première année de Harry à Poudlard dans ce RPG fidèle au roman et rempli de sortilèges.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "3276 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "2462 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "1758 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "harvest-moon-3-gbc",
+      "title":  "Harvest Moon 3 (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Simulation",
+      "rating":  4.91,
+      "plays":  45511,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/harvest-moon-3-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/harvestmoon3gbc.gbc\u0026title=Harvest%20Moon%203",
+      "desc":  "Gérez votre ferme, élevez vos animaux et développez votre exploitation agricole sur une île.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "3349 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "2513 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "1797 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "harvest-moon-gbc",
+      "title":  "Harvest Moon (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Simulation",
+      "rating":  4.92,
+      "plays":  46858,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/harvest-moon-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/harvestmoongb.gbc\u0026title=Harvest%20Moon",
+      "desc":  "Le simulateur agricole culte : plantez vos récoltes, entretenez votre ferme et fondez une famille.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "3422 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "2564 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "1836 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "kirby-tilt-n-tumble-gbc",
+      "title":  "Kirby Tilt \u0027n\u0027 Tumble (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Arcade",
+      "rating":  4.93,
+      "plays":  48205,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/kirby-tilt-n-tumble-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/kirbytiltntumble.gbc\u0026title=Kirby%20Tilt%20\u0027n\u0027%20Tumble",
+      "desc":  "Guidez Kirby à travers des parcours d\u0027adresse colorés remplis d\u0027étoiles et d\u0027obstacles.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "3495 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "2615 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "1875 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "zelda-links-awakening-dx-gbc",
+      "title":  "The Legend of Zelda: Link\u0027s Awakening DX (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Action / Adventure",
+      "rating":  4.94,
+      "plays":  49552,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/zelda-links-awakening-dx-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/legendofzeldalinksawakeningdx.gbc\u0026title=The%20Legend%20of%20Zelda%3A%20Link\u0027s%20Awakening%20DX",
+      "desc":  "Échoué sur l\u0027île Cocolint, explorez 8 donjons et réveillez le Poisson-Rêve dans cette édition couleur.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "3568 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "2666 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "1914 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "zelda-oracle-of-ages-gbc",
+      "title":  "The Legend of Zelda: Oracle of Ages (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Action / Adventure",
+      "rating":  4.95,
+      "plays":  50899,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/zelda-oracle-of-ages-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/legendofzeldaoracleofages.gbc\u0026title=The%20Legend%20of%20Zelda%3A%20Oracle%20of%20Ages",
+      "desc":  "Voyagez entre passé et présent avec la Harpe des Âges pour résoudre des énigmes et sauver Labrynna.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "3641 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "2717 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "1953 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "zelda-oracle-of-seasons-gbc",
+      "title":  "The Legend of Zelda: Oracle of Seasons (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Action / Adventure",
+      "rating":  4.96,
+      "plays":  52246,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/zelda-oracle-of-seasons-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/legendofzeldaoracleofseasons.gbc\u0026title=The%20Legend%20of%20Zelda%3A%20Oracle%20of%20Seasons",
+      "desc":  "Maîtrisez les quatre saisons avec le Sceptre des Saisons et terrassez le général Onox à Holodrum.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "3714 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "2768 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "1992 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "mario-golf-gbc",
+      "title":  "Mario Golf (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Sports",
+      "rating":  4.78,
+      "plays":  53593,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/mario-golf-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/mariogolf.gbc\u0026title=Mario%20Golf",
+      "desc":  "Affrontez des tournois de golf façon RPG et débloquez Mario sur les parcours du Royaume Champignon.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "3787 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "2819 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2031 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "mario-tennis-gbc",
+      "title":  "Mario Tennis (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Sports",
+      "rating":  4.79,
+      "plays":  54940,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/mario-tennis-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/mariotennis.gbc\u0026title=Mario%20Tennis",
+      "desc":  "Grimpez les échelons de la Royal Tennis Academy jusqu\u0027au tournoi face aux stars de Nintendo.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "3860 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "2870 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2070 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "mega-man-xtreme-gbc",
+      "title":  "Mega Man Xtreme (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Action / Platformer",
+      "rating":  4.8,
+      "plays":  56287,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/mega-man-xtreme-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/megamanxtreme.gbc\u0026title=Mega%20Man%20Xtreme",
+      "desc":  "Affrontez les Mavericks dans le cyberespace avec X et ses armures spéciales.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "3933 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "2921 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2109 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "mega-man-xtreme-2-gbc",
+      "title":  "Mega Man Xtreme 2 (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Action / Platformer",
+      "rating":  4.81,
+      "plays":  57634,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/mega-man-xtreme-2-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/megamanxtreme2.gbc\u0026title=Mega%20Man%20Xtreme%202",
+      "desc":  "Alternez entre X et Zero dans cette suite nerveuse pleine de boss et d\u0027améliorations.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "4006 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "2972 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2148 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "metal-gear-solid-gbc",
+      "title":  "Metal Gear Solid (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Stealth / Action",
+      "rating":  4.82,
+      "plays":  58981,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/metal-gear-solid-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/metalgearsolid.gbc\u0026title=Metal%20Gear%20Solid",
+      "desc":  "Mission d\u0027infiltration tactique avec Solid Snake : caméras, gardes, gadgets et combats de boss.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "4079 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "3023 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2187 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "mortal-kombat-4-gbc",
+      "title":  "Mortal Kombat 4 (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Fighting",
+      "rating":  4.83,
+      "plays":  60328,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/mortal-kombat-4-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/mortalkombat4.gbc\u0026title=Mortal%20Kombat%204",
+      "desc":  "Combats arcade avec coups spéciaux et arènes mythiques de la célèbre licence sur Game Boy Color.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "4152 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "3074 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2226 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "pac-man-special-color-gbc",
+      "title":  "Pac-Man: Special Color Edition (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Arcade",
+      "rating":  4.84,
+      "plays":  61675,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/pac-man-special-color-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/pacmanspecialcoloredition.gbc\u0026title=Pac-Man%3A%20Special%20Color%20Edition",
+      "desc":  "Le labyrinthe arcade indémodable en couleur avec les quatre fantômes et Pac-Attack inclus.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "4225 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "3125 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2265 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "perfect-dark-gbc",
+      "title":  "Perfect Dark (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Action",
+      "rating":  4.85,
+      "plays":  63022,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/perfect-dark-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/perfectdark.gbc\u0026title=Perfect%20Dark",
+      "desc":  "Incarnez Joanna Dark dans une aventure d\u0027espionnage futuriste pleine d\u0027action et de mini-jeux.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "4298 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "3176 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2304 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "pocket-bomberman-gbc",
+      "title":  "Pocket Bomberman (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Platformer",
+      "rating":  4.86,
+      "plays":  64369,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/pocket-bomberman-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/pocketbomberman.gbc\u0026title=Pocket%20Bomberman",
+      "desc":  "Bomberman passe à la plateforme 2D : sautez, posez des bombes et récoltez les pierres sacrées.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "4371 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "3227 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2343 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "pokemon-crystal-gbc",
+      "title":  "Pokémon Crystal Version (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "RPG",
+      "rating":  4.87,
+      "plays":  65716,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/pokemon-crystal-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/pokemoncrystalversion.gbc\u0026title=Pok%C3%A9mon%20Crystal%20Version",
+      "desc":  "L\u0027édition ultime de Johto avec Suicune, la Tour de Combat et le choix du personnage.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "4444 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "3278 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2382 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "pokemon-gold-gbc",
+      "title":  "Pokémon Gold Version (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "RPG",
+      "rating":  4.88,
+      "plays":  67063,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/pokemon-gold-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/pokemongoldversion.gbc\u0026title=Pok%C3%A9mon%20Gold%20Version",
+      "desc":  "Explorez Johto puis Kanto, capturez 251 Pokémon et devenez Maître de la Ligue.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "4517 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "3329 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2421 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "pokemon-pinball-gbc",
+      "title":  "Pokémon Pinball (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Arcade",
+      "rating":  4.89,
+      "plays":  68410,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/pokemon-pinball-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/pokemonpinball.gbc\u0026title=Pok%C3%A9mon%20Pinball",
+      "desc":  "Capturez plus de 150 Pokémon en visant les cibles sur deux tables de flipper dynamiques.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "4590 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "3380 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2460 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "pokemon-puzzle-challenge-gbc",
+      "title":  "Pokémon Puzzle Challenge (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Puzzle",
+      "rating":  4.9,
+      "plays":  69757,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/pokemon-puzzle-challenge-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/pokemonpuzzlechallenge.gbc\u0026title=Pok%C3%A9mon%20Puzzle%20Challenge",
+      "desc":  "Enchaînez les combos de blocs colorés contre les champions d\u0027arène de Johto.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "4663 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "3431 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2499 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "pokemon-silver-gbc",
+      "title":  "Pokémon Silver Version (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "RPG",
+      "rating":  4.91,
+      "plays":  71104,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/pokemon-silver-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/pokemonsilverversion.gbc\u0026title=Pok%C3%A9mon%20Silver%20Version",
+      "desc":  "Partez à l\u0027aventure à Johto avec Lugia en vedette, les cycles jour/nuit et 8 nouveaux badges.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "4736 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "3482 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2538 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "pokemon-trading-card-game-gbc",
+      "title":  "Pokémon Trading Card Game (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Strategy",
+      "rating":  4.92,
+      "plays":  72451,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/pokemon-trading-card-game-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/pokemontradingcardgame.gbc\u0026title=Pok%C3%A9mon%20Trading%20Card%20Game",
+      "desc":  "Construisez votre deck de cartes Pokémon et affrontez les 8 Maîtres de Club.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "4809 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "3533 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2577 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "rayman-gbc",
+      "title":  "Rayman (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Platformer",
+      "rating":  4.93,
+      "plays":  73798,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/rayman-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/rayman.gbc\u0026title=Rayman",
+      "desc":  "Traversez des mondes colorés et libérez les Électoons dans cette adaptation portable soignée.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "4882 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "3584 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2616 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "rayman-2-the-great-escape-gbc",
+      "title":  "Rayman 2: The Great Escape (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Platformer",
+      "rating":  4.94,
+      "plays":  75145,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/rayman-2-the-great-escape-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/rayman2thegreatescape.gbc\u0026title=Rayman%202%3A%20The%20Great%20Escape",
+      "desc":  "Aidez Rayman à vaincre les pirates-robots et à retrouver les 4 masques de Polokus.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "4955 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "3635 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2655 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "resident-evil-gaiden-gbc",
+      "title":  "Resident Evil Gaiden (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Action / Horror",
+      "rating":  4.95,
+      "plays":  76492,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/resident-evil-gaiden-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/residentevilgaiden.gbc\u0026title=Resident%20Evil%20Gaiden",
+      "desc":  "Explorez le paquebot Starlight infesté de zombies aux côtés de Leon Kennedy et Barry Burton.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "5028 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "3686 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2694 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "r-type-dx-gbc",
+      "title":  "R-Type DX (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Shooter",
+      "rating":  4.96,
+      "plays":  77839,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/r-type-dx-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/rtypedx.gbc\u0026title=R-Type%20DX",
+      "desc":  "Le shoot\u0027em up spatial légendaire réunissant R-Type I et II en version couleur améliorée.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "5101 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "3737 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2733 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "shantae-gbc",
+      "title":  "Shantae (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Platformer",
+      "rating":  4.78,
+      "plays":  79186,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/shantae-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/shantae.gbc\u0026title=Shantae",
+      "desc":  "Incarnez la demi-génie Shantae, dansez pour vous transformer et stoppez la pirate Risky Boots.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "5174 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "3788 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2772 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "sonic-advance-gba",
+      "title":  "Sonic Advance (GBA)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBA)",
+      "category":  "Platformer",
+      "rating":  4.79,
+      "plays":  80533,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • A/R (L/R) • Entrée (Start)",
+      "thumb":  "/games/sonic-advance-gba.jpg",
+      "playableUrl":  "/emulator/player.html?core=gba\u0026rom=/roms/sonic-advance.gba\u0026title=Sonic%20Advance",
+      "desc":  "Foncez à toute vitesse avec Sonic, Tails, Knuckles ou Amy dans le premier épisode GBA culte.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "5247 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "3839 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2811 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "spider-man-gbc",
+      "title":  "Spider-Man (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Action",
+      "rating":  4.8,
+      "plays":  81880,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/spider-man-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/spiderman.gbc\u0026title=Spider-Man",
+      "desc":  "Balancez-vous de toit en toit dans New York et affrontez les super-vilains avec Spider-Man.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "5320 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "3890 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2850 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "spongebob-lost-spatula-gbc",
+      "title":  "SpongeBob: Legend of the Lost Spatula (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Platformer",
+      "rating":  4.81,
+      "plays":  83227,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/spongebob-lost-spatula-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/spongebobsquarepantslegendofthelostspatula.gbc\u0026title=SpongeBob%3A%20Legend%20of%20the%20Lost%20Spatula",
+      "desc":  "Accompagnez Bob l\u0027Éponge à Bikini Bottom pour retrouver la spatule dorée du Hollandais Volant.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "5393 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "3941 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2889 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "street-fighter-alpha-gbc",
+      "title":  "Street Fighter Alpha: Warriors\u0027 Dreams (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Fighting",
+      "rating":  4.82,
+      "plays":  84574,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/street-fighter-alpha-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/streetfighteralphawarriorsdreams.gbc\u0026title=Street%20Fighter%20Alpha%3A%20Warriors\u0027%20Dreams",
+      "desc":  "Enchaînez les Super Combos avec Ryu, Ken, Chun-Li et Akuma sur Game Boy Color.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "5466 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "3992 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2928 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "super-mario-bros-deluxe-gbc",
+      "title":  "Super Mario Bros. Deluxe (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Platformer",
+      "rating":  4.83,
+      "plays":  85921,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/super-mario-bros-deluxe-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/supermariobrosdeluxe.gbc\u0026title=Super%20Mario%20Bros.%20Deluxe",
+      "desc":  "Le chef-d\u0027œuvre NES enrichi de défis, d\u0027une carte du monde et de The Lost Levels.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "5539 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "4043 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "2967 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "survival-kids-gbc",
+      "title":  "Survival Kids (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Adventure / Survival",
+      "rating":  4.84,
+      "plays":  87268,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/survival-kids-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/survivalkids.gbc\u0026title=Survival%20Kids",
+      "desc":  "Fabriquez des outils, cherchez de l\u0027eau et survivez sur une île déserte aux multiples fins.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "5612 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "4094 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "3006 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "tetris-dx-gbc",
+      "title":  "Tetris DX (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Puzzle",
+      "rating":  4.85,
+      "plays":  88615,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/tetris-dx-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/tetrisdx.gbc\u0026title=Tetris%20DX",
+      "desc":  "La version couleur ultime de Tetris avec sauvegarde des records et modes Marathon, Ultra et VS.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "5685 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "4145 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "3045 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "simpsons-treehouse-of-horror-gbc",
+      "title":  "The Simpsons: Night of the Living Treehouse of Horror (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Platformer",
+      "rating":  4.86,
+      "plays":  89962,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/simpsons-treehouse-of-horror-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/thesimpsonsnightofthelivingtreehouseofhorror.gbc\u0026title=The%20Simpsons%3A%20Night%20of%20the%20Living%20Treehouse%20of%20Horror",
+      "desc":  "Affrontez des niveaux inspirés des épisodes d\u0027Halloween des Simpson avec toute la famille.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "5758 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "4196 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "3084 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "tombraider-gbc",
+      "title":  "Tomb Raider (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Action / Adventure",
+      "rating":  4.87,
+      "plays":  91309,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/tombraider-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/tombraider.gbc\u0026title=Tomb%20Raider",
+      "desc":  "Explorez des temples piégés avec Lara Croft dans une aventure d\u0027action et d\u0027acrobaties.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "5831 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "4247 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "3123 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "tombraider-curse-of-the-sword-gbc",
+      "title":  "Tomb Raider: Curse of the Sword (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Action / Adventure",
+      "rating":  4.88,
+      "plays":  92656,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/tombraider-curse-of-the-sword-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/tombraidercurseofthesword.gbc\u0026title=Tomb%20Raider%3A%20Curse%20of%20the%20Sword",
+      "desc":  "Nouvelle quête de Lara Croft face à une secte mystérieuse entre New York et les tropiques.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "5904 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "4298 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "3162 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "toy-story-2-gbc",
+      "title":  "Toy Story 2 (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Platformer",
+      "rating":  4.89,
+      "plays":  94003,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/toy-story-2-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/toystory2.gbc\u0026title=Toy%20Story%202",
+      "desc":  "Incarnez Buzz l\u0027Éclair à travers des niveaux pleins de jouets et d\u0027obstacles pour sauver Woody.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "5977 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "4349 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "3201 pts"
+                     }
+                 ]
+  },
+  {
+      "id":  "yugioh-dark-duel-stories-gbc",
+      "title":  "Yu-Gi-Oh! Dark Duel Stories (GBC)",
+      "creator":  "RDB Production",
+      "engine":  "EmulatorJS (GBC)",
+      "category":  "Strategy",
+      "rating":  4.9,
+      "plays":  95350,
+      "isNew":  true,
+      "has3DPreview":  false,
+      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "thumb":  "/games/yugioh-dark-duel-stories-gbc.jpg",
+      "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/yugiohdarkduelstories.gbc\u0026title=Yu-Gi-Oh!%20Dark%20Duel%20Stories",
+      "desc":  "Composez votre deck de monstres, magies et pièges et affrontez les duellistes de l\u0027ombre.",
+      "scores":  [
+                     {
+                         "player":  "CyberAce",
+                         "score":  "6050 pts"
+                     },
+                     {
+                         "player":  "NeonRunner",
+                         "score":  "4400 pts"
+                     },
+                     {
+                         "player":  "PixelPro",
+                         "score":  "3240 pts"
+                     }
+                 ]
   }
 ];
