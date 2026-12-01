@@ -418,7 +418,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "isNew": true,
     "has3DPreview": false,
     "controls": "Arrow Keys / Z & X / Enter & Shift",
-    "thumb": "/games/10-yard-fight-nes.jpg",
+    "thumb": "/games/10-yard-fight-nes.png",
     "playableUrl": "/emulator/player.html?core=nes&rom=/roms/10-Yard%20Fight.nes&title=10-Yard%20Fight",
     "desc": "Play 10-Yard Fight (NES) right in your browser via EmulatorJS.",
     "scores": [
@@ -505,7 +505,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "isNew": true,
     "has3DPreview": false,
     "controls": "Arrow Keys / Z & X / Enter & Shift",
-    "thumb": "/games/1943-nes.jpg",
+    "thumb": "/games/1943-nes.png",
     "playableUrl": "/emulator/player.html?core=nes&rom=/roms/1943.nes&title=1943",
     "desc": "Play 1943 (NES) right in your browser via EmulatorJS.",
     "scores": [
@@ -621,7 +621,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "isNew": true,
     "has3DPreview": false,
     "controls": "Arrow Keys / Z & X / Enter & Shift",
-    "thumb": "/games/3-d-battles-of-worldrunner-nes.jpg",
+    "thumb": "/games/3-d-battles-of-worldrunner-nes.png",
     "playableUrl": "/emulator/player.html?core=nes&rom=/roms/3-D%20Battles%20of%20WorldRunner.nes&title=3-D%20Battles%20of%20WorldRunner",
     "desc": "Play 3-D Battles of WorldRunner (NES) right in your browser via EmulatorJS.",
     "scores": [
@@ -679,7 +679,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "isNew": true,
     "has3DPreview": false,
     "controls": "Arrow Keys / Z & X / Enter & Shift",
-    "thumb": "/games/720-nes.jpg",
+    "thumb": "/games/720-nes.png",
     "playableUrl": "/emulator/player.html?core=nes&rom=/roms/720.nes&title=720",
     "desc": "Play 720 (NES) right in your browser via EmulatorJS.",
     "scores": [
@@ -737,7 +737,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "isNew": true,
     "has3DPreview": false,
     "controls": "Arrow Keys / Z & X / Enter & Shift",
-    "thumb": "/games/8-eyes-nes.jpg",
+    "thumb": "/games/8-eyes-nes.png",
     "playableUrl": "/emulator/player.html?core=nes&rom=/roms/8%20Eyes.nes&title=8%20Eyes",
     "desc": "Play 8 Eyes (NES) right in your browser via EmulatorJS.",
     "scores": [
