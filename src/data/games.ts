@@ -263,6 +263,64 @@ export const INITIAL_GAMES: GameItem[] = [
     ]
   },
   {
+    "id": "super-mario-bros-nes",
+    "title": "Super Mario Bros. (NES)",
+    "creator": "Neo Studio",
+    "engine": "EmulatorJS (NES)",
+    "category": "Arcade",
+    "rating": 4.97,
+    "plays": 89420,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Arrow Keys / Z & X / Enter & Shift",
+    "thumb": "/games/super-mario-bros-nes.jpg",
+    "playableUrl": "/emulator/player.html?core=nes&rom=/roms/super-mario-bros.nes&title=Super%20Mario%20Bros.",
+    "desc": "The legendary 1985 NES platformer playable right in your browser via EmulatorJS. Run, jump, stomp Goombas, and rescue Princess Peach across the Mushroom Kingdom.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "2450 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "1820 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "1290 pts"
+      }
+    ]
+  },
+  {
+    "id": "contra-nes",
+    "title": "Contra (NES)",
+    "creator": "Neo Studio",
+    "engine": "EmulatorJS (NES)",
+    "category": "Arcade",
+    "rating": 4.95,
+    "plays": 64310,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Arrow Keys / Z & X / Enter & Shift",
+    "thumb": "/games/contra-nes.jpg",
+    "playableUrl": "/emulator/player.html?core=nes&rom=/roms/contra.nes&title=Contra",
+    "desc": "Classic run-and-gun NES action powered by EmulatorJS. Blast through alien fortresses, grab spread-shot power-ups, and survive intense boss battles.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1980 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "1540 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "1100 pts"
+      }
+    ]
+  },
+  {
     "id": "8-ball-pool",
     "title": "Neon 8 Ball Pool",
     "creator": "RDB Production",
