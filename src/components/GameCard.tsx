@@ -57,6 +57,9 @@ export const GameCard: React.FC<GameCardProps> = ({
   } else if (eng.includes('(n64)') || url.includes('core=n64')) {
     platformLabel = 'N64';
     badgeColor = 'border-emerald-400/60 text-emerald-300';
+  } else if (eng.includes('(nds)') || url.includes('core=nds')) {
+    platformLabel = 'NDS';
+    badgeColor = 'border-sky-400/60 text-sky-300';
   }
 
   return (
