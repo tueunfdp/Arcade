@@ -2402,36 +2402,6 @@ export const INITIAL_GAMES: GameItem[] = [
     ]
   },
   {
-    "id": "the-worlds-hardest-g-flash",
-    "title": "The Worlds Hardest G (Flash)",
-    "creator": "Neo Studio",
-    "engine": "Ruffle (Flash)",
-    "category": "Arcade",
-    "rating": 4.85,
-    "plays": 25000,
-    "isNew": true,
-    "addedAt": "2026-12-01T20:10:00",
-    "has3DPreview": false,
-    "controls": "Keyboard / Mouse Controls",
-    "thumb": "/games/the-worlds-hardest-g-flash.jpg",
-    "playableUrl": "/flash/player.html?swf=/flash/games/the-worlds-hardest-g.swf&title=The%20Worlds%20Hardest%20G",
-    "desc": "Play The Worlds Hardest G (Flash) right in your browser powered by Ruffle.",
-    "scores": [
-      {
-        "player": "CyberAce",
-        "score": "1400 pts"
-      },
-      {
-        "player": "NeonRunner",
-        "score": "980 pts"
-      },
-      {
-        "player": "PixelPro",
-        "score": "720 pts"
-      }
-    ]
-  },
-  {
     "id": "theimpossiblequiz2-flash",
     "title": "Theimpossiblequiz2 (Flash)",
     "creator": "Neo Studio",
