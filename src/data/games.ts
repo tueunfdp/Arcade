@@ -988,6 +988,35 @@ export const INITIAL_GAMES: GameItem[] = [
     ]
   },
   {
+    "id": "pokemon-platinum-nds",
+    "title": "Pok\u00e9mon Platinum Version (NDS)",
+    "creator": "Neo Studio",
+    "engine": "EmulatorJS (NDS)",
+    "category": "Idle / RPG",
+    "rating": 4.98,
+    "plays": 94200,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Arrow Keys / Z & X / Mouse Touch Screen",
+    "thumb": "/games/pokemon-platinum-nds.jpg",
+    "playableUrl": "/emulator/player.html?core=nds&rom=https%3A%2F%2Fpub-d36fcc0231be41b1ac2272c896e2ff7f.r2.dev%2FPokemon%2520-%2520Platinum%2520Version%2520(Europe).zip&title=Pokemon%20Platinum",
+    "desc": "Explore the Sinnoh region, enter the Distortion World, and catch Giratina in Pok\u00e9mon Platinum Version for Nintendo DS\u2014playable right in your browser via EmulatorJS.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "3200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "2540 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "1980 pts"
+      }
+    ]
+  },
+  {
     "id": "8-ball-pool",
     "title": "Neon 8 Ball Pool",
     "creator": "RDB Production",
@@ -2639,7 +2668,8 @@ export const INITIAL_GAMES: GameItem[] = [
         "score": "2040 pts"
       }
     ]
-  },
+  }
+,
   {
       "id":  "007-the-world-is-not-enough-gbc",
       "title":  "007: The World Is Not Enough (GBC)",
