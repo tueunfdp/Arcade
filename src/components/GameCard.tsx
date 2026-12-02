@@ -93,7 +93,7 @@ export const GameCard: React.FC<GameCardProps> = ({
       <Link
         href={`/game/${game.id}/`}
         onClick={() => onBlip(640)}
-        className="relative aspect-[4/3] overflow-hidden bg-slate-950 cursor-pointer block"
+        className="relative aspect-[16/10] overflow-hidden bg-slate-950 cursor-pointer block"
       >
         <Image
           src={game.thumb}
@@ -143,13 +143,13 @@ export const GameCard: React.FC<GameCardProps> = ({
       </Link>
 
       {/* Card Info */}
-      <div className="p-4 flex-1 flex flex-col justify-between gap-3 relative z-20">
+      <div className="p-3 flex-1 flex flex-col justify-between gap-2 relative z-20">
         <div>
           <div className="flex items-start justify-between gap-2">
             <Link
               href={`/game/${game.id}/`}
               onClick={() => onBlip(640)}
-              className="font-display font-bold text-lg text-white group-hover:text-cyan-300 transition-colors cursor-pointer hover:text-cyan-300"
+              className="font-display font-bold text-base text-white group-hover:text-cyan-300 transition-colors cursor-pointer hover:text-cyan-300"
             >
               {game.title}
             </Link>
