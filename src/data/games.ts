@@ -6464,5 +6464,7835 @@ export const INITIAL_GAMES: GameItem[] = [
                          "score":  "2809 pts"
                      }
                  ]
+  },
+  {
+    "id": "an-escape-series-2-afro-ninja-productions-flash",
+    "title": "AN Escape Series #2 (Afro-Ninja Productions) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/an-escape-series-2-afro-ninja-productions-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/AN%20Escape%20Series%20%232%20%28Afro-Ninja%20Productions%29.swf&title=AN%20Escape%20Series%20%232%20%28Afro-Ninja%20Productions%29",
+    "desc": "Play AN Escape Series #2 (Afro-Ninja Productions) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "an-escape-series-2-5-afro-ninja-productions-flash",
+    "title": "AN Escape Series #2.5 (Afro-Ninja Productions) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/an-escape-series-2-5-afro-ninja-productions-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/AN%20Escape%20Series%20%232.5%20%28Afro-Ninja%20Productions%29.swf&title=AN%20Escape%20Series%20%232.5%20%28Afro-Ninja%20Productions%29",
+    "desc": "Play AN Escape Series #2.5 (Afro-Ninja Productions) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "an-escape-series-3-afro-ninja-productions-flash",
+    "title": "AN Escape Series #3 (Afro-Ninja Productions) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/an-escape-series-3-afro-ninja-productions-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/AN%20Escape%20Series%20%233%20%28Afro-Ninja%20Productions%29.swf&title=AN%20Escape%20Series%20%233%20%28Afro-Ninja%20Productions%29",
+    "desc": "Play AN Escape Series #3 (Afro-Ninja Productions) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "an-escape-series-4-afro-ninja-productions-flash",
+    "title": "AN Escape Series #4 (Afro-Ninja Productions) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/an-escape-series-4-afro-ninja-productions-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/AN%20Escape%20Series%20%234%20%28Afro-Ninja%20Productions%29.swf&title=AN%20Escape%20Series%20%234%20%28Afro-Ninja%20Productions%29",
+    "desc": "Play AN Escape Series #4 (Afro-Ninja Productions) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "an-escape-series-5-afro-ninja-productions-flash",
+    "title": "AN Escape Series #5 (Afro-Ninja Productions) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/an-escape-series-5-afro-ninja-productions-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/AN%20Escape%20Series%20%235%20%28Afro-Ninja%20Productions%29.swf&title=AN%20Escape%20Series%20%235%20%28Afro-Ninja%20Productions%29",
+    "desc": "Play AN Escape Series #5 (Afro-Ninja Productions) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "an-escape-series-6-afro-ninja-productions-flash",
+    "title": "AN Escape Series #6 (Afro-Ninja Productions) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/an-escape-series-6-afro-ninja-productions-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/AN%20Escape%20Series%20%236%20%28Afro-Ninja%20Productions%29.swf&title=AN%20Escape%20Series%20%236%20%28Afro-Ninja%20Productions%29",
+    "desc": "Play AN Escape Series #6 (Afro-Ninja Productions) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "age-of-war-louissi-flash",
+    "title": "Age of War (Louissi) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/age-of-war-louissi-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Age%20of%20War%20%28Louissi%29.swf&title=Age%20of%20War%20%28Louissi%29",
+    "desc": "Play Age of War (Louissi) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "age-of-war-2-louissi-flash",
+    "title": "Age of War 2 (Louissi) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/age-of-war-2-louissi-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Age%20of%20War%202%20%28Louissi%29.swf&title=Age%20of%20War%202%20%28Louissi%29",
+    "desc": "Play Age of War 2 (Louissi) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "alien-hominid-the-behemoth-flash",
+    "title": "Alien Hominid (The Behemoth) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/alien-hominid-the-behemoth-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Alien%20Hominid%20%28The%20Behemoth%29.swf&title=Alien%20Hominid%20%28The%20Behemoth%29",
+    "desc": "Play Alien Hominid (The Behemoth) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "arrival-in-hell-rusty-arcade-flash",
+    "title": "Arrival In Hell (Rusty Arcade) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/arrival-in-hell-rusty-arcade-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Arrival%20In%20Hell%20%28Rusty%20Arcade%29.swf&title=Arrival%20In%20Hell%20%28Rusty%20Arcade%29",
+    "desc": "Play Arrival In Hell (Rusty Arcade) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "arrival-in-hell-1-rusty-arcade-flash",
+    "title": "Arrival In Hell 1 (Rusty Arcade) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/arrival-in-hell-1-rusty-arcade-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Arrival%20In%20Hell%201%20%28Rusty%20Arcade%29.swf&title=Arrival%20In%20Hell%201%20%28Rusty%20Arcade%29",
+    "desc": "Play Arrival In Hell 1 (Rusty Arcade) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "arrival-in-hell-2-rusty-arcade-flash",
+    "title": "Arrival In Hell 2 (Rusty Arcade) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/arrival-in-hell-2-rusty-arcade-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Arrival%20In%20Hell%202%20%28Rusty%20Arcade%29.swf&title=Arrival%20In%20Hell%202%20%28Rusty%20Arcade%29",
+    "desc": "Play Arrival In Hell 2 (Rusty Arcade) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "bad-ice-cream-nitrome-flash",
+    "title": "Bad Ice Cream (Nitrome) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/bad-ice-cream-nitrome-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Bad%20Ice%20Cream%20%28Nitrome%29.swf&title=Bad%20Ice%20Cream%20%28Nitrome%29",
+    "desc": "Play Bad Ice Cream (Nitrome) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "bad-ice-cream-2-nitrome-flash",
+    "title": "Bad Ice Cream 2 (Nitrome) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/bad-ice-cream-2-nitrome-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Bad%20Ice%20Cream%202%20%28Nitrome%29.swf&title=Bad%20Ice%20Cream%202%20%28Nitrome%29",
+    "desc": "Play Bad Ice Cream 2 (Nitrome) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "bad-ice-cream-3-nitrome-flash",
+    "title": "Bad Ice Cream 3 (Nitrome) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/bad-ice-cream-3-nitrome-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Bad%20Ice%20Cream%203%20%28Nitrome%29.swf&title=Bad%20Ice%20Cream%203%20%28Nitrome%29",
+    "desc": "Play Bad Ice Cream 3 (Nitrome) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "bartender-the-right-mix-plug-in-media-flash",
+    "title": "Bartender - The Right Mix (Plug-In Media) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/bartender-the-right-mix-plug-in-media-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Bartender%20-%20The%20Right%20Mix%20%28Plug-In%20Media%29.swf&title=Bartender%20-%20The%20Right%20Mix%20%28Plug-In%20Media%29",
+    "desc": "Play Bartender - The Right Mix (Plug-In Media) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "big-and-small-max-games-flash",
+    "title": "Big and Small (Max Games) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/big-and-small-max-games-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Big%20and%20Small%20%28Max%20Games%29.swf&title=Big%20and%20Small%20%28Max%20Games%29",
+    "desc": "Play Big and Small (Max Games) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "big-and-small-house-cbeebies-flash",
+    "title": "Big and Small House (CBeebies) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/big-and-small-house-cbeebies-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Big%20and%20Small%20House%20%28CBeebies%29.swf&title=Big%20and%20Small%20House%20%28CBeebies%29",
+    "desc": "Play Big and Small House (CBeebies) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "biozombie-shooter-level-pack-crazy-games888-com-flash",
+    "title": "Biozombie Shooter - Level Pack (Crazy Games888.com) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/biozombie-shooter-level-pack-crazy-games888-com-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Biozombie%20Shooter%20-%20Level%20Pack%20%28Crazy%20Games888.com%29.swf&title=Biozombie%20Shooter%20-%20Level%20Pack%20%28Crazy%20Games888.com%29",
+    "desc": "Play Biozombie Shooter - Level Pack (Crazy Games888.com) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "black-sheep-acres-afro-ninja-productions-flash",
+    "title": "Black Sheep Acres (Afro-Ninja Productions) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/black-sheep-acres-afro-ninja-productions-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Black%20Sheep%20Acres%20%28Afro-Ninja%20Productions%29.swf&title=Black%20Sheep%20Acres%20%28Afro-Ninja%20Productions%29",
+    "desc": "Play Black Sheep Acres (Afro-Ninja Productions) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "bowman-f1ash-flash",
+    "title": "Bowman (f1ash) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/bowman-f1ash-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Bowman%20%28f1ash%29.swf&title=Bowman%20%28f1ash%29",
+    "desc": "Play Bowman (f1ash) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "breaking-the-bank-puffballs-united-flash",
+    "title": "Breaking the Bank (Puffballs United) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/breaking-the-bank-puffballs-united-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Breaking%20the%20Bank%20%28Puffballs%20United%29.swf&title=Breaking%20the%20Bank%20%28Puffballs%20United%29",
+    "desc": "Play Breaking the Bank (Puffballs United) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "bullet-fury-2-flash",
+    "title": "Bullet Fury 2 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/bullet-fury-2-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Bullet%20Fury%202.swf&title=Bullet%20Fury%202",
+    "desc": "Play Bullet Fury 2 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "bullet-fury-flash",
+    "title": "Bullet Fury (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/bullet-fury-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Bullet%20Fury.swf&title=Bullet%20Fury",
+    "desc": "Play Bullet Fury (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "bush-shoot-out-flash",
+    "title": "Bush Shoot-Out (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/bush-shoot-out-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Bush%20Shoot-Out.swf&title=Bush%20Shoot-Out",
+    "desc": "Play Bush Shoot-Out (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "cactus-mccoy-2-flash",
+    "title": "Cactus McCoy 2 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/cactus-mccoy-2-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Cactus%20McCoy%202.swf&title=Cactus%20McCoy%202",
+    "desc": "Play Cactus McCoy 2 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "cactus-mccoy-flash",
+    "title": "Cactus McCoy (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/cactus-mccoy-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Cactus%20McCoy.swf&title=Cactus%20McCoy",
+    "desc": "Play Cactus McCoy (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "caedus-mysterium-flash",
+    "title": "Caedus Mysterium (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/caedus-mysterium-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Caedus%20Mysterium.swf&title=Caedus%20Mysterium",
+    "desc": "Play Caedus Mysterium (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "call-of-bieber-flash",
+    "title": "Call Of Bieber (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/call-of-bieber-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Call%20Of%20Bieber.swf&title=Call%20Of%20Bieber",
+    "desc": "Play Call Of Bieber (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "candy-inspector-flash",
+    "title": "Candy Inspector (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/candy-inspector-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Candy%20Inspector.swf&title=Candy%20Inspector",
+    "desc": "Play Candy Inspector (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "capoeira-fighter-flash",
+    "title": "Capoeira Fighter (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/capoeira-fighter-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Capoeira%20Fighter.swf&title=Capoeira%20Fighter",
+    "desc": "Play Capoeira Fighter (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "causality-stickman-isolation-flash",
+    "title": "Causality - Stickman Isolation (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/causality-stickman-isolation-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Causality%20-%20Stickman%20Isolation.swf&title=Causality%20-%20Stickman%20Isolation",
+    "desc": "Play Causality - Stickman Isolation (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "causality-2-flash",
+    "title": "Causality 2 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/causality-2-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Causality%202.swf&title=Causality%202",
+    "desc": "Play Causality 2 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "causality-3-flash",
+    "title": "Causality 3 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/causality-3-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Causality%203.swf&title=Causality%203",
+    "desc": "Play Causality 3 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "causality-4-flash",
+    "title": "Causality 4 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/causality-4-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Causality%204.swf&title=Causality%204",
+    "desc": "Play Causality 4 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "causality-5-flash",
+    "title": "Causality 5 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/causality-5-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Causality%205.swf&title=Causality%205",
+    "desc": "Play Causality 5 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "causality-aquarium-flash",
+    "title": "Causality Aquarium (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/causality-aquarium-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Causality%20Aquarium.swf&title=Causality%20Aquarium",
+    "desc": "Play Causality Aquarium (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "causality-kitchen-flash",
+    "title": "Causality Kitchen (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/causality-kitchen-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Causality%20Kitchen.swf&title=Causality%20Kitchen",
+    "desc": "Play Causality Kitchen (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "causality-flash",
+    "title": "Causality (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/causality-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Causality.swf&title=Causality",
+    "desc": "Play Causality (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "cellar-door-progressive-games-flash",
+    "title": "Cellar Door (Progressive Games) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/cellar-door-progressive-games-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Cellar%20Door%20%28Progressive%20Games%29.swf&title=Cellar%20Door%20%28Progressive%20Games%29",
+    "desc": "Play Cellar Door (Progressive Games) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "chaos-girl-iii-dark-friday-flash",
+    "title": "Chaos Girl III Dark Friday (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/chaos-girl-iii-dark-friday-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Chaos%20Girl%20III%20Dark%20Friday.swf&title=Chaos%20Girl%20III%20Dark%20Friday",
+    "desc": "Play Chaos Girl III Dark Friday (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "chinese-water-torture-doppledangergames-flash",
+    "title": "Chinese Water Torture (DoppleDangerGames) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/chinese-water-torture-doppledangergames-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Chinese%20Water%20Torture%20%28DoppleDangerGames%29.swf&title=Chinese%20Water%20Torture%20%28DoppleDangerGames%29",
+    "desc": "Play Chinese Water Torture (DoppleDangerGames) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "cigarette-killer-flash",
+    "title": "Cigarette Killer (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/cigarette-killer-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Cigarette%20Killer.swf&title=Cigarette%20Killer",
+    "desc": "Play Cigarette Killer (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "clear-vision-elite-flash",
+    "title": "Clear Vision Elite (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/clear-vision-elite-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Clear%20Vision%20Elite.swf&title=Clear%20Vision%20Elite",
+    "desc": "Play Clear Vision Elite (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "commando-2-flash",
+    "title": "Commando 2 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/commando-2-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Commando%202.swf&title=Commando%202",
+    "desc": "Play Commando 2 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "create-a-gun-v3-flash",
+    "title": "Create A Gun V3 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/create-a-gun-v3-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Create%20A%20Gun%20V3.swf&title=Create%20A%20Gun%20V3",
+    "desc": "Play Create A Gun V3 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "crush-the-castle-flash",
+    "title": "Crush The Castle (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/crush-the-castle-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Crush%20The%20Castle.swf&title=Crush%20The%20Castle",
+    "desc": "Play Crush The Castle (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "cubikill-2-flash",
+    "title": "CubiKill 2 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/cubikill-2-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/CubiKill%202.swf&title=CubiKill%202",
+    "desc": "Play CubiKill 2 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "cubikill-3-flash",
+    "title": "CubiKill 3 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/cubikill-3-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/CubiKill%203.swf&title=CubiKill%203",
+    "desc": "Play CubiKill 3 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "cubikill-4-flash",
+    "title": "CubiKill 4 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/cubikill-4-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/CubiKill%204.swf&title=CubiKill%204",
+    "desc": "Play CubiKill 4 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "cubikill-5-flash",
+    "title": "CubiKill 5 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/cubikill-5-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/CubiKill%205.swf&title=CubiKill%205",
+    "desc": "Play CubiKill 5 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "cubikill-6-the-rise-of-the-i-t-guy-flash",
+    "title": "CubiKill 6 - The Rise of the I.T. Guy (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/cubikill-6-the-rise-of-the-i-t-guy-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/CubiKill%206%20-%20The%20Rise%20of%20the%20I.T.%20Guy.swf&title=CubiKill%206%20-%20The%20Rise%20of%20the%20I.T.%20Guy",
+    "desc": "Play CubiKill 6 - The Rise of the I.T. Guy (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "cubikill-flash",
+    "title": "CubiKill (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/cubikill-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/CubiKill.swf&title=CubiKill",
+    "desc": "Play CubiKill (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "dark-cut-jmtb02-flash",
+    "title": "Dark Cut (jmtb02) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/dark-cut-jmtb02-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Dark%20Cut%20%28jmtb02%29.swf&title=Dark%20Cut%20%28jmtb02%29",
+    "desc": "Play Dark Cut (jmtb02) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "dark-cut-2-jmtb02-flash",
+    "title": "Dark Cut 2 (jmtb02) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/dark-cut-2-jmtb02-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Dark%20Cut%202%20%28jmtb02%29.swf&title=Dark%20Cut%202%20%28jmtb02%29",
+    "desc": "Play Dark Cut 2 (jmtb02) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "dark-cut-3-jmtb02-flash",
+    "title": "Dark Cut 3 (jmtb02) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/dark-cut-3-jmtb02-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Dark%20Cut%203%20%28jmtb02%29.swf&title=Dark%20Cut%203%20%28jmtb02%29",
+    "desc": "Play Dark Cut 3 (jmtb02) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "de-animator-flash",
+    "title": "De-Animator (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/de-animator-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/De-Animator.swf&title=De-Animator",
+    "desc": "Play De-Animator (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "dead-zed-2-flash",
+    "title": "Dead Zed 2 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/dead-zed-2-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Dead%20Zed%202.swf&title=Dead%20Zed%202",
+    "desc": "Play Dead Zed 2 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "dealer-2-flash",
+    "title": "Dealer 2 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/dealer-2-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Dealer%202.swf&title=Dealer%202",
+    "desc": "Play Dealer 2 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "dealer-flash",
+    "title": "Dealer (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/dealer-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Dealer.swf&title=Dealer",
+    "desc": "Play Dealer (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "defend-your-keg-flash",
+    "title": "Defend Your Keg! (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/defend-your-keg-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Defend%20Your%20Keg%21.swf&title=Defend%20Your%20Keg%21",
+    "desc": "Play Defend Your Keg! (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "distance-flash",
+    "title": "Distance (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/distance-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Distance.swf&title=Distance",
+    "desc": "Play Distance (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "divine-intervention-flash",
+    "title": "Divine Intervention (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/divine-intervention-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Divine%20Intervention.swf&title=Divine%20Intervention",
+    "desc": "Play Divine Intervention (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "doom-triple-pack-flash",
+    "title": "Doom Triple Pack (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/doom-triple-pack-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Doom%20Triple%20Pack.swf&title=Doom%20Triple%20Pack",
+    "desc": "Play Doom Triple Pack (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "dora-fun-bathing-bestgamesonline-biz-flash",
+    "title": "Dora Fun Bathing (BestGamesOnline.biz) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/dora-fun-bathing-bestgamesonline-biz-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Dora%20Fun%20Bathing%20%28BestGamesOnline.biz%29.swf&title=Dora%20Fun%20Bathing%20%28BestGamesOnline.biz%29",
+    "desc": "Play Dora Fun Bathing (BestGamesOnline.biz) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "drag-racer-v3-flash",
+    "title": "Drag Racer V3 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/drag-racer-v3-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Drag%20Racer%20V3.swf&title=Drag%20Racer%20V3",
+    "desc": "Play Drag Racer V3 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "dropkick-the-faint-flash",
+    "title": "Dropkick The Faint (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/dropkick-the-faint-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Dropkick%20The%20Faint.swf&title=Dropkick%20The%20Faint",
+    "desc": "Play Dropkick The Faint (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "dungeon-dice-flash",
+    "title": "Dungeon Dice (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/dungeon-dice-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Dungeon%20Dice.swf&title=Dungeon%20Dice",
+    "desc": "Play Dungeon Dice (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "electricman-2-hs-flash",
+    "title": "Electricman 2 HS (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/electricman-2-hs-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Electricman%202%20HS.swf&title=Electricman%202%20HS",
+    "desc": "Play Electricman 2 HS (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "elona-shooter-flash",
+    "title": "Elona Shooter (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/elona-shooter-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Elona%20Shooter.swf&title=Elona%20Shooter",
+    "desc": "Play Elona Shooter (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "eminem-mania-flash",
+    "title": "Eminem Mania (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/eminem-mania-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Eminem%20Mania.swf&title=Eminem%20Mania",
+    "desc": "Play Eminem Mania (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "escape-7-the-office-flash",
+    "title": "Escape #7 - The Office (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/escape-7-the-office-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Escape%20%237%20-%20The%20Office.swf&title=Escape%20%237%20-%20The%20Office",
+    "desc": "Play Escape #7 - The Office (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "escape-the-car-hd-flash",
+    "title": "Escape The Car HD (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/escape-the-car-hd-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Escape%20The%20Car%20HD.swf&title=Escape%20The%20Car%20HD",
+    "desc": "Play Escape The Car HD (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "escape-from-crystal-lake-flash",
+    "title": "Escape from Crystal Lake (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/escape-from-crystal-lake-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Escape%20from%20Crystal%20Lake.swf&title=Escape%20from%20Crystal%20Lake",
+    "desc": "Play Escape from Crystal Lake (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "escape-from-elm-street-flash",
+    "title": "Escape from Elm Street (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/escape-from-elm-street-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Escape%20from%20Elm%20Street.swf&title=Escape%20from%20Elm%20Street",
+    "desc": "Play Escape from Elm Street (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "exmortis-lefflerwebdesign-flash",
+    "title": "Exmortis (LefflerWebDesign) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/exmortis-lefflerwebdesign-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Exmortis%20%28LefflerWebDesign%29.swf&title=Exmortis%20%28LefflerWebDesign%29",
+    "desc": "Play Exmortis (LefflerWebDesign) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "exmortis-2-lefflerwebdesign-flash",
+    "title": "Exmortis 2 (LefflerWebDesign) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/exmortis-2-lefflerwebdesign-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Exmortis%202%20%28LefflerWebDesign%29.swf&title=Exmortis%202%20%28LefflerWebDesign%29",
+    "desc": "Play Exmortis 2 (LefflerWebDesign) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "exmortis-3-lefflerwebdesign-flash",
+    "title": "Exmortis 3 (LefflerWebDesign) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/exmortis-3-lefflerwebdesign-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Exmortis%203%20%28LefflerWebDesign%29.swf&title=Exmortis%203%20%28LefflerWebDesign%29",
+    "desc": "Play Exmortis 3 (LefflerWebDesign) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "fat-ninja-flash",
+    "title": "Fat Ninja (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/fat-ninja-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Fat%20Ninja.swf&title=Fat%20Ninja",
+    "desc": "Play Fat Ninja (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "first-person-shooter-in-real-life-3-flash",
+    "title": "First Person Shooter In Real Life 3 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/first-person-shooter-in-real-life-3-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/First%20Person%20Shooter%20In%20Real%20Life%203.swf&title=First%20Person%20Shooter%20In%20Real%20Life%203",
+    "desc": "Play First Person Shooter In Real Life 3 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "first-person-shooter-in-real-life-4-flash",
+    "title": "First Person Shooter In Real Life 4 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/first-person-shooter-in-real-life-4-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/First%20Person%20Shooter%20In%20Real%20Life%204.swf&title=First%20Person%20Shooter%20In%20Real%20Life%204",
+    "desc": "Play First Person Shooter In Real Life 4 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "first-person-shooter-in-real-life-5-flash",
+    "title": "First Person Shooter in Real Life 5 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/first-person-shooter-in-real-life-5-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/First%20Person%20Shooter%20in%20Real%20Life%205.swf&title=First%20Person%20Shooter%20in%20Real%20Life%205",
+    "desc": "Play First Person Shooter in Real Life 5 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "five-minutes-to-kill-yourself-ham-in-the-fridge-flash",
+    "title": "Five Minutes to Kill (Yourself) (Ham in the Fridge) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/five-minutes-to-kill-yourself-ham-in-the-fridge-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Five%20Minutes%20to%20Kill%20%28Yourself%29%20%28Ham%20in%20the%20Fridge%29.swf&title=Five%20Minutes%20to%20Kill%20%28Yourself%29%20%28Ham%20in%20the%20Fridge%29",
+    "desc": "Play Five Minutes to Kill (Yourself) (Ham in the Fridge) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "five-minutes-to-kill-yourself-2-ham-in-the-fridge-flash",
+    "title": "Five Minutes to Kill (Yourself) 2 (Ham in the Fridge) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/five-minutes-to-kill-yourself-2-ham-in-the-fridge-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Five%20Minutes%20to%20Kill%20%28Yourself%29%202%20%28Ham%20in%20the%20Fridge%29.swf&title=Five%20Minutes%20to%20Kill%20%28Yourself%29%202%20%28Ham%20in%20the%20Fridge%29",
+    "desc": "Play Five Minutes to Kill (Yourself) 2 (Ham in the Fridge) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "five-minutes-to-kill-yourself-airport-edition-ham-in-the-fridge-flash",
+    "title": "Five Minutes to Kill (Yourself) Airport Edition (Ham in the Fridge) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/five-minutes-to-kill-yourself-airport-edition-ham-in-the-fridge-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Five%20Minutes%20to%20Kill%20%28Yourself%29%20Airport%20Edition%20%28Ham%20in%20the%20Fridge%29.swf&title=Five%20Minutes%20to%20Kill%20%28Yourself%29%20Airport%20Edition%20%28Ham%20in%20the%20Fridge%29",
+    "desc": "Play Five Minutes to Kill (Yourself) Airport Edition (Ham in the Fridge) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "five-minutes-to-kill-yourself-reloaded-ham-in-the-fridge-flash",
+    "title": "Five Minutes to Kill (Yourself) Reloaded (Ham in the Fridge) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/five-minutes-to-kill-yourself-reloaded-ham-in-the-fridge-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Five%20Minutes%20to%20Kill%20%28Yourself%29%20Reloaded%20%28Ham%20in%20the%20Fridge%29.swf&title=Five%20Minutes%20to%20Kill%20%28Yourself%29%20Reloaded%20%28Ham%20in%20the%20Fridge%29",
+    "desc": "Play Five Minutes to Kill (Yourself) Reloaded (Ham in the Fridge) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "five-minutes-to-kill-yourself-wedding-day-ham-in-the-fridge-flash",
+    "title": "Five Minutes to Kill (Yourself) Wedding Day (Ham in the Fridge) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/five-minutes-to-kill-yourself-wedding-day-ham-in-the-fridge-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Five%20Minutes%20to%20Kill%20%28Yourself%29%20Wedding%20Day%20%28Ham%20in%20the%20Fridge%29.swf&title=Five%20Minutes%20to%20Kill%20%28Yourself%29%20Wedding%20Day%20%28Ham%20in%20the%20Fridge%29",
+    "desc": "Play Five Minutes to Kill (Yourself) Wedding Day (Ham in the Fridge) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "flash-halo-flash",
+    "title": "Flash Halo (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/flash-halo-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Flash%20Halo.swf&title=Flash%20Halo",
+    "desc": "Play Flash Halo (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "flash-strike-flash",
+    "title": "Flash Strike (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/flash-strike-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Flash%20Strike.swf&title=Flash%20Strike",
+    "desc": "Play Flash Strike (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "free-icecream-sp4rky-flash",
+    "title": "Free Icecream (Sp4RkY) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/free-icecream-sp4rky-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Free%20Icecream%20%28Sp4RkY%29.swf&title=Free%20Icecream%20%28Sp4RkY%29",
+    "desc": "Play Free Icecream (Sp4RkY) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "garfield-scary-scavenger-hunt-flash",
+    "title": "Garfield Scary Scavenger Hunt (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/garfield-scary-scavenger-hunt-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Garfield%20Scary%20Scavenger%20Hunt.swf&title=Garfield%20Scary%20Scavenger%20Hunt",
+    "desc": "Play Garfield Scary Scavenger Hunt (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "graffiti-time-flash",
+    "title": "Graffiti Time (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/graffiti-time-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Graffiti%20Time.swf&title=Graffiti%20Time",
+    "desc": "Play Graffiti Time (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "grid-shift-flash",
+    "title": "Grid Shift (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/grid-shift-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Grid%20Shift.swf&title=Grid%20Shift",
+    "desc": "Play Grid Shift (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "haunt-the-house-flash",
+    "title": "Haunt The House (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/haunt-the-house-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Haunt%20The%20House.swf&title=Haunt%20The%20House",
+    "desc": "Play Haunt The House (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "haunted-house-massacre-flash",
+    "title": "Haunted House Massacre (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/haunted-house-massacre-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Haunted%20House%20Massacre.swf&title=Haunted%20House%20Massacre",
+    "desc": "Play Haunted House Massacre (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "hemp-tycoon-flash",
+    "title": "Hemp Tycoon (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/hemp-tycoon-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Hemp%20Tycoon.swf&title=Hemp%20Tycoon",
+    "desc": "Play Hemp Tycoon (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "hitonchi-flash",
+    "title": "Hitonchi (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/hitonchi-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Hitonchi.swf&title=Hitonchi",
+    "desc": "Play Hitonchi (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "hobo-2-prison-brawl-flash",
+    "title": "Hobo 2 - Prison Brawl (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/hobo-2-prison-brawl-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Hobo%202%20-%20Prison%20Brawl.swf&title=Hobo%202%20-%20Prison%20Brawl",
+    "desc": "Play Hobo 2 - Prison Brawl (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "hobo-3-wanted-flash",
+    "title": "Hobo 3 - Wanted (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/hobo-3-wanted-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Hobo%203%20-%20Wanted.swf&title=Hobo%203%20-%20Wanted",
+    "desc": "Play Hobo 3 - Wanted (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "hobo-4-total-war-flash",
+    "title": "Hobo 4 - Total War (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/hobo-4-total-war-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Hobo%204%20-%20Total%20War.swf&title=Hobo%204%20-%20Total%20War",
+    "desc": "Play Hobo 4 - Total War (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "hobo-5-space-brawl-flash",
+    "title": "Hobo 5 - Space Brawl (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/hobo-5-space-brawl-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Hobo%205%20-%20Space%20Brawl.swf&title=Hobo%205%20-%20Space%20Brawl",
+    "desc": "Play Hobo 5 - Space Brawl (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "hobo-6-hell-flash",
+    "title": "Hobo 6 - Hell (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/hobo-6-hell-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Hobo%206%20-%20Hell.swf&title=Hobo%206%20-%20Hell",
+    "desc": "Play Hobo 6 - Hell (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "hobo-7-heaven-flash",
+    "title": "Hobo 7 - Heaven (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/hobo-7-heaven-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Hobo%207%20-%20Heaven.swf&title=Hobo%207%20-%20Heaven",
+    "desc": "Play Hobo 7 - Heaven (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "hobo-flash",
+    "title": "Hobo (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/hobo-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Hobo.swf&title=Hobo",
+    "desc": "Play Hobo (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "hold-your-drink-flash",
+    "title": "Hold Your Drink (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/hold-your-drink-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Hold%20Your%20Drink.swf&title=Hold%20Your%20Drink",
+    "desc": "Play Hold Your Drink (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "house-flash",
+    "title": "House (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/house-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/House.swf&title=House",
+    "desc": "Play House (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "intruder-sugarqube-com-inc-flash",
+    "title": "Intruder (Sugarqube.com Inc.) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/intruder-sugarqube-com-inc-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Intruder%20%28Sugarqube.com%20Inc.%29.swf&title=Intruder%20%28Sugarqube.com%20Inc.%29",
+    "desc": "Play Intruder (Sugarqube.com Inc.) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "invader-zim-dookie-drop-nickelodeon-flash",
+    "title": "Invader Zim - Dookie Drop (Nickelodeon) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/invader-zim-dookie-drop-nickelodeon-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Invader%20Zim%20-%20Dookie%20Drop%20%28Nickelodeon%29.swf&title=Invader%20Zim%20-%20Dookie%20Drop%20%28Nickelodeon%29",
+    "desc": "Play Invader Zim - Dookie Drop (Nickelodeon) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "invader-zim-the-game-mad-lab-concoctions-flash",
+    "title": "Invader Zim - The Game (Mad Lab Concoctions) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/invader-zim-the-game-mad-lab-concoctions-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Invader%20Zim%20-%20The%20Game%20%28Mad%20Lab%20Concoctions%29.swf&title=Invader%20Zim%20-%20The%20Game%20%28Mad%20Lab%20Concoctions%29",
+    "desc": "Play Invader Zim - The Game (Mad Lab Concoctions) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "jack-the-first-time-user-flash",
+    "title": "Jack - The First Time User (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/jack-the-first-time-user-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Jack%20-%20The%20First%20Time%20User.swf&title=Jack%20-%20The%20First%20Time%20User",
+    "desc": "Play Jack - The First Time User (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "jacksmith-flash",
+    "title": "Jacksmith (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/jacksmith-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Jacksmith.swf&title=Jacksmith",
+    "desc": "Play Jacksmith (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "jive-machine-flash",
+    "title": "Jive Machine (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/jive-machine-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Jive%20Machine.swf&title=Jive%20Machine",
+    "desc": "Play Jive Machine (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "juggerdome-conartists-flash",
+    "title": "Juggerdome (ConArtists) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/juggerdome-conartists-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Juggerdome%20%28ConArtists%29.swf&title=Juggerdome%20%28ConArtists%29",
+    "desc": "Play Juggerdome (ConArtists) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "lab-flash",
+    "title": "LAB (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/lab-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/LAB.swf&title=LAB",
+    "desc": "Play LAB (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "luv-tank-flash",
+    "title": "LUV Tank (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/luv-tank-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/LUV%20Tank.swf&title=LUV%20Tank",
+    "desc": "Play LUV Tank (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "lab-of-the-dead-flash",
+    "title": "Lab Of The Dead (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/lab-of-the-dead-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Lab%20Of%20The%20Dead.swf&title=Lab%20Of%20The%20Dead",
+    "desc": "Play Lab Of The Dead (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "light-cut-jmtb02-flash",
+    "title": "Light Cut (jmtb02) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/light-cut-jmtb02-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Light%20Cut%20%28jmtb02%29.swf&title=Light%20Cut%20%28jmtb02%29",
+    "desc": "Play Light Cut (jmtb02) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "living-room-fight-flash",
+    "title": "Living Room Fight (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/living-room-fight-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Living%20Room%20Fight.swf&title=Living%20Room%20Fight",
+    "desc": "Play Living Room Fight (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "lodge-massacre-2-flash",
+    "title": "Lodge Massacre 2 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/lodge-massacre-2-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Lodge%20Massacre%202.swf&title=Lodge%20Massacre%202",
+    "desc": "Play Lodge Massacre 2 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "lodge-massacre-flash",
+    "title": "Lodge Massacre (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/lodge-massacre-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Lodge%20Massacre.swf&title=Lodge%20Massacre",
+    "desc": "Play Lodge Massacre (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "love-chase-flash",
+    "title": "Love Chase (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/love-chase-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Love%20Chase.swf&title=Love%20Chase",
+    "desc": "Play Love Chase (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "murder-flash",
+    "title": "MURDER (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/murder-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/MURDER.swf&title=MURDER",
+    "desc": "Play MURDER (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "madness-accelerant-flash",
+    "title": "Madness Accelerant (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/madness-accelerant-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Madness%20Accelerant.swf&title=Madness%20Accelerant",
+    "desc": "Play Madness Accelerant (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "mafia-stories-kokos0102-flash",
+    "title": "Mafia Stories (kokos0102) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/mafia-stories-kokos0102-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Mafia%20Stories%20%28kokos0102%29.swf&title=Mafia%20Stories%20%28kokos0102%29",
+    "desc": "Play Mafia Stories (kokos0102) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "mafia-stories-2-kokos0102-flash",
+    "title": "Mafia Stories 2 (kokos0102) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/mafia-stories-2-kokos0102-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Mafia%20Stories%202%20%28kokos0102%29.swf&title=Mafia%20Stories%202%20%28kokos0102%29",
+    "desc": "Play Mafia Stories 2 (kokos0102) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "mafia-stories-3-kokos0102-flash",
+    "title": "Mafia Stories 3 (kokos0102) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/mafia-stories-3-kokos0102-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Mafia%20Stories%203%20%28kokos0102%29.swf&title=Mafia%20Stories%203%20%28kokos0102%29",
+    "desc": "Play Mafia Stories 3 (kokos0102) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "make-my-next-game-flash",
+    "title": "Make My Next Game (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/make-my-next-game-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Make%20My%20Next%20Game.swf&title=Make%20My%20Next%20Game",
+    "desc": "Play Make My Next Game (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "mcdonald-s-video-game-molleindustria-flash",
+    "title": "McDonald's Video Game (Molleindustria) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/mcdonald-s-video-game-molleindustria-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/McDonald%27s%20Video%20Game%20%28Molleindustria%29.swf&title=McDonald%27s%20Video%20Game%20%28Molleindustria%29",
+    "desc": "Play McDonald's Video Game (Molleindustria) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "mega-miner-flash",
+    "title": "Mega Miner (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/mega-miner-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Mega%20Miner.swf&title=Mega%20Miner",
+    "desc": "Play Mega Miner (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "metal-slug-rampage-flash",
+    "title": "Metal Slug Rampage (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/metal-slug-rampage-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Metal%20Slug%20Rampage.swf&title=Metal%20Slug%20Rampage",
+    "desc": "Play Metal Slug Rampage (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "michael-jackson-dressup-i-dressup-flash",
+    "title": "Michael Jackson Dressup (i-Dressup) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/michael-jackson-dressup-i-dressup-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Michael%20Jackson%20Dressup%20%28i-Dressup%29.swf&title=Michael%20Jackson%20Dressup%20%28i-Dressup%29",
+    "desc": "Play Michael Jackson Dressup (i-Dressup) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "mortal-kombat-karnage-flash",
+    "title": "Mortal Kombat Karnage (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/mortal-kombat-karnage-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Mortal%20Kombat%20Karnage.swf&title=Mortal%20Kombat%20Karnage",
+    "desc": "Play Mortal Kombat Karnage (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "my-friend-pedro-flash",
+    "title": "My Friend Pedro (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/my-friend-pedro-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/My%20Friend%20Pedro.swf&title=My%20Friend%20Pedro",
+    "desc": "Play My Friend Pedro (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "ng-office-adventure-v1-3-flash",
+    "title": "NG Office Adventure v1.3 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/ng-office-adventure-v1-3-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/NG%20Office%20Adventure%20v1.3.swf&title=NG%20Office%20Adventure%20v1.3",
+    "desc": "Play NG Office Adventure v1.3 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "ng-s-finest-flash",
+    "title": "NG's Finest (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/ng-s-finest-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/NG%27s%20Finest.swf&title=NG%27s%20Finest",
+    "desc": "Play NG's Finest (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "nazi-assault-flash",
+    "title": "Nazi Assault (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/nazi-assault-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Nazi%20Assault.swf&title=Nazi%20Assault",
+    "desc": "Play Nazi Assault (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "newgrounds-museum-2-flash",
+    "title": "Newgrounds Museum 2 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/newgrounds-museum-2-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Newgrounds%20Museum%202.swf&title=Newgrounds%20Museum%202",
+    "desc": "Play Newgrounds Museum 2 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "newgrounds-sim-v1-2-flash",
+    "title": "Newgrounds SIM v1.2 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/newgrounds-sim-v1-2-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Newgrounds%20SIM%20v1.2.swf&title=Newgrounds%20SIM%20v1.2",
+    "desc": "Play Newgrounds SIM v1.2 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "nightmare-house-flash",
+    "title": "Nightmare House (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/nightmare-house-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Nightmare%20House.swf&title=Nightmare%20House",
+    "desc": "Play Nightmare House (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "nightmares-the-adventures-broken-bone-s-complaint-flash",
+    "title": "Nightmares The Adventures - Broken Bone's Complaint (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/nightmares-the-adventures-broken-bone-s-complaint-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Nightmares%20The%20Adventures%20-%20Broken%20Bone%27s%20Complaint.swf&title=Nightmares%20The%20Adventures%20-%20Broken%20Bone%27s%20Complaint",
+    "desc": "Play Nightmares The Adventures - Broken Bone's Complaint (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "nightmares-the-adventures-2-who-wants-to-frame-hairy-debully-flash",
+    "title": "Nightmares The Adventures 2 - Who Wants to Frame Hairy deBully (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/nightmares-the-adventures-2-who-wants-to-frame-hairy-debully-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Nightmares%20The%20Adventures%202%20-%20Who%20Wants%20to%20Frame%20Hairy%20deBully.swf&title=Nightmares%20The%20Adventures%202%20-%20Who%20Wants%20to%20Frame%20Hairy%20deBully",
+    "desc": "Play Nightmares The Adventures 2 - Who Wants to Frame Hairy deBully (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "nightmares-the-adventures-3-the-baron-of-vermin-famine-flash",
+    "title": "Nightmares The Adventures 3 - The Baron of Vermin Famine (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/nightmares-the-adventures-3-the-baron-of-vermin-famine-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Nightmares%20The%20Adventures%203%20-%20The%20Baron%20of%20Vermin%20Famine.swf&title=Nightmares%20The%20Adventures%203%20-%20The%20Baron%20of%20Vermin%20Famine",
+    "desc": "Play Nightmares The Adventures 3 - The Baron of Vermin Famine (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "nightmares-the-adventures-4-the-stolen-souvenirs-of-rob-r-flash",
+    "title": "Nightmares The Adventures 4 - The Stolen Souvenirs of Rob.R (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/nightmares-the-adventures-4-the-stolen-souvenirs-of-rob-r-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Nightmares%20The%20Adventures%204%20-%20The%20Stolen%20Souvenirs%20of%20Rob.R.swf&title=Nightmares%20The%20Adventures%204%20-%20The%20Stolen%20Souvenirs%20of%20Rob.R",
+    "desc": "Play Nightmares The Adventures 4 - The Stolen Souvenirs of Rob.R (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "nightmares-the-adventures-5-the-witch-s-prison-flash",
+    "title": "Nightmares The Adventures 5 - The Witch's Prison (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/nightmares-the-adventures-5-the-witch-s-prison-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Nightmares%20The%20Adventures%205%20-%20The%20Witch%27s%20Prison.swf&title=Nightmares%20The%20Adventures%205%20-%20The%20Witch%27s%20Prison",
+    "desc": "Play Nightmares The Adventures 5 - The Witch's Prison (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "operator-nothing-to-lose-flash",
+    "title": "Operator Nothing to Lose (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/operator-nothing-to-lose-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Operator%20Nothing%20to%20Lose.swf&title=Operator%20Nothing%20to%20Lose",
+    "desc": "Play Operator Nothing to Lose (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "oppa-gangnam-run-fortunacus-flash",
+    "title": "Oppa Gangnam Run (Fortunacus) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/oppa-gangnam-run-fortunacus-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Oppa%20Gangnam%20Run%20%28Fortunacus%29.swf&title=Oppa%20Gangnam%20Run%20%28Fortunacus%29",
+    "desc": "Play Oppa Gangnam Run (Fortunacus) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "oppa-gangnam-run-gentleman-edition-fortunacus-flash",
+    "title": "Oppa Gangnam Run - Gentleman Edition (Fortunacus) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/oppa-gangnam-run-gentleman-edition-fortunacus-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Oppa%20Gangnam%20Run%20-%20Gentleman%20Edition%20%28Fortunacus%29.swf&title=Oppa%20Gangnam%20Run%20-%20Gentleman%20Edition%20%28Fortunacus%29",
+    "desc": "Play Oppa Gangnam Run - Gentleman Edition (Fortunacus) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "pc-breakdown-flash",
+    "title": "PC Breakdown (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/pc-breakdown-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/PC%20Breakdown.swf&title=PC%20Breakdown",
+    "desc": "Play PC Breakdown (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "peta-s-super-chick-sisters-flash",
+    "title": "PETA's Super Chick Sisters (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/peta-s-super-chick-sisters-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/PETA%27s%20Super%20Chick%20Sisters.swf&title=PETA%27s%20Super%20Chick%20Sisters",
+    "desc": "Play PETA's Super Chick Sisters (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "pac-xon-deluxe-flash",
+    "title": "Pac-Xon Deluxe (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/pac-xon-deluxe-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Pac-Xon%20Deluxe.swf&title=Pac-Xon%20Deluxe",
+    "desc": "Play Pac-Xon Deluxe (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "pandemic-american-swine-flash",
+    "title": "Pandemic - American Swine (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/pandemic-american-swine-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Pandemic%20-%20American%20Swine.swf&title=Pandemic%20-%20American%20Swine",
+    "desc": "Play Pandemic - American Swine (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "pandemic-extinction-of-man-flash",
+    "title": "Pandemic - Extinction of Man (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/pandemic-extinction-of-man-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Pandemic%20-%20Extinction%20of%20Man.swf&title=Pandemic%20-%20Extinction%20of%20Man",
+    "desc": "Play Pandemic - Extinction of Man (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "pandemic-ii-flash",
+    "title": "Pandemic II (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/pandemic-ii-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Pandemic%20II.swf&title=Pandemic%20II",
+    "desc": "Play Pandemic II (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "pandemic-flash",
+    "title": "Pandemic (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/pandemic-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Pandemic.swf&title=Pandemic",
+    "desc": "Play Pandemic (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "papa-s-scooperia-flash",
+    "title": "Papa's Scooperia (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/papa-s-scooperia-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Papa%27s%20Scooperia.swf&title=Papa%27s%20Scooperia",
+    "desc": "Play Papa's Scooperia (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "papa-s-sushiria-flash",
+    "title": "Papa's Sushiria (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/papa-s-sushiria-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Papa%27s%20Sushiria.swf&title=Papa%27s%20Sushiria",
+    "desc": "Play Papa's Sushiria (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "papa-s-wingeria-flash",
+    "title": "Papa's Wingeria (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/papa-s-wingeria-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Papa%27s%20Wingeria.swf&title=Papa%27s%20Wingeria",
+    "desc": "Play Papa's Wingeria (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "party-hard-pinokl-games-flash",
+    "title": "Party Hard (Pinokl Games) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/party-hard-pinokl-games-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Party%20Hard%20%28Pinokl%20Games%29.swf&title=Party%20Hard%20%28Pinokl%20Games%29",
+    "desc": "Play Party Hard (Pinokl Games) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "pedro-fly-catcher-mcafee-flash",
+    "title": "Pedro Fly Catcher (McAfee) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/pedro-fly-catcher-mcafee-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Pedro%20Fly%20Catcher%20%28McAfee%29.swf&title=Pedro%20Fly%20Catcher%20%28McAfee%29",
+    "desc": "Play Pedro Fly Catcher (McAfee) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "pico-sim-date-moosh-flash",
+    "title": "Pico Sim Date (Moosh) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/pico-sim-date-moosh-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Pico%20Sim%20Date%20%28Moosh%29.swf&title=Pico%20Sim%20Date%20%28Moosh%29",
+    "desc": "Play Pico Sim Date (Moosh) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "pico-sim-date-2-v-1-5-moosh-flash",
+    "title": "Pico Sim Date 2 (v.1.5) (Moosh) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/pico-sim-date-2-v-1-5-moosh-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Pico%20Sim%20Date%202%20%28v.1.5%29%20%28Moosh%29.swf&title=Pico%20Sim%20Date%202%20%28v.1.5%29%20%28Moosh%29",
+    "desc": "Play Pico Sim Date 2 (v.1.5) (Moosh) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "pico-sim-date-3-moosh-flash",
+    "title": "Pico Sim Date 3 (Moosh) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/pico-sim-date-3-moosh-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Pico%20Sim%20Date%203%20%28Moosh%29.swf&title=Pico%20Sim%20Date%203%20%28Moosh%29",
+    "desc": "Play Pico Sim Date 3 (Moosh) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "pico-s-school-tomfulp-flash",
+    "title": "Pico's School (TomFulp) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/pico-s-school-tomfulp-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Pico%27s%20School%20%28TomFulp%29.swf&title=Pico%27s%20School%20%28TomFulp%29",
+    "desc": "Play Pico's School (TomFulp) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "pierre-hotel-deathtiger0-flash",
+    "title": "Pierre Hotel (DeathTiger0) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/pierre-hotel-deathtiger0-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Pierre%20Hotel%20%28DeathTiger0%29.swf&title=Pierre%20Hotel%20%28DeathTiger0%29",
+    "desc": "Play Pierre Hotel (DeathTiger0) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "pimp-s-quest-benspurgin-flash",
+    "title": "Pimp's Quest (BenSpurgin) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/pimp-s-quest-benspurgin-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Pimp%27s%20Quest%20%28BenSpurgin%29.swf&title=Pimp%27s%20Quest%20%28BenSpurgin%29",
+    "desc": "Play Pimp's Quest (BenSpurgin) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "portal-the-flash-version-dragy2005-flash",
+    "title": "Portal - The Flash Version (Dragy2005) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/portal-the-flash-version-dragy2005-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Portal%20-%20The%20Flash%20Version%20%28Dragy2005%29.swf&title=Portal%20-%20The%20Flash%20Version%20%28Dragy2005%29",
+    "desc": "Play Portal - The Flash Version (Dragy2005) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "purgatorium-lefflerwebdesign-flash",
+    "title": "Purgatorium (LefflerWebDesign) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/purgatorium-lefflerwebdesign-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Purgatorium%20%28LefflerWebDesign%29.swf&title=Purgatorium%20%28LefflerWebDesign%29",
+    "desc": "Play Purgatorium (LefflerWebDesign) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "qwop-bennett-foddy-flash",
+    "title": "QWOP (Bennett Foddy) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/qwop-bennett-foddy-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/QWOP%20%28Bennett%20Foddy%29.swf&title=QWOP%20%28Bennett%20Foddy%29",
+    "desc": "Play QWOP (Bennett Foddy) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "rapid-gun-2-flash",
+    "title": "Rapid Gun 2 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/rapid-gun-2-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Rapid%20Gun%202.swf&title=Rapid%20Gun%202",
+    "desc": "Play Rapid Gun 2 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "rapid-gun-3-flash",
+    "title": "Rapid Gun 3 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/rapid-gun-3-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Rapid%20Gun%203.swf&title=Rapid%20Gun%203",
+    "desc": "Play Rapid Gun 3 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "real-horror-stories-john-lekkas-flash",
+    "title": "Real Horror Stories (John Lekkas) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/real-horror-stories-john-lekkas-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Real%20Horror%20Stories%20%28John%20Lekkas%29.swf&title=Real%20Horror%20Stories%20%28John%20Lekkas%29",
+    "desc": "Play Real Horror Stories (John Lekkas) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "riddle-school-flash",
+    "title": "Riddle School (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/riddle-school-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Riddle%20School.swf&title=Riddle%20School",
+    "desc": "Play Riddle School (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "road-of-the-dead-2-flash",
+    "title": "Road of the Dead 2 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/road-of-the-dead-2-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Road%20of%20the%20Dead%202.swf&title=Road%20of%20the%20Dead%202",
+    "desc": "Play Road of the Dead 2 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "running-men-flash",
+    "title": "Running Men (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/running-men-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Running%20Men.swf&title=Running%20Men",
+    "desc": "Play Running Men (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "russian-affairs-flash",
+    "title": "Russian Affairs (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/russian-affairs-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Russian%20Affairs.swf&title=Russian%20Affairs",
+    "desc": "Play Russian Affairs (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "sas-zombie-assault-2-insane-asylum-flash",
+    "title": "SAS Zombie Assault 2 - Insane Asylum (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/sas-zombie-assault-2-insane-asylum-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/SAS%20Zombie%20Assault%202%20-%20Insane%20Asylum.swf&title=SAS%20Zombie%20Assault%202%20-%20Insane%20Asylum",
+    "desc": "Play SAS Zombie Assault 2 - Insane Asylum (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "shmup-flash",
+    "title": "SHMUP (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/shmup-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/SHMUP.swf&title=SHMUP",
+    "desc": "Play SHMUP (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "sharks-is-wack-flash",
+    "title": "Sharks Is Wack (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/sharks-is-wack-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Sharks%20Is%20Wack.swf&title=Sharks%20Is%20Wack",
+    "desc": "Play Sharks Is Wack (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "shave-time-flash",
+    "title": "Shave Time (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/shave-time-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Shave%20Time.swf&title=Shave%20Time",
+    "desc": "Play Shave Time (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "shooting-game-with-some-3d-guns-flash",
+    "title": "Shooting game with some 3d guns (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/shooting-game-with-some-3d-guns-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Shooting%20game%20with%20some%203d%20guns.swf&title=Shooting%20game%20with%20some%203d%20guns",
+    "desc": "Play Shooting game with some 3d guns (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "show-your-kolaveri-flash",
+    "title": "Show Your Kolaveri (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/show-your-kolaveri-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Show%20Your%20Kolaveri.swf&title=Show%20Your%20Kolaveri",
+    "desc": "Play Show Your Kolaveri (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "sierra-7-flash",
+    "title": "Sierra 7 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/sierra-7-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Sierra%207.swf&title=Sierra%207",
+    "desc": "Play Sierra 7 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "sift-heads-remasterized-flash",
+    "title": "Sift Heads - Remasterized (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/sift-heads-remasterized-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Sift%20Heads%20-%20Remasterized.swf&title=Sift%20Heads%20-%20Remasterized",
+    "desc": "Play Sift Heads - Remasterized (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "sift-heads-0-the-starting-point-flash",
+    "title": "Sift Heads 0 - The Starting Point (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/sift-heads-0-the-starting-point-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Sift%20Heads%200%20-%20The%20Starting%20Point.swf&title=Sift%20Heads%200%20-%20The%20Starting%20Point",
+    "desc": "Play Sift Heads 0 - The Starting Point (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "sift-heads-2-demo-version-flash",
+    "title": "Sift Heads 2 - Demo Version (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/sift-heads-2-demo-version-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Sift%20Heads%202%20-%20Demo%20Version.swf&title=Sift%20Heads%202%20-%20Demo%20Version",
+    "desc": "Play Sift Heads 2 - Demo Version (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "sift-heads-3-flash",
+    "title": "Sift Heads 3 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/sift-heads-3-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Sift%20Heads%203.swf&title=Sift%20Heads%203",
+    "desc": "Play Sift Heads 3 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "sift-heads-4-flash",
+    "title": "Sift Heads 4 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/sift-heads-4-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Sift%20Heads%204.swf&title=Sift%20Heads%204",
+    "desc": "Play Sift Heads 4 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "sift-heads-5-flash",
+    "title": "Sift Heads 5 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/sift-heads-5-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Sift%20Heads%205.swf&title=Sift%20Heads%205",
+    "desc": "Play Sift Heads 5 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "sift-heads-world-act-1-flash",
+    "title": "Sift Heads World - Act 1 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/sift-heads-world-act-1-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Sift%20Heads%20World%20-%20Act%201.swf&title=Sift%20Heads%20World%20-%20Act%201",
+    "desc": "Play Sift Heads World - Act 1 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "sift-heads-world-ultimatum-flash",
+    "title": "Sift Heads World - Ultimatum (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/sift-heads-world-ultimatum-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Sift%20Heads%20World%20-%20Ultimatum.swf&title=Sift%20Heads%20World%20-%20Ultimatum",
+    "desc": "Play Sift Heads World - Ultimatum (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "sift-heads-flash",
+    "title": "Sift Heads (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/sift-heads-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Sift%20Heads.swf&title=Sift%20Heads",
+    "desc": "Play Sift Heads (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "sift-renegade-flash",
+    "title": "Sift Renegade (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/sift-renegade-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Sift%20Renegade.swf&title=Sift%20Renegade",
+    "desc": "Play Sift Renegade (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "sin-mark-conartists-flash",
+    "title": "Sin Mark (ConArtists) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/sin-mark-conartists-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Sin%20Mark%20%28ConArtists%29.swf&title=Sin%20Mark%20%28ConArtists%29",
+    "desc": "Play Sin Mark (ConArtists) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "sketch-quest-flash",
+    "title": "Sketch Quest (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/sketch-quest-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Sketch%20Quest.swf&title=Sketch%20Quest",
+    "desc": "Play Sketch Quest (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "skincraft-flash",
+    "title": "Skincraft (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/skincraft-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Skincraft.swf&title=Skincraft",
+    "desc": "Play Skincraft (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "skullkid-chance-flash",
+    "title": "Skullkid (chance) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/skullkid-chance-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Skullkid%20%28chance%29.swf&title=Skullkid%20%28chance%29",
+    "desc": "Play Skullkid (chance) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "slenderman-saw-game-flash",
+    "title": "Slenderman Saw Game (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/slenderman-saw-game-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Slenderman%20Saw%20Game.swf&title=Slenderman%20Saw%20Game",
+    "desc": "Play Slenderman Saw Game (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "smash-up-saddam-flash",
+    "title": "Smash-Up Saddam (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/smash-up-saddam-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Smash-Up%20Saddam.swf&title=Smash-Up%20Saddam",
+    "desc": "Play Smash-Up Saddam (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "sniper-assassin-quickshot-flash",
+    "title": "Sniper Assassin - Quickshot (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/sniper-assassin-quickshot-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Sniper%20Assassin%20-%20Quickshot.swf&title=Sniper%20Assassin%20-%20Quickshot",
+    "desc": "Play Sniper Assassin - Quickshot (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "sniper-assassin-torture-missions-flash",
+    "title": "Sniper Assassin - Torture Missions (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/sniper-assassin-torture-missions-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Sniper%20Assassin%20-%20Torture%20Missions.swf&title=Sniper%20Assassin%20-%20Torture%20Missions",
+    "desc": "Play Sniper Assassin - Torture Missions (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "sniper-assassin-2-flash",
+    "title": "Sniper Assassin 2 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/sniper-assassin-2-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Sniper%20Assassin%202.swf&title=Sniper%20Assassin%202",
+    "desc": "Play Sniper Assassin 2 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "sniper-assassin-3-flash",
+    "title": "Sniper Assassin 3 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/sniper-assassin-3-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Sniper%20Assassin%203.swf&title=Sniper%20Assassin%203",
+    "desc": "Play Sniper Assassin 3 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "sniper-assassin-4-flash",
+    "title": "Sniper Assassin 4 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/sniper-assassin-4-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Sniper%20Assassin%204.swf&title=Sniper%20Assassin%204",
+    "desc": "Play Sniper Assassin 4 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "sniper-assassin-5-final-mission-flash",
+    "title": "Sniper Assassin 5 - Final Mission (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/sniper-assassin-5-final-mission-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Sniper%20Assassin%205%20-%20Final%20Mission.swf&title=Sniper%20Assassin%205%20-%20Final%20Mission",
+    "desc": "Play Sniper Assassin 5 - Final Mission (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "sniper-assassin-flash",
+    "title": "Sniper Assassin (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/sniper-assassin-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Sniper%20Assassin.swf&title=Sniper%20Assassin",
+    "desc": "Play Sniper Assassin (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "soda-dungeon-lite-flash",
+    "title": "Soda Dungeon Lite (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/soda-dungeon-lite-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Soda%20Dungeon%20Lite.swf&title=Soda%20Dungeon%20Lite",
+    "desc": "Play Soda Dungeon Lite (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "stick-figure-penalty-chamber-2-flash",
+    "title": "Stick Figure Penalty - Chamber 2 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/stick-figure-penalty-chamber-2-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Stick%20Figure%20Penalty%20-%20Chamber%202.swf&title=Stick%20Figure%20Penalty%20-%20Chamber%202",
+    "desc": "Play Stick Figure Penalty - Chamber 2 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "storm-ops-4-flash",
+    "title": "Storm Ops 4 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/storm-ops-4-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Storm%20Ops%204.swf&title=Storm%20Ops%204",
+    "desc": "Play Storm Ops 4 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "submachine-1-the-basement-flash",
+    "title": "Submachine 1 - The Basement (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/submachine-1-the-basement-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Submachine%201%20-%20The%20Basement.swf&title=Submachine%201%20-%20The%20Basement",
+    "desc": "Play Submachine 1 - The Basement (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "super-mario-63-runouw-flash",
+    "title": "Super Mario 63 (Runouw) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/super-mario-63-runouw-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Super%20Mario%2063%20%28Runouw%29.swf&title=Super%20Mario%2063%20%28Runouw%29",
+    "desc": "Play Super Mario 63 (Runouw) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "superfighters-flash",
+    "title": "Superfighters (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/superfighters-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Superfighters.swf&title=Superfighters",
+    "desc": "Play Superfighters (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "swords-and-sandals-2-flash",
+    "title": "Swords and Sandals 2 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/swords-and-sandals-2-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Swords%20and%20Sandals%202.swf&title=Swords%20and%20Sandals%202",
+    "desc": "Play Swords and Sandals 2 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "swords-and-sandals-3-flash",
+    "title": "Swords and Sandals 3 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/swords-and-sandals-3-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Swords%20and%20Sandals%203.swf&title=Swords%20and%20Sandals%203",
+    "desc": "Play Swords and Sandals 3 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "swords-and-sandals-4-flash",
+    "title": "Swords and Sandals 4 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/swords-and-sandals-4-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Swords%20and%20Sandals%204.swf&title=Swords%20and%20Sandals%204",
+    "desc": "Play Swords and Sandals 4 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "swords-and-sandals-flash",
+    "title": "Swords and Sandals (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/swords-and-sandals-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Swords%20and%20Sandals.swf&title=Swords%20and%20Sandals",
+    "desc": "Play Swords and Sandals (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "take-to-the-streets-flash",
+    "title": "Take to the Streets (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/take-to-the-streets-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Take%20to%20the%20Streets.swf&title=Take%20to%20the%20Streets",
+    "desc": "Play Take to the Streets (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "tax-time-flash",
+    "title": "Tax Time! (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/tax-time-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Tax%20Time%21.swf&title=Tax%20Time%21",
+    "desc": "Play Tax Time! (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "territory-war-online-flash",
+    "title": "Territory WAR Online (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/territory-war-online-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Territory%20WAR%20Online.swf&title=Territory%20WAR%20Online",
+    "desc": "Play Territory WAR Online (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "territory-war-flash",
+    "title": "Territory WAR (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/territory-war-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Territory%20WAR.swf&title=Territory%20WAR",
+    "desc": "Play Territory WAR (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "territory-war-3-flash",
+    "title": "Territory War 3 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/territory-war-3-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Territory%20War%203.swf&title=Territory%20War%203",
+    "desc": "Play Territory War 3 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "the-19th-alone-in-silence-flash",
+    "title": "The 19th Alone in Silence (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/the-19th-alone-in-silence-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/The%2019th%20Alone%20in%20Silence.swf&title=The%2019th%20Alone%20in%20Silence",
+    "desc": "Play The 19th Alone in Silence (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "the-adventures-of-jack-flash",
+    "title": "The Adventures of Jack (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/the-adventures-of-jack-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/The%20Adventures%20of%20Jack.swf&title=The%20Adventures%20of%20Jack",
+    "desc": "Play The Adventures of Jack (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "the-bank-robber-flash",
+    "title": "The Bank Robber (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/the-bank-robber-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/The%20Bank%20Robber.swf&title=The%20Bank%20Robber",
+    "desc": "Play The Bank Robber (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "the-grudge-sony-pictures-flash",
+    "title": "The Grudge (Sony Pictures) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/the-grudge-sony-pictures-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/The%20Grudge%20%28Sony%20Pictures%29.swf&title=The%20Grudge%20%28Sony%20Pictures%29",
+    "desc": "Play The Grudge (Sony Pictures) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "the-halloween-sinthaistudio-flash",
+    "title": "The Halloween (SINTHAIstudio) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/the-halloween-sinthaistudio-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/The%20Halloween%20%28SINTHAIstudio%29.swf&title=The%20Halloween%20%28SINTHAIstudio%29",
+    "desc": "Play The Halloween (SINTHAIstudio) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "the-horde-flash",
+    "title": "The Horde (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/the-horde-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/The%20Horde.swf&title=The%20Horde",
+    "desc": "Play The Horde (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "the-house-anode-cathode-flash",
+    "title": "The House (Anode & Cathode) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/the-house-anode-cathode-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/The%20House%20%28Anode%20%26%20Cathode%29.swf&title=The%20House%20%28Anode%20%26%20Cathode%29",
+    "desc": "Play The House (Anode & Cathode) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "the-last-stand-conartists-flash",
+    "title": "The Last Stand (ConArtists) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/the-last-stand-conartists-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/The%20Last%20Stand%20%28ConArtists%29.swf&title=The%20Last%20Stand%20%28ConArtists%29",
+    "desc": "Play The Last Stand (ConArtists) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "the-last-stand-union-city-conartists-flash",
+    "title": "The Last Stand - Union City (ConArtists) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/the-last-stand-union-city-conartists-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/The%20Last%20Stand%20-%20Union%20City%20%28ConArtists%29.swf&title=The%20Last%20Stand%20-%20Union%20City%20%28ConArtists%29",
+    "desc": "Play The Last Stand - Union City (ConArtists) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "the-last-stand-2-conartists-flash",
+    "title": "The Last Stand 2 (ConArtists) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/the-last-stand-2-conartists-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/The%20Last%20Stand%202%20%28ConArtists%29.swf&title=The%20Last%20Stand%202%20%28ConArtists%29",
+    "desc": "Play The Last Stand 2 (ConArtists) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "the-mcdonald-s-videogame-flash",
+    "title": "The McDonald's Videogame (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/the-mcdonald-s-videogame-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/The%20McDonald%27s%20Videogame.swf&title=The%20McDonald%27s%20Videogame",
+    "desc": "Play The McDonald's Videogame (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "the-visitor-massacre-of-camp-happy-flash",
+    "title": "The Visitor - Massacre of Camp Happy (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/the-visitor-massacre-of-camp-happy-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/The%20Visitor%20-%20Massacre%20of%20Camp%20Happy.swf&title=The%20Visitor%20-%20Massacre%20of%20Camp%20Happy",
+    "desc": "Play The Visitor - Massacre of Camp Happy (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "the-visitor-returns-flash",
+    "title": "The Visitor Returns (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/the-visitor-returns-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/The%20Visitor%20Returns.swf&title=The%20Visitor%20Returns",
+    "desc": "Play The Visitor Returns (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "the-visitor-flash",
+    "title": "The Visitor (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/the-visitor-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/The%20Visitor.swf&title=The%20Visitor",
+    "desc": "Play The Visitor (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "thing-thing-arena-flash",
+    "title": "Thing Thing Arena (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/thing-thing-arena-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Thing%20Thing%20Arena.swf&title=Thing%20Thing%20Arena",
+    "desc": "Play Thing Thing Arena (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "tiny-timmy-and-big-bill-flash",
+    "title": "Tiny Timmy and Big Bill (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/tiny-timmy-and-big-bill-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Tiny%20Timmy%20and%20Big%20Bill.swf&title=Tiny%20Timmy%20and%20Big%20Bill",
+    "desc": "Play Tiny Timmy and Big Bill (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "tony-hawk-s-underground-2-flash",
+    "title": "Tony Hawk's Underground 2 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/tony-hawk-s-underground-2-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Tony%20Hawk%27s%20Underground%202.swf&title=Tony%20Hawk%27s%20Underground%202",
+    "desc": "Play Tony Hawk's Underground 2 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "trials-2-flash-preview-flash",
+    "title": "Trials 2 Flash Preview (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/trials-2-flash-preview-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Trials%202%20Flash%20Preview.swf&title=Trials%202%20Flash%20Preview",
+    "desc": "Play Trials 2 Flash Preview (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "trollface-quest-flash",
+    "title": "Trollface Quest (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/trollface-quest-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Trollface%20Quest.swf&title=Trollface%20Quest",
+    "desc": "Play Trollface Quest (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "type-it-ii-flash",
+    "title": "Type It II (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/type-it-ii-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Type%20It%20II.swf&title=Type%20It%20II",
+    "desc": "Play Type It II (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "type-it-flash",
+    "title": "Type It (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/type-it-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Type%20It.swf&title=Type%20It",
+    "desc": "Play Type It (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "u-n-weapons-inspector-flash",
+    "title": "U.N. Weapons Inspector (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/u-n-weapons-inspector-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/U.N.%20Weapons%20Inspector.swf&title=U.N.%20Weapons%20Inspector",
+    "desc": "Play U.N. Weapons Inspector (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "unmerciful-flash",
+    "title": "Unmerciful (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/unmerciful-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Unmerciful.swf&title=Unmerciful",
+    "desc": "Play Unmerciful (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "vex-flash",
+    "title": "Vex (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/vex-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Vex.swf&title=Vex",
+    "desc": "Play Vex (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "vortex-point-flash",
+    "title": "Vortex Point (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/vortex-point-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Vortex%20Point.swf&title=Vortex%20Point",
+    "desc": "Play Vortex Point (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "vuvu-hero-flash",
+    "title": "Vuvu Hero (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/vuvu-hero-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Vuvu%20Hero.swf&title=Vuvu%20Hero",
+    "desc": "Play Vuvu Hero (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "warfare-1917-conartists-flash",
+    "title": "Warfare 1917 (ConArtists) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/warfare-1917-conartists-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Warfare%201917%20%28ConArtists%29.swf&title=Warfare%201917%20%28ConArtists%29",
+    "desc": "Play Warfare 1917 (ConArtists) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "warfare-1917-other-sites-version-flash",
+    "title": "Warfare 1917 - Other Sites Version (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/warfare-1917-other-sites-version-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Warfare%201917%20-%20Other%20Sites%20Version.swf&title=Warfare%201917%20-%20Other%20Sites%20Version",
+    "desc": "Play Warfare 1917 - Other Sites Version (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "warfare-1944-conartists-flash",
+    "title": "Warfare 1944 (ConArtists) (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/warfare-1944-conartists-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Warfare%201944%20%28ConArtists%29.swf&title=Warfare%201944%20%28ConArtists%29",
+    "desc": "Play Warfare 1944 (ConArtists) (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "warfare-1944-other-sites-version-flash",
+    "title": "Warfare 1944 - Other Sites Version (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/warfare-1944-other-sites-version-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Warfare%201944%20-%20Other%20Sites%20Version.swf&title=Warfare%201944%20-%20Other%20Sites%20Version",
+    "desc": "Play Warfare 1944 - Other Sites Version (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "whack-the-creeps-flash",
+    "title": "Whack The Creeps (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/whack-the-creeps-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Whack%20The%20Creeps.swf&title=Whack%20The%20Creeps",
+    "desc": "Play Whack The Creeps (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "whack-the-thief-flash",
+    "title": "Whack The Thief (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/whack-the-thief-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Whack%20The%20Thief.swf&title=Whack%20The%20Thief",
+    "desc": "Play Whack The Thief (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "whack-the-trump-flash",
+    "title": "Whack The Trump (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/whack-the-trump-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Whack%20The%20Trump.swf&title=Whack%20The%20Trump",
+    "desc": "Play Whack The Trump (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "whack-your-boss-flash",
+    "title": "Whack Your Boss (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/whack-your-boss-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Whack%20Your%20Boss.swf&title=Whack%20Your%20Boss",
+    "desc": "Play Whack Your Boss (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "whack-your-ex-flash",
+    "title": "Whack Your Ex (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/whack-your-ex-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Whack%20Your%20Ex.swf&title=Whack%20Your%20Ex",
+    "desc": "Play Whack Your Ex (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "whack-your-neighbour-flash",
+    "title": "Whack Your Neighbour (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/whack-your-neighbour-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Whack%20Your%20Neighbour.swf&title=Whack%20Your%20Neighbour",
+    "desc": "Play Whack Your Neighbour (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "whack-your-pc-flash",
+    "title": "Whack Your PC (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/whack-your-pc-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Whack%20Your%20PC.swf&title=Whack%20Your%20PC",
+    "desc": "Play Whack Your PC (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "whack-your-soul-mate-flash",
+    "title": "Whack Your Soul Mate (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/whack-your-soul-mate-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Whack%20Your%20Soul%20Mate.swf&title=Whack%20Your%20Soul%20Mate",
+    "desc": "Play Whack Your Soul Mate (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "wrassling-flash",
+    "title": "Wrassling (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/wrassling-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Wrassling.swf&title=Wrassling",
+    "desc": "Play Wrassling (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "zombidle-flash",
+    "title": "Zombidle (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/zombidle-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/Zombidle.swf&title=Zombidle",
+    "desc": "Play Zombidle (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
+  },
+  {
+    "id": "pong-2-flash",
+    "title": "pong^2 (Flash)",
+    "creator": "RDB Production",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade",
+    "rating": 4.8,
+    "plays": 15000,
+    "isNew": true,
+    "addedAt": "2026-12-01T23:30:00",
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/pong-2-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/pong%5E2.swf&title=pong%5E2",
+    "desc": "Play pong^2 (Flash) right in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1200 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "850 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "600 pts"
+      }
+    ]
   }
 ];
