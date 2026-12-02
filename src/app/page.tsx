@@ -126,7 +126,12 @@ export default function ArcadePortalPage() {
     });
 
     if (sortBy === 'newest') {
-      return [...list].reverse().sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+      return [...list].reverse().sort((a, b) => {
+        const ta = a.addedAt ? Date.parse(a.addedAt) : 0;
+        const tb = b.addedAt ? Date.parse(b.addedAt) : 0;
+        if (tb !== ta) return tb - ta;
+        return (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0);
+      });
     }
 
     return [...list].sort((a, b) => {
