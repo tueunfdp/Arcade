@@ -1017,6 +1017,35 @@ export const INITIAL_GAMES: GameItem[] = [
     ]
   },
   {
+    "id": "spyro-the-dragon-ps1",
+    "title": "Spyro the Dragon (PS1)",
+    "creator": "Neo Studio",
+    "engine": "EmulatorJS (PS1)",
+    "category": "3D Action",
+    "rating": 4.95,
+    "plays": 81400,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Arrow Keys / Z, X, A, S / Enter & Shift",
+    "thumb": "/games/spyro-the-dragon-ps1.jpg",
+    "playableUrl": "/emulator/player.html?core=psx&rom=https%3A%2F%2Fpub-d36fcc0231be41b1ac2272c896e2ff7f.r2.dev%2FSpyro%2520the%2520Dragon%2520(USA)%2520(Demo%25202).zip&title=Spyro%20the%20Dragon",
+    "desc": "Soar through the Dragon Realms, flame Gnasty Gnorc's minions, and rescue crystal dragons in Spyro the Dragon for PlayStation 1\u2014playable in your browser via EmulatorJS.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "2950 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "2140 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "1620 pts"
+      }
+    ]
+  },
+  {
     "id": "8-ball-pool",
     "title": "Neon 8 Ball Pool",
     "creator": "RDB Production",

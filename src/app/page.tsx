@@ -77,6 +77,7 @@ export default function ArcadePortalPage() {
     if (eng.includes('(gba)') || url.includes('core=gba')) return 'gba';
     if (eng.includes('(n64)') || url.includes('core=n64')) return 'n64';
     if (eng.includes('(nds)') || url.includes('core=nds')) return 'nds';
+    if (eng.includes('(ps1)') || eng.includes('(psx)') || url.includes('core=psx')) return 'ps1';
     return 'html5';
   };
 
@@ -90,6 +91,7 @@ export default function ArcadePortalPage() {
       gba: 0,
       n64: 0,
       nds: 0,
+      ps1: 0,
     };
     for (const g of studioGames) {
       const p = getPlatform(g);
@@ -158,6 +160,7 @@ export default function ArcadePortalPage() {
     { id: 'gba', label: 'GBA', count: platformCounts.gba },
     { id: 'n64', label: 'N64', count: platformCounts.n64 },
     { id: 'nds', label: 'NDS', count: platformCounts.nds },
+    { id: 'ps1', label: 'PS1', count: platformCounts.ps1 },
   ];
 
   const hasActiveFilters =
