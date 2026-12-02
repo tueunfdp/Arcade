@@ -73,6 +73,7 @@ export default function ArcadePortalPage() {
     const eng = (g.engine || '').toLowerCase();
     const url = (g.playableUrl || '').toLowerCase();
     if (eng.includes('(nes)') || url.includes('core=nes')) return 'nes';
+    if (eng.includes('(snes)') || url.includes('core=snes')) return 'snes';
     if (eng.includes('(gbc)') || url.includes('core=gbc')) return 'gbc';
     if (eng.includes('(gba)') || url.includes('core=gba')) return 'gba';
     if (eng.includes('(n64)') || url.includes('core=n64')) return 'n64';
@@ -88,6 +89,7 @@ export default function ArcadePortalPage() {
       all: studioGames.length,
       html5: 0,
       nes: 0,
+      snes: 0,
       gbc: 0,
       gba: 0,
       n64: 0,
@@ -109,7 +111,15 @@ export default function ArcadePortalPage() {
       if (selectedFilter === 'three' && g.engine !== 'Three.js') return false;
       if (selectedFilter === 'canvas' && g.engine !== 'HTML5 Canvas') return false;
       if (selectedFilter !== 'all' && selectedFilter !== 'three' && selectedFilter !== 'canvas') {
-        if (g.category.toLowerCase() !== selectedFilter.toLowerCase()) return false;
+        const cat = g.category.toLowerCase();
+        const flt = selectedFilter.toLowerCase();
+        if (flt === 'arcade sports') {
+          if (cat !== 'arcade sports' && cat !== 'sports') return false;
+        } else if (flt === 'puzzle / logic') {
+          if (cat !== 'puzzle / logic' && cat !== 'puzzle') return false;
+        } else if (cat !== flt) {
+          return false;
+        }
       }
       if (favoritesOnly && !favorites.has(g.id)) return false;
       if (searchQuery.trim()) {
@@ -145,6 +155,12 @@ export default function ArcadePortalPage() {
 
     const filterTabs = [
     { id: 'all', label: 'ALL GAMES' },
+    { id: 'Platformer', label: 'PLATFORMER' },
+    { id: 'Fighting', label: 'FIGHTING' },
+    { id: 'Racing', label: 'RACING' },
+    { id: 'RPG', label: 'RPG' },
+    { id: 'Shooter', label: 'SHOOTER' },
+    { id: 'Action / Adventure', label: 'ADVENTURE' },
     { id: 'Idle / RPG', label: 'IDLE / RPG' },
     { id: '3D Action', label: '3D ACTION' },
     { id: 'Arcade', label: 'ARCADE' },
@@ -163,6 +179,7 @@ export default function ArcadePortalPage() {
     { id: 'all', label: 'All Systems', count: platformCounts.all },
     { id: 'html5', label: 'HTML5 Originals', count: platformCounts.html5 },
     { id: 'nes', label: 'NES', count: platformCounts.nes },
+    { id: 'snes', label: 'SNES', count: platformCounts.snes },
     { id: 'gbc', label: 'GBC', count: platformCounts.gbc },
     { id: 'gba', label: 'GBA', count: platformCounts.gba },
     { id: 'n64', label: 'N64', count: platformCounts.n64 },

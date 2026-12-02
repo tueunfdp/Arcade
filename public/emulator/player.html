@@ -247,6 +247,12 @@
       </div>
 
       <div class="action-buttons">
+        <button class="btn-arcade btn-round snes-btn" data-btn="y" type="button" style="display:none; background:radial-gradient(circle at 30% 30%, #16a34a, #166534); border-color:rgba(74,222,128,0.55)">
+          Y<span class="key-hint">F</span>
+        </button>
+        <button class="btn-arcade btn-round snes-btn" data-btn="x" type="button" style="display:none; background:radial-gradient(circle at 30% 30%, #2563eb, #1e40af); border-color:rgba(96,165,250,0.55)">
+          X<span class="key-hint">C</span>
+        </button>
         <button class="btn-arcade btn-round" data-btn="b" type="button">
           B<span class="key-hint">E</span>
         </button>
@@ -286,6 +292,7 @@
       }
       const map = {
         b: 0,
+        y: 1,
         select: 2,
         start: 3,
         up: 4,
@@ -293,6 +300,7 @@
         left: 6,
         right: 7,
         a: 8,
+        x: 9,
         l: 10,
         r: 11,
         z_btn: 12,
@@ -309,6 +317,12 @@
       document.querySelectorAll('.shoulder-btn').forEach((el) => {
         el.style.display = 'inline-flex';
       });
+    }
+    if (core === 'snes') {
+      document.querySelectorAll('.snes-btn').forEach((el) => {
+        el.style.display = 'inline-flex';
+      });
+      document.getElementById('deck-tip').textContent = 'Flèches/ZQSD • Espace(A) E(B) C(X) F(Y) A/R(L/R)';
     }
     if (core === 'n64') {
       document.querySelectorAll('.n64-btn').forEach((el) => {
@@ -348,12 +362,13 @@
       ' ': 'a',
       x: 'a',
       e: 'b',
+      c: 'x',
       enter: 'start',
       backspace: 'select',
       shift: 'select',
       a: 'l',
       r: 'r',
-      f: 'z_btn',
+      f: core === 'snes' ? 'y' : 'z_btn',
       i: 'cup',
       k: 'cdown',
       j: 'cleft',
@@ -436,6 +451,9 @@
       if (core !== 'n64' && (matched === 'cup' || matched === 'cdown' || matched === 'cleft' || matched === 'cright' || matched === 'z_btn')) {
         return;
       }
+      if (core !== 'snes' && (matched === 'x' || matched === 'y')) {
+        return;
+      }
       setBtnActive(matched, true);
       if (e.isTrusted) {
         const gm = window.EJS_emulator && window.EJS_emulator.gameManager;
@@ -454,6 +472,9 @@
       const matched = KEY_ALIASES[lower];
       if (!matched) return;
       if (core !== 'n64' && (matched === 'cup' || matched === 'cdown' || matched === 'cleft' || matched === 'cright' || matched === 'z_btn')) {
+        return;
+      }
+      if (core !== 'snes' && (matched === 'x' || matched === 'y')) {
         return;
       }
       setBtnActive(matched, false);
