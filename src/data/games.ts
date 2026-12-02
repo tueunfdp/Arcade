@@ -1046,6 +1046,64 @@ export const INITIAL_GAMES: GameItem[] = [
     ]
   },
   {
+    "id": "2d-knock-out-flash",
+    "title": "2D Knock-Out (Flash)",
+    "creator": "Neo Studio",
+    "engine": "Ruffle (Flash)",
+    "category": "Arcade Sports",
+    "rating": 4.84,
+    "plays": 19400,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Keyboard / Mouse Controls",
+    "thumb": "/games/2d-knock-out-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/2d-knock-out.swf&title=2D%20Knock-Out",
+    "desc": "Classic 2D Flash boxing arcade action\u2014bob, weave, and land knockout combos in your browser powered by Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1400 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "980 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "720 pts"
+      }
+    ]
+  },
+  {
+    "id": "an-escape-series-1-flash",
+    "title": "AN Escape Series #1 (Flash)",
+    "creator": "Neo Studio",
+    "engine": "Ruffle (Flash)",
+    "category": "Puzzle / Logic",
+    "rating": 4.87,
+    "plays": 22150,
+    "isNew": true,
+    "has3DPreview": false,
+    "controls": "Mouse Point & Click",
+    "thumb": "/games/an-escape-series-1-flash.jpg",
+    "playableUrl": "/flash/player.html?swf=/flash/games/an-escape-series-1.swf&title=AN%20Escape%20Series%20%231",
+    "desc": "Afro-Ninja Productions' classic point-and-click room escape Flash puzzle\u2014search for clues, combine items, and break out via Ruffle.",
+    "scores": [
+      {
+        "player": "CyberAce",
+        "score": "1150 pts"
+      },
+      {
+        "player": "NeonRunner",
+        "score": "890 pts"
+      },
+      {
+        "player": "PixelPro",
+        "score": "650 pts"
+      }
+    ]
+  },
+  {
     "id": "8-ball-pool",
     "title": "Neon 8 Ball Pool",
     "creator": "RDB Production",

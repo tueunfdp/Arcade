@@ -63,6 +63,9 @@ export const GameCard: React.FC<GameCardProps> = ({
   } else if (eng.includes('(ps1)') || eng.includes('(psx)') || url.includes('core=psx')) {
     platformLabel = 'PS1';
     badgeColor = 'border-blue-400/60 text-blue-300';
+  } else if (eng.includes('flash') || eng.includes('ruffle') || url.includes('/flash/')) {
+    platformLabel = 'FLASH';
+    badgeColor = 'border-orange-400/60 text-orange-300';
   }
 
   return (
