@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import { notFound } from 'next/navigation';
 import { INITIAL_GAMES } from '@/data/games';
 import { GamePlayerClient } from './GamePlayerClient';
@@ -79,6 +80,9 @@ export default function GamePage({ params }: { params: { id: string } }) {
 
   return (
     <>
+      <Script id="monetag-zone-12407229" strategy="afterInteractive">
+        {`(function(s){s.dataset.zone='12407229',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))`}
+      </Script>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
