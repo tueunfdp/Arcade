@@ -1035,7 +1035,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Arrow Keys / Z & X / Mouse Touch Screen",
     "thumb": "/games/pokemon-platinum-nds.jpg",
     "playableUrl": "/emulator/player.html?core=nds&rom=https%3A%2F%2Fpub-d36fcc0231be41b1ac2272c896e2ff7f.r2.dev%2FPokemon%2520-%2520Platinum%2520Version%2520(Europe).zip&title=Pokemon%20Platinum",
-    "desc": "Explore the Sinnoh region, enter the Distortion World, and catch Giratina in Pok\u00e9mon Platinum Version for Nintendo DS\u2014playable right in your browser via EmulatorJS.",
+    "desc": "Play Pokémon Platinum Version (NDS), a free idle / rpg game for NDS. Start playing in your browser on PlayPal, with no download required.",
     "scores": [
       {
         "player": "CyberAce",
@@ -2535,7 +2535,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/8-ball-pool.jpg",
     "playableUrl": "/playable-games/8-ball-pool/index.html",
-    "desc": "Jouez gratuitement à Neon 8 Ball Pool en ligne ! Affrontez l",
+    "desc": "Play Neon 8 Ball Pool, a free arcade sports game for HTML5 Canvas. Start playing in your browser on PlayPal, with no download required.",
     "scores": [
       {
         "player": "CyberAce",
@@ -2553,7 +2553,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "architecte-stellaire-empire-spatial",
-    "title": "Architecte Stellaire: Empire Spatial",
+    "title": "Stellar Architect: Space Empire",
     "creator": "RDB Production",
     "engine": "Three.js",
     "category": "Idle / RPG",
@@ -2565,7 +2565,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/architecte-stellaire-empire-spatial.jpg",
     "playableUrl": "/playable-games/architecte-stellaire-empire-spatial/index.html",
-    "desc": "Jeu spatial 3D Idle Clicker en WebGL : construisez votre flotte orbitale, érigez une Sphère de Dyson et débloquez la Matière Noire.",
+    "desc": "Play Stellar Architect: Space Empire, a free idle / rpg game for Three.js. Start playing in your browser on PlayPal, with no download required.",
     "scores": [
       {
         "player": "CyberAce",
@@ -2583,7 +2583,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "arene-duo",
-    "title": "Arène Duo (2 Joueurs)",
+    "title": "Duo Arena (2 Players)",
     "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade Sports",
@@ -2595,7 +2595,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/arene-duo.jpg",
     "playableUrl": "/playable-games/arene-duo/index.html",
-    "desc": "Duel arcade 2 joueurs sur un seul écran : Air Hockey 2D, Sumo dans l'arène, Combat de chars et Puissance 4.",
+    "desc": "Play Duo Arena (2 Players), a free arcade sports game for HTML5 Canvas. Start playing in your browser on PlayPal, with no download required.",
     "scores": [
       {
         "player": "CyberAce",
@@ -2685,7 +2685,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/bella-napoli.jpg",
     "playableUrl": "/playable-games/bella-napoli/index.html",
-    "desc": "Simulateur de pizzeria artisanale : gestion des commandes, préparation des pizzas en temps réel et satisfaction client.",
+    "desc": "Play Bella Napoli: Pizzeria Simulator, a free arcade game for HTML5 Canvas. Start playing in your browser on PlayPal, with no download required.",
     "scores": [
       {
         "player": "CyberAce",
@@ -2703,7 +2703,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "cafe-evolutif",
-    "title": "Café Évolutif: De la Charrette à la Galaxie",
+    "title": "Coffee Evolution: Cart to Galaxy",
     "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Idle / RPG",
@@ -2715,7 +2715,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/cafe-evolutif.jpg",
     "playableUrl": "/playable-games/cafe-evolutif/index.html",
-    "desc": "Idle clicker de gestion : commencez avec un simple chariot de café de rue et développez un empire intergalactique.",
+    "desc": "Play Coffee Evolution: Cart to Galaxy, a free idle / rpg game for HTML5 Canvas. Start playing in your browser on PlayPal, with no download required.",
     "scores": [
       {
         "player": "CyberAce",
@@ -2733,7 +2733,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "deep-mine-idle",
-    "title": "Deep Mine Idle: Mine Profonde & Forge",
+    "title": "Deep Mine Idle: Mining and Forge",
     "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Idle / RPG",
@@ -2745,7 +2745,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/deep-mine-idle.jpg",
     "playableUrl": "/playable-games/deep-mine-idle/index.html",
-    "desc": "Simulation minière incrémentale 3D : creusez dans les profondeurs de la terre, extrayez des minerais précieux et forgez des reliques légendaires.",
+    "desc": "Play Deep Mine Idle: Mining and Forge, a free idle / rpg game for HTML5 Canvas. Start playing in your browser on PlayPal, with no download required.",
     "scores": [
       {
         "player": "CyberAce",
@@ -2763,7 +2763,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "flow-libre",
-    "title": "Flow Libre (Relier les points)",
+    "title": "Flow Free: Connect the Dots",
     "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
@@ -2793,7 +2793,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "fusee-des-maths",
-    "title": "La Fusée des Maths",
+    "title": "Math Rocket",
     "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Educational",
@@ -2823,7 +2823,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "ignis-aqua-neon",
-    "title": "Ignis & Aqua: Néon",
+    "title": "Ignis & Aqua: Neon",
     "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
@@ -2835,7 +2835,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/ignis-aqua-neon.jpg",
     "playableUrl": "/playable-games/ignis-aqua-neon/index.html",
-    "desc": "Jeu de plateforme coopératif style Fireboy & Watergirl dans un univers néon avec portes élémentaires, énigmes et gemmes.",
+    "desc": "Play Ignis & Aqua: Neon, a free arcade game for HTML5 Canvas. Start playing in your browser on PlayPal, with no download required.",
     "scores": [
       {
         "player": "CyberAce",
@@ -2865,7 +2865,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/ignis-aqua-temples-lumineux.jpg",
     "playableUrl": "/playable-games/ignis-aqua-temples-lumineux/index.html",
-    "desc": "Aventure puzzle-plateforme : contrôlez les esprits du feu et de l'eau pour résoudre les énigmes de temples anciens.",
+    "desc": "Play Ignis & Aqua: Les Temples Lumineux, a free arcade game for HTML5 Canvas. Start playing in your browser on PlayPal, with no download required.",
     "scores": [
       {
         "player": "CyberAce",
@@ -2883,7 +2883,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "jeu-7-differences",
-    "title": "Le Jeu des 7 Différences",
+    "title": "7 Differences",
     "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
@@ -2925,7 +2925,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/kingdom-fall-stick-defense.jpg",
     "playableUrl": "/playable-games/kingdom-fall-stick-defense/index.html",
-    "desc": "Tower defense stratégique avec armées de stickmen : placez vos archers, mages et chevaliers pour défendre le royaume.",
+    "desc": "Play Kingdom Fall: Stick Defense, a free arcade game for HTML5 Canvas. Start playing in your browser on PlayPal, with no download required.",
     "scores": [
       {
         "player": "CyberAce",
@@ -2943,7 +2943,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "la-fuite-du-temple",
-    "title": "La Fuite du Temple",
+    "title": "Temple Escape",
     "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
@@ -2973,7 +2973,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "le-potager-malicieux",
-    "title": "Le Potager Malicieux",
+    "title": "The Mischievous Garden",
     "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
@@ -2985,7 +2985,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/le-potager-malicieux.jpg",
     "playableUrl": "/playable-games/le-potager-malicieux/index.html",
-    "desc": "Jeu ludo-éducatif coloré : découvrez, récoltez et associez les légumes du potager à travers des mini-défis.",
+    "desc": "Play The Mischievous Garden, a free arcade game for HTML5 Canvas. Start playing in your browser on PlayPal, with no download required.",
     "scores": [
       {
         "player": "CyberAce",
@@ -3003,7 +3003,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "les-tuyaux-magiques",
-    "title": "Les Tuyaux Magiques",
+    "title": "Magic Pipes",
     "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Puzzle / Logic",
@@ -3033,7 +3033,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "lhorloge-rigolote",
-    "title": "Neon Clock: Apprendre l'Heure",
+    "title": "Neon Clock: Learn to Tell Time",
     "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
@@ -3045,7 +3045,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/lhorloge-rigolote.jpg",
     "playableUrl": "/playable-games/lhorloge-rigolote/index.html",
-    "desc": "Jeu d'horloge néon interactif et ludique pour apprendre à lire l'heure avec aiguilles et affichage digital.",
+    "desc": "Play Neon Clock: Learn to Tell Time, a free arcade game for HTML5 Canvas. Start playing in your browser on PlayPal, with no download required.",
     "scores": [
       {
         "player": "CyberAce",
@@ -3063,7 +3063,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "lumi-chemins",
-    "title": "Chemins Lumineux: Relie les Couleurs",
+    "title": "Luminous Paths: Connect the Colors",
     "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Idle / RPG",
@@ -3075,7 +3075,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/lumi-chemins.jpg",
     "playableUrl": "/playable-games/lumi-chemins/index.html",
-    "desc": "Puzzle logique de tracé : reliez les sources d'énergie lumineuses de même couleur pour illuminer toute la carte.",
+    "desc": "Play Luminous Paths: Connect the Colors, a free idle / rpg game for HTML5 Canvas. Start playing in your browser on PlayPal, with no download required.",
     "scores": [
       {
         "player": "CyberAce",
@@ -3093,7 +3093,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "memo-coloriage",
-    "title": "Mémo Coloriage",
+    "title": "Memo Coloring",
     "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Educational",
@@ -3135,7 +3135,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/memory-magique.jpg",
     "playableUrl": "/playable-games/memory-magique/index.html",
-    "desc": "Jeu de course de Formule 1 survitaminé avec armes embarquées, boucliers et vitesse supersonique.",
+    "desc": "Play Turbo Clash: F1 Combat Racing 3D, a free 3d action game for HTML5 Canvas. Start playing in your browser on PlayPal, with no download required.",
     "scores": [
       {
         "player": "CyberAce",
@@ -3153,7 +3153,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "mots-coupes",
-    "title": "Mots Coupés",
+    "title": "Word Chunks",
     "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Educational",
@@ -3183,7 +3183,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "mots-meles-tactiles",
-    "title": "Mots Mêlés Tactiles",
+    "title": "Touch Word Search",
     "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Educational",
@@ -3225,7 +3225,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/neon-citadel-overdrive.jpg",
     "playableUrl": "/playable-games/neon-citadel-overdrive/index.html",
-    "desc": "Jeu de tir / action cyberpunk dans une citadelle néon avec vagues d'ennemis, armes laser et améliorations.",
+    "desc": "Play Neon Citadel: Overdrive, a free arcade game for HTML5 Canvas. Start playing in your browser on PlayPal, with no download required.",
     "scores": [
       {
         "player": "CyberAce",
@@ -3303,7 +3303,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "neon-mots-coupes",
-    "title": "Neon Mots Coupés",
+    "title": "Neon Word Chunks",
     "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Educational",
@@ -3315,7 +3315,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/neon-mots-coupes.jpg",
     "playableUrl": "/playable-games/neon-mots-coupes/index.html",
-    "desc": "Jouez gratuitement à Neon Mots Coupés en ligne ! Reconstituez des mots coupés en deux moitiés, testez votre vocabulaire par thèmes ou en mode Chrono.",
+    "desc": "Play Neon Word Chunks, a free educational game for HTML5 Canvas. Start playing in your browser on PlayPal, with no download required.",
     "scores": [
       {
         "player": "CyberAce",
@@ -3345,7 +3345,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/neon-prism-3d-cyber-match.jpg",
     "playableUrl": "/playable-games/neon-prism-3d-cyber-match/index.html",
-    "desc": "Puzzle Match-3 spatial en 3D avec prismes lumineux, combos en chaîne et physique dynamique en apesanteur.",
+    "desc": "Play Neon Prism 3D: Cyber Match, a free 3d action game for Three.js. Start playing in your browser on PlayPal, with no download required.",
     "scores": [
       {
         "player": "CyberAce",
@@ -3405,7 +3405,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/neon-slope-3d.jpg",
     "playableUrl": "/playable-games/neon-slope-3d/index.html",
-    "desc": "Jouez gratuitement à Neon Slope 3D en ligne sans téléchargement. Contrôlez la balle néon, sautez par-dessus les pièges, évitez les blocs rouges et battez le record de vitesse !",
+    "desc": "Play Neon Slope 3D, a free 3d action game for Three.js. Start playing in your browser on PlayPal, with no download required.",
     "scores": [
       {
         "player": "CyberAce",
@@ -3483,7 +3483,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "orbit-strike-billard",
-    "title": "Orbit Strike: Billard Circulaire",
+    "title": "Orbit Strike: Circular Billiards",
     "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade Sports",
@@ -3495,7 +3495,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/orbit-strike-billard.jpg",
     "playableUrl": "/playable-games/orbit-strike-billard/index.html",
-    "desc": "Jeu de billard spatial circulaire en arène 3D avec rebonds gravitationnels et tirs de précision.",
+    "desc": "Play Orbit Strike: Circular Billiards, a free arcade sports game for HTML5 Canvas. Start playing in your browser on PlayPal, with no download required.",
     "scores": [
       {
         "player": "CyberAce",
@@ -3513,7 +3513,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "potions-lumineuses-rassembler-les-couleurs",
-    "title": "Potions Lumineuses (Tri des Couleurs)",
+    "title": "Glowing Potions: Color Sort",
     "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Idle / RPG",
@@ -3525,7 +3525,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/potions-lumineuses-rassembler-les-couleurs.jpg",
     "playableUrl": "/playable-games/potions-lumineuses-rassembler-les-couleurs/index.html",
-    "desc": "Puzzle de tri de liquides colorés : transvasez les potions magiques pour réunir chaque couleur dans son flacon.",
+    "desc": "Play Glowing Potions: Color Sort, a free idle / rpg game for HTML5 Canvas. Start playing in your browser on PlayPal, with no download required.",
     "scores": [
       {
         "player": "CyberAce",
@@ -3555,7 +3555,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/puzzle-2048.jpg",
     "playableUrl": "/playable-games/puzzle-2048/index.html",
-    "desc": "Jouez gratuitement à Neon 2048 en ligne ! Fusionnez les tuiles néon, débloquez le bloc 2048 et battez votre record en mode 3x3, 4x4 ou 5x5.",
+    "desc": "Play Neon 2048, a free puzzle / logic game for HTML5 Canvas. Start playing in your browser on PlayPal, with no download required.",
     "scores": [
       {
         "player": "CyberAce",
@@ -3573,7 +3573,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "robot-factory-idle",
-    "title": "Robot Factory Idle: De l'Atelier à l'IA",
+    "title": "Robot Factory Idle: Workshop to AI",
     "creator": "RDB Production",
     "engine": "Three.js",
     "category": "Idle / RPG",
@@ -3585,7 +3585,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/robot-factory-idle.jpg",
     "playableUrl": "/playable-games/robot-factory-idle/index.html",
-    "desc": "Idle tycoon industriel : assemblez vos premiers robots basiques et construisez une mégapole automatisée par l'IA.",
+    "desc": "Play Robot Factory Idle: Workshop to AI, a free idle / rpg game for Three.js. Start playing in your browser on PlayPal, with no download required.",
     "scores": [
       {
         "player": "CyberAce",
@@ -3675,7 +3675,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/skyline-rush.jpg",
     "playableUrl": "/playable-games/skyline-rush/index.html",
-    "desc": "Course d'obstacles parkour 3D / Obby sur les toits de la ville avec sauts millimétrés et plateformes mouvantes.",
+    "desc": "Play Skyline Rush: Infinity Obby, a free arcade game for HTML5 Canvas. Start playing in your browser on PlayPal, with no download required.",
     "scores": [
       {
         "player": "CyberAce",
@@ -3735,7 +3735,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/snake-io.jpg",
     "playableUrl": "/playable-games/snake-io/index.html",
-    "desc": "Jouez gratuitement à Neon Snake.io en ligne ! Absorbez l",
+    "desc": "Play Neon Snake.io, a free arcade game for HTML5 Canvas. Start playing in your browser on PlayPal, with no download required.",
     "scores": [
       {
         "player": "CyberAce",
@@ -3783,7 +3783,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "sudoku-etoile",
-    "title": "Sudoku Étoilé",
+    "title": "Star Sudoku",
     "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Puzzle / Logic",
@@ -3813,7 +3813,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "sugar-gems-3d",
-    "title": "Sugar Gems 3D: Puzzle Sucré",
+    "title": "Sugar Gems 3D: Sweet Puzzle",
     "creator": "RDB Production",
     "engine": "Three.js",
     "category": "3D Action",
@@ -3825,7 +3825,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/sugar-gems-3d.jpg",
     "playableUrl": "/playable-games/sugar-gems-3d/index.html",
-    "desc": "Match-3 3D éclatant avec bonbons gélifiés, gemmes sucrées, explosions colorées et objectifs de score.",
+    "desc": "Play Sugar Gems 3D: Sweet Puzzle, a free 3d action game for Three.js. Start playing in your browser on PlayPal, with no download required.",
     "scores": [
       {
         "player": "CyberAce",
@@ -3855,7 +3855,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/tactical-castle-grand-siege.jpg",
     "playableUrl": "/playable-games/tactical-castle-grand-siege/index.html",
-    "desc": "Jeu de tactique et de siège de châteaux en 3D : déployez catapultes, troupes et défenses de remparts.",
+    "desc": "Play Tactical Castle: Grand Siege, a free arcade game for HTML5 Canvas. Start playing in your browser on PlayPal, with no download required.",
     "scores": [
       {
         "player": "CyberAce",
@@ -3903,7 +3903,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "trace-labyrinthe",
-    "title": "Trace-Labyrinthe",
+    "title": "Trace Maze",
     "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
@@ -3915,7 +3915,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/trace-labyrinthe.jpg",
     "playableUrl": "/playable-games/trace-labyrinthe/index.html",
-    "desc": "Jeu de tracé et de dextérité : guidez la ligne lumineuse à travers des labyrinthes complexes sans toucher les parois.",
+    "desc": "Play Trace Maze, a free arcade game for HTML5 Canvas. Start playing in your browser on PlayPal, with no download required.",
     "scores": [
       {
         "player": "CyberAce",
@@ -3933,7 +3933,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "trouve-lintrus-suites-logiques",
-    "title": "La Forêt Enchantée: Suites Logiques",
+    "title": "Enchanted Forest: Logic Sequences",
     "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
@@ -3945,7 +3945,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/trouve-lintrus-suites-logiques.jpg",
     "playableUrl": "/playable-games/trouve-lintrus-suites-logiques/index.html",
-    "desc": "Jeu d'observation et de logique enfantine : trouvez l'intrus parmi les animaux et complétez les suites magiques.",
+    "desc": "Play Enchanted Forest: Logic Sequences, a free arcade game for HTML5 Canvas. Start playing in your browser on PlayPal, with no download required.",
     "scores": [
       {
         "player": "CyberAce",
@@ -3975,7 +3975,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/turbo-clash.jpg",
     "playableUrl": "/playable-games/turbo-clash/index.html",
-    "desc": "Course de karts 3D arcade avec power-ups, dérapages turbo et combats en arène multijoueur.",
+    "desc": "Play Kart Clash 3D, a free 3d action game for Three.js. Start playing in your browser on PlayPal, with no download required.",
     "scores": [
       {
         "player": "CyberAce",
@@ -4005,7 +4005,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/turbo-parkour-3d.jpg",
     "playableUrl": "/playable-games/turbo-parkour-3d/index.html",
-    "desc": "Course de parkour 3D effrénée avec sauts périlleux, wall-runs, tremplins de vitesse et chronos records.",
+    "desc": "Play Turbo Parkour 3D: Ultimate Race, a free 3d action game for Three.js. Start playing in your browser on PlayPal, with no download required.",
     "scores": [
       {
         "player": "CyberAce",
@@ -4023,7 +4023,7 @@ export const INITIAL_GAMES: GameItem[] = [
   },
   {
     "id": "voie-libre-parking-jam",
-    "title": "Voie Libre (Parking Jam)",
+    "title": "Clear the Road: Parking Jam",
     "creator": "RDB Production",
     "engine": "HTML5 Canvas",
     "category": "Arcade",
@@ -4035,7 +4035,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/voie-libre-parking-jam.jpg",
     "playableUrl": "/playable-games/voie-libre-parking-jam/index.html",
-    "desc": "Casse-tête logique de désengorgement de parking : déplacez les voitures bloquées pour libérer la voie de sortie.",
+    "desc": "Play Clear the Road: Parking Jam, a free arcade game for HTML5 Canvas. Start playing in your browser on PlayPal, with no download required.",
     "scores": [
       {
         "player": "CyberAce",
@@ -4095,7 +4095,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "controls": "Mouse Click / Keyboard / Touch Controls",
     "thumb": "/games/x-stunt-3d-extreme-trials.jpg",
     "playableUrl": "/playable-games/x-stunt-3d-extreme-trials/index.html",
-    "desc": "Trial moto 3D tout-terrain extrême : franchissez les obstacles suspendus, loopings et rampes de cascades.",
+    "desc": "Play X-Stunt 3D: Extreme Trials, a free 3d action game for Three.js. Start playing in your browser on PlayPal, with no download required.",
     "scores": [
       {
         "player": "CyberAce",
@@ -4122,7 +4122,7 @@ export const INITIAL_GAMES: GameItem[] = [
     "isNew": true,
     "addedAt": "2026-12-01T14:35:00",
     "has3DPreview": false,
-    "controls": "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start)",
+    "controls": "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start)",
     "thumb": "/games/the-legend-of-zelda-nes.jpg",
     "playableUrl": "/emulator/player.html?core=nes&rom=/roms/the-legend-of-zelda.nes&title=The%20Legend%20of%20Zelda",
     "desc": "Explore Hyrule, conquer dungeons, and assemble the Triforce to rescue Princess Zelda in the classic 1986 NES action-adventure, playable in your browser with keyboard controls.",
@@ -4152,10 +4152,10 @@ export const INITIAL_GAMES: GameItem[] = [
     "isNew": true,
     "addedAt": "2026-12-01T16:10:00",
     "has3DPreview": false,
-    "controls": "Flèches / ZQSD • Espace (A) • E (B) • A/R (L/R) • Entrée (Start)",
+    "controls": "Arrow Keys / WASD • Space (A) • E (B) • A/R (L/R) • Enter (Start)",
     "thumb": "/games/super-mario-advance-4-gba.jpg",
     "playableUrl": "/emulator/player.html?core=gba&rom=/roms/super-mario-advance-4.gba&title=Super%20Mario%20Advance%204",
-    "desc": "Le classique Super Mario Bros. 3 remasterisé sur Game Boy Advance. Envolez-vous avec Mario raton laveur et sauvez le Royaume Champignon directement dans votre navigateur.",
+    "desc": "Play Super Mario Advance 4: Super Mario Bros. 3 (GBA), a free platformer game for GBA. Start playing in your browser on PlayPal, with no download required.",
     "scores": [
       {
         "player": "CyberAce",
@@ -4182,10 +4182,10 @@ export const INITIAL_GAMES: GameItem[] = [
     "isNew": true,
     "addedAt": "2026-12-01T16:10:00",
     "has3DPreview": false,
-    "controls": "Flèches / ZQSD • Espace (A) • E (B) • A/R (L/R) • Entrée (Start)",
+    "controls": "Arrow Keys / WASD • Space (A) • E (B) • A/R (L/R) • Enter (Start)",
     "thumb": "/games/yugioh-dungeon-dice-monsters-gba.jpg",
     "playableUrl": "/emulator/player.html?core=gba&rom=/roms/yugioh-dungeon-dice-monsters.gba&title=Yu-Gi-Oh!%20Dungeon%20Dice%20Monsters",
-    "desc": "Jeu de stratégie tactique Yu-Gi-Oh! sur GBA : lancez vos dés, déployez votre donjon en 3D et invoquez vos monstres pour vaincre le Maître des Dés.",
+    "desc": "Play Yu-Gi-Oh! Dungeon Dice Monsters (GBA), a free strategy game for GBA. Start playing in your browser on PlayPal, with no download required.",
     "scores": [
       {
         "player": "CyberAce",
@@ -4212,10 +4212,10 @@ export const INITIAL_GAMES: GameItem[] = [
     "isNew": true,
     "addedAt": "2026-12-01T16:10:00",
     "has3DPreview": false,
-    "controls": "Flèches / ZQSD • Espace (A) • E (B) • A/R (L/R) • Entrée (Start)",
+    "controls": "Arrow Keys / WASD • Space (A) • E (B) • A/R (L/R) • Enter (Start)",
     "thumb": "/games/yugioh-world-championship-2004-gba.jpg",
     "playableUrl": "/emulator/player.html?core=gba&rom=/roms/yugioh-world-championship-2004.gba&title=Yu-Gi-Oh!%20World%20Championship%202004",
-    "desc": "Construisez votre deck ultime parmi plus de 1 100 cartes et affrontez les meilleurs duellistes dans le tournoi officiel GBA.",
+    "desc": "Play Yu-Gi-Oh! World Championship Tournament 2004 (GBA), a free strategy game for GBA. Start playing in your browser on PlayPal, with no download required.",
     "scores": [
       {
         "player": "CyberAce",
@@ -4242,10 +4242,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  29347,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/007-the-world-is-not-enough-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/007theworldisnotenough.gbc\u0026title=007%3A%20The%20World%20Is%20Not%20Enough",
-      "desc":  "Incarnez James Bond dans 8 missions d\u0027espionnage et d\u0027action tirées du film culte sur Game Boy Color.",
+      "desc":  "Play 007: The World Is Not Enough (GBC), a free action game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -4271,10 +4271,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  30694,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/3d-ultra-pinball-thrillride-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/3dultrapinballthrillride.gbc\u0026title=3-D%20Ultra%20Pinball%3A%20Thrillride",
-      "desc":  "Flipper arcade explosif sur le thème des parcs d\u0027attractions avec rampes, multi-billes et mini-jeux.",
+      "desc":  "Play 3-D Ultra Pinball: Thrillride (GBC), a free arcade game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -4300,10 +4300,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  32041,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/aliens-thanatos-encounter-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/aliensthanatosencounter.gbc\u0026title=Aliens%3A%20Thanatos%20Encounter",
-      "desc":  "Survivez à bord d\u0027un vaisseau infesté de Xénomorphes dans ce jeu d\u0027action et de survie intense.",
+      "desc":  "Play Aliens: Thanatos Encounter (GBC), a free action game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -4329,10 +4329,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  33388,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/bionic-commando-elite-forces-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/bioniccommandoeliteforces.gbc\u0026title=Bionic%20Commando%3A%20Elite%20Forces",
-      "desc":  "Utilisez votre grappin bionique pour vous balancer entre les plateformes et neutraliser l\u0027ennemi.",
+      "desc":  "Play Bionic Commando: Elite Forces (GBC), a free action game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -4358,10 +4358,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  34735,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/conkers-pocket-tales-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/conkerspockettales.gbc\u0026title=Conker\u0027s%20Pocket%20Tales",
-      "desc":  "Partez à l\u0027aventure avec Conker l\u0027écureuil pour retrouver les cadeaux volés et sauver Berri.",
+      "desc":  "Play Conker's Pocket Tales (GBC), a free adventure game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -4387,10 +4387,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  36082,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/donkey-kong-country-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/donkeykongcountry.gbc\u0026title=Donkey%20Kong%20Country",
-      "desc":  "Retrouvez Donkey Kong et Diddy Kong à travers la jungle pour récupérer votre réserve de bananes.",
+      "desc":  "Play Donkey Kong Country (GBC), a free platformer game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -4416,10 +4416,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  37429,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/dragon-ball-z-legendary-super-warriors-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/dragonballzlegendarysuperwarriors.gbc\u0026title=Dragon%20Ball%20Z%3A%20Legendary%20Super%20Warriors",
-      "desc":  "Jeu de combat tactique au tour par tour avec cartes et transformations légendaires de Dragon Ball Z.",
+      "desc":  "Play Dragon Ball Z: Legendary Super Warriors (GBC), a free rpg / strategy game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -4445,10 +4445,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  38776,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/game-and-watch-gallery-3-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/gameandwatchgallery3.gbc\u0026title=Game%20%26%20Watch%20Gallery%203",
-      "desc":  "Collection de classiques Game \u0026 Watch jouables en version rétro ou modernisée avec Mario et ses amis.",
+      "desc":  "Play Game & Watch Gallery 3 (GBC), a free arcade game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -4474,7 +4474,7 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  40123,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/grand-theft-auto-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/grandtheftauto.gbc\u0026title=Grand%20Theft%20Auto",
       "desc":  "Action en vue de dessus dans Liberty City, San Andreas et Vice City sur Game Boy Color.",
@@ -4503,10 +4503,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  41470,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/grand-theft-auto-2-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/grandtheftauto2.gbc\u0026title=Grand%20Theft%20Auto%202",
-      "desc":  "Accomplissez des contrats pour les gangs rivaux dans cette suite arcade en vue aérienne.",
+      "desc":  "Play Grand Theft Auto 2 (GBC), a free action game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -4532,7 +4532,7 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  42817,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/hamtaro-ham-hams-unite-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/hamtarohamhamsunite.gbc\u0026title=Hamtaro%3A%20Ham-Hams%20Unite!",
       "desc":  "Apprenez le langage Ham-Chat et rassemblez tous les hamsters dans une aventure pleine de charme.",
@@ -4561,10 +4561,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  44164,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/harry-potter-sorcerers-stone-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/harrypotterandthesorcerersstone.gbc\u0026title=Harry%20Potter%20and%20the%20Sorcerer\u0027s%20Stone",
-      "desc":  "Vivez la première année de Harry à Poudlard dans ce RPG fidèle au roman et rempli de sortilèges.",
+      "desc":  "Play Harry Potter and the Sorcerer's Stone (GBC), a free rpg game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -4590,10 +4590,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  45511,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/harvest-moon-3-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/harvestmoon3gbc.gbc\u0026title=Harvest%20Moon%203",
-      "desc":  "Gérez votre ferme, élevez vos animaux et développez votre exploitation agricole sur une île.",
+      "desc":  "Play Harvest Moon 3 (GBC), a free simulation game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -4619,10 +4619,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  46858,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/harvest-moon-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/harvestmoongb.gbc\u0026title=Harvest%20Moon",
-      "desc":  "Le simulateur agricole culte : plantez vos récoltes, entretenez votre ferme et fondez une famille.",
+      "desc":  "Play Harvest Moon (GBC), a free simulation game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -4648,10 +4648,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  48205,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/kirby-tilt-n-tumble-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/kirbytiltntumble.gbc\u0026title=Kirby%20Tilt%20\u0027n\u0027%20Tumble",
-      "desc":  "Guidez Kirby à travers des parcours d\u0027adresse colorés remplis d\u0027étoiles et d\u0027obstacles.",
+      "desc":  "Play Kirby Tilt 'n' Tumble (GBC), a free arcade game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -4677,10 +4677,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  49552,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/zelda-links-awakening-dx-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/legendofzeldalinksawakeningdx.gbc\u0026title=The%20Legend%20of%20Zelda%3A%20Link\u0027s%20Awakening%20DX",
-      "desc":  "Échoué sur l\u0027île Cocolint, explorez 8 donjons et réveillez le Poisson-Rêve dans cette édition couleur.",
+      "desc":  "Play The Legend of Zelda: Link's Awakening DX (GBC), a free action / adventure game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -4706,10 +4706,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  50899,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/zelda-oracle-of-ages-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/legendofzeldaoracleofages.gbc\u0026title=The%20Legend%20of%20Zelda%3A%20Oracle%20of%20Ages",
-      "desc":  "Voyagez entre passé et présent avec la Harpe des Âges pour résoudre des énigmes et sauver Labrynna.",
+      "desc":  "Play The Legend of Zelda: Oracle of Ages (GBC), a free action / adventure game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -4735,10 +4735,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  52246,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/zelda-oracle-of-seasons-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/legendofzeldaoracleofseasons.gbc\u0026title=The%20Legend%20of%20Zelda%3A%20Oracle%20of%20Seasons",
-      "desc":  "Maîtrisez les quatre saisons avec le Sceptre des Saisons et terrassez le général Onox à Holodrum.",
+      "desc":  "Play The Legend of Zelda: Oracle of Seasons (GBC), a free action / adventure game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -4764,10 +4764,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  53593,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/mario-golf-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/mariogolf.gbc\u0026title=Mario%20Golf",
-      "desc":  "Affrontez des tournois de golf façon RPG et débloquez Mario sur les parcours du Royaume Champignon.",
+      "desc":  "Play Mario Golf (GBC), a free sports game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -4793,10 +4793,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  54940,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/mario-tennis-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/mariotennis.gbc\u0026title=Mario%20Tennis",
-      "desc":  "Grimpez les échelons de la Royal Tennis Academy jusqu\u0027au tournoi face aux stars de Nintendo.",
+      "desc":  "Play Mario Tennis (GBC), a free sports game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -4822,10 +4822,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  56287,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/mega-man-xtreme-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/megamanxtreme.gbc\u0026title=Mega%20Man%20Xtreme",
-      "desc":  "Affrontez les Mavericks dans le cyberespace avec X et ses armures spéciales.",
+      "desc":  "Play Mega Man Xtreme (GBC), a free action / platformer game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -4851,10 +4851,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  57634,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/mega-man-xtreme-2-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/megamanxtreme2.gbc\u0026title=Mega%20Man%20Xtreme%202",
-      "desc":  "Alternez entre X et Zero dans cette suite nerveuse pleine de boss et d\u0027améliorations.",
+      "desc":  "Play Mega Man Xtreme 2 (GBC), a free action / platformer game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -4880,10 +4880,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  58981,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/metal-gear-solid-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/metalgearsolid.gbc\u0026title=Metal%20Gear%20Solid",
-      "desc":  "Mission d\u0027infiltration tactique avec Solid Snake : caméras, gardes, gadgets et combats de boss.",
+      "desc":  "Play Metal Gear Solid (GBC), a free stealth / action game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -4909,10 +4909,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  60328,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/mortal-kombat-4-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/mortalkombat4.gbc\u0026title=Mortal%20Kombat%204",
-      "desc":  "Combats arcade avec coups spéciaux et arènes mythiques de la célèbre licence sur Game Boy Color.",
+      "desc":  "Play Mortal Kombat 4 (GBC), a free fighting game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -4938,10 +4938,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  61675,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/pac-man-special-color-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/pacmanspecialcoloredition.gbc\u0026title=Pac-Man%3A%20Special%20Color%20Edition",
-      "desc":  "Le labyrinthe arcade indémodable en couleur avec les quatre fantômes et Pac-Attack inclus.",
+      "desc":  "Play Pac-Man: Special Color Edition (GBC), a free arcade game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -4967,10 +4967,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  63022,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/perfect-dark-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/perfectdark.gbc\u0026title=Perfect%20Dark",
-      "desc":  "Incarnez Joanna Dark dans une aventure d\u0027espionnage futuriste pleine d\u0027action et de mini-jeux.",
+      "desc":  "Play Perfect Dark (GBC), a free action game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -4996,10 +4996,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  64369,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/pocket-bomberman-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/pocketbomberman.gbc\u0026title=Pocket%20Bomberman",
-      "desc":  "Bomberman passe à la plateforme 2D : sautez, posez des bombes et récoltez les pierres sacrées.",
+      "desc":  "Play Pocket Bomberman (GBC), a free platformer game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -5025,10 +5025,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  65716,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/pokemon-crystal-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/pokemoncrystalversion.gbc\u0026title=Pok%C3%A9mon%20Crystal%20Version",
-      "desc":  "L\u0027édition ultime de Johto avec Suicune, la Tour de Combat et le choix du personnage.",
+      "desc":  "Play Pokémon Crystal Version (GBC), a free rpg game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -5054,10 +5054,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  67063,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/pokemon-gold-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/pokemongoldversion.gbc\u0026title=Pok%C3%A9mon%20Gold%20Version",
-      "desc":  "Explorez Johto puis Kanto, capturez 251 Pokémon et devenez Maître de la Ligue.",
+      "desc":  "Play Pokémon Gold Version (GBC), a free rpg game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -5083,10 +5083,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  68410,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/pokemon-pinball-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/pokemonpinball.gbc\u0026title=Pok%C3%A9mon%20Pinball",
-      "desc":  "Capturez plus de 150 Pokémon en visant les cibles sur deux tables de flipper dynamiques.",
+      "desc":  "Play Pokémon Pinball (GBC), a free arcade game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -5112,10 +5112,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  69757,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/pokemon-puzzle-challenge-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/pokemonpuzzlechallenge.gbc\u0026title=Pok%C3%A9mon%20Puzzle%20Challenge",
-      "desc":  "Enchaînez les combos de blocs colorés contre les champions d\u0027arène de Johto.",
+      "desc":  "Play Pokémon Puzzle Challenge (GBC), a free puzzle game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -5141,10 +5141,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  71104,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/pokemon-silver-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/pokemonsilverversion.gbc\u0026title=Pok%C3%A9mon%20Silver%20Version",
-      "desc":  "Partez à l\u0027aventure à Johto avec Lugia en vedette, les cycles jour/nuit et 8 nouveaux badges.",
+      "desc":  "Play Pokémon Silver Version (GBC), a free rpg game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -5170,10 +5170,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  72451,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/pokemon-trading-card-game-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/pokemontradingcardgame.gbc\u0026title=Pok%C3%A9mon%20Trading%20Card%20Game",
-      "desc":  "Construisez votre deck de cartes Pokémon et affrontez les 8 Maîtres de Club.",
+      "desc":  "Play Pokémon Trading Card Game (GBC), a free strategy game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -5199,10 +5199,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  73798,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/rayman-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/rayman.gbc\u0026title=Rayman",
-      "desc":  "Traversez des mondes colorés et libérez les Électoons dans cette adaptation portable soignée.",
+      "desc":  "Play Rayman (GBC), a free platformer game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -5228,10 +5228,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  75145,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/rayman-2-the-great-escape-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/rayman2thegreatescape.gbc\u0026title=Rayman%202%3A%20The%20Great%20Escape",
-      "desc":  "Aidez Rayman à vaincre les pirates-robots et à retrouver les 4 masques de Polokus.",
+      "desc":  "Play Rayman 2: The Great Escape (GBC), a free platformer game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -5257,10 +5257,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  76492,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/resident-evil-gaiden-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/residentevilgaiden.gbc\u0026title=Resident%20Evil%20Gaiden",
-      "desc":  "Explorez le paquebot Starlight infesté de zombies aux côtés de Leon Kennedy et Barry Burton.",
+      "desc":  "Play Resident Evil Gaiden (GBC), a free action / horror game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -5286,10 +5286,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  77839,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/r-type-dx-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/rtypedx.gbc\u0026title=R-Type%20DX",
-      "desc":  "Le shoot\u0027em up spatial légendaire réunissant R-Type I et II en version couleur améliorée.",
+      "desc":  "Play R-Type DX (GBC), a free shooter game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -5315,10 +5315,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  79186,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/shantae-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/shantae.gbc\u0026title=Shantae",
-      "desc":  "Incarnez la demi-génie Shantae, dansez pour vous transformer et stoppez la pirate Risky Boots.",
+      "desc":  "Play Shantae (GBC), a free platformer game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -5344,10 +5344,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  80533,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/sonic-advance-gba.jpg",
       "playableUrl":  "/emulator/player.html?core=gba\u0026rom=/roms/sonic-advance.gba\u0026title=Sonic%20Advance",
-      "desc":  "Foncez à toute vitesse avec Sonic, Tails, Knuckles ou Amy dans le premier épisode GBA culte.",
+      "desc":  "Play Sonic Advance (GBA), a free platformer game for GBA. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -5373,10 +5373,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  81880,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/spider-man-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/spiderman.gbc\u0026title=Spider-Man",
-      "desc":  "Balancez-vous de toit en toit dans New York et affrontez les super-vilains avec Spider-Man.",
+      "desc":  "Play Spider-Man (GBC), a free action game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -5402,10 +5402,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  83227,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/spongebob-lost-spatula-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/spongebobsquarepantslegendofthelostspatula.gbc\u0026title=SpongeBob%3A%20Legend%20of%20the%20Lost%20Spatula",
-      "desc":  "Accompagnez Bob l\u0027Éponge à Bikini Bottom pour retrouver la spatule dorée du Hollandais Volant.",
+      "desc":  "Play SpongeBob: Legend of the Lost Spatula (GBC), a free platformer game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -5431,10 +5431,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  84574,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/street-fighter-alpha-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/streetfighteralphawarriorsdreams.gbc\u0026title=Street%20Fighter%20Alpha%3A%20Warriors\u0027%20Dreams",
-      "desc":  "Enchaînez les Super Combos avec Ryu, Ken, Chun-Li et Akuma sur Game Boy Color.",
+      "desc":  "Play Street Fighter Alpha: Warriors' Dreams (GBC), a free fighting game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -5460,10 +5460,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  85921,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/super-mario-bros-deluxe-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/supermariobrosdeluxe.gbc\u0026title=Super%20Mario%20Bros.%20Deluxe",
-      "desc":  "Le chef-d\u0027œuvre NES enrichi de défis, d\u0027une carte du monde et de The Lost Levels.",
+      "desc":  "Play Super Mario Bros. Deluxe (GBC), a free platformer game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -5489,10 +5489,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  87268,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/survival-kids-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/survivalkids.gbc\u0026title=Survival%20Kids",
-      "desc":  "Fabriquez des outils, cherchez de l\u0027eau et survivez sur une île déserte aux multiples fins.",
+      "desc":  "Play Survival Kids (GBC), a free adventure / survival game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -5518,7 +5518,7 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  88615,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/tetris-dx-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/tetrisdx.gbc\u0026title=Tetris%20DX",
       "desc":  "La version couleur ultime de Tetris avec sauvegarde des records et modes Marathon, Ultra et VS.",
@@ -5547,10 +5547,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  89962,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/simpsons-treehouse-of-horror-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/thesimpsonsnightofthelivingtreehouseofhorror.gbc\u0026title=The%20Simpsons%3A%20Night%20of%20the%20Living%20Treehouse%20of%20Horror",
-      "desc":  "Affrontez des niveaux inspirés des épisodes d\u0027Halloween des Simpson avec toute la famille.",
+      "desc":  "Play The Simpsons: Night of the Living Treehouse of Horror (GBC), a free platformer game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -5576,10 +5576,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  91309,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/tombraider-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/tombraider.gbc\u0026title=Tomb%20Raider",
-      "desc":  "Explorez des temples piégés avec Lara Croft dans une aventure d\u0027action et d\u0027acrobaties.",
+      "desc":  "Play Tomb Raider (GBC), a free action / adventure game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -5605,10 +5605,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  92656,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/tombraider-curse-of-the-sword-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/tombraidercurseofthesword.gbc\u0026title=Tomb%20Raider%3A%20Curse%20of%20the%20Sword",
-      "desc":  "Nouvelle quête de Lara Croft face à une secte mystérieuse entre New York et les tropiques.",
+      "desc":  "Play Tomb Raider: Curse of the Sword (GBC), a free action / adventure game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -5634,10 +5634,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  94003,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/toy-story-2-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/toystory2.gbc\u0026title=Toy%20Story%202",
-      "desc":  "Incarnez Buzz l\u0027Éclair à travers des niveaux pleins de jouets et d\u0027obstacles pour sauver Woody.",
+      "desc":  "Play Toy Story 2 (GBC), a free platformer game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -5663,10 +5663,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  95350,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • Entrée (Start) • Retour (Select)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • Enter (Start) • Backspace (Select)",
       "thumb":  "/games/yugioh-dark-duel-stories-gbc.jpg",
       "playableUrl":  "/emulator/player.html?core=gb\u0026rom=/roms/yugiohdarkduelstories.gbc\u0026title=Yu-Gi-Oh!%20Dark%20Duel%20Stories",
-      "desc":  "Composez votre deck de monstres, magies et pièges et affrontez les duellistes de l\u0027ombre.",
+      "desc":  "Play Yu-Gi-Oh! Dark Duel Stories (GBC), a free strategy game for GBC. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -5692,10 +5692,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  35523,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • F (Z) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/bomberman-hero-64.jpg",
       "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/bomberman-hero-64.zip\u0026title=Bomberman%20Hero",
-      "desc":  "Partez à la rescousse de la princesse Millian dans un jeu de plateforme et d\u0027action 3D avec Bomberman.",
+      "desc":  "Play Bomberman Hero (N64), a free platformer game for N64. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -5721,10 +5721,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  37046,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • F (Z) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/crash-bandicoot-64.jpg",
       "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/crash-bandicoot-64.zip\u0026title=Crash%20Bandicoot%2064",
-      "desc":  "Hack N64 réunissant l\u0027univers de Crash Bandicoot en 3D jouable directement dans votre navigateur.",
+      "desc":  "Play Crash Bandicoot 64 (N64), a free platformer game for N64. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -5750,10 +5750,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  38569,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • F (Z) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/cruisn-usa-64.jpg",
       "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/cruisn-usa-64.zip\u0026title=Cruis\u0027n%20USA",
-      "desc":  "Course arcade effrénée à travers les États-Unis au volant de bolides mythiques.",
+      "desc":  "Play Cruis'n USA (N64), a free racing game for N64. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -5779,10 +5779,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  40092,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • F (Z) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/diddy-kong-racing-64.jpg",
       "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/diddy-kong-racing-64.zip\u0026title=Diddy%20Kong%20Racing",
-      "desc":  "Pilotez karts, aéroglisseurs et avions dans une aventure de course culte sur Nintendo 64.",
+      "desc":  "Play Diddy Kong Racing (N64), a free racing game for N64. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -5808,10 +5808,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  41615,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • F (Z) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/duke-nukem-64.jpg",
       "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/duke-nukem-64.zip\u0026title=Duke%20Nukem%2064",
-      "desc":  "Action FPS rétro survoltée avec Duke Nukem face à l\u0027invasion extraterrestre.",
+      "desc":  "Play Duke Nukem 64 (N64), a free shooter game for N64. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -5837,10 +5837,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  43138,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • F (Z) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/excitebike-64.jpg",
       "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/excitebike-64.zip\u0026title=Excitebike%2064",
-      "desc":  "Motocross 3D spectaculaire avec sauts géants, figures et circuits tout-terrain.",
+      "desc":  "Play Excitebike 64 (N64), a free racing game for N64. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -5866,10 +5866,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  44661,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • F (Z) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/extreme-g-64.jpg",
       "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/extreme-g-64.zip\u0026title=Extreme-G",
-      "desc":  "Courses futuristes à vitesse supersonique sur des motos armées dans des circuits néon.",
+      "desc":  "Play Extreme-G (N64), a free racing game for N64. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -5895,10 +5895,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  46184,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • F (Z) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/f1-world-grand-prix-64.jpg",
       "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/f1-world-grand-prix-64.zip\u0026title=F-1%20World%20Grand%20Prix",
-      "desc":  "Simulation de Formule 1 avec les circuits officiels, réglages et championnat du monde.",
+      "desc":  "Play F-1 World Grand Prix (N64), a free racing game for N64. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -5924,10 +5924,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  47707,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • F (Z) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/f-zero-x-64.jpg",
       "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/f-zero-x-64.zip\u0026title=F-Zero%20X",
-      "desc":  "Affrontez 29 pilotes à plus de 1 000 km/h sur des pistes antigravité vertigineuses.",
+      "desc":  "Play F-Zero X (N64), a free racing game for N64. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -5953,10 +5953,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  49230,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • F (Z) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/fifa-99-64.jpg",
       "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/fifa-99-64.zip\u0026title=FIFA%2099",
-      "desc":  "Le classique du football arcade sur Nintendo 64 avec ligues européennes et coupes.",
+      "desc":  "Play FIFA 99 (N64), a free sports game for N64. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -5982,10 +5982,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  50753,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • F (Z) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/goldeneye-007-64.jpg",
       "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/goldeneye-007-64.zip\u0026title=GoldenEye%20007",
-      "desc":  "Le FPS légendaire de James Bond : infiltration, gadgets et missions cultes.",
+      "desc":  "Play GoldenEye 007 (N64), a free shooter game for N64. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -6011,7 +6011,7 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  52276,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • F (Z) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/hsv-adventure-racing-64.jpg",
       "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/hsv-adventure-racing-64.z64\u0026title=HSV%20Adventure%20Racing!",
       "desc":  "Course arcade pleine de raccourcis secrets, sauts et cascades au volant de bolides australiens.",
@@ -6040,10 +6040,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  53799,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • F (Z) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/killer-instinct-gold-64.jpg",
       "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/killer-instinct-gold-64.zip\u0026title=Killer%20Instinct%20Gold",
-      "desc":  "Combats arcade ultra-rapides avec combos dévastateurs et combattants mythiques.",
+      "desc":  "Play Killer Instinct Gold (N64), a free fighting game for N64. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -6069,10 +6069,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  55322,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • F (Z) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/kirby-64-crystal-shards.jpg",
       "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/kirby-64-crystal-shards.zip\u0026title=Kirby%2064%3A%20The%20Crystal%20Shards",
-      "desc":  "Combinez deux pouvoirs à la fois avec Kirby pour retrouver les éclats de cristal.",
+      "desc":  "Play Kirby 64: The Crystal Shards (N64), a free platformer game for N64. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -6098,10 +6098,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  56845,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • F (Z) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/lego-racers-64.jpg",
       "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/lego-racers-64.zip\u0026title=LEGO%20Racers",
-      "desc":  "Construisez votre voiture en briques LEGO et défiez Rocket Racer sur des circuits colorés.",
+      "desc":  "Play LEGO Racers (N64), a free racing game for N64. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -6127,10 +6127,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  58368,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • F (Z) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/mario-kart-64.jpg",
       "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/mario-kart-64.zip\u0026title=Mario%20Kart%2064",
-      "desc":  "Le jeu de karting indémodable : 16 circuits cultes, objets et dérapages turbo.",
+      "desc":  "Play Mario Kart 64 (N64), a free racing game for N64. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -6156,10 +6156,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  59891,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • F (Z) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/mario-odyssey-64.jpg",
       "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/mario-odyssey-64.zip\u0026title=Mario%20Odyssey%2064",
-      "desc":  "Rom-hack ambitieux inspiré de Super Mario Odyssey sur le moteur de Super Mario 64.",
+      "desc":  "Play Mario Odyssey 64 (N64), a free platformer game for N64. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -6185,7 +6185,7 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  61414,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • F (Z) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/mario-tennis-64.jpg",
       "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/mario-tennis-64.zip\u0026title=Mario%20Tennis",
       "desc":  "Matchs de tennis arcade nerveux avec Mario, Luigi, Peach et Waluigi.",
@@ -6214,10 +6214,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  62937,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • F (Z) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/san-francisco-rush-64.jpg",
       "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/san-francisco-rush-64.zip\u0026title=San%20Francisco%20Rush",
-      "desc":  "Courses urbaines à toute allure dans les rues vallonnées de San Francisco.",
+      "desc":  "Play San Francisco Rush (N64), a free racing game for N64. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -6243,7 +6243,7 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  64460,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • F (Z) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/shadows-of-eudoria-64.jpg",
       "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/shadows-of-eudoria-64.zip\u0026title=Shadows%20of%20Eudoria",
       "desc":  "Aventure et exploration 3D originale sur Nintendo 64 dans les terres d\u0027Eudoria.",
@@ -6272,10 +6272,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  65983,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • F (Z) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/star-wars-shadows-of-the-empire-64.jpg",
       "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/star-wars-shadows-of-the-empire-64.zip\u0026title=Star%20Wars%3A%20Shadows%20of%20the%20Empire",
-      "desc":  "Incarnez Dash Rendar entre batailles sur Hoth, poursuites en speeder et duels.",
+      "desc":  "Play Star Wars: Shadows of the Empire (N64), a free action game for N64. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -6301,10 +6301,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  67506,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • F (Z) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/super-smash-bros-64.jpg",
       "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/super-smash-bros-64.zip\u0026title=Super%20Smash%20Bros.",
-      "desc":  "Le premier affrontement culte réunissant Mario, Link, Pikachu, Samus et Fox.",
+      "desc":  "Play Super Smash Bros. (N64), a free fighting game for N64. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -6330,10 +6330,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  69029,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • F (Z) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/toy-story-2-64.jpg",
       "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/toy-story-2-64.zip\u0026title=Toy%20Story%202%3A%20Buzz%20Lightyear%20to%20the%20Rescue!",
-      "desc":  "Explorez la maison d\u0027Andy et Al\u0027s Toy Barn en 3D avec Buzz l\u0027Éclair.",
+      "desc":  "Play Toy Story 2: Buzz Lightyear to the Rescue! (N64), a free platformer game for N64. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -6359,7 +6359,7 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  70552,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • F (Z) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/turok-dinosaur-hunter-64.jpg",
       "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/turok-dinosaur-hunter-64.zip\u0026title=Turok%3A%20Dinosaur%20Hunter",
       "desc":  "Traquez dinosaures et cyborgs dans des jungles 3D remplies de secrets.",
@@ -6388,10 +6388,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  72075,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • F (Z) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/wave-race-64.jpg",
       "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/wave-race-64.zip\u0026title=Wave%20Race%2064",
-      "desc":  "Courses de jet-ski réalistes sur des vagues dynamiques.",
+      "desc":  "Play Wave Race 64 (N64), a free racing game for N64. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -6417,7 +6417,7 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  73598,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • F (Z) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/wcw-nwo-revenge-64.jpg",
       "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/wcw-nwo-revenge-64.zip\u0026title=WCW%2FnWo%20Revenge",
       "desc":  "Le classique du catch arcade sur Nintendo 64 avec prises spectaculaires.",
@@ -6446,10 +6446,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  75121,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • F (Z) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • F (Z) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/yoshis-story-64.jpg",
       "playableUrl":  "/emulator/player.html?core=n64\u0026rom=/roms/yoshis-story-64.zip\u0026title=Yoshi\u0027s%20Story",
-      "desc":  "Aventure colorée façon livre illustré : guidez les Yoshis et mangez les 30 fruits.",
+      "desc":  "Play Yoshi's Story (N64), a free platformer game for N64. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -14305,10 +14305,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  21389,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/actraiser-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/actraiser-snes.zip\u0026title=ActRaiser",
-      "desc":  "Classique Super Nintendo (ActRaiser) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play ActRaiser (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -14334,10 +14334,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  21778,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/actraiser-2-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/actraiser-2-snes.zip\u0026title=ActRaiser%202",
-      "desc":  "Classique Super Nintendo (ActRaiser 2) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play ActRaiser 2 (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -14363,10 +14363,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  22167,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/adventures-of-batman-robin-the-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/adventures-of-batman-robin-the-snes.zip\u0026title=Adventures%20of%20Batman%20%26%20Robin%2C%20The",
-      "desc":  "Classique Super Nintendo (Adventures of Batman \u0026 Robin, The) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Adventures of Batman & Robin, The (SNES), a free action / adventure game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -14392,10 +14392,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  22556,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/aero-fighters-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/aero-fighters-snes.zip\u0026title=Aero%20Fighters",
-      "desc":  "Classique Super Nintendo (Aero Fighters) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Aero Fighters (SNES), a free fighting game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -14421,10 +14421,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  22945,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/aerobiz-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/aerobiz-snes.zip\u0026title=Aerobiz",
-      "desc":  "Classique Super Nintendo (Aerobiz) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Aerobiz (SNES), a free shooter game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -14450,10 +14450,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  23334,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/aerobiz-supersonic-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/aerobiz-supersonic-snes.zip\u0026title=Aerobiz%20Supersonic",
-      "desc":  "Classique Super Nintendo (Aerobiz Supersonic) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Aerobiz Supersonic (SNES), a free shooter game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -14479,10 +14479,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  23723,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/aladdin-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/aladdin-snes.zip\u0026title=Aladdin",
-      "desc":  "Classique Super Nintendo (Aladdin) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Aladdin (SNES), a free platformer game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -14508,10 +14508,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  24112,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/alien-3-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/alien-3-snes.zip\u0026title=Alien%203",
-      "desc":  "Classique Super Nintendo (Alien 3) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Alien 3 (SNES), a free action / adventure game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -14537,10 +14537,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  24501,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/alien-vs-predator-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/alien-vs-predator-snes.zip\u0026title=Alien%20vs%20Predator",
-      "desc":  "Classique Super Nintendo (Alien vs Predator) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Alien vs Predator (SNES), a free action / adventure game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -14566,10 +14566,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  24890,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/amazing-spider-man-the-lethal-foes-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/amazing-spider-man-the-lethal-foes-snes.zip\u0026title=Amazing%20Spider-Man%2C%20The%20-%20Lethal%20Foes",
-      "desc":  "Classique Super Nintendo (Amazing Spider-Man, The - Lethal Foes) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Amazing Spider-Man, The - Lethal Foes (SNES), a free action / adventure game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -14595,10 +14595,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  25279,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/american-tail-an-fievel-goes-west-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/american-tail-an-fievel-goes-west-snes.zip\u0026title=American%20Tail%2C%20An%20-%20Fievel%20Goes%20West",
-      "desc":  "Classique Super Nintendo (American Tail, An - Fievel Goes West) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play American Tail, An - Fievel Goes West (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -14624,10 +14624,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  25668,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/animaniacs-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/animaniacs-snes.zip\u0026title=Animaniacs",
-      "desc":  "Classique Super Nintendo (Animaniacs) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Animaniacs (SNES), a free platformer game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -14653,10 +14653,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  26057,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/arcana-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/arcana-snes.zip\u0026title=Arcana",
-      "desc":  "Classique Super Nintendo (Arcana) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Arcana (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -14682,10 +14682,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  26446,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/ardy-lightfoot-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/ardy-lightfoot-snes.zip\u0026title=Ardy%20Lightfoot",
-      "desc":  "Classique Super Nintendo (Ardy Lightfoot) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Ardy Lightfoot (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -14711,10 +14711,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  26835,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/arkanoid-doh-it-again-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/arkanoid-doh-it-again-snes.zip\u0026title=Arkanoid%20-%20Doh%20It%20Again",
-      "desc":  "Classique Super Nintendo (Arkanoid - Doh It Again) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Arkanoid - Doh It Again (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -14740,10 +14740,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  27224,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/axelay-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/axelay-snes.zip\u0026title=Axelay",
-      "desc":  "Classique Super Nintendo (Axelay) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Axelay (SNES), a free shooter game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -14769,10 +14769,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  27613,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/bahamut-lagoon-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/bahamut-lagoon-snes.zip\u0026title=Bahamut%20Lagoon",
-      "desc":  "Classique Super Nintendo (Bahamut Lagoon) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Bahamut Lagoon (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -14798,10 +14798,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  28002,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/bass-masters-classic-pro-edition-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/bass-masters-classic-pro-edition-snes.zip\u0026title=BASS%20Masters%20Classic%20-%20Pro%20Edition",
-      "desc":  "Classique Super Nintendo (BASS Masters Classic - Pro Edition) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play BASS Masters Classic - Pro Edition (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -14827,10 +14827,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  28391,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/bassin-s-black-bass-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/bassin-s-black-bass-snes.zip\u0026title=Bassin\u0027s%20Black%20Bass",
-      "desc":  "Classique Super Nintendo (Bassin\u0027s Black Bass) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Bassin's Black Bass (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -14856,10 +14856,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  28780,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/batman-returns-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/batman-returns-snes.zip\u0026title=Batman%20Returns",
-      "desc":  "Classique Super Nintendo (Batman Returns) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Batman Returns (SNES), a free action / adventure game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -14885,10 +14885,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  29169,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/best-of-the-best-championship-karate-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/best-of-the-best-championship-karate-snes.zip\u0026title=Best%20of%20the%20Best%20-%20Championship%20Karate",
-      "desc":  "Classique Super Nintendo (Best of the Best - Championship Karate) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Best of the Best - Championship Karate (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -14914,10 +14914,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  29558,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/biker-mice-from-mars-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/biker-mice-from-mars-snes.zip\u0026title=Biker%20Mice%20from%20Mars",
-      "desc":  "Classique Super Nintendo (Biker Mice from Mars) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Biker Mice from Mars (SNES), a free racing game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -14943,10 +14943,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  29947,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/biometal-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/biometal-snes.zip\u0026title=BioMetal",
-      "desc":  "Classique Super Nintendo (BioMetal) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play BioMetal (SNES), a free action / adventure game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -14972,10 +14972,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  30336,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/blackthorne-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/blackthorne-snes.zip\u0026title=Blackthorne",
-      "desc":  "Classique Super Nintendo (Blackthorne) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Blackthorne (SNES), a free platformer game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -15001,10 +15001,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  30725,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/blazeon-the-bio-cyborg-challenge-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/blazeon-the-bio-cyborg-challenge-snes.zip\u0026title=BlaZeon%20-%20The%20Bio-Cyborg%20Challenge",
-      "desc":  "Classique Super Nintendo (BlaZeon - The Bio-Cyborg Challenge) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play BlaZeon - The Bio-Cyborg Challenge (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -15030,10 +15030,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  31114,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/bonkers-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/bonkers-snes.zip\u0026title=Bonkers",
-      "desc":  "Classique Super Nintendo (Bonkers) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Bonkers (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -15059,10 +15059,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  31503,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/boxing-legends-of-the-ring-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/boxing-legends-of-the-ring-snes.zip\u0026title=Boxing%20Legends%20of%20the%20Ring",
-      "desc":  "Classique Super Nintendo (Boxing Legends of the Ring) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Boxing Legends of the Ring (SNES), a free fighting game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -15088,10 +15088,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  31892,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/brain-lord-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/brain-lord-snes.zip\u0026title=Brain%20Lord",
-      "desc":  "Classique Super Nintendo (Brain Lord) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Brain Lord (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -15117,10 +15117,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  32281,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/breath-of-fire-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/breath-of-fire-snes.zip\u0026title=Breath%20of%20Fire",
-      "desc":  "Classique Super Nintendo (Breath of Fire) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Breath of Fire (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -15146,10 +15146,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  32670,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/breath-of-fire-ii-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/breath-of-fire-ii-snes.zip\u0026title=Breath%20of%20Fire%20II",
-      "desc":  "Classique Super Nintendo (Breath of Fire II) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Breath of Fire II (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -15175,10 +15175,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  33059,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/bugs-bunny-rabbit-rampage-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/bugs-bunny-rabbit-rampage-snes.zip\u0026title=Bugs%20Bunny%20-%20Rabbit%20Rampage",
-      "desc":  "Classique Super Nintendo (Bugs Bunny - Rabbit Rampage) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Bugs Bunny - Rabbit Rampage (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -15204,10 +15204,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  33448,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/bust-a-move-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/bust-a-move-snes.zip\u0026title=Bust-A-Move",
-      "desc":  "Classique Super Nintendo (Bust-A-Move) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Bust-A-Move (SNES), a free puzzle game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -15233,10 +15233,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  33837,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/cacoma-knight-in-bizyland-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/cacoma-knight-in-bizyland-snes.zip\u0026title=Cacoma%20Knight%20in%20Bizyland",
-      "desc":  "Classique Super Nintendo (Cacoma Knight in Bizyland) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Cacoma Knight in Bizyland (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -15262,10 +15262,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  34226,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/cannon-fodder-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/cannon-fodder-snes.zip\u0026title=Cannon%20Fodder",
-      "desc":  "Classique Super Nintendo (Cannon Fodder) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Cannon Fodder (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -15291,10 +15291,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  34615,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/castlevania-dracula-x-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/castlevania-dracula-x-snes.zip\u0026title=Castlevania%20-%20Dracula%20X",
-      "desc":  "Classique Super Nintendo (Castlevania - Dracula X) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Castlevania - Dracula X (SNES), a free platformer game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -15320,10 +15320,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  35004,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/choplifter-iii-rescue-survive-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/choplifter-iii-rescue-survive-snes.zip\u0026title=Choplifter%20III%20-%20Rescue-Survive",
-      "desc":  "Classique Super Nintendo (Choplifter III - Rescue-Survive) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Choplifter III - Rescue-Survive (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -15349,10 +15349,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  35393,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/chrono-trigger-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/chrono-trigger-snes.zip\u0026title=Chrono%20Trigger",
-      "desc":  "Classique Super Nintendo (Chrono Trigger) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Chrono Trigger (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -15378,10 +15378,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  35782,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/chuck-rock-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/chuck-rock-snes.zip\u0026title=Chuck%20Rock",
-      "desc":  "Classique Super Nintendo (Chuck Rock) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Chuck Rock (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -15407,10 +15407,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  36171,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/clock-tower-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/clock-tower-snes.zip\u0026title=Clock%20Tower",
-      "desc":  "Classique Super Nintendo (Clock Tower) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Clock Tower (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -15436,10 +15436,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  36560,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/clue-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/clue-snes.zip\u0026title=Clue",
-      "desc":  "Classique Super Nintendo (Clue) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Clue (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -15465,10 +15465,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  36949,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/contra-iii-the-alien-wars-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/contra-iii-the-alien-wars-snes.zip\u0026title=Contra%20III%20-%20The%20Alien%20Wars",
-      "desc":  "Classique Super Nintendo (Contra III - The Alien Wars) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Contra III - The Alien Wars (SNES), a free shooter game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -15494,10 +15494,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  37338,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/cool-spot-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/cool-spot-snes.zip\u0026title=Cool%20Spot",
-      "desc":  "Classique Super Nintendo (Cool Spot) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Cool Spot (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -15523,10 +15523,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  37727,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/cybernator-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/cybernator-snes.zip\u0026title=Cybernator",
-      "desc":  "Classique Super Nintendo (Cybernator) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Cybernator (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -15552,10 +15552,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  38116,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/daffy-duck-the-marvin-missions-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/daffy-duck-the-marvin-missions-snes.zip\u0026title=Daffy%20Duck%20-%20The%20Marvin%20Missions",
-      "desc":  "Classique Super Nintendo (Daffy Duck - The Marvin Missions) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Daffy Duck - The Marvin Missions (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -15581,10 +15581,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  38505,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/death-and-return-of-superman-the-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/death-and-return-of-superman-the-snes.zip\u0026title=Death%20and%20Return%20of%20Superman%2C%20The",
-      "desc":  "Classique Super Nintendo (Death and Return of Superman, The) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Death and Return of Superman, The (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -15610,10 +15610,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  38894,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/demon-s-crest-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/demon-s-crest-snes.zip\u0026title=Demon\u0027s%20Crest",
-      "desc":  "Classique Super Nintendo (Demon\u0027s Crest) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Demon's Crest (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -15639,10 +15639,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  39283,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/donkey-kong-country-2-diddy-s-kong-quest-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/donkey-kong-country-2-diddy-s-kong-quest-snes.zip\u0026title=Donkey%20Kong%20Country%202%20-%20Diddy\u0027s%20Kong%20Quest",
-      "desc":  "Classique Super Nintendo (Donkey Kong Country 2 - Diddy\u0027s Kong Quest) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Donkey Kong Country 2 - Diddy's Kong Quest (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -15668,10 +15668,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  39672,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/donkey-kong-country-3-dixie-kong-s-double-trouble-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/donkey-kong-country-3-dixie-kong-s-double-trouble-snes.zip\u0026title=Donkey%20Kong%20Country%203%20-%20Dixie%20Kong\u0027s%20Double%20Trouble!",
-      "desc":  "Classique Super Nintendo (Donkey Kong Country 3 - Dixie Kong\u0027s Double Trouble!) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Donkey Kong Country 3 - Dixie Kong's Double Trouble! (SNES), a free platformer game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -15697,10 +15697,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  40061,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/dragon-ball-z-hyper-dimension-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/dragon-ball-z-hyper-dimension-snes.zip\u0026title=Dragon%20Ball%20Z%20-%20Hyper%20Dimension",
-      "desc":  "Classique Super Nintendo (Dragon Ball Z - Hyper Dimension) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Dragon Ball Z - Hyper Dimension (SNES), a free fighting game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -15726,10 +15726,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  40450,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/dragon-ball-z-la-legende-saien-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/dragon-ball-z-la-legende-saien-snes.zip\u0026title=Dragon%20Ball%20Z%20-%20La%20Legende%20Saien",
-      "desc":  "Classique Super Nintendo (Dragon Ball Z - La Legende Saien) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Dragon Ball Z - La Legende Saien (SNES), a free fighting game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -15755,10 +15755,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  40839,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/dragon-ball-z-super-saiya-densetsu-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/dragon-ball-z-super-saiya-densetsu-snes.zip\u0026title=Dragon%20Ball%20Z%20-%20Super%20Saiya%20Densetsu",
-      "desc":  "Classique Super Nintendo (Dragon Ball Z - Super Saiya Densetsu) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Dragon Ball Z - Super Saiya Densetsu (SNES), a free fighting game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -15784,10 +15784,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  41228,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/dragon-quest-i-ii-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/dragon-quest-i-ii-snes.zip\u0026title=Dragon%20Quest%20I%20%26%20II",
-      "desc":  "Classique Super Nintendo (Dragon Quest I \u0026 II) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Dragon Quest I & II (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -15813,10 +15813,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  41617,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/dragon-quest-iii-and-into-the-legend-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/dragon-quest-iii-and-into-the-legend-snes.zip\u0026title=Dragon%20Quest%20III%20-%20And%20into%20the%20Legend...",
-      "desc":  "Classique Super Nintendo (Dragon Quest III - And into the Legend...) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Dragon Quest III - And into the Legend... (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -15842,10 +15842,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  42006,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/dragon-quest-v-tenkuu-no-hanayome-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/dragon-quest-v-tenkuu-no-hanayome-snes.zip\u0026title=Dragon%20Quest%20V%20-%20Tenkuu%20no%20Hanayome",
-      "desc":  "Classique Super Nintendo (Dragon Quest V - Tenkuu no Hanayome) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Dragon Quest V - Tenkuu no Hanayome (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -15871,10 +15871,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  42395,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/dragon-quest-vi-realms-of-revelation-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/dragon-quest-vi-realms-of-revelation-snes.zip\u0026title=Dragon%20Quest%20VI%20-%20Realms%20of%20Revelation",
-      "desc":  "Classique Super Nintendo (Dragon Quest VI - Realms of Revelation) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Dragon Quest VI - Realms of Revelation (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -15900,10 +15900,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  42784,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/dragon-view-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/dragon-view-snes.zip\u0026title=Dragon%20View",
-      "desc":  "Classique Super Nintendo (Dragon View) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Dragon View (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -15929,10 +15929,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  43173,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/e-v-o-search-for-eden-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/e-v-o-search-for-eden-snes.zip\u0026title=E.V.O.%20-%20Search%20for%20Eden",
-      "desc":  "Classique Super Nintendo (E.V.O. - Search for Eden) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play E.V.O. - Search for Eden (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -15958,10 +15958,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  43562,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/earthbound-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/earthbound-snes.zip\u0026title=EarthBound",
-      "desc":  "Classique Super Nintendo (EarthBound) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play EarthBound (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -15987,10 +15987,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  43951,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/earthworm-jim-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/earthworm-jim-snes.zip\u0026title=Earthworm%20Jim",
-      "desc":  "Classique Super Nintendo (Earthworm Jim) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Earthworm Jim (SNES), a free platformer game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -16016,10 +16016,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  44340,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/earthworm-jim-2-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/earthworm-jim-2-snes.zip\u0026title=Earthworm%20Jim%202",
-      "desc":  "Classique Super Nintendo (Earthworm Jim 2) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Earthworm Jim 2 (SNES), a free platformer game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -16045,10 +16045,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  44729,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/faceball-2000-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/faceball-2000-snes.zip\u0026title=Faceball%202000",
-      "desc":  "Classique Super Nintendo (Faceball 2000) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Faceball 2000 (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -16074,10 +16074,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  45118,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/fatal-fury-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/fatal-fury-snes.zip\u0026title=Fatal%20Fury",
-      "desc":  "Classique Super Nintendo (Fatal Fury) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Fatal Fury (SNES), a free fighting game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -16103,10 +16103,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  45507,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/fatal-fury-2-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/fatal-fury-2-snes.zip\u0026title=Fatal%20Fury%202",
-      "desc":  "Classique Super Nintendo (Fatal Fury 2) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Fatal Fury 2 (SNES), a free fighting game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -16132,10 +16132,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  45896,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/fatal-fury-special-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/fatal-fury-special-snes.zip\u0026title=Fatal%20Fury%20Special",
-      "desc":  "Classique Super Nintendo (Fatal Fury Special) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Fatal Fury Special (SNES), a free fighting game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -16161,10 +16161,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  46285,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/final-fantasy-mystic-quest-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/final-fantasy-mystic-quest-snes.zip\u0026title=Final%20Fantasy%20-%20Mystic%20Quest",
-      "desc":  "Classique Super Nintendo (Final Fantasy - Mystic Quest) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Final Fantasy - Mystic Quest (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -16190,10 +16190,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  46674,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/final-fantasy-ii-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/final-fantasy-ii-snes.zip\u0026title=Final%20Fantasy%20II",
-      "desc":  "Classique Super Nintendo (Final Fantasy II) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Final Fantasy II (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -16219,10 +16219,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  47063,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/final-fantasy-iii-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/final-fantasy-iii-snes.zip\u0026title=Final%20Fantasy%20III",
-      "desc":  "Classique Super Nintendo (Final Fantasy III) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Final Fantasy III (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -16248,10 +16248,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  47452,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/final-fantasy-v-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/final-fantasy-v-snes.zip\u0026title=Final%20Fantasy%20V",
-      "desc":  "Classique Super Nintendo (Final Fantasy V) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Final Fantasy V (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -16277,10 +16277,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  47841,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/fire-emblem-mystery-of-the-emblem-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/fire-emblem-mystery-of-the-emblem-snes.zip\u0026title=Fire%20Emblem%20-%20Mystery%20of%20the%20Emblem",
-      "desc":  "Classique Super Nintendo (Fire Emblem - Mystery of the Emblem) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Fire Emblem - Mystery of the Emblem (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -16306,10 +16306,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  48230,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/fire-emblem-seisen-no-keifu-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/fire-emblem-seisen-no-keifu-snes.zip\u0026title=Fire%20Emblem%20-%20Seisen%20no%20Keifu",
-      "desc":  "Classique Super Nintendo (Fire Emblem - Seisen no Keifu) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Fire Emblem - Seisen no Keifu (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -16335,10 +16335,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  48619,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/fire-emblem-thracia-776-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/fire-emblem-thracia-776-snes.zip\u0026title=Fire%20Emblem%20-%20Thracia%20776",
-      "desc":  "Classique Super Nintendo (Fire Emblem - Thracia 776) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Fire Emblem - Thracia 776 (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -16364,10 +16364,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  49008,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/firemen-the-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/firemen-the-snes.zip\u0026title=Firemen%2C%20The",
-      "desc":  "Classique Super Nintendo (Firemen, The) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Firemen, The (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -16393,10 +16393,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  49397,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/firepower-2000-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/firepower-2000-snes.zip\u0026title=Firepower%202000",
-      "desc":  "Classique Super Nintendo (Firepower 2000) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Firepower 2000 (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -16422,10 +16422,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  49786,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/firestriker-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/firestriker-snes.zip\u0026title=FireStriker",
-      "desc":  "Classique Super Nintendo (FireStriker) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play FireStriker (SNES), a free shooter game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -16451,10 +16451,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  50175,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/first-samurai-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/first-samurai-snes.zip\u0026title=First%20Samurai",
-      "desc":  "Classique Super Nintendo (First Samurai) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play First Samurai (SNES), a free fighting game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -16480,10 +16480,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  50564,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/flashback-the-quest-for-identity-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/flashback-the-quest-for-identity-snes.zip\u0026title=Flashback%20-%20The%20Quest%20for%20Identity",
-      "desc":  "Classique Super Nintendo (Flashback - The Quest for Identity) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Flashback - The Quest for Identity (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -16509,10 +16509,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  50953,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/flintstones-the-the-treasure-of-sierra-madrock-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/flintstones-the-the-treasure-of-sierra-madrock-snes.zip\u0026title=Flintstones%2C%20The%20-%20The%20Treasure%20of%20Sierra%20Madrock",
-      "desc":  "Classique Super Nintendo (Flintstones, The - The Treasure of Sierra Madrock) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Flintstones, The - The Treasure of Sierra Madrock (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -16538,10 +16538,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  51342,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/front-mission-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/front-mission-snes.zip\u0026title=Front%20Mission",
-      "desc":  "Classique Super Nintendo (Front Mission) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Front Mission (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -16567,10 +16567,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  51731,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/front-mission-series-gun-hazard-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/front-mission-series-gun-hazard-snes.zip\u0026title=Front%20Mission%20Series%20-%20Gun%20Hazard",
-      "desc":  "Classique Super Nintendo (Front Mission Series - Gun Hazard) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Front Mission Series - Gun Hazard (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -16596,10 +16596,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  52120,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/f-zero-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/f-zero-snes.zip\u0026title=F-Zero",
-      "desc":  "Classique Super Nintendo (F-Zero) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play F-Zero (SNES), a free racing game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -16625,10 +16625,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  52509,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/ganpuru-gunman-s-proof-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/ganpuru-gunman-s-proof-snes.zip\u0026title=Ganpuru%20-%20Gunman\u0027s%20Proof",
-      "desc":  "Classique Super Nintendo (Ganpuru - Gunman\u0027s Proof) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Ganpuru - Gunman's Proof (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -16654,10 +16654,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  52898,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/gemfire-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/gemfire-snes.zip\u0026title=Gemfire",
-      "desc":  "Classique Super Nintendo (Gemfire) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Gemfire (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -16683,10 +16683,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  53287,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/genghis-khan-ii-clan-of-the-gray-wolf-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/genghis-khan-ii-clan-of-the-gray-wolf-snes.zip\u0026title=Genghis%20Khan%20II%20-%20Clan%20of%20the%20Gray%20Wolf",
-      "desc":  "Classique Super Nintendo (Genghis Khan II - Clan of the Gray Wolf) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Genghis Khan II - Clan of the Gray Wolf (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -16712,10 +16712,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  53676,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/go-for-it-goemon-the-twinkling-journey-the-reason-i-became-a-dancer-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/go-for-it-goemon-the-twinkling-journey-the-reason-i-became-a-dancer-snes.zip\u0026title=Go%20for%20it!%20Goemon%20-%20The%20Twinkling%20Journey%20-%20The%20Reason%20I%20became%20a%20Dancer",
-      "desc":  "Classique Super Nintendo (Go for it! Goemon - The Twinkling Journey - The Reason I became a Dancer) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Go for it! Goemon - The Twinkling Journey - The Reason I became a Dancer (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -16741,10 +16741,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  54065,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/go-for-it-goemon-2-the-strange-general-mcguinness-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/go-for-it-goemon-2-the-strange-general-mcguinness-snes.zip\u0026title=Go%20for%20it!%20Goemon%202%20-%20The%20Strange%20General%20McGuinness",
-      "desc":  "Classique Super Nintendo (Go for it! Goemon 2 - The Strange General McGuinness) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Go for it! Goemon 2 - The Strange General McGuinness (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -16770,10 +16770,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  54454,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/go-for-it-goemon-3-the-mecha-leg-hold-of-jurokube-shishi-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/go-for-it-goemon-3-the-mecha-leg-hold-of-jurokube-shishi-snes.zip\u0026title=Go%20for%20it!%20Goemon%203%20-%20The%20Mecha%20Leg%20Hold%20of%20Jurokube%20Shishi",
-      "desc":  "Classique Super Nintendo (Go for it! Goemon 3 - The Mecha Leg Hold of Jurokube Shishi) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Go for it! Goemon 3 - The Mecha Leg Hold of Jurokube Shishi (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -16799,10 +16799,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  54843,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/gokujou-parodius-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/gokujou-parodius-snes.zip\u0026title=Gokujou%20Parodius",
-      "desc":  "Classique Super Nintendo (Gokujou Parodius) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Gokujou Parodius (SNES), a free shooter game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -16828,10 +16828,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  55232,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/goof-troop-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/goof-troop-snes.zip\u0026title=Goof%20Troop",
-      "desc":  "Classique Super Nintendo (Goof Troop) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Goof Troop (SNES), a free platformer game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -16857,10 +16857,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  55621,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/gradius-iii-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/gradius-iii-snes.zip\u0026title=Gradius%20III",
-      "desc":  "Classique Super Nintendo (Gradius III) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Gradius III (SNES), a free shooter game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -16886,10 +16886,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  56010,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/great-circus-mystery-starring-mickey-minnie-the-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/great-circus-mystery-starring-mickey-minnie-the-snes.zip\u0026title=Great%20Circus%20Mystery%20Starring%20Mickey%20%26%20Minnie%2C%20The",
-      "desc":  "Classique Super Nintendo (Great Circus Mystery Starring Mickey \u0026 Minnie, The) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Great Circus Mystery Starring Mickey & Minnie, The (SNES), a free platformer game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -16915,10 +16915,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  56399,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/hagane-the-final-conflict-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/hagane-the-final-conflict-snes.zip\u0026title=Hagane%20-%20The%20Final%20Conflict",
-      "desc":  "Classique Super Nintendo (Hagane - The Final Conflict) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Hagane - The Final Conflict (SNES), a free sports game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -16944,10 +16944,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  56788,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/hammer-lock-wrestling-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/hammer-lock-wrestling-snes.zip\u0026title=Hammer%20Lock%20Wrestling",
-      "desc":  "Classique Super Nintendo (Hammer Lock Wrestling) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Hammer Lock Wrestling (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -16973,10 +16973,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  57177,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/harley-s-humongous-adventure-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/harley-s-humongous-adventure-snes.zip\u0026title=Harley\u0027s%20Humongous%20Adventure",
-      "desc":  "Classique Super Nintendo (Harley\u0027s Humongous Adventure) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Harley's Humongous Adventure (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -17002,10 +17002,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  57566,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/humans-the-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/humans-the-snes.zip\u0026title=Humans%2C%20The",
-      "desc":  "Classique Super Nintendo (Humans, The) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Humans, The (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -17031,10 +17031,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  57955,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/hyperzone-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/hyperzone-snes.zip\u0026title=HyperZone",
-      "desc":  "Classique Super Nintendo (HyperZone) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play HyperZone (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -17060,10 +17060,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  58344,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/illusion-of-gaia-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/illusion-of-gaia-snes.zip\u0026title=Illusion%20of%20Gaia",
-      "desc":  "Classique Super Nintendo (Illusion of Gaia) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Illusion of Gaia (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -17089,10 +17089,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  58733,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/indiana-jones-greatest-adventures-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/indiana-jones-greatest-adventures-snes.zip\u0026title=Indiana%20Jones\u0027%20Greatest%20Adventures",
-      "desc":  "Classique Super Nintendo (Indiana Jones\u0027 Greatest Adventures) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Indiana Jones' Greatest Adventures (SNES), a free action / adventure game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -17118,10 +17118,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  59122,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/inindo-way-of-the-ninja-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/inindo-way-of-the-ninja-snes.zip\u0026title=Inindo%20-%20Way%20of%20the%20Ninja",
-      "desc":  "Classique Super Nintendo (Inindo - Way of the Ninja) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Inindo - Way of the Ninja (SNES), a free action / adventure game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -17147,10 +17147,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  59511,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/inspector-gadget-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/inspector-gadget-snes.zip\u0026title=Inspector%20Gadget",
-      "desc":  "Classique Super Nintendo (Inspector Gadget) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Inspector Gadget (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -17176,10 +17176,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  59900,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/international-superstar-soccer-deluxe-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/international-superstar-soccer-deluxe-snes.zip\u0026title=International%20Superstar%20Soccer%20Deluxe",
-      "desc":  "Classique Super Nintendo (International Superstar Soccer Deluxe) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play International Superstar Soccer Deluxe (SNES), a free sports game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -17205,10 +17205,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  60289,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/jikkyou-oshaberi-parodius-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/jikkyou-oshaberi-parodius-snes.zip\u0026title=Jikkyou%20Oshaberi%20Parodius",
-      "desc":  "Classique Super Nintendo (Jikkyou Oshaberi Parodius) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Jikkyou Oshaberi Parodius (SNES), a free shooter game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -17234,10 +17234,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  60678,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/jim-lee-s-wildc-a-t-s-covert-action-teams-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/jim-lee-s-wildc-a-t-s-covert-action-teams-snes.zip\u0026title=Jim%20Lee\u0027s%20WildC.A.T.S%20-%20Covert-Action-Teams",
-      "desc":  "Classique Super Nintendo (Jim Lee\u0027s WildC.A.T.S - Covert-Action-Teams) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Jim Lee's WildC.A.T.S - Covert-Action-Teams (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -17263,10 +17263,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  61067,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/joe-mac-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/joe-mac-snes.zip\u0026title=Joe%20%26%20Mac",
-      "desc":  "Classique Super Nintendo (Joe \u0026 Mac) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Joe & Mac (SNES), a free platformer game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -17292,10 +17292,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  61456,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/joe-mac-2-lost-in-the-tropics-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/joe-mac-2-lost-in-the-tropics-snes.zip\u0026title=Joe%20%26%20Mac%202%20-%20Lost%20in%20the%20Tropics",
-      "desc":  "Classique Super Nintendo (Joe \u0026 Mac 2 - Lost in the Tropics) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Joe & Mac 2 - Lost in the Tropics (SNES), a free platformer game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -17321,10 +17321,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  61845,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/jungle-book-the-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/jungle-book-the-snes.zip\u0026title=Jungle%20Book%2C%20The",
-      "desc":  "Classique Super Nintendo (Jungle Book, The) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Jungle Book, The (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -17350,10 +17350,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  62234,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/jungle-strike-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/jungle-strike-snes.zip\u0026title=Jungle%20Strike",
-      "desc":  "Classique Super Nintendo (Jungle Strike) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Jungle Strike (SNES), a free shooter game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -17379,10 +17379,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  62623,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/jurassic-park-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/jurassic-park-snes.zip\u0026title=Jurassic%20Park",
-      "desc":  "Classique Super Nintendo (Jurassic Park) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Jurassic Park (SNES), a free action / adventure game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -17408,10 +17408,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  63012,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/ken-griffey-jr-s-winning-run-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/ken-griffey-jr-s-winning-run-snes.zip\u0026title=Ken%20Griffey%20Jr.\u0027s%20Winning%20Run",
-      "desc":  "Classique Super Nintendo (Ken Griffey Jr.\u0027s Winning Run) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Ken Griffey Jr.'s Winning Run (SNES), a free sports game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -17437,10 +17437,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  63401,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/kid-klown-in-crazy-chase-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/kid-klown-in-crazy-chase-snes.zip\u0026title=Kid%20Klown%20in%20Crazy%20Chase",
-      "desc":  "Classique Super Nintendo (Kid Klown in Crazy Chase) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Kid Klown in Crazy Chase (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -17466,10 +17466,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  63790,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/killer-instinct-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/killer-instinct-snes.zip\u0026title=Killer%20Instinct",
-      "desc":  "Classique Super Nintendo (Killer Instinct) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Killer Instinct (SNES), a free fighting game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -17495,10 +17495,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  64179,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/king-arthur-s-world-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/king-arthur-s-world-snes.zip\u0026title=King%20Arthur\u0027s%20World",
-      "desc":  "Classique Super Nintendo (King Arthur\u0027s World) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play King Arthur's World (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -17524,10 +17524,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  64568,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/king-of-demons-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/king-of-demons-snes.zip\u0026title=King%20of%20Demons",
-      "desc":  "Classique Super Nintendo (King of Demons) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play King of Demons (SNES), a free fighting game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -17553,10 +17553,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  64957,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/king-of-dragons-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/king-of-dragons-snes.zip\u0026title=King%20of%20Dragons",
-      "desc":  "Classique Super Nintendo (King of Dragons) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play King of Dragons (SNES), a free fighting game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -17582,10 +17582,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  65346,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/king-of-the-monsters-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/king-of-the-monsters-snes.zip\u0026title=King%20of%20the%20Monsters",
-      "desc":  "Classique Super Nintendo (King of the Monsters) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play King of the Monsters (SNES), a free fighting game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -17611,10 +17611,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  65735,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/king-of-the-monsters-2-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/king-of-the-monsters-2-snes.zip\u0026title=King%20of%20the%20Monsters%202",
-      "desc":  "Classique Super Nintendo (King of the Monsters 2) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play King of the Monsters 2 (SNES), a free fighting game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -17640,10 +17640,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  66124,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/kirby-super-star-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/kirby-super-star-snes.zip\u0026title=Kirby%20Super%20Star",
-      "desc":  "Classique Super Nintendo (Kirby Super Star) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Kirby Super Star (SNES), a free platformer game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -17669,10 +17669,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  66513,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/kirby-s-avalanche-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/kirby-s-avalanche-snes.zip\u0026title=Kirby\u0027s%20Avalanche",
-      "desc":  "Classique Super Nintendo (Kirby\u0027s Avalanche) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Kirby's Avalanche (SNES), a free puzzle game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -17698,10 +17698,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  66902,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/kirby-s-dream-course-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/kirby-s-dream-course-snes.zip\u0026title=Kirby\u0027s%20Dream%20Course",
-      "desc":  "Classique Super Nintendo (Kirby\u0027s Dream Course) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Kirby's Dream Course (SNES), a free platformer game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -17727,10 +17727,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  67291,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/kirby-s-dream-land-3-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/kirby-s-dream-land-3-snes.zip\u0026title=Kirby\u0027s%20Dream%20Land%203",
-      "desc":  "Classique Super Nintendo (Kirby\u0027s Dream Land 3) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Kirby's Dream Land 3 (SNES), a free platformer game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -17756,10 +17756,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  67680,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/knights-of-the-round-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/knights-of-the-round-snes.zip\u0026title=Knights%20of%20the%20Round",
-      "desc":  "Classique Super Nintendo (Knights of the Round) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Knights of the Round (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -17785,10 +17785,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  68069,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/legend-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/legend-snes.zip\u0026title=Legend",
-      "desc":  "Classique Super Nintendo (Legend) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Legend (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -17814,10 +17814,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  68458,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/legend-of-the-mystical-ninja-the-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/legend-of-the-mystical-ninja-the-snes.zip\u0026title=Legend%20of%20the%20Mystical%20Ninja%2C%20The",
-      "desc":  "Classique Super Nintendo (Legend of the Mystical Ninja, The) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Legend of the Mystical Ninja, The (SNES), a free action / adventure game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -17843,10 +17843,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  68847,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/legend-of-zelda-the-a-link-to-the-past-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/legend-of-zelda-the-a-link-to-the-past-snes.zip\u0026title=Legend%20of%20Zelda%2C%20The%20-%20A%20Link%20to%20the%20Past",
-      "desc":  "Classique Super Nintendo (Legend of Zelda, The - A Link to the Past) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Legend of Zelda, The - A Link to the Past (SNES), a free action / adventure game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -17872,10 +17872,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  69236,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/liberty-or-death-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/liberty-or-death-snes.zip\u0026title=Liberty%20or%20Death",
-      "desc":  "Classique Super Nintendo (Liberty or Death) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Liberty or Death (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -17901,10 +17901,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  69625,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/lion-king-the-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/lion-king-the-snes.zip\u0026title=Lion%20King%2C%20The",
-      "desc":  "Classique Super Nintendo (Lion King, The) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Lion King, The (SNES), a free platformer game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -17930,10 +17930,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  70014,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/live-a-live-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/live-a-live-snes.zip\u0026title=Live%20A%20Live",
-      "desc":  "Classique Super Nintendo (Live A Live) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Live A Live (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -17959,10 +17959,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  70403,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/lord-of-darkness-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/lord-of-darkness-snes.zip\u0026title=Lord%20of%20Darkness",
-      "desc":  "Classique Super Nintendo (Lord of Darkness) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Lord of Darkness (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -17988,10 +17988,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  70792,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/lost-vikings-2-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/lost-vikings-2-snes.zip\u0026title=Lost%20Vikings%202",
-      "desc":  "Classique Super Nintendo (Lost Vikings 2) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Lost Vikings 2 (SNES), a free puzzle game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -18017,10 +18017,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  71181,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/lost-vikings-the-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/lost-vikings-the-snes.zip\u0026title=Lost%20Vikings%2C%20The",
-      "desc":  "Classique Super Nintendo (Lost Vikings, The) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Lost Vikings, The (SNES), a free puzzle game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -18046,10 +18046,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  71570,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/lucky-luke-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/lucky-luke-snes.zip\u0026title=Lucky%20Luke",
-      "desc":  "Classique Super Nintendo (Lucky Luke) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Lucky Luke (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -18075,10 +18075,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  71959,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/lufia-the-fortress-of-doom-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/lufia-the-fortress-of-doom-snes.zip\u0026title=Lufia%20%26%20the%20Fortress%20of%20Doom",
-      "desc":  "Classique Super Nintendo (Lufia \u0026 the Fortress of Doom) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Lufia & the Fortress of Doom (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -18104,10 +18104,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  72348,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/lufia-ii-rise-of-the-sinistrals-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/lufia-ii-rise-of-the-sinistrals-snes.zip\u0026title=Lufia%20II%20-%20Rise%20of%20the%20Sinistrals",
-      "desc":  "Classique Super Nintendo (Lufia II - Rise of the Sinistrals) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Lufia II - Rise of the Sinistrals (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -18133,10 +18133,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  72737,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/madden-nfl-94-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/madden-nfl-94-snes.zip\u0026title=Madden%20NFL%20\u002794",
-      "desc":  "Classique Super Nintendo (Madden NFL \u002794) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Madden NFL '94 (SNES), a free sports game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -18162,10 +18162,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  73126,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/magic-sword-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/magic-sword-snes.zip\u0026title=Magic%20Sword",
-      "desc":  "Classique Super Nintendo (Magic Sword) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Magic Sword (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -18191,10 +18191,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  73515,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/magical-pop-n-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/magical-pop-n-snes.zip\u0026title=Magical%20Pop\u0027n",
-      "desc":  "Classique Super Nintendo (Magical Pop\u0027n) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Magical Pop'n (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -18220,10 +18220,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  73904,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/magical-quest-starring-mickey-mouse-the-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/magical-quest-starring-mickey-mouse-the-snes.zip\u0026title=Magical%20Quest%20Starring%20Mickey%20Mouse%2C%20The",
-      "desc":  "Classique Super Nintendo (Magical Quest Starring Mickey Mouse, The) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Magical Quest Starring Mickey Mouse, The (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -18249,10 +18249,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  74293,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/marvel-super-heroes-in-war-of-the-gems-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/marvel-super-heroes-in-war-of-the-gems-snes.zip\u0026title=Marvel%20Super%20Heroes%20in%20War%20of%20the%20Gems",
-      "desc":  "Classique Super Nintendo (Marvel Super Heroes in War of the Gems) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Marvel Super Heroes in War of the Gems (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -18278,10 +18278,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  74682,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/mask-the-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/mask-the-snes.zip\u0026title=Mask%2C%20The",
-      "desc":  "Classique Super Nintendo (Mask, The) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Mask, The (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -18307,10 +18307,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  75071,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/maui-mallard-in-cold-shadow-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/maui-mallard-in-cold-shadow-snes.zip\u0026title=Maui%20Mallard%20in%20Cold%20Shadow",
-      "desc":  "Classique Super Nintendo (Maui Mallard in Cold Shadow) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Maui Mallard in Cold Shadow (SNES), a free action / adventure game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -18336,10 +18336,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  75460,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/mega-man-7-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/mega-man-7-snes.zip\u0026title=Mega%20Man%207",
-      "desc":  "Classique Super Nintendo (Mega Man 7) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Mega Man 7 (SNES), a free platformer game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -18365,10 +18365,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  75849,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/mega-man-soccer-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/mega-man-soccer-snes.zip\u0026title=Mega%20Man%20Soccer",
-      "desc":  "Classique Super Nintendo (Mega Man Soccer) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Mega Man Soccer (SNES), a free sports game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -18394,10 +18394,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  76238,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/mega-man-x-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/mega-man-x-snes.zip\u0026title=Mega%20Man%20X",
-      "desc":  "Classique Super Nintendo (Mega Man X) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Mega Man X (SNES), a free platformer game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -18423,10 +18423,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  76627,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/mega-man-x2-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/mega-man-x2-snes.zip\u0026title=Mega%20Man%20X2",
-      "desc":  "Classique Super Nintendo (Mega Man X2) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Mega Man X2 (SNES), a free platformer game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -18452,10 +18452,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  77016,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/mega-man-x3-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/mega-man-x3-snes.zip\u0026title=Mega%20Man%20X3",
-      "desc":  "Classique Super Nintendo (Mega Man X3) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Mega Man X3 (SNES), a free platformer game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -18481,10 +18481,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  77405,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/metal-combat-falcon-s-revenge-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/metal-combat-falcon-s-revenge-snes.zip\u0026title=Metal%20Combat%20-%20Falcon\u0027s%20Revenge",
-      "desc":  "Classique Super Nintendo (Metal Combat - Falcon\u0027s Revenge) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Metal Combat - Falcon's Revenge (SNES), a free fighting game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -18510,10 +18510,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  77794,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/metal-marines-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/metal-marines-snes.zip\u0026title=Metal%20Marines",
-      "desc":  "Classique Super Nintendo (Metal Marines) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Metal Marines (SNES), a free action / adventure game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -18539,10 +18539,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  78183,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/metal-warriors-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/metal-warriors-snes.zip\u0026title=Metal%20Warriors",
-      "desc":  "Classique Super Nintendo (Metal Warriors) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Metal Warriors (SNES), a free action / adventure game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -18568,10 +18568,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  78572,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/mickey-mania-the-timeless-adventures-of-mickey-mouse-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/mickey-mania-the-timeless-adventures-of-mickey-mouse-snes.zip\u0026title=Mickey%20Mania%20-%20The%20Timeless%20Adventures%20of%20Mickey%20Mouse",
-      "desc":  "Classique Super Nintendo (Mickey Mania - The Timeless Adventures of Mickey Mouse) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Mickey Mania - The Timeless Adventures of Mickey Mouse (SNES), a free platformer game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -18597,10 +18597,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  78961,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/mickey-s-ultimate-challenge-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/mickey-s-ultimate-challenge-snes.zip\u0026title=Mickey\u0027s%20Ultimate%20Challenge",
-      "desc":  "Classique Super Nintendo (Mickey\u0027s Ultimate Challenge) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Mickey's Ultimate Challenge (SNES), a free platformer game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -18626,10 +18626,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  79350,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/might-and-magic-ii-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/might-and-magic-ii-snes.zip\u0026title=Might%20and%20Magic%20II",
-      "desc":  "Classique Super Nintendo (Might and Magic II) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Might and Magic II (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -18655,10 +18655,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  79739,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/might-and-magic-iii-isles-of-terra-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/might-and-magic-iii-isles-of-terra-snes.zip\u0026title=Might%20and%20Magic%20III%20-%20Isles%20of%20Terra",
-      "desc":  "Classique Super Nintendo (Might and Magic III - Isles of Terra) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Might and Magic III - Isles of Terra (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -18684,10 +18684,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  80128,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/mighty-morphin-power-rangers-the-fighting-edition-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/mighty-morphin-power-rangers-the-fighting-edition-snes.zip\u0026title=Mighty%20Morphin%20Power%20Rangers%20-%20The%20Fighting%20Edition",
-      "desc":  "Classique Super Nintendo (Mighty Morphin Power Rangers - The Fighting Edition) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Mighty Morphin Power Rangers - The Fighting Edition (SNES), a free fighting game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -18713,10 +18713,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  80517,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/mighty-morphin-power-rangers-the-movie-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/mighty-morphin-power-rangers-the-movie-snes.zip\u0026title=Mighty%20Morphin%20Power%20Rangers%20-%20The%20Movie",
-      "desc":  "Classique Super Nintendo (Mighty Morphin Power Rangers - The Movie) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Mighty Morphin Power Rangers - The Movie (SNES), a free fighting game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -18742,10 +18742,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  80906,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/mighty-morphin-power-rangers-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/mighty-morphin-power-rangers-snes.zip\u0026title=Mighty%20Morphin%20Power%20Rangers",
-      "desc":  "Classique Super Nintendo (Mighty Morphin Power Rangers) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Mighty Morphin Power Rangers (SNES), a free fighting game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -18771,10 +18771,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  81295,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/mobile-suit-gundam-wing-endless-duel-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/mobile-suit-gundam-wing-endless-duel-snes.zip\u0026title=Mobile%20Suit%20Gundam%20Wing%20-%20Endless%20Duel",
-      "desc":  "Classique Super Nintendo (Mobile Suit Gundam Wing - Endless Duel) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Mobile Suit Gundam Wing - Endless Duel (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -18800,10 +18800,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  81684,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/monopoly-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/monopoly-snes.zip\u0026title=Monopoly",
-      "desc":  "Classique Super Nintendo (Monopoly) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Monopoly (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -18829,10 +18829,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  82073,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/mortal-kombat-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/mortal-kombat-snes.zip\u0026title=Mortal%20Kombat",
-      "desc":  "Classique Super Nintendo (Mortal Kombat) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Mortal Kombat (SNES), a free fighting game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -18858,10 +18858,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  82462,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/mortal-kombat-ii-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/mortal-kombat-ii-snes.zip\u0026title=Mortal%20Kombat%20II",
-      "desc":  "Classique Super Nintendo (Mortal Kombat II) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Mortal Kombat II (SNES), a free fighting game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -18887,10 +18887,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  82851,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/musya-the-classic-japanese-tale-of-horror-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/musya-the-classic-japanese-tale-of-horror-snes.zip\u0026title=Musya%20-%20The%20Classic%20Japanese%20Tale%20of%20Horror",
-      "desc":  "Classique Super Nintendo (Musya - The Classic Japanese Tale of Horror) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Musya - The Classic Japanese Tale of Horror (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -18916,10 +18916,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  83240,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/mysterious-dungeon-2-shiren-the-wanderer-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/mysterious-dungeon-2-shiren-the-wanderer-snes.zip\u0026title=Mysterious%20Dungeon%202%20-%20Shiren%20the%20Wanderer",
-      "desc":  "Classique Super Nintendo (Mysterious Dungeon 2 - Shiren the Wanderer) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Mysterious Dungeon 2 - Shiren the Wanderer (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -18945,10 +18945,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  83629,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/nba-jam-tournament-edition-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/nba-jam-tournament-edition-snes.zip\u0026title=NBA%20Jam%20-%20Tournament%20Edition",
-      "desc":  "Classique Super Nintendo (NBA Jam - Tournament Edition) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play NBA Jam - Tournament Edition (SNES), a free sports game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -18974,10 +18974,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  84018,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/new-horizons-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/new-horizons-snes.zip\u0026title=New%20Horizons",
-      "desc":  "Classique Super Nintendo (New Horizons) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play New Horizons (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -19003,10 +19003,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  84407,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/nhl-94-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/nhl-94-snes.zip\u0026title=NHL%20\u002794",
-      "desc":  "Classique Super Nintendo (NHL \u002794) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play NHL '94 (SNES), a free sports game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -19032,10 +19032,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  84796,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/ninjawarriors-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/ninjawarriors-snes.zip\u0026title=Ninjawarriors",
-      "desc":  "Classique Super Nintendo (Ninjawarriors) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Ninjawarriors (SNES), a free action / adventure game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -19061,10 +19061,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  85185,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/nobunaga-s-ambition-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/nobunaga-s-ambition-snes.zip\u0026title=Nobunaga\u0027s%20Ambition",
-      "desc":  "Classique Super Nintendo (Nobunaga\u0027s Ambition) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Nobunaga's Ambition (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -19090,10 +19090,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  85574,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/nosferatu-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/nosferatu-snes.zip\u0026title=Nosferatu",
-      "desc":  "Classique Super Nintendo (Nosferatu) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Nosferatu (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -19119,10 +19119,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  85963,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/ogre-battle-the-march-of-the-black-queen-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/ogre-battle-the-march-of-the-black-queen-snes.zip\u0026title=Ogre%20Battle%20-%20The%20March%20of%20the%20Black%20Queen",
-      "desc":  "Classique Super Nintendo (Ogre Battle - The March of the Black Queen) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Ogre Battle - The March of the Black Queen (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -19148,10 +19148,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  86352,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/on-the-ball-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/on-the-ball-snes.zip\u0026title=On%20the%20Ball",
-      "desc":  "Classique Super Nintendo (On the Ball) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play On the Ball (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -19177,10 +19177,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  86741,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/operation-logic-bomb-the-ultimate-search-destroy-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/operation-logic-bomb-the-ultimate-search-destroy-snes.zip\u0026title=Operation%20Logic%20Bomb%20-%20The%20Ultimate%20Search%20%26%20Destroy",
-      "desc":  "Classique Super Nintendo (Operation Logic Bomb - The Ultimate Search \u0026 Destroy) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Operation Logic Bomb - The Ultimate Search & Destroy (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -19206,10 +19206,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  87130,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/out-of-this-world-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/out-of-this-world-snes.zip\u0026title=Out%20of%20This%20World",
-      "desc":  "Classique Super Nintendo (Out of This World) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Out of This World (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -19235,10 +19235,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  87519,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/p-t-o-pacific-theater-of-operations-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/p-t-o-pacific-theater-of-operations-snes.zip\u0026title=P.T.O.%20-%20Pacific%20Theater%20of%20Operations",
-      "desc":  "Classique Super Nintendo (P.T.O. - Pacific Theater of Operations) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play P.T.O. - Pacific Theater of Operations (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -19264,10 +19264,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  87908,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/p-t-o-ii-pacific-theater-of-operations-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/p-t-o-ii-pacific-theater-of-operations-snes.zip\u0026title=P.T.O.%20II%20-%20Pacific%20Theater%20of%20Operations",
-      "desc":  "Classique Super Nintendo (P.T.O. II - Pacific Theater of Operations) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play P.T.O. II - Pacific Theater of Operations (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -19293,10 +19293,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  88297,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/pac-man-2-the-new-adventures-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/pac-man-2-the-new-adventures-snes.zip\u0026title=Pac-Man%202%20-%20The%20New%20Adventures",
-      "desc":  "Classique Super Nintendo (Pac-Man 2 - The New Adventures) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Pac-Man 2 - The New Adventures (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -19322,10 +19322,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  88686,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/paladin-s-quest-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/paladin-s-quest-snes.zip\u0026title=Paladin\u0027s%20Quest",
-      "desc":  "Classique Super Nintendo (Paladin\u0027s Quest) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Paladin's Quest (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -19351,10 +19351,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  89075,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/parodius-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/parodius-snes.zip\u0026title=Parodius",
-      "desc":  "Classique Super Nintendo (Parodius) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Parodius (SNES), a free shooter game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -19380,10 +19380,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  89464,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/phalanx-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/phalanx-snes.zip\u0026title=Phalanx",
-      "desc":  "Classique Super Nintendo (Phalanx) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Phalanx (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -19409,10 +19409,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  89853,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/phantom-2040-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/phantom-2040-snes.zip\u0026title=Phantom%202040",
-      "desc":  "Classique Super Nintendo (Phantom 2040) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Phantom 2040 (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -19438,10 +19438,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  90242,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/pilotwings-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/pilotwings-snes.zip\u0026title=Pilotwings",
-      "desc":  "Classique Super Nintendo (Pilotwings) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Pilotwings (SNES), a free action / adventure game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -19467,10 +19467,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  90631,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/pinocchio-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/pinocchio-snes.zip\u0026title=Pinocchio",
-      "desc":  "Classique Super Nintendo (Pinocchio) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Pinocchio (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -19496,10 +19496,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  91020,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/plok-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/plok-snes.zip\u0026title=Plok",
-      "desc":  "Classique Super Nintendo (Plok) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Plok (SNES), a free platformer game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -19525,10 +19525,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  91409,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/pocky-rocky-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/pocky-rocky-snes.zip\u0026title=Pocky%20%26%20Rocky",
-      "desc":  "Classique Super Nintendo (Pocky \u0026 Rocky) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Pocky & Rocky (SNES), a free shooter game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -19554,10 +19554,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  91798,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/pocky-rocky-2-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/pocky-rocky-2-snes.zip\u0026title=Pocky%20%26%20Rocky%202",
-      "desc":  "Classique Super Nintendo (Pocky \u0026 Rocky 2) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Pocky & Rocky 2 (SNES), a free shooter game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -19583,10 +19583,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  92187,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/pop-n-twinbee-rainbow-bell-adventures-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/pop-n-twinbee-rainbow-bell-adventures-snes.zip\u0026title=Pop\u0027n%20TwinBee%20-%20Rainbow%20Bell%20Adventures",
-      "desc":  "Classique Super Nintendo (Pop\u0027n TwinBee - Rainbow Bell Adventures) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Pop'n TwinBee - Rainbow Bell Adventures (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -19612,10 +19612,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  92576,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/pop-n-twinbee-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/pop-n-twinbee-snes.zip\u0026title=Pop\u0027n%20TwinBee",
-      "desc":  "Classique Super Nintendo (Pop\u0027n TwinBee) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Pop'n TwinBee (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -19641,10 +19641,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  92965,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/populous-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/populous-snes.zip\u0026title=Populous",
-      "desc":  "Classique Super Nintendo (Populous) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Populous (SNES), a free action / adventure game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -19670,10 +19670,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  93354,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/populous-ii-trials-of-the-olympian-gods-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/populous-ii-trials-of-the-olympian-gods-snes.zip\u0026title=Populous%20II%20-%20Trials%20of%20the%20Olympian%20Gods",
-      "desc":  "Classique Super Nintendo (Populous II - Trials of the Olympian Gods) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Populous II - Trials of the Olympian Gods (SNES), a free action / adventure game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -19699,10 +19699,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  93743,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/prehistorik-man-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/prehistorik-man-snes.zip\u0026title=Prehistorik%20Man",
-      "desc":  "Classique Super Nintendo (Prehistorik Man) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Prehistorik Man (SNES), a free platformer game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -19728,10 +19728,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  94132,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/push-over-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/push-over-snes.zip\u0026title=Push-Over",
-      "desc":  "Classique Super Nintendo (Push-Over) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Push-Over (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -19757,10 +19757,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  94521,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/putty-squad-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/putty-squad-snes.zip\u0026title=Putty%20Squad",
-      "desc":  "Classique Super Nintendo (Putty Squad) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Putty Squad (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -19786,10 +19786,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  94910,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/radical-rex-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/radical-rex-snes.zip\u0026title=Radical%20Rex",
-      "desc":  "Classique Super Nintendo (Radical Rex) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Radical Rex (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -19815,10 +19815,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  95299,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/rampart-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/rampart-snes.zip\u0026title=Rampart",
-      "desc":  "Classique Super Nintendo (Rampart) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Rampart (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -19844,10 +19844,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  95688,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/rendering-ranger-r2-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/rendering-ranger-r2-snes.zip\u0026title=Rendering%20Ranger%20R2",
-      "desc":  "Classique Super Nintendo (Rendering Ranger R2) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Rendering Ranger R2 (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -19873,10 +19873,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  96077,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/riddick-bowe-boxing-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/riddick-bowe-boxing-snes.zip\u0026title=Riddick%20Bowe%20Boxing",
-      "desc":  "Classique Super Nintendo (Riddick Bowe Boxing) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Riddick Bowe Boxing (SNES), a free fighting game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -19902,10 +19902,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  96466,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/robocop-versus-the-terminator-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/robocop-versus-the-terminator-snes.zip\u0026title=RoboCop%20versus%20The%20Terminator",
-      "desc":  "Classique Super Nintendo (RoboCop versus The Terminator) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play RoboCop versus The Terminator (SNES), a free action / adventure game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -19931,10 +19931,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  96855,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/robotrek-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/robotrek-snes.zip\u0026title=Robotrek",
-      "desc":  "Classique Super Nintendo (Robotrek) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Robotrek (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -19960,10 +19960,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  97244,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/rock-n-roll-racing-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/rock-n-roll-racing-snes.zip\u0026title=Rock%20N\u0027%20Roll%20Racing",
-      "desc":  "Classique Super Nintendo (Rock N\u0027 Roll Racing) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Rock N' Roll Racing (SNES), a free racing game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -19989,10 +19989,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  97633,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/rockman-forte-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/rockman-forte-snes.zip\u0026title=Rockman%20%26%20Forte",
-      "desc":  "Classique Super Nintendo (Rockman \u0026 Forte) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Rockman & Forte (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -20018,10 +20018,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  98022,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/rocky-rodent-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/rocky-rodent-snes.zip\u0026title=Rocky%20Rodent",
-      "desc":  "Classique Super Nintendo (Rocky Rodent) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Rocky Rodent (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -20047,10 +20047,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  98411,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/romance-of-the-three-kingdoms-ii-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/romance-of-the-three-kingdoms-ii-snes.zip\u0026title=Romance%20of%20the%20Three%20Kingdoms%20II",
-      "desc":  "Classique Super Nintendo (Romance of the Three Kingdoms II) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Romance of the Three Kingdoms II (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -20076,10 +20076,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  98800,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/romance-of-the-three-kingdoms-iii-dragon-of-destiny-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/romance-of-the-three-kingdoms-iii-dragon-of-destiny-snes.zip\u0026title=Romance%20of%20the%20Three%20Kingdoms%20III%20-%20Dragon%20of%20Destiny",
-      "desc":  "Classique Super Nintendo (Romance of the Three Kingdoms III - Dragon of Destiny) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Romance of the Three Kingdoms III - Dragon of Destiny (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -20105,10 +20105,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  99189,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/romance-of-the-three-kingdoms-iv-wall-of-fire-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/romance-of-the-three-kingdoms-iv-wall-of-fire-snes.zip\u0026title=Romance%20of%20the%20Three%20Kingdoms%20IV%20-%20Wall%20of%20Fire",
-      "desc":  "Classique Super Nintendo (Romance of the Three Kingdoms IV - Wall of Fire) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Romance of the Three Kingdoms IV - Wall of Fire (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -20134,10 +20134,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  99578,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/r-type-iii-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/r-type-iii-snes.zip\u0026title=R-Type%20III",
-      "desc":  "Classique Super Nintendo (R-Type III) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play R-Type III (SNES), a free shooter game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -20163,10 +20163,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  99967,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/run-saber-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/run-saber-snes.zip\u0026title=Run%20Saber",
-      "desc":  "Classique Super Nintendo (Run Saber) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Run Saber (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -20192,10 +20192,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  100356,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/s-o-s-sink-or-swim-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/s-o-s-sink-or-swim-snes.zip\u0026title=S.O.S%20-%20Sink%20or%20Swim",
-      "desc":  "Classique Super Nintendo (S.O.S - Sink or Swim) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play S.O.S - Sink or Swim (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -20221,10 +20221,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  100745,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/saturday-night-slam-masters-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/saturday-night-slam-masters-snes.zip\u0026title=Saturday%20Night%20Slam%20Masters",
-      "desc":  "Classique Super Nintendo (Saturday Night Slam Masters) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Saturday Night Slam Masters (SNES), a free sports game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -20250,10 +20250,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  101134,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/scooby-doo-mystery-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/scooby-doo-mystery-snes.zip\u0026title=Scooby-Doo%20Mystery",
-      "desc":  "Classique Super Nintendo (Scooby-Doo Mystery) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Scooby-Doo Mystery (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -20279,10 +20279,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  101523,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/secret-of-evermore-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/secret-of-evermore-snes.zip\u0026title=Secret%20of%20Evermore",
-      "desc":  "Classique Super Nintendo (Secret of Evermore) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Secret of Evermore (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -20308,10 +20308,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  101912,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/secret-of-mana-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/secret-of-mana-snes.zip\u0026title=Secret%20of%20Mana",
-      "desc":  "Classique Super Nintendo (Secret of Mana) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Secret of Mana (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -20337,10 +20337,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  102301,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/shadowrun-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/shadowrun-snes.zip\u0026title=Shadowrun",
-      "desc":  "Classique Super Nintendo (Shadowrun) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Shadowrun (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -20366,10 +20366,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  102690,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/shanghai-ii-dragon-s-eye-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/shanghai-ii-dragon-s-eye-snes.zip\u0026title=Shanghai%20II%20-%20Dragon\u0027s%20Eye",
-      "desc":  "Classique Super Nintendo (Shanghai II - Dragon\u0027s Eye) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Shanghai II - Dragon's Eye (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -20395,10 +20395,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  103079,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/shien-s-revenge-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/shien-s-revenge-snes.zip\u0026title=Shien\u0027s%20Revenge",
-      "desc":  "Classique Super Nintendo (Shien\u0027s Revenge) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Shien's Revenge (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -20424,10 +20424,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  103468,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/shin-megami-tensei-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/shin-megami-tensei-snes.zip\u0026title=Shin%20Megami%20Tensei",
-      "desc":  "Classique Super Nintendo (Shin Megami Tensei) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Shin Megami Tensei (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -20453,10 +20453,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  103857,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/shin-megami-tensei-ii-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/shin-megami-tensei-ii-snes.zip\u0026title=Shin%20Megami%20Tensei%20II",
-      "desc":  "Classique Super Nintendo (Shin Megami Tensei II) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Shin Megami Tensei II (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -20482,10 +20482,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  104246,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/sid-meier-s-civilization-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/sid-meier-s-civilization-snes.zip\u0026title=Sid%20Meier\u0027s%20Civilization",
-      "desc":  "Classique Super Nintendo (Sid Meier\u0027s Civilization) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Sid Meier's Civilization (SNES), a free action / adventure game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -20511,10 +20511,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  104635,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/side-pocket-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/side-pocket-snes.zip\u0026title=Side%20Pocket",
-      "desc":  "Classique Super Nintendo (Side Pocket) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Side Pocket (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -20540,10 +20540,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  105024,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/simant-the-electronic-ant-colony-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/simant-the-electronic-ant-colony-snes.zip\u0026title=SimAnt%20-%20The%20Electronic%20Ant%20Colony",
-      "desc":  "Classique Super Nintendo (SimAnt - The Electronic Ant Colony) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play SimAnt - The Electronic Ant Colony (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -20569,10 +20569,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  105413,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/simcity-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/simcity-snes.zip\u0026title=SimCity",
-      "desc":  "Classique Super Nintendo (SimCity) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play SimCity (SNES), a free action / adventure game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -20598,10 +20598,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  105802,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/simcity-2000-the-ultimate-city-simulator-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/simcity-2000-the-ultimate-city-simulator-snes.zip\u0026title=SimCity%202000%20-%20The%20Ultimate%20City%20Simulator",
-      "desc":  "Classique Super Nintendo (SimCity 2000 - The Ultimate City Simulator) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play SimCity 2000 - The Ultimate City Simulator (SNES), a free action / adventure game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -20627,10 +20627,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  106191,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/skyblazer-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/skyblazer-snes.zip\u0026title=Skyblazer",
-      "desc":  "Classique Super Nintendo (Skyblazer) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Skyblazer (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -20656,10 +20656,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  106580,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/smash-tennis-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/smash-tennis-snes.zip\u0026title=Smash%20Tennis",
-      "desc":  "Classique Super Nintendo (Smash Tennis) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Smash Tennis (SNES), a free sports game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -20685,10 +20685,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  106969,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/soldiers-of-fortune-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/soldiers-of-fortune-snes.zip\u0026title=Soldiers%20of%20Fortune",
-      "desc":  "Classique Super Nintendo (Soldiers of Fortune) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Soldiers of Fortune (SNES), a free puzzle game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -20714,10 +20714,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  107358,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/sonic-blast-man-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/sonic-blast-man-snes.zip\u0026title=Sonic%20Blast%20Man",
-      "desc":  "Classique Super Nintendo (Sonic Blast Man) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Sonic Blast Man (SNES), a free platformer game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -20743,10 +20743,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  107747,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/sonic-blast-man-ii-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/sonic-blast-man-ii-snes.zip\u0026title=Sonic%20Blast%20Man%20II",
-      "desc":  "Classique Super Nintendo (Sonic Blast Man II) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Sonic Blast Man II (SNES), a free platformer game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -20772,10 +20772,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  108136,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/soul-blazer-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/soul-blazer-snes.zip\u0026title=Soul%20Blazer",
-      "desc":  "Classique Super Nintendo (Soul Blazer) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Soul Blazer (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -20801,10 +20801,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  108525,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/space-megaforce-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/space-megaforce-snes.zip\u0026title=Space%20Megaforce",
-      "desc":  "Classique Super Nintendo (Space Megaforce) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Space Megaforce (SNES), a free shooter game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -20830,10 +20830,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  108914,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/spanky-s-quest-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/spanky-s-quest-snes.zip\u0026title=Spanky\u0027s%20Quest",
-      "desc":  "Classique Super Nintendo (Spanky\u0027s Quest) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Spanky's Quest (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -20859,10 +20859,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  109303,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/sparkster-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/sparkster-snes.zip\u0026title=Sparkster",
-      "desc":  "Classique Super Nintendo (Sparkster) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Sparkster (SNES), a free platformer game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -20888,10 +20888,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  109692,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/speed-racer-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/speed-racer-snes.zip\u0026title=Speed%20Racer",
-      "desc":  "Classique Super Nintendo (Speed Racer) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Speed Racer (SNES), a free racing game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -20917,10 +20917,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  110081,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/spider-man-venom-maximum-carnage-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/spider-man-venom-maximum-carnage-snes.zip\u0026title=Spider-Man%20-%20Venom%20-%20Maximum%20Carnage",
-      "desc":  "Classique Super Nintendo (Spider-Man - Venom - Maximum Carnage) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Spider-Man - Venom - Maximum Carnage (SNES), a free action / adventure game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -20946,10 +20946,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  110470,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/spindizzy-worlds-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/spindizzy-worlds-snes.zip\u0026title=Spindizzy%20Worlds",
-      "desc":  "Classique Super Nintendo (Spindizzy Worlds) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Spindizzy Worlds (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -20975,10 +20975,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  110859,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/star-fox-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/star-fox-snes.zip\u0026title=Star%20Fox",
-      "desc":  "Classique Super Nintendo (Star Fox) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Star Fox (SNES), a free shooter game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -21004,10 +21004,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  111248,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/star-fox-2-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/star-fox-2-snes.zip\u0026title=Star%20Fox%202",
-      "desc":  "Classique Super Nintendo (Star Fox 2) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Star Fox 2 (SNES), a free shooter game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -21033,10 +21033,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  111637,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/star-ocean-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/star-ocean-snes.zip\u0026title=Star%20Ocean",
-      "desc":  "Classique Super Nintendo (Star Ocean) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Star Ocean (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -21062,10 +21062,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  112026,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/street-fighter-alpha-2-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/street-fighter-alpha-2-snes.zip\u0026title=Street%20Fighter%20Alpha%202",
-      "desc":  "Classique Super Nintendo (Street Fighter Alpha 2) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Street Fighter Alpha 2 (SNES), a free fighting game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -21091,10 +21091,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  112415,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/street-fighter-ii-turbo-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/street-fighter-ii-turbo-snes.zip\u0026title=Street%20Fighter%20II%20Turbo",
-      "desc":  "Classique Super Nintendo (Street Fighter II Turbo) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Street Fighter II Turbo (SNES), a free fighting game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -21120,10 +21120,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  112804,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/strike-gunner-s-t-g-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/strike-gunner-s-t-g-snes.zip\u0026title=Strike%20Gunner%20S.T.G",
-      "desc":  "Classique Super Nintendo (Strike Gunner S.T.G) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Strike Gunner S.T.G (SNES), a free shooter game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -21149,10 +21149,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  113193,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/stunt-race-fx-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/stunt-race-fx-snes.zip\u0026title=Stunt%20Race%20FX",
-      "desc":  "Classique Super Nintendo (Stunt Race FX) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Stunt Race FX (SNES), a free racing game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -21178,10 +21178,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  113582,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/sunset-riders-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/sunset-riders-snes.zip\u0026title=Sunset%20Riders",
-      "desc":  "Classique Super Nintendo (Sunset Riders) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Sunset Riders (SNES), a free shooter game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -21207,10 +21207,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  113971,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/super-adventure-island-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/super-adventure-island-snes.zip\u0026title=Super%20Adventure%20Island",
-      "desc":  "Classique Super Nintendo (Super Adventure Island) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Super Adventure Island (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -21236,10 +21236,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  114360,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/super-adventure-island-ii-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/super-adventure-island-ii-snes.zip\u0026title=Super%20Adventure%20Island%20II",
-      "desc":  "Classique Super Nintendo (Super Adventure Island II) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Super Adventure Island II (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -21265,10 +21265,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  114749,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/super-bomberman-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/super-bomberman-snes.zip\u0026title=Super%20Bomberman",
-      "desc":  "Classique Super Nintendo (Super Bomberman) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Super Bomberman (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -21294,10 +21294,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  115138,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/super-bomberman-2-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/super-bomberman-2-snes.zip\u0026title=Super%20Bomberman%202",
-      "desc":  "Classique Super Nintendo (Super Bomberman 2) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Super Bomberman 2 (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -21323,10 +21323,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  115527,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/super-bomberman-3-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/super-bomberman-3-snes.zip\u0026title=Super%20Bomberman%203",
-      "desc":  "Classique Super Nintendo (Super Bomberman 3) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Super Bomberman 3 (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -21352,10 +21352,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  115916,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/super-bonk-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/super-bonk-snes.zip\u0026title=Super%20Bonk",
-      "desc":  "Classique Super Nintendo (Super Bonk) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Super Bonk (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -21381,10 +21381,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  116305,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/super-bowling-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/super-bowling-snes.zip\u0026title=Super%20Bowling",
-      "desc":  "Classique Super Nintendo (Super Bowling) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Super Bowling (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -21410,10 +21410,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  116694,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/super-buster-bros-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/super-buster-bros-snes.zip\u0026title=Super%20Buster%20Bros.",
-      "desc":  "Classique Super Nintendo (Super Buster Bros.) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Super Buster Bros. (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -21439,10 +21439,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  117083,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/super-castlevania-iv-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/super-castlevania-iv-snes.zip\u0026title=Super%20Castlevania%20IV",
-      "desc":  "Classique Super Nintendo (Super Castlevania IV) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Super Castlevania IV (SNES), a free platformer game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -21468,10 +21468,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  117472,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/super-double-dragon-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/super-double-dragon-snes.zip\u0026title=Super%20Double%20Dragon",
-      "desc":  "Classique Super Nintendo (Super Double Dragon) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Super Double Dragon (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -21497,10 +21497,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  117861,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/super-famicom-wars-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/super-famicom-wars-snes.zip\u0026title=Super%20Famicom%20Wars",
-      "desc":  "Classique Super Nintendo (Super Famicom Wars) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Super Famicom Wars (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -21526,10 +21526,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  118250,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/super-ghouls-n-ghosts-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/super-ghouls-n-ghosts-snes.zip\u0026title=Super%20Ghouls%20\u0027N%20Ghosts",
-      "desc":  "Classique Super Nintendo (Super Ghouls \u0027N Ghosts) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Super Ghouls 'N Ghosts (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -21555,10 +21555,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  118639,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/super-mario-all-stars-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/super-mario-all-stars-snes.zip\u0026title=Super%20Mario%20All-Stars",
-      "desc":  "Classique Super Nintendo (Super Mario All-Stars) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Super Mario All-Stars (SNES), a free platformer game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -21584,10 +21584,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  119028,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/super-mario-kart-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/super-mario-kart-snes.zip\u0026title=Super%20Mario%20Kart",
-      "desc":  "Classique Super Nintendo (Super Mario Kart) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Super Mario Kart (SNES), a free racing game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -21613,10 +21613,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  119417,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/super-mario-rpg-legend-of-the-seven-stars-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/super-mario-rpg-legend-of-the-seven-stars-snes.zip\u0026title=Super%20Mario%20RPG%20-%20Legend%20of%20the%20Seven%20Stars",
-      "desc":  "Classique Super Nintendo (Super Mario RPG - Legend of the Seven Stars) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Super Mario RPG - Legend of the Seven Stars (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -21642,10 +21642,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  119806,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/super-mario-world-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/super-mario-world-snes.zip\u0026title=Super%20Mario%20World",
-      "desc":  "Classique Super Nintendo (Super Mario World) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Super Mario World (SNES), a free platformer game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -21671,10 +21671,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  120195,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/super-mario-world-2-yoshi-s-island-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/super-mario-world-2-yoshi-s-island-snes.zip\u0026title=Super%20Mario%20World%202%20-%20Yoshi\u0027s%20Island",
-      "desc":  "Classique Super Nintendo (Super Mario World 2 - Yoshi\u0027s Island) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Super Mario World 2 - Yoshi's Island (SNES), a free platformer game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -21700,10 +21700,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  120584,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/super-metroid-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/super-metroid-snes.zip\u0026title=Super%20Metroid",
-      "desc":  "Classique Super Nintendo (Super Metroid) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Super Metroid (SNES), a free platformer game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -21729,10 +21729,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  120973,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/super-morph-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/super-morph-snes.zip\u0026title=Super%20Morph",
-      "desc":  "Classique Super Nintendo (Super Morph) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Super Morph (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -21758,10 +21758,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  121362,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/super-ninja-boy-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/super-ninja-boy-snes.zip\u0026title=Super%20Ninja%20Boy",
-      "desc":  "Classique Super Nintendo (Super Ninja Boy) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Super Ninja Boy (SNES), a free action / adventure game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -21787,10 +21787,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  121751,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/super-off-road-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/super-off-road-snes.zip\u0026title=Super%20Off%20Road",
-      "desc":  "Classique Super Nintendo (Super Off Road) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Super Off Road (SNES), a free racing game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -21816,10 +21816,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  122140,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/super-punch-out-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/super-punch-out-snes.zip\u0026title=Super%20Punch-Out!!",
-      "desc":  "Classique Super Nintendo (Super Punch-Out!!) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Super Punch-Out!! (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -21845,10 +21845,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  122529,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/super-r-type-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/super-r-type-snes.zip\u0026title=Super%20R-Type",
-      "desc":  "Classique Super Nintendo (Super R-Type) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Super R-Type (SNES), a free shooter game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -21874,10 +21874,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  122918,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/super-smash-t-v-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/super-smash-t-v-snes.zip\u0026title=Super%20Smash%20T.V.",
-      "desc":  "Classique Super Nintendo (Super Smash T.V.) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Super Smash T.V. (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -21903,10 +21903,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  123307,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/super-star-wars-return-of-the-jedi-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/super-star-wars-return-of-the-jedi-snes.zip\u0026title=Super%20Star%20Wars%20-%20Return%20of%20the%20Jedi",
-      "desc":  "Classique Super Nintendo (Super Star Wars - Return of the Jedi) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Super Star Wars - Return of the Jedi (SNES), a free action / adventure game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -21932,10 +21932,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  123696,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/super-star-wars-the-empire-strikes-back-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/super-star-wars-the-empire-strikes-back-snes.zip\u0026title=Super%20Star%20Wars%20-%20The%20Empire%20Strikes%20Back",
-      "desc":  "Classique Super Nintendo (Super Star Wars - The Empire Strikes Back) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Super Star Wars - The Empire Strikes Back (SNES), a free shooter game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -21961,10 +21961,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  124085,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/super-star-wars-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/super-star-wars-snes.zip\u0026title=Super%20Star%20Wars",
-      "desc":  "Classique Super Nintendo (Super Star Wars) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Super Star Wars (SNES), a free action / adventure game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -21990,10 +21990,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  124474,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/super-street-fighter-ii-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/super-street-fighter-ii-snes.zip\u0026title=Super%20Street%20Fighter%20II",
-      "desc":  "Classique Super Nintendo (Super Street Fighter II) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Super Street Fighter II (SNES), a free fighting game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -22019,10 +22019,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  124863,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/super-tennis-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/super-tennis-snes.zip\u0026title=Super%20Tennis",
-      "desc":  "Classique Super Nintendo (Super Tennis) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Super Tennis (SNES), a free sports game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -22048,10 +22048,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  125252,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/super-turrican-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/super-turrican-snes.zip\u0026title=Super%20Turrican",
-      "desc":  "Classique Super Nintendo (Super Turrican) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Super Turrican (SNES), a free shooter game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -22077,10 +22077,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  125641,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/super-turrican-2-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/super-turrican-2-snes.zip\u0026title=Super%20Turrican%202",
-      "desc":  "Classique Super Nintendo (Super Turrican 2) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Super Turrican 2 (SNES), a free shooter game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -22106,10 +22106,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  126030,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/swat-kats-the-radical-squadron-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/swat-kats-the-radical-squadron-snes.zip\u0026title=SWAT%20Kats%20-%20The%20Radical%20Squadron",
-      "desc":  "Classique Super Nintendo (SWAT Kats - The Radical Squadron) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play SWAT Kats - The Radical Squadron (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -22135,10 +22135,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  126419,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/syndicate-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/syndicate-snes.zip\u0026title=Syndicate",
-      "desc":  "Classique Super Nintendo (Syndicate) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Syndicate (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -22164,10 +22164,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  126808,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/tactics-ogre-let-us-cling-together-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/tactics-ogre-let-us-cling-together-snes.zip\u0026title=Tactics%20Ogre%20-%20Let%20Us%20Cling%20Together",
-      "desc":  "Classique Super Nintendo (Tactics Ogre - Let Us Cling Together) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Tactics Ogre - Let Us Cling Together (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -22193,10 +22193,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  127197,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/tales-of-phantasia-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/tales-of-phantasia-snes.zip\u0026title=Tales%20of%20Phantasia",
-      "desc":  "Classique Super Nintendo (Tales of Phantasia) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Tales of Phantasia (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -22222,10 +22222,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  127586,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/tecmo-super-bowl-iii-final-edition-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/tecmo-super-bowl-iii-final-edition-snes.zip\u0026title=Tecmo%20Super%20Bowl%20III%20-%20Final%20Edition",
-      "desc":  "Classique Super Nintendo (Tecmo Super Bowl III - Final Edition) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Tecmo Super Bowl III - Final Edition (SNES), a free sports game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -22251,10 +22251,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  127975,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/teenage-mutant-ninja-turtles-tournament-fighters-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/teenage-mutant-ninja-turtles-tournament-fighters-snes.zip\u0026title=Teenage%20Mutant%20Ninja%20Turtles%20-%20Tournament%20Fighters",
-      "desc":  "Classique Super Nintendo (Teenage Mutant Ninja Turtles - Tournament Fighters) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Teenage Mutant Ninja Turtles - Tournament Fighters (SNES), a free fighting game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -22280,10 +22280,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  128364,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/teenage-mutant-ninja-turtles-iv-turtles-in-time-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/teenage-mutant-ninja-turtles-iv-turtles-in-time-snes.zip\u0026title=Teenage%20Mutant%20Ninja%20Turtles%20IV%20-%20Turtles%20in%20Time",
-      "desc":  "Classique Super Nintendo (Teenage Mutant Ninja Turtles IV - Turtles in Time) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Teenage Mutant Ninja Turtles IV - Turtles in Time (SNES), a free action / adventure game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -22309,10 +22309,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  128753,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/terranigma-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/terranigma-snes.zip\u0026title=Terranigma",
-      "desc":  "Classique Super Nintendo (Terranigma) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Terranigma (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -22338,10 +22338,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  129142,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/tetris-dr-mario-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/tetris-dr-mario-snes.zip\u0026title=Tetris%20%26%20Dr.%20Mario",
-      "desc":  "Classique Super Nintendo (Tetris \u0026 Dr. Mario) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Tetris & Dr. Mario (SNES), a free puzzle game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -22367,10 +22367,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  129531,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/tetris-2-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/tetris-2-snes.zip\u0026title=Tetris%202",
-      "desc":  "Classique Super Nintendo (Tetris 2) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Tetris 2 (SNES), a free puzzle game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -22396,10 +22396,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  129920,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/tetris-attack-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/tetris-attack-snes.zip\u0026title=Tetris%20Attack",
-      "desc":  "Classique Super Nintendo (Tetris Attack) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Tetris Attack (SNES), a free puzzle game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -22425,10 +22425,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  130309,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/tiny-toon-adventures-buster-busts-loose-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/tiny-toon-adventures-buster-busts-loose-snes.zip\u0026title=Tiny%20Toon%20Adventures%20-%20Buster%20Busts%20Loose!",
-      "desc":  "Classique Super Nintendo (Tiny Toon Adventures - Buster Busts Loose!) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Tiny Toon Adventures - Buster Busts Loose! (SNES), a free platformer game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -22454,10 +22454,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  130698,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/tiny-toon-adventures-wacky-sports-challenge-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/tiny-toon-adventures-wacky-sports-challenge-snes.zip\u0026title=Tiny%20Toon%20Adventures%20-%20Wacky%20Sports%20Challenge",
-      "desc":  "Classique Super Nintendo (Tiny Toon Adventures - Wacky Sports Challenge) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Tiny Toon Adventures - Wacky Sports Challenge (SNES), a free platformer game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -22483,10 +22483,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  131087,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/top-gear-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/top-gear-snes.zip\u0026title=Top%20Gear",
-      "desc":  "Classique Super Nintendo (Top Gear) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Top Gear (SNES), a free racing game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -22512,10 +22512,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  131476,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/top-gear-2-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/top-gear-2-snes.zip\u0026title=Top%20Gear%202",
-      "desc":  "Classique Super Nintendo (Top Gear 2) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Top Gear 2 (SNES), a free racing game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -22541,10 +22541,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  131865,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/top-gear-3000-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/top-gear-3000-snes.zip\u0026title=Top%20Gear%203000",
-      "desc":  "Classique Super Nintendo (Top Gear 3000) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Top Gear 3000 (SNES), a free racing game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -22570,10 +22570,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  132254,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/torneco-no-daibouken-fushigi-no-dungeon-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/torneco-no-daibouken-fushigi-no-dungeon-snes.zip\u0026title=Torneco%20no%20Daibouken%20-%20Fushigi%20no%20Dungeon",
-      "desc":  "Classique Super Nintendo (Torneco no Daibouken - Fushigi no Dungeon) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Torneco no Daibouken - Fushigi no Dungeon (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -22599,10 +22599,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  132643,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/total-carnage-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/total-carnage-snes.zip\u0026title=Total%20Carnage",
-      "desc":  "Classique Super Nintendo (Total Carnage) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Total Carnage (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -22628,10 +22628,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  133032,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/toy-story-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/toy-story-snes.zip\u0026title=Toy%20Story",
-      "desc":  "Classique Super Nintendo (Toy Story) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Toy Story (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -22657,10 +22657,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  133421,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/trials-of-mana-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/trials-of-mana-snes.zip\u0026title=Trials%20of%20Mana",
-      "desc":  "Classique Super Nintendo (Trials of Mana) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Trials of Mana (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -22686,10 +22686,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  133810,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/troddlers-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/troddlers-snes.zip\u0026title=Troddlers",
-      "desc":  "Classique Super Nintendo (Troddlers) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Troddlers (SNES), a free puzzle game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -22715,10 +22715,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  134199,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/true-lies-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/true-lies-snes.zip\u0026title=True%20Lies",
-      "desc":  "Classique Super Nintendo (True Lies) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play True Lies (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -22744,10 +22744,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  134588,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/turn-and-burn-no-fly-zone-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/turn-and-burn-no-fly-zone-snes.zip\u0026title=Turn%20and%20Burn%20-%20No-Fly%20Zone",
-      "desc":  "Classique Super Nintendo (Turn and Burn - No-Fly Zone) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Turn and Burn - No-Fly Zone (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -22773,10 +22773,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  134977,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/twisted-tales-of-spike-mcfang-the-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/twisted-tales-of-spike-mcfang-the-snes.zip\u0026title=Twisted%20Tales%20of%20Spike%20McFang%2C%20The",
-      "desc":  "Classique Super Nintendo (Twisted Tales of Spike McFang, The) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Twisted Tales of Spike McFang, The (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -22802,10 +22802,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  135366,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/u-n-squadron-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/u-n-squadron-snes.zip\u0026title=U.N.%20Squadron",
-      "desc":  "Classique Super Nintendo (U.N. Squadron) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play U.N. Squadron (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -22831,10 +22831,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  135755,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/ultima-runes-of-virtue-ii-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/ultima-runes-of-virtue-ii-snes.zip\u0026title=Ultima%20-%20Runes%20of%20Virtue%20II",
-      "desc":  "Classique Super Nintendo (Ultima - Runes of Virtue II) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Ultima - Runes of Virtue II (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -22860,10 +22860,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  136144,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/ultima-the-black-gate-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/ultima-the-black-gate-snes.zip\u0026title=Ultima%20-%20The%20Black%20Gate",
-      "desc":  "Classique Super Nintendo (Ultima - The Black Gate) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Ultima - The Black Gate (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -22889,10 +22889,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  136533,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/ultima-the-false-prophet-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/ultima-the-false-prophet-snes.zip\u0026title=Ultima%20-%20The%20False%20Prophet",
-      "desc":  "Classique Super Nintendo (Ultima - The False Prophet) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Ultima - The False Prophet (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -22918,10 +22918,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  136922,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/ultimate-mortal-kombat-3-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/ultimate-mortal-kombat-3-snes.zip\u0026title=Ultimate%20Mortal%20Kombat%203",
-      "desc":  "Classique Super Nintendo (Ultimate Mortal Kombat 3) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Ultimate Mortal Kombat 3 (SNES), a free fighting game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -22947,10 +22947,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  137311,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/uniracers-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/uniracers-snes.zip\u0026title=Uniracers",
-      "desc":  "Classique Super Nintendo (Uniracers) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Uniracers (SNES), a free racing game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -22976,10 +22976,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  137700,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/urban-strike-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/urban-strike-snes.zip\u0026title=Urban%20Strike",
-      "desc":  "Classique Super Nintendo (Urban Strike) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Urban Strike (SNES), a free shooter game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -23005,10 +23005,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  138089,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/utopia-the-creation-of-a-nation-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/utopia-the-creation-of-a-nation-snes.zip\u0026title=Utopia%20-%20The%20Creation%20of%20a%20Nation",
-      "desc":  "Classique Super Nintendo (Utopia - The Creation of a Nation) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Utopia - The Creation of a Nation (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -23034,10 +23034,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  138478,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/vegas-stakes-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/vegas-stakes-snes.zip\u0026title=Vegas%20Stakes",
-      "desc":  "Classique Super Nintendo (Vegas Stakes) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Vegas Stakes (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -23063,10 +23063,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  138867,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/violinist-of-hameln-the-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/violinist-of-hameln-the-snes.zip\u0026title=Violinist%20of%20Hameln%2C%20The",
-      "desc":  "Classique Super Nintendo (Violinist of Hameln, The) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Violinist of Hameln, The (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -23092,10 +23092,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  139256,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/wario-s-woods-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/wario-s-woods-snes.zip\u0026title=Wario\u0027s%20Woods",
-      "desc":  "Classique Super Nintendo (Wario\u0027s Woods) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Wario's Woods (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -23121,10 +23121,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  139645,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/weaponlord-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/weaponlord-snes.zip\u0026title=WeaponLord",
-      "desc":  "Classique Super Nintendo (WeaponLord) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play WeaponLord (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -23150,10 +23150,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  140034,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/where-in-the-world-is-carmen-sandiego-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/where-in-the-world-is-carmen-sandiego-snes.zip\u0026title=Where%20in%20the%20World%20Is%20Carmen%20Sandiego",
-      "desc":  "Classique Super Nintendo (Where in the World Is Carmen Sandiego) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Where in the World Is Carmen Sandiego (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -23179,10 +23179,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  140423,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/whirlo-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/whirlo-snes.zip\u0026title=Whirlo",
-      "desc":  "Classique Super Nintendo (Whirlo) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Whirlo (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -23208,10 +23208,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  140812,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/whizz-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/whizz-snes.zip\u0026title=Whizz",
-      "desc":  "Classique Super Nintendo (Whizz) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Whizz (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -23237,10 +23237,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  141201,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/wild-guns-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/wild-guns-snes.zip\u0026title=Wild%20Guns",
-      "desc":  "Classique Super Nintendo (Wild Guns) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Wild Guns (SNES), a free shooter game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -23266,10 +23266,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  141590,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/wild-snake-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/wild-snake-snes.zip\u0026title=Wild%20Snake",
-      "desc":  "Classique Super Nintendo (Wild Snake) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Wild Snake (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -23295,10 +23295,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  141979,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/wing-commander-the-secret-missions-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/wing-commander-the-secret-missions-snes.zip\u0026title=Wing%20Commander%20-%20The%20Secret%20Missions",
-      "desc":  "Classique Super Nintendo (Wing Commander - The Secret Missions) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Wing Commander - The Secret Missions (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -23324,10 +23324,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  142368,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/wing-commander-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/wing-commander-snes.zip\u0026title=Wing%20Commander",
-      "desc":  "Classique Super Nintendo (Wing Commander) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Wing Commander (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -23353,10 +23353,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  142757,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/wizardry-v-heart-of-the-maelstrom-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/wizardry-v-heart-of-the-maelstrom-snes.zip\u0026title=Wizardry%20V%20-%20Heart%20of%20the%20Maelstrom",
-      "desc":  "Classique Super Nintendo (Wizardry V - Heart of the Maelstrom) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Wizardry V - Heart of the Maelstrom (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -23382,10 +23382,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  143146,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/wwf-raw-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/wwf-raw-snes.zip\u0026title=WWF%20Raw",
-      "desc":  "Classique Super Nintendo (WWF Raw) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play WWF Raw (SNES), a free fighting game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -23411,10 +23411,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  143535,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/wwf-royal-rumble-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/wwf-royal-rumble-snes.zip\u0026title=WWF%20Royal%20Rumble",
-      "desc":  "Classique Super Nintendo (WWF Royal Rumble) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play WWF Royal Rumble (SNES), a free fighting game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -23440,10 +23440,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  143924,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/wwf-wrestlemania-the-arcade-game-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/wwf-wrestlemania-the-arcade-game-snes.zip\u0026title=WWF%20WrestleMania%20-%20The%20Arcade%20Game",
-      "desc":  "Classique Super Nintendo (WWF WrestleMania - The Arcade Game) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play WWF WrestleMania - The Arcade Game (SNES), a free fighting game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -23469,10 +23469,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  144313,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/x-kaliber-2097-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/x-kaliber-2097-snes.zip\u0026title=X-Kaliber%202097",
-      "desc":  "Classique Super Nintendo (X-Kaliber 2097) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play X-Kaliber 2097 (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -23498,10 +23498,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  144702,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/x-men-mutant-apocalypse-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/x-men-mutant-apocalypse-snes.zip\u0026title=X-Men%20-%20Mutant%20Apocalypse",
-      "desc":  "Classique Super Nintendo (X-Men - Mutant Apocalypse) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play X-Men - Mutant Apocalypse (SNES), a free action / adventure game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -23527,10 +23527,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  145091,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/yoshi-s-cookie-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/yoshi-s-cookie-snes.zip\u0026title=Yoshi\u0027s%20Cookie",
-      "desc":  "Classique Super Nintendo (Yoshi\u0027s Cookie) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Yoshi's Cookie (SNES), a free puzzle game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -23556,10 +23556,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  145480,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/young-merlin-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/young-merlin-snes.zip\u0026title=Young%20Merlin",
-      "desc":  "Classique Super Nintendo (Young Merlin) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Young Merlin (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -23585,10 +23585,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  145869,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/ys-iii-wanderers-from-ys-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/ys-iii-wanderers-from-ys-snes.zip\u0026title=Ys%20III%20-%20Wanderers%20from%20Ys",
-      "desc":  "Classique Super Nintendo (Ys III - Wanderers from Ys) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Ys III - Wanderers from Ys (SNES), a free rpg game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -23614,10 +23614,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  146258,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/zombies-ate-my-neighbors-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/zombies-ate-my-neighbors-snes.zip\u0026title=Zombies%20Ate%20My%20Neighbors",
-      "desc":  "Classique Super Nintendo (Zombies Ate My Neighbors) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Zombies Ate My Neighbors (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",
@@ -23643,10 +23643,10 @@ export const INITIAL_GAMES: GameItem[] = [
       "plays":  146647,
       "isNew":  true,
       "has3DPreview":  false,
-      "controls":  "Flèches / ZQSD • Espace (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Entrée (Start)",
+      "controls":  "Arrow Keys / WASD • Space (A) • E (B) • C (X) • F (Y) • A/R (L/R) • Enter (Start)",
       "thumb":  "/games/zoop-snes.jpg",
       "playableUrl":  "/emulator/player.html?core=snes\u0026rom=/roms/zoop-snes.zip\u0026title=Zoop",
-      "desc":  "Classique Super Nintendo (Zoop) jouable directement dans votre navigateur avec clavier AZERTY et manette arcade.",
+      "desc":  "Play Zoop (SNES), a free arcade game for SNES. Start playing in your browser on PlayPal, with no download required.",
       "scores":  [
                      {
                          "player":  "CyberAce",

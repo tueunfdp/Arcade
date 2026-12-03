@@ -24,13 +24,8 @@ export const metadata: Metadata = {
     'GBA games',
     'browser arcade',
   ],
-  alternates: {
-    canonical: '/',
-  },
-  icons: {
-    icon: '/playpal-logo.png',
-    apple: '/playpal-logo.png',
-  },
+  alternates: { canonical: '/' },
+  icons: { icon: '/playpal-logo.png', apple: '/playpal-logo.png' },
   openGraph: {
     type: 'website',
     url: SITE_URL,
@@ -38,14 +33,7 @@ export const metadata: Metadata = {
     title: 'PlayPal — Free Online HTML5, Flash & Retro Console Arcade',
     description:
       'Play 800+ free HTML5, Flash, NES, SNES, GBC, GBA, N64, NDS, and PS1 games directly in your browser.',
-    images: [
-      {
-        url: '/playpal-logo.png',
-        width: 512,
-        height: 512,
-        alt: 'PlayPal Arcade',
-      },
-    ],
+    images: [{ url: '/playpal-logo.png', width: 512, height: 512, alt: 'PlayPal Arcade' }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -57,20 +45,11 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
   },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className="dark">
       <body className="min-h-screen flex flex-col antialiased selection:bg-cyan-400 selection:text-slate-950 relative">

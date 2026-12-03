@@ -7,11 +7,12 @@ export interface GameItem {
   id: string;
   title: string;
   creator: string;
-  engine: 'Three.js' | 'HTML5 Canvas' | 'WebGL' | 'Phaser';
-  category: 'Puzzle' | 'Racing' | 'Strategy' | 'Action' | 'Idle / RPG' | 'Arcade';
+  engine: string;
+  category: string;
   rating: number;
   plays: number;
   isNew?: boolean;
+  addedAt?: string;
   has3DPreview?: boolean;
   controls: string;
   thumb: string;

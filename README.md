@@ -1,6 +1,6 @@
-# PlayForge Cyber-Arcade (Next.js on Cloudflare)
+# PlayPal Online Arcade (Next.js on Cloudflare)
 
-A cybernetic arcade portal for HTML5 Canvas and Three.js 3D games, built with Next.js 14, TypeScript, Tailwind CSS, and Web Audio API, optimized for deployment on **Cloudflare Pages**.
+PlayPal is an online arcade for free HTML5, Flash/Ruffle, and retro console games. It is built with Next.js 14, TypeScript, Tailwind CSS, Three.js, and the Web Audio API, and is optimized for static deployment on **Cloudflare Pages** at https://playpal.tech.
 
 ---
 
@@ -15,6 +15,7 @@ A cybernetic arcade portal for HTML5 Canvas and Three.js 3D games, built with Ne
 - **Web Audio SFX**: Built-in Web Audio API sound synthesizer with mute/unmute toggle.
 - **Game Submission**: In-browser submission form that immediately adds new games to the live catalog preview.
 - **Filters & Search**: Fast category filtering (Three.js, HTML5 Canvas, Idle/RPG, Puzzle, Racing, Strategy), favorites bookmarking via `localStorage`, and search.
+- **SEO-ready collections**: Static, indexable game and platform collections with canonical URLs, social metadata, structured data, sitemap, and robots rules.
 
 ---
 
@@ -49,5 +50,5 @@ If you want to deploy directly from your local terminal:
 npm run build
 
 # 2. Deploy the 'out' directory with Wrangler
-npx wrangler pages deploy out --project-name=playforge-arcade
+  npx wrangler pages deploy out --project-name=playpal
 ```

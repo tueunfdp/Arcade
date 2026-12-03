@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -242,7 +242,7 @@
 
   <div id="arcade-deck" aria-label="Contrôles Arcade">
     <div class="deck-controls">
-      <div class="dpad" title="Flèches ou touches configurées">
+      <div class="dpad" title="Arrow keys or configured keys">
         <button class="btn-arcade btn-dir dpad-up" data-btn="up" type="button">▲<span class="key-hint">Z</span></button>
         <button class="btn-arcade btn-dir dpad-left" data-btn="left" type="button">◀<span class="key-hint">Q</span></button>
         <button class="btn-arcade btn-dir dpad-down" data-btn="down" type="button">▼<span class="key-hint">S</span></button>
@@ -257,10 +257,10 @@
           Z<span class="key-hint">F</span>
         </button>
         <button class="btn-arcade btn-pill select-btn" data-btn="select" type="button">
-          SELECT<span class="key-hint">Retour</span>
+          SELECT<span class="key-hint">Back</span>
         </button>
         <button class="btn-arcade btn-pill" data-btn="start" type="button">
-          START<span class="key-hint">Entrée</span>
+          START<span class="key-hint">Enter</span>
         </button>
         <button class="btn-arcade btn-pill shoulder-btn" data-btn="r" type="button" style="display:none">
           R<span class="key-hint">R</span>
@@ -285,18 +285,18 @@
           B<span class="key-hint">E</span>
         </button>
         <button class="btn-arcade btn-round" data-btn="a" type="button">
-          A<span class="key-hint">Espace</span>
+          A<span class="key-hint">Space</span>
         </button>
       </div>
     </div>
 
     <div class="deck-meta">
-      <span class="deck-tip" id="deck-tip">Flèches / ZQSD • Cliquable</span>
+      <span class="deck-tip" id="deck-tip">Arrow Keys / WASD • Clickable</span>
       <div class="deck-actions">
         <button id="toggle-n64-pad" class="meta-btn" type="button" style="display:none">Stick 3D</button>
         <button id="reset-keys" class="meta-btn warn" type="button" style="display:none">↺ Reset</button>
         <button id="edit-keys" class="meta-btn" type="button">✏️ Touches</button>
-        <button id="toggle-deck" class="meta-btn" type="button">Masquer</button>
+        <button id="toggle-deck" class="meta-btn" type="button">Hide</button>
       </div>
     </div>
   </div>
@@ -328,10 +328,10 @@
     }
 
     const DEFAULT_TIP = core === 'n64'
-      ? 'Flèches/ZQSD: Stick • I/K/J/L: C • F: Z'
+      ? 'Arrow Keys/WASD: Stick • I/K/J/L: C • F: Z'
       : core === 'snes'
-      ? 'Flèches/ZQSD • Espace(A) E(B) C(X) F(Y) A/R(L/R)'
-      : 'Flèches / ZQSD • Cliquable';
+      ? 'Arrow Keys/WASD • Space(A) E(B) C(X) F(Y) A/R(L/R)'
+      : 'Arrow Keys / WASD • Clickable';
 
     if (core === 'gba' || core === 'snes' || core === 'n64') {
       document.querySelectorAll('.shoulder-btn').forEach((el) => el.style.display = 'inline-flex');
@@ -376,9 +376,9 @@
 
     function formatKeyLabel(k) {
       if (!k) return '?';
-      if (k === ' ') return 'Espace';
-      if (k === 'enter') return 'Entrée';
-      if (k === 'backspace') return 'Retour';
+      if (k === ' ') return 'Space';
+      if (k === 'enter') return 'Enter';
+      if (k === 'backspace') return 'Back';
       if (k === 'arrowup') return '↑';
       if (k === 'arrowdown') return '↓';
       if (k === 'arrowleft') return '←';
@@ -479,7 +479,7 @@
           listeningBtn = (listeningBtn === name) ? null : name;
           document.getElementById('deck-tip').textContent = listeningBtn
             ? 'Appuyez sur la nouvelle touche pour ' + name.toUpperCase() + ' (Échap pour annuler)'
-            : 'Cliquez sur un bouton en bas pour changer sa touche';
+            : 'Click a button below to change its key';
           refreshHints();
           return;
         }
@@ -519,7 +519,7 @@
           keyLookup = buildKeyLookup();
         }
         listeningBtn = null;
-        document.getElementById('deck-tip').textContent = 'Cliquez sur un bouton en bas pour changer sa touche';
+        document.getElementById('deck-tip').textContent = 'Click a button below to change its key';
         refreshHints();
         return;
       }
@@ -572,13 +572,13 @@
       deck.classList.toggle('editing', editMode);
       if (editMode && deck.classList.contains('collapsed')) {
         deck.classList.remove('collapsed');
-        document.getElementById('toggle-deck').textContent = 'Masquer';
+        document.getElementById('toggle-deck').textContent = 'Hide';
       }
       editBtn.textContent = editMode ? '✅ Terminer' : '✏️ Touches';
       editBtn.classList.toggle('active', editMode);
       resetBtn.style.display = editMode ? 'inline-block' : 'none';
       document.getElementById('deck-tip').textContent = editMode
-        ? 'Cliquez sur un bouton en bas pour changer sa touche'
+        ? 'Click a button below to change its key'
         : DEFAULT_TIP;
       refreshHints();
       if (!editMode) focusGame();
@@ -606,7 +606,7 @@
     const toggleBtn = document.getElementById('toggle-deck');
     toggleBtn.addEventListener('click', () => {
       const collapsed = deck.classList.toggle('collapsed');
-      toggleBtn.textContent = collapsed ? 'Manette' : 'Masquer';
+      toggleBtn.textContent = collapsed ? 'Controller' : 'Hide';
       focusGame();
     });
 

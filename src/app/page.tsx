@@ -530,6 +530,19 @@ export default function ArcadePortalPage() {
         </section>
       </main>
 
+      <nav aria-label="Browse games by category" className="relative z-10 mx-auto mb-10 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2 className="mb-3 font-display text-lg font-bold text-white">Browse Game Collections</h2>
+        <div className="flex flex-wrap gap-2">
+          {Array.from(new Set(games.map((game) => game.category))).map((category) => {
+            const slug = category.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
+            return <Link key={category} href={`/collections/genre-${slug}/`} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-slate-300 hover:border-cyan-400/50 hover:text-cyan-200">{category} Games</Link>;
+          })}
+          {platformTabs.filter((tab) => tab.id !== 'all' && tab.count > 0).map((tab) => (
+            <Link key={tab.id} href={`/collections/platform-${tab.id}/`} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-slate-300 hover:border-cyan-400/50 hover:text-cyan-200">{tab.label}</Link>
+          ))}
+        </div>
+      </nav>
+
       {/* Footer */}
       <footer className="relative z-10 border-t border-white/10 bg-[#05060c]/90 px-4 sm:px-8 py-8 mt-12">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
@@ -538,7 +551,7 @@ export default function ArcadePortalPage() {
             <span className="font-tech">Cloudflare Pages Edge Network • Next.js Static Export</span>
           </div>
           <div className="font-tech">
-            PLAYFORGE ARCADE © {new Date().getFullYear()} • HTML5 &amp; Canvas Gaming
+            PLAYPAL ARCADE © {new Date().getFullYear()} • HTML5 &amp; Browser Gaming
           </div>
         </div>
       </footer>

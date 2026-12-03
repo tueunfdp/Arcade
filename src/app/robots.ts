@@ -7,5 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
     },
     sitemap: 'https://playpal.tech/sitemap.xml',
+    host: 'https://playpal.tech',
   };
 }
