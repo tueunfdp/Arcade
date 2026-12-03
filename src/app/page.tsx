@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -33,6 +33,27 @@ export default function ArcadePortalPage() {
   const [favoritesOnly, setFavoritesOnly] = useState<boolean>(false);
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [visibleCount, setVisibleCount] = useState<number>(48);
+  const loadMoreRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    setVisibleCount(48);
+  }, [selectedFilter, selectedStudio, selectedPlatform, favoritesOnly, searchQuery, sortBy]);
+
+  useEffect(() => {
+    const el = loadMoreRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVisibleCount((c) => c + 48);
+        }
+      },
+      { rootMargin: '400px' }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [visibleCount]);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -467,17 +488,30 @@ export default function ArcadePortalPage() {
         {/* Games Grid */}
         <section>
           {filteredGames.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
-              {filteredGames.map((game) => (
-                <GameCard
-                  key={game.id}
-                  game={game}
-                  isFavorite={favorites.has(game.id)}
-                  onToggleFavorite={toggleFavorite}
-                  onBlip={playBlip}
-                />
-              ))}
-            </div>
+            <>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
+                {filteredGames.slice(0, visibleCount).map((game) => (
+                  <GameCard
+                    key={game.id}
+                    game={game}
+                    isFavorite={favorites.has(game.id)}
+                    onToggleFavorite={toggleFavorite}
+                    onBlip={playBlip}
+                  />
+                ))}
+              </div>
+              {visibleCount < filteredGames.length && (
+                <div ref={loadMoreRef} className="py-8 flex justify-center">
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount((c) => c + 48)}
+                    className="px-6 py-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-cyan-400 text-cyan-300 text-xs font-tech font-bold transition-all cursor-pointer"
+                  >
+                    Loading more games ({visibleCount} / {filteredGames.length})...
+                  </button>
+                </div>
+              )}
+            </>
           ) : (
             <div className="py-20 flex flex-col items-center justify-center text-center p-6 rounded-3xl bg-[#090d1f]/60 border border-white/10">
               <Gamepad2 className="w-12 h-12 text-slate-600 mb-3" />

@@ -36,13 +36,6 @@ export const GamePlayerClient: React.FC<GamePlayerClientProps> = ({ game, allGam
 
   const handleStartGame = () => {
     playBlip(680);
-    if (typeof document !== 'undefined' && !document.getElementById('monetag-zone-12407273')) {
-      const s = document.createElement('script');
-      s.id = 'monetag-zone-12407273';
-      s.dataset.zone = '12407273';
-      s.src = 'https://al5sm.com/tag.min.js';
-      (document.body || document.documentElement).appendChild(s);
-    }
     setHasStarted(true);
   };
 
@@ -99,7 +92,14 @@ export const GamePlayerClient: React.FC<GamePlayerClientProps> = ({ game, allGam
     }
   };
 
-  const otherGames = allGames.filter((g) => g.id !== game.id);
+  const otherGames = allGames
+    .filter((g) => g.id !== game.id)
+    .sort((a, b) => {
+      const aMatch = (a.category === game.category ? 2 : 0) + (a.engine === game.engine ? 1 : 0);
+      const bMatch = (b.category === game.category ? 2 : 0) + (b.engine === game.engine ? 1 : 0);
+      return bMatch - aMatch;
+    })
+    .slice(0, 8);
 
   return (
     <div className="relative min-h-screen flex flex-col bg-[#05060c] text-white">
