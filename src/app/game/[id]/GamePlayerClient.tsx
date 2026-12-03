@@ -31,7 +31,20 @@ export const GamePlayerClient: React.FC<GamePlayerClientProps> = ({ game, allGam
 
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const [iframeKey, setIframeKey] = useState<number>(0);
+  const [hasStarted, setHasStarted] = useState<boolean>(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const handleStartGame = () => {
+    playBlip(680);
+    if (typeof document !== 'undefined' && !document.getElementById('monetag-zone-12407273')) {
+      const s = document.createElement('script');
+      s.id = 'monetag-zone-12407273';
+      s.dataset.zone = '12407273';
+      s.src = 'https://al5sm.com/tag.min.js';
+      (document.body || document.documentElement).appendChild(s);
+    }
+    setHasStarted(true);
+  };
 
   // Track fullscreen changes
   useEffect(() => {
@@ -201,19 +214,47 @@ export const GamePlayerClient: React.FC<GamePlayerClientProps> = ({ game, allGam
             )}
 
             {game.playableUrl ? (
-              <iframe
-                key={iframeKey}
-                ref={iframeRef}
-                src={game.playableUrl}
-                title={game.title}
-                onLoad={() => {
-                  iframeRef.current?.focus();
-                  iframeRef.current?.contentWindow?.focus();
-                }}
-                className="w-full h-full border-0 bg-transparent"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-                allowFullScreen
-              />
+              hasStarted ? (
+                <iframe
+                  key={iframeKey}
+                  ref={iframeRef}
+                  src={game.playableUrl}
+                  title={game.title}
+                  onLoad={() => {
+                    iframeRef.current?.focus();
+                    iframeRef.current?.contentWindow?.focus();
+                  }}
+                  className="w-full h-full border-0 bg-transparent"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                  allowFullScreen
+                />
+              ) : (
+                <div className="relative w-full h-full flex flex-col items-center justify-center bg-slate-950 overflow-hidden">
+                  <Image
+                    src={game.thumb}
+                    alt={game.title}
+                    fill
+                    className="object-cover opacity-30 blur-sm scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-slate-950/50" />
+                  <div className="relative z-10 flex flex-col items-center text-center px-6 gap-4">
+                    <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-white drop-shadow-lg">
+                      {game.title}
+                    </h2>
+                    <p className="text-xs sm:text-sm text-slate-300 max-w-md">
+                      {game.engine} • {game.category}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={handleStartGame}
+                      className="mt-2 px-10 py-4 rounded-2xl bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 font-display font-extrabold text-lg tracking-wider shadow-xl shadow-cyan-400/30 hover:brightness-110 active:scale-95 transition-all cursor-pointer flex items-center gap-2.5"
+                    >
+                      <Gamepad2 className="w-6 h-6" />
+                      PLAY
+                    </button>
+                  </div>
+                </div>
+              )
             ) : (
               <div className="w-full h-full flex flex-col items-center justify-center text-center p-6 bg-slate-950">
                 <Gamepad2 className="w-16 h-16 text-cyan-400 mb-4 animate-pulse" />

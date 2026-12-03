@@ -83,6 +83,9 @@ export default function GamePage({ params }: { params: { id: string } }) {
       <Script id="monetag-zone-12407229" strategy="afterInteractive">
         {`(function(s){s.dataset.zone='12407229',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))`}
       </Script>
+      <Script id="monetag-zone-12407268" strategy="afterInteractive">
+        {`(function(s){s.dataset.zone='12407268',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))`}
+      </Script>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
