@@ -225,6 +225,7 @@ export const GamePlayerClient: React.FC<GamePlayerClientProps> = ({ game, allGam
                     iframeRef.current?.contentWindow?.focus();
                   }}
                   className="w-full h-full border-0 bg-transparent"
+                  sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms allow-downloads"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
                   allowFullScreen
                 />
