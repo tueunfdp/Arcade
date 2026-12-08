@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo, useEffect, useRef } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -33,27 +33,12 @@ export default function ArcadePortalPage() {
   const [favoritesOnly, setFavoritesOnly] = useState<boolean>(false);
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-  const [visibleCount, setVisibleCount] = useState<number>(48);
-  const loadMoreRef = useRef<HTMLDivElement | null>(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const gamesPerPage = 24;
 
   useEffect(() => {
-    setVisibleCount(48);
+    setCurrentPage(1);
   }, [selectedFilter, selectedStudio, selectedPlatform, favoritesOnly, searchQuery, sortBy]);
-
-  useEffect(() => {
-    const el = loadMoreRef.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setVisibleCount((c) => c + 48);
-        }
-      },
-      { rootMargin: '400px' }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [visibleCount]);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -171,6 +156,16 @@ export default function ArcadePortalPage() {
       return b.plays - a.plays;
     });
   }, [games, selectedFilter, selectedStudio, selectedPlatform, favoritesOnly, favorites, searchQuery, sortBy]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredGames.length / gamesPerPage));
+  const paginatedGames = filteredGames.slice((currentPage - 1) * gamesPerPage, currentPage * gamesPerPage);
+  const pageNumbers = Array.from({ length: totalPages }, (_, index) => index + 1)
+    .filter((page) => page === 1 || page === totalPages || Math.abs(page - currentPage) <= 1);
+
+  const goToPage = (page: number) => {
+    setCurrentPage(Math.min(Math.max(page, 1), totalPages));
+    document.getElementById('games-grid')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   const heroGame = games[0];
 
@@ -486,11 +481,11 @@ export default function ArcadePortalPage() {
         </section>
 
         {/* Games Grid */}
-        <section>
+        <section id="games-grid" className="scroll-mt-24">
           {filteredGames.length > 0 ? (
             <>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
-                {filteredGames.slice(0, visibleCount).map((game) => (
+                {paginatedGames.map((game) => (
                   <GameCard
                     key={game.id}
                     game={game}
@@ -500,16 +495,24 @@ export default function ArcadePortalPage() {
                   />
                 ))}
               </div>
-              {visibleCount < filteredGames.length && (
-                <div ref={loadMoreRef} className="py-8 flex justify-center">
-                  <button
-                    type="button"
-                    onClick={() => setVisibleCount((c) => c + 48)}
-                    className="px-6 py-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-cyan-400 text-cyan-300 text-xs font-tech font-bold transition-all cursor-pointer"
-                  >
-                    Loading more games ({visibleCount} / {filteredGames.length})...
+              {totalPages > 1 && (
+                <nav aria-label="Game pages" className="flex flex-wrap items-center justify-center gap-2 py-8">
+                  <button type="button" onClick={() => goToPage(currentPage - 1)} disabled={currentPage === 1} className="rounded-xl border border-white/10 px-3 py-2 text-xs font-tech text-slate-300 transition hover:border-cyan-400/50 hover:text-cyan-200 disabled:cursor-not-allowed disabled:opacity-40">
+                    Previous
                   </button>
-                </div>
+                  {pageNumbers.map((page, index) => (
+                    <React.Fragment key={page}>
+                      {index > 0 && page - pageNumbers[index - 1] > 1 && <span className="px-1 text-slate-500" aria-hidden="true">…</span>}
+                      <button type="button" onClick={() => goToPage(page)} aria-current={currentPage === page ? 'page' : undefined} aria-label={`Page ${page}`} className={`h-9 min-w-9 rounded-xl border px-3 text-xs font-tech font-bold transition ${currentPage === page ? 'border-cyan-300 bg-cyan-400 text-slate-950' : 'border-white/10 bg-white/5 text-slate-300 hover:border-cyan-400/50 hover:text-cyan-200'}`}>
+                        {page}
+                      </button>
+                    </React.Fragment>
+                  ))}
+                  <button type="button" onClick={() => goToPage(currentPage + 1)} disabled={currentPage === totalPages} className="rounded-xl border border-white/10 px-3 py-2 text-xs font-tech text-slate-300 transition hover:border-cyan-400/50 hover:text-cyan-200 disabled:cursor-not-allowed disabled:opacity-40">
+                    Next
+                  </button>
+                  <span className="ml-2 text-xs text-slate-500">Page {currentPage} of {totalPages}</span>
+                </nav>
               )}
             </>
           ) : (
