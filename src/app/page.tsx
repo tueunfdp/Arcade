@@ -5,9 +5,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import {
   Gamepad2,
-  Volume2,
-  VolumeX,
-  Heart,
   Search,
   Sparkles,
   RotateCcw,
@@ -19,6 +16,8 @@ import { GameItem } from '@/types/game';
 import { useArcadeSFX } from '@/hooks/useArcadeSFX';
 import { ThreeBackground } from '@/components/ThreeBackground';
 import { ArcadeTicker } from '@/components/ArcadeTicker';
+import { ArcadeHeader } from '@/components/ArcadeHeader';
+import { ArcadeFooter } from '@/components/ArcadeFooter';
 import { GameCard } from '@/components/GameCard';
 import { consolePath, genrePath, toSlug } from '@/data/collections';
 
@@ -46,6 +45,16 @@ export default function ArcadePortalPage() {
       try {
         const stored = localStorage.getItem('playforge_favorites');
         if (stored) setFavorites(new Set(JSON.parse(stored)));
+        const pendingSearch = sessionStorage.getItem('playpal-pending-search');
+        const showFavorites = sessionStorage.getItem('playpal-show-favorites');
+        if (pendingSearch) {
+          setSearchQuery(pendingSearch);
+          sessionStorage.removeItem('playpal-pending-search');
+        }
+        if (showFavorites) {
+          setFavoritesOnly(true);
+          sessionStorage.removeItem('playpal-show-favorites');
+        }
       } catch {
         // silent
       }
@@ -226,74 +235,7 @@ export default function ArcadePortalPage() {
       <ThreeBackground />
       <ArcadeTicker />
 
-      {/* Nav Header */}
-      <header className="relative z-30 sticky top-0 bg-[#05060c]/85 backdrop-blur-xl border-b border-cyan-500/20 px-4 sm:px-8 py-3.5 flex items-center justify-between gap-4">
-        <div
-          onClick={() => { playBlip(700); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-          className="flex items-center gap-3 cursor-pointer group select-none"
-        >
-          <div className="w-11 h-11 rounded-xl bg-slate-900/90 border border-cyan-400/30 p-1 shadow-lg shadow-cyan-500/20 flex items-center justify-center overflow-hidden">
-            <Image
-              src="/playpal-logo.png"
-              alt="PlayPal"
-              width={40}
-              height={40}
-              className="w-full h-full object-contain group-hover:scale-110 transition-transform"
-            />
-          </div>
-          <div>
-            <span className="font-display font-extrabold text-xl tracking-wide text-white flex items-center gap-2">
-              <span>Play<span className="text-cyan-400">Pal</span></span>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-cyan-400/10 text-cyan-300 border border-cyan-400/30 font-tech">
-                ARCADE
-              </span>
-            </span>
-            <span className="text-[10px] font-tech text-slate-400 tracking-widest uppercase">
-              CYBERNETIC HTML5 ARCADE
-            </span>
-          </div>
-        </div>
-
-        {/* Desktop Search */}
-        <div className="hidden md:flex items-center flex-1 max-w-md mx-4 relative">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" />
-          <input
-            type="text"
-            placeholder="Search games, creators..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 rounded-xl bg-white/5 border border-white/10 focus:border-cyan-400 text-white text-xs outline-none transition-all placeholder:text-slate-500 font-tech"
-          />
-        </div>
-
-        <div className="flex items-center gap-2.5">
-          {/* SFX Toggle */}
-          <button
-            type="button"
-            onClick={toggleSound}
-            className="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 hover:border-cyan-400/50 text-slate-300 hover:text-white flex items-center gap-2 text-xs font-tech transition-colors cursor-pointer"
-          >
-            {sfxEnabled ? <Volume2 className="w-4 h-4 text-cyan-300" /> : <VolumeX className="w-4 h-4 text-slate-500" />}
-            <span className="hidden sm:inline">{sfxEnabled ? 'SFX ON' : 'SFX OFF'}</span>
-            <span className={`w-2 h-2 rounded-full ${sfxEnabled ? 'bg-emerald-400' : 'bg-slate-600'}`} />
-          </button>
-
-          {/* Favorites */}
-          <button
-            type="button"
-            onClick={() => { playBlip(520); setFavoritesOnly(!favoritesOnly); }}
-            className={`px-3 py-1.5 rounded-xl border flex items-center gap-1.5 text-xs font-tech transition-colors cursor-pointer ${
-              favoritesOnly
-                ? 'bg-rose-500/20 border-rose-400 text-rose-300'
-                : 'bg-white/5 border-white/10 text-slate-300 hover:border-cyan-400/50'
-            }`}
-          >
-            <Heart className={`w-3.5 h-3.5 ${favoritesOnly ? 'fill-current text-rose-400' : ''}`} />
-            <span className="hidden sm:inline">SAVED</span>
-            <span className="px-1.5 rounded-full bg-black/50 text-[10px] font-bold">{favorites.size}</span>
-          </button>
-        </div>
-      </header>
+      <ArcadeHeader searchQuery={searchQuery} onSearchChange={setSearchQuery} sfxEnabled={sfxEnabled} onToggleSound={toggleSound} favoritesCount={favorites.size} favoritesOnly={favoritesOnly} onToggleFavorites={() => setFavoritesOnly(!favoritesOnly)} onBlip={playBlip} />
 
       <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-8">
 
@@ -546,18 +488,7 @@ export default function ArcadePortalPage() {
         </div>
       </nav>
 
-      {/* Footer */}
-      <footer className="relative z-10 border-t border-white/10 bg-[#05060c]/90 px-4 sm:px-8 py-8 mt-12">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="font-tech">Cloudflare Pages Edge Network • Next.js Static Export</span>
-          </div>
-          <div className="font-tech">
-            PLAYPAL ARCADE © {new Date().getFullYear()} • HTML5 &amp; Browser Gaming
-          </div>
-        </div>
-      </footer>
+      <ArcadeFooter />
 
       {/* Toast */}
       {toastMessage && (

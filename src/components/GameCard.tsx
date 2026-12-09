@@ -4,11 +4,13 @@ import React, { useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Heart, Play } from 'lucide-react';
-import { GameItem } from '@/types/game';
+import type { GameItem } from '@/types/game';
 import { consolePath, genrePath, platformSlugForGame, toSlug } from '@/data/collections';
 
+export type GameCardGame = Pick<GameItem, 'id' | 'title' | 'creator' | 'engine' | 'category' | 'rating' | 'plays' | 'isNew' | 'thumb' | 'desc' | 'playableUrl'>;
+
 interface GameCardProps {
-  game: GameItem;
+  game: GameCardGame;
   isFavorite: boolean;
   onToggleFavorite: (id: string) => void;
   onBlip: (freq?: number) => void;
@@ -105,6 +107,8 @@ export const GameCard: React.FC<GameCardProps> = ({
           alt={game.title}
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          loading="lazy"
+          decoding="async"
           className="object-cover group-hover:scale-110 transition-transform duration-500"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0b0e1d] via-transparent to-transparent opacity-90" />

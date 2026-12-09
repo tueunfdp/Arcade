@@ -1,12 +1,12 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
 import { LoaderCircle } from 'lucide-react';
-import type { GameItem } from '@/types/game';
+import { GameCard } from '@/components/GameCard';
+import type { GameCardGame } from '@/components/GameCard';
+import { useCollectionArcade } from '@/components/CollectionArcadeShell';
 
-type CollectionGame = Pick<GameItem, 'id' | 'title' | 'thumb' | 'desc'>;
+type CollectionGame = GameCardGame;
 
 const PAGE_SIZE = 24;
 
@@ -21,6 +21,7 @@ export function CollectionGameGrid({
   dataPath: string;
   title: string;
 }) {
+  const { favorites, toggleFavorite, playBlip } = useCollectionArcade();
   const [currentPage, setCurrentPage] = useState(1);
   const [visibleGames, setVisibleGames] = useState<CollectionGame[]>(initialGames);
   const [pageCache, setPageCache] = useState<Record<number, CollectionGame[]>>({ 1: initialGames });
@@ -59,12 +60,9 @@ export function CollectionGameGrid({
 
   return (
     <>
-      <section id="collection-games-grid" aria-label={`${title} games`} className="scroll-mt-24 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <section id="collection-games-grid" aria-label={`${title} games`} className="scroll-mt-24 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {visibleGames.map((game) => (
-          <Link prefetch={false} key={game.id} href={`/game/${game.id}/`} className="overflow-hidden rounded-xl border border-white/10 bg-white/[0.04] transition hover:border-cyan-400/50">
-            <Image src={game.thumb} alt={`${game.title} game thumbnail`} width={640} height={400} sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw" loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />
-            <div className="p-4"><h2 className="font-bold text-cyan-100">{game.title}</h2><p className="mt-1 line-clamp-3 text-xs leading-5 text-slate-400">{game.desc}</p><span className="mt-3 inline-block text-xs font-bold text-cyan-300">Play game →</span></div>
-          </Link>
+          <GameCard key={game.id} game={game} isFavorite={favorites.has(game.id)} onToggleFavorite={toggleFavorite} onBlip={playBlip} />
         ))}
       </section>
 

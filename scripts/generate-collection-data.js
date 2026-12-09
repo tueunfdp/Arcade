@@ -39,7 +39,19 @@ function addToCollection(key, game) {
 for (const game of games) {
   const consoleSlug = platformId(game);
   const genreSlug = slug(game.category);
-  const compactGame = { id: game.id, title: game.title, thumb: game.thumb, desc: game.desc ?? '' };
+  const compactGame = {
+    id: game.id,
+    title: game.title,
+    thumb: game.thumb,
+    desc: game.desc ?? '',
+    creator: game.creator,
+    engine: game.engine,
+    category: game.category,
+    rating: game.rating,
+    plays: game.plays,
+    isNew: game.isNew,
+    playableUrl: game.playableUrl,
+  };
   addToCollection(`consoles/${consoleSlug}`, compactGame);
   addToCollection(`genres/${genreSlug}`, compactGame);
   addToCollection(`combinations/${consoleSlug}/${genreSlug}`, compactGame);
