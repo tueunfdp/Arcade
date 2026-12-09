@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Heart, Play } from 'lucide-react';
 import { GameItem } from '@/types/game';
+import { consolePath, genrePath, platformSlugForGame, toSlug } from '@/data/collections';
 
 interface GameCardProps {
   game: GameItem;
@@ -48,6 +49,9 @@ export const GameCard: React.FC<GameCardProps> = ({
   if (eng.includes('(nes)') || url.includes('core=nes')) {
     platformLabel = 'NES';
     badgeColor = 'border-rose-400/60 text-rose-300';
+  } else if (eng.includes('(snes)') || url.includes('core=snes')) {
+    platformLabel = 'SNES';
+    badgeColor = 'border-orange-400/60 text-orange-300';
   } else if (eng.includes('(gbc)') || url.includes('core=gbc')) {
     platformLabel = 'GBC';
     badgeColor = 'border-purple-400/60 text-purple-300';
@@ -91,6 +95,7 @@ export const GameCard: React.FC<GameCardProps> = ({
 
       {/* Thumbnail */}
       <Link
+        prefetch={false}
         href={`/game/${game.id}/`}
         onClick={() => onBlip(640)}
         className="relative aspect-[16/10] overflow-hidden bg-slate-950 cursor-pointer block"
@@ -147,6 +152,7 @@ export const GameCard: React.FC<GameCardProps> = ({
         <div>
           <div className="flex items-start justify-between gap-2">
             <Link
+              prefetch={false}
               href={`/game/${game.id}/`}
               onClick={() => onBlip(640)}
               className="font-display font-bold text-base text-white group-hover:text-cyan-300 transition-colors cursor-pointer hover:text-cyan-300"
@@ -158,8 +164,11 @@ export const GameCard: React.FC<GameCardProps> = ({
             </span>
           </div>
           <p className="text-xs text-slate-400 mt-0.5">
-            {game.category} • by {game.creator}
+            <Link prefetch={false} href={genrePath(toSlug(game.category))} onClick={() => onBlip(560)} className="hover:text-cyan-300">{game.category}</Link> • by {game.creator}
           </p>
+          <Link prefetch={false} href={consolePath(platformSlugForGame(game))} onClick={() => onBlip(560)} className="mt-1 inline-block text-[11px] font-tech text-cyan-400 hover:text-cyan-200">
+            Browse {platformLabel} games →
+          </Link>
           <p className="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">
             {game.desc}
           </p>
@@ -168,6 +177,7 @@ export const GameCard: React.FC<GameCardProps> = ({
         <div className="flex items-center justify-between pt-2.5 border-t border-white/10 text-xs text-slate-400">
           <span className="font-tech">{game.plays.toLocaleString()} plays</span>
           <Link
+            prefetch={false}
             href={`/game/${game.id}/`}
             onClick={() => onBlip(640)}
             className="font-display font-bold text-cyan-400 hover:text-fuchsia-300 tracking-wide cursor-pointer flex items-center gap-1 transition-colors"

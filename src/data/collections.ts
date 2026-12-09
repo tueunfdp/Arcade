@@ -15,7 +15,7 @@ export type GenreCollection = {
   matches: (game: GameItem) => boolean;
 };
 
-const platformId = (game: GameItem) => {
+export const platformSlugForGame = (game: GameItem) => {
   const source = `${game.engine} ${game.playableUrl ?? ''}`.toLowerCase();
   const core = source.match(/\b(nes|snes|gba|gbc|n64|nds|ps1|psx)\b/);
   if (core) return core[1] === 'psx' ? 'ps1' : core[1];
@@ -70,7 +70,7 @@ const genreDescriptions: Record<string, string> = {
 };
 
 export const CONSOLE_COLLECTIONS: ConsoleCollection[] = Object.entries(consoleInfo)
-  .map(([slug, info]) => ({ slug, ...info, matches: (game: GameItem) => platformId(game) === slug }))
+  .map(([slug, info]) => ({ slug, ...info, matches: (game: GameItem) => platformSlugForGame(game) === slug }))
   .filter((collection) => INITIAL_GAMES.some(collection.matches));
 
 export const GENRE_COLLECTIONS: GenreCollection[] = Array.from(new Set(INITIAL_GAMES.map((game) => game.category)))

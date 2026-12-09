@@ -7,6 +7,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/generate-redirects.js",
     "build": "next build",
+    "postbuild": "node scripts/generate-collection-data.js",
     "start": "next start"
   },
   "keywords": [],

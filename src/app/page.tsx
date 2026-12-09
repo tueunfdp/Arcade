@@ -419,7 +419,7 @@ export default function ArcadePortalPage() {
                     </span>
                   </button>
                 ) : (
-                  <Link key={tab.id} href={consolePath(tab.id)} className={`shrink-0 px-3 py-1.5 rounded-xl text-xs font-tech font-bold transition-all cursor-pointer flex items-center gap-1.5 ${isActive ? 'bg-emerald-400 text-slate-950 shadow-md shadow-emerald-400/20' : 'bg-white/5 border border-white/10 text-slate-300 hover:border-emerald-400/50 hover:text-white'}`}>
+                  <Link prefetch={false} key={tab.id} href={consolePath(tab.id)} className={`shrink-0 px-3 py-1.5 rounded-xl text-xs font-tech font-bold transition-all cursor-pointer flex items-center gap-1.5 ${isActive ? 'bg-emerald-400 text-slate-950 shadow-md shadow-emerald-400/20' : 'bg-white/5 border border-white/10 text-slate-300 hover:border-emerald-400/50 hover:text-white'}`}>
                     <span>{tab.label}</span><span className="text-[10px] px-1.5 py-0.2 rounded-md bg-white/10 text-slate-400">{tab.count}</span>
                   </Link>
                 );
@@ -441,7 +441,7 @@ export default function ArcadePortalPage() {
                     {tab.label}
                   </button>
                 ) : (
-                  <Link key={tab.id} href={genrePath(toSlug(tab.id))} className={`shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-bold tracking-wide transition-all cursor-pointer ${isActive ? 'bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 shadow-lg shadow-cyan-400/20' : 'bg-white/5 border border-white/10 text-slate-300 hover:border-cyan-400/50 hover:text-white'}`}>
+                  <Link prefetch={false} key={tab.id} href={genrePath(toSlug(tab.id))} className={`shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-bold tracking-wide transition-all cursor-pointer ${isActive ? 'bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 shadow-lg shadow-cyan-400/20' : 'bg-white/5 border border-white/10 text-slate-300 hover:border-cyan-400/50 hover:text-white'}`}>
                     {tab.label}
                   </Link>
                 );
@@ -538,10 +538,10 @@ export default function ArcadePortalPage() {
         <h2 className="mb-3 font-display text-lg font-bold text-white">Browse Game Collections</h2>
         <div className="flex flex-wrap gap-2">
           {Array.from(new Set(games.map((game) => game.category))).map((category) => {
-            return <Link key={category} href={genrePath(toSlug(category))} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-slate-300 hover:border-cyan-400/50 hover:text-cyan-200">{category} Games</Link>;
+            return <Link prefetch={false} key={category} href={genrePath(toSlug(category))} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-slate-300 hover:border-cyan-400/50 hover:text-cyan-200">{category} Games</Link>;
           })}
           {platformTabs.filter((tab) => tab.id !== 'all' && tab.count > 0).map((tab) => (
-            <Link key={tab.id} href={consolePath(tab.id)} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-slate-300 hover:border-cyan-400/50 hover:text-cyan-200">{tab.label}</Link>
+            <Link prefetch={false} key={tab.id} href={consolePath(tab.id)} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-slate-300 hover:border-cyan-400/50 hover:text-cyan-200">{tab.label}</Link>
           ))}
         </div>
       </nav>

@@ -27,5 +27,5 @@ export function generateMetadata({ params }: { params: { genre: string } }): Met
 export default function GenrePage({ params }: { params: { genre: string } }) {
   const collection = findGenre(params.genre);
   if (!collection) notFound();
-  return <CollectionLanding title={`${collection.label} Games`} description={collection.description} canonical={genrePath(collection.slug)} games={gamesForGenre(collection)} breadcrumbs={[{ label: 'Genres', href: '/' }, { label: collection.label }]} consoles={CONSOLE_COLLECTIONS} genres={GENRE_COLLECTIONS} context={{ genre: collection }} />;
+  return <CollectionLanding title={`${collection.label} Games`} description={collection.description} canonical={genrePath(collection.slug)} dataPath={`/collection-data/genres/${collection.slug}`} games={gamesForGenre(collection)} breadcrumbs={[{ label: 'Genres', href: '/' }, { label: collection.label }]} consoles={CONSOLE_COLLECTIONS} genres={GENRE_COLLECTIONS} context={{ genre: collection }} />;
 }

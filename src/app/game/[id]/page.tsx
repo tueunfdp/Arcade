@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { INITIAL_GAMES } from '@/data/games';
+import { consolePath, genrePath, platformSlugForGame, toSlug } from '@/data/collections';
 import { GamePlayerClient } from './GamePlayerClient';
 
 const SITE = 'https://playpal.tech';
@@ -95,8 +97,8 @@ export default function GamePage({ params }: { params: { id: string } }) {
           <h2 className="font-display text-xl font-extrabold text-white">About {game.title}</h2>
           <p className="mt-3 text-sm leading-7 text-slate-300">{getDescription(game)}</p>
           <dl className="mt-5 grid gap-3 text-sm sm:grid-cols-3">
-            <div><dt className="text-xs uppercase tracking-wider text-slate-400">Genre</dt><dd className="mt-1">{game.category}</dd></div>
-            <div><dt className="text-xs uppercase tracking-wider text-slate-400">Platform</dt><dd className="mt-1">{platform}</dd></div>
+            <div><dt className="text-xs uppercase tracking-wider text-slate-400">Genre</dt><dd className="mt-1"><Link href={genrePath(toSlug(game.category))} className="text-cyan-200 hover:text-cyan-100">{game.category} games</Link></dd></div>
+            <div><dt className="text-xs uppercase tracking-wider text-slate-400">Platform</dt><dd className="mt-1"><Link href={consolePath(platformSlugForGame(game))} className="text-cyan-200 hover:text-cyan-100">{platform} games</Link></dd></div>
             {game.controls && <div><dt className="text-xs uppercase tracking-wider text-slate-400">Controls</dt><dd className="mt-1">{game.controls}</dd></div>}
           </dl>
         </div>

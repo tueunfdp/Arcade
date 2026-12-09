@@ -27,5 +27,5 @@ export function generateMetadata({ params }: { params: { console: string } }): M
 export default function ConsolePage({ params }: { params: { console: string } }) {
   const collection = findConsole(params.console);
   if (!collection) notFound();
-  return <CollectionLanding title={`${collection.label} Games`} description={collection.description} canonical={consolePath(collection.slug)} games={gamesForConsole(collection)} breadcrumbs={[{ label: 'Platforms', href: '/' }, { label: collection.label }]} consoles={CONSOLE_COLLECTIONS} genres={GENRE_COLLECTIONS} context={{ console: collection }} />;
+  return <CollectionLanding title={`${collection.label} Games`} description={collection.description} canonical={consolePath(collection.slug)} dataPath={`/collection-data/consoles/${collection.slug}`} games={gamesForConsole(collection)} breadcrumbs={[{ label: 'Platforms', href: '/' }, { label: collection.label }]} consoles={CONSOLE_COLLECTIONS} genres={GENRE_COLLECTIONS} context={{ console: collection }} />;
 }
