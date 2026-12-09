@@ -20,6 +20,7 @@ import { useArcadeSFX } from '@/hooks/useArcadeSFX';
 import { ThreeBackground } from '@/components/ThreeBackground';
 import { ArcadeTicker } from '@/components/ArcadeTicker';
 import { GameCard } from '@/components/GameCard';
+import { consolePath, genrePath, toSlug } from '@/data/collections';
 
 export default function ArcadePortalPage() {
   const { enabled: sfxEnabled, toggleSound, playBlip } = useArcadeSFX();
@@ -405,22 +406,22 @@ export default function ArcadePortalPage() {
               <span className="shrink-0 text-xs font-tech text-slate-400 uppercase tracking-widest mr-1">System:</span>
               {platformTabs.map((tab) => {
                 const isActive = selectedPlatform === tab.id;
-                return (
+                return tab.id === 'all' ? (
                   <button
                     key={tab.id}
                     type="button"
-                    onClick={() => { playBlip(580); setSelectedPlatform(tab.id); }}
-                    className={`shrink-0 px-3 py-1.5 rounded-xl text-xs font-tech font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
-                      isActive
-                        ? 'bg-emerald-400 text-slate-950 shadow-md shadow-emerald-400/20'
-                        : 'bg-white/5 border border-white/10 text-slate-300 hover:border-emerald-400/50 hover:text-white'
-                    }`}
+                    onClick={() => { playBlip(580); setSelectedPlatform('all'); }}
+                    className="shrink-0 px-3 py-1.5 rounded-xl text-xs font-tech font-bold transition-all cursor-pointer flex items-center gap-1.5 bg-emerald-400 text-slate-950 shadow-md shadow-emerald-400/20"
                   >
                     <span>{tab.label}</span>
-                    <span className={`text-[10px] px-1.5 py-0.2 rounded-md ${isActive ? 'bg-slate-950/20 text-slate-950' : 'bg-white/10 text-slate-400'}`}>
+                    <span className="text-[10px] px-1.5 py-0.2 rounded-md bg-slate-950/20 text-slate-950">
                       {tab.count}
                     </span>
                   </button>
+                ) : (
+                  <Link key={tab.id} href={consolePath(tab.id)} className={`shrink-0 px-3 py-1.5 rounded-xl text-xs font-tech font-bold transition-all cursor-pointer flex items-center gap-1.5 ${isActive ? 'bg-emerald-400 text-slate-950 shadow-md shadow-emerald-400/20' : 'bg-white/5 border border-white/10 text-slate-300 hover:border-emerald-400/50 hover:text-white'}`}>
+                    <span>{tab.label}</span><span className="text-[10px] px-1.5 py-0.2 rounded-md bg-white/10 text-slate-400">{tab.count}</span>
+                  </Link>
                 );
               })}
             </div>
@@ -430,19 +431,19 @@ export default function ArcadePortalPage() {
             <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
               {filterTabs.map((tab) => {
                 const isActive = selectedFilter === tab.id;
-                return (
+                return tab.id === 'all' ? (
                   <button
                     key={tab.id}
                     type="button"
-                    onClick={() => { playBlip(560); setSelectedFilter(tab.id); }}
-                    className={`shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-bold tracking-wide transition-all cursor-pointer ${
-                      isActive
-                        ? 'bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 shadow-lg shadow-cyan-400/20'
-                        : 'bg-white/5 border border-white/10 text-slate-300 hover:border-cyan-400/50 hover:text-white'
-                    }`}
+                    onClick={() => { playBlip(560); setSelectedFilter('all'); }}
+                    className="shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-bold tracking-wide transition-all cursor-pointer bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 shadow-lg shadow-cyan-400/20"
                   >
                     {tab.label}
                   </button>
+                ) : (
+                  <Link key={tab.id} href={genrePath(toSlug(tab.id))} className={`shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-bold tracking-wide transition-all cursor-pointer ${isActive ? 'bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 shadow-lg shadow-cyan-400/20' : 'bg-white/5 border border-white/10 text-slate-300 hover:border-cyan-400/50 hover:text-white'}`}>
+                    {tab.label}
+                  </Link>
                 );
               })}
             </div>
@@ -537,11 +538,10 @@ export default function ArcadePortalPage() {
         <h2 className="mb-3 font-display text-lg font-bold text-white">Browse Game Collections</h2>
         <div className="flex flex-wrap gap-2">
           {Array.from(new Set(games.map((game) => game.category))).map((category) => {
-            const slug = category.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
-            return <Link key={category} href={`/collections/genre-${slug}/`} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-slate-300 hover:border-cyan-400/50 hover:text-cyan-200">{category} Games</Link>;
+            return <Link key={category} href={genrePath(toSlug(category))} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-slate-300 hover:border-cyan-400/50 hover:text-cyan-200">{category} Games</Link>;
           })}
           {platformTabs.filter((tab) => tab.id !== 'all' && tab.count > 0).map((tab) => (
-            <Link key={tab.id} href={`/collections/platform-${tab.id}/`} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-slate-300 hover:border-cyan-400/50 hover:text-cyan-200">{tab.label}</Link>
+            <Link key={tab.id} href={consolePath(tab.id)} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-slate-300 hover:border-cyan-400/50 hover:text-cyan-200">{tab.label}</Link>
           ))}
         </div>
       </nav>
